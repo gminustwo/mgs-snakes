@@ -119,6 +119,13 @@ void onThreadStack(void (*fn)(void*), void* arg) {
     r2CallOnStack(fn, arg, reinterpret_cast<void*>((u64(lo) + u64(hi - lo) / 2) & ~u64(15)));
 }
 #endif
+}  // namespace rt
+#ifdef __ANDROID__
+// Aurora's hook for its calls that reach Java (patches/aurora/0069: the on-screen keyboard's start and
+// stop, from the menu's frame)
+extern "C" void aurora_platform_call(void (*fn)(void*), void* arg) { rt::onThreadStack(fn, arg); }
+#endif
+namespace rt {
 
 extern volatile u32 g_irqLine;
 
@@ -625,6 +632,27 @@ void threadsLoadState(state::Reader& r) {
         const s32 frame = r.get<s32>();
         rec.frame = frame >= 0 && frame < kMaxFrames ? &s_framePool[frame] : nullptr;
         s_recs[ctx] = rec;
+    }
+    // an earlier session's state (Android): its host addresses moved (state::Reloc)
+    if (!state::g_relocs.empty()) {
+        const auto ctxPointers = [](Ctx& c) {
+            c.fiber = reinterpret_cast<void*>(state::relocate(u64(c.fiber)));
+            c.pendingJmp = reinterpret_cast<void*>(state::relocate(u64(c.pendingJmp)));
+        };
+        for (HostFiber& f : s_fibers) {
+            if (!f.used) continue;
+            state::relocateWords(&f.jb, sizeof f.jb);
+            ctxPointers(f.ctx);
+            const u8* sp = reinterpret_cast<const u8*>(f.jb.sp());
+            if (sp < f.lo || sp > f.hi) fatal("save state: fiber %d is not on its stack after the move (sp %p)", f.id, sp);
+            state::relocateWords(const_cast<u8*>(sp), size_t(f.hi - sp));
+        }
+        for (int i = 0; i < kMaxFrames; i++) {
+            if (!s_frameUsed[i]) continue;
+            state::relocateWords(&s_framePool[i].jb, sizeof s_framePool[i].jb);
+            ctxPointers(s_framePool[i].snapshot);
+        }
+        for (auto& [ctx, rec] : s_recs) rec.jb = reinterpret_cast<JmpBuf*>(state::relocate(u64(rec.jb)));
     }
     s_resumeFrame = nullptr;
     if (cur < 0 || cur >= s32(kMaxFibers) || !s_fibers[cur].used) fatal("save state: no current fiber");

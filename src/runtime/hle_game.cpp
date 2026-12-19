@@ -348,6 +348,7 @@ u32 statusField(u32 usaOffset) {
 // The saves and the results screen show it, and it stands still where the game does not count
 // (loads). It also runs on the title screen and in the intro, until a game starts: none there.
 bool s_runOn = false;  // a stage of a run (gameStateTick): not the boot, the title or the intro
+bool gameRunOn() { return s_runOn; }
 int gamePlaySeconds() {
     const u32 rec = s_runOn ? statusRecord() : 0;
     return rec ? int(rd32(rec + recOff(kGameTime)) / (regionId()[3] == 'P' ? 50u : 60u)) : -1;
@@ -769,6 +770,12 @@ void gameStateTick() {
         s_inPlay = !strcmp(kind, "in play");
         s_inScene = !strcmp(kind, "cutscene");
         s_inTitle = !strcmp(kind, "title and menus");
+        // Android: the first title screen of a start after the app was left in play: the menu offers
+        // to resume (a suspend state, savestate.cpp)
+        if (static bool offered = false; s_inTitle && !offered) {
+            offered = true;
+            gfx::offerResume();
+        }
         s_runOn = !cur.empty() && cur != "init" && cur != "demo50a" && !s_inTitle;
         gfx::setHudAnchoring(settings::get().hudEdges && (s_inPlay || !strcmp(kind, "cutscene")));
         // Discord Rich Presence: the area in play (RetroAchievements' name for stages the port has
