@@ -442,6 +442,22 @@ HostLayout hostLayout() {
     }
     return {base, hash, u64(g_base), u64(s_stacks)};
 }
+u64 hostImageSize() {
+    static u64 size = 0;
+    if (!size) {
+        dl_iterate_phdr(
+            [](dl_phdr_info* info, size_t, void*) -> int {
+                if (info->dlpi_addr != hostLayout().exeBase) return 0;
+                for (int i = 0; i < info->dlpi_phnum; i++) {
+                    const auto& ph = info->dlpi_phdr[i];
+                    if (ph.p_type == PT_LOAD) size = std::max<u64>(size, ph.p_vaddr + ph.p_memsz);
+                }
+                return 1;
+            },
+            nullptr);
+    }
+    return size;
+}
 #elif defined(__APPLE__)
 // macOS: the main image (index 0) at its ASLR slide; its code is the __TEXT,__text section.
 HostLayout hostLayout() {

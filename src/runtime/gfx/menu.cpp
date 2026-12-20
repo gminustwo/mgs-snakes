@@ -1187,6 +1187,7 @@ void heading(const char* text) {
 bool s_changed = false, s_display = false;
 float s_touchScroll = 0.f;  // points a finger dragged the page since the last frame (menuTouchScroll)
 bool s_confirmQuit = false;   // quitting asks for a second press
+bool s_confirmImportSaves = false;  // (Saves > IMPORT: a second press chooses the .zip)
 bool s_confirmReset = false;  // so does resetting
 bool s_confirmLauncher = false;  // and going back to the launcher
 
@@ -1401,6 +1402,19 @@ void pageGame(settings::Settings& s) {
     updateSection();
     if (!s_launcher) {  // in play: what is wanted most, first (issue #27)
         heading("QUICK");
+#ifdef __ANDROID__
+        if (state::hasSuspend()) {  // (the app was left in play last time: its suspend state)
+            const std::string when = state::slotInfo(state::kSuspendSlot);
+            const std::string caption = "RESUME" + (when.empty() ? std::string() : "   " + when);
+            if (buttonRow("Where you left off", caption.c_str(),
+                          "The game as it was when you last left the app (Home, another app, a call): "
+                          "it goes on from there.",
+                          kAmber)) {
+                state::resumeSuspend();
+                setOpen(false);
+            }
+        }
+#endif
         if (buttonRow("Resume", "BACK TO THE GAME", "Close this menu and go on playing.", kAmber)) setOpen(false);
         {
             settings::Settings& st = settings::get();
@@ -1522,10 +1536,43 @@ void pageGame(settings::Settings& s) {
         logf("menu", "launcher: opening Buy Me a Coffee");
         openUrl(kSupportUrl);
     }
+#ifdef __ANDROID__
+    {
+        // the session logs, to another app: a bug report needs them, and Android keeps them in a
+        // folder other apps and a file manager may not reach (Android/data)
+        const bool crashed = previousSessionCrashed();
+        if (buttonRow("Logs", crashed ? "SHARE (LAST TIME CRASHED)" : "SHARE",
+                      "Sends this session's log and the one before to another app (Discord, mail, a drive...), as a bug "
+                      "report asks for. They list the settings, the device and what the game did; the one before tells "
+                      "what happened if the game closed by itself.",
+                      crashed ? IM_COL32(255, 160, 120, 255) : kText)) {
+            std::vector<std::string> paths{sessionLogPath()};
+            if (!previousLogPath().empty()) paths.push_back(previousLogPath());
+            logf("menu", "logs: sharing %zu", paths.size());
+            android::shareLogs(paths);
+        }
+        // the memory card and the save states, to a .zip and back (a backup, another phone)
+        if (buttonRow("Back up saves", "EXPORT",
+                      "Writes the memory card (the game's own saves) and your save states into one .zip, where you "
+                      "choose: Google Drive, Downloads, a USB stick. Android removes them with the app otherwise.")) {
+            logf("menu", "saves: export");
+            android::exportSaves();
+        }
+        if (confirmRow("Restore saves", "IMPORT", "PRESS AGAIN: CHOOSE THE .ZIP", s_confirmImportSaves,
+                       "Brings back the saves from a .zip made with EXPORT. The game restarts with them; the saves "
+                       "they replace are kept in the backup folder next to them.")) {
+            logf("menu", "saves: import");
+            android::importSaves();
+        }
+    }
+#endif
     if (confirmRow("Quit to desktop", "QUIT", "PRESS AGAIN: QUIT", s_confirmQuit,
                    "Close Twin Snakes Recomp. What the game saved to its memory card and your save states are kept; progress since the "
                    "last save is not.")) {
         logf("menu", "quit to desktop");
+#ifdef __ANDROID__
+        state::dropSuspend();  // (the player ended the session: nothing to resume next time)
+#endif
         quitToDesktop();
     }
     heading("GAMEPLAY");
@@ -1616,6 +1663,14 @@ void pageGame(settings::Settings& s) {
             "Meryl's codec frequency, printed on the back of the game's case: when the game asks you to contact "
             "her, tune the codec to 140.15 and call.",
             kText);
+#ifdef __ANDROID__
+    if (toggleRow("Suspend in the background", s.autoSuspend,
+                  "Leaving the app during the game - in play, a cutscene or the codec (Home, another app, a call, the "
+                  "screen off) - saves the game as it is, and the "
+                  "next start offers to resume it, also after Android closed the app. A save state of its own: the "
+                  "slots above are left alone."))
+        s_changed = true;
+#endif
     heading("CINEMATICS");
     if (toggleRow("Skip intro logos", s.skipLogos,
                   "The game starts on the title screen: the logos and the intro movie are skipped. The memory card "
@@ -4337,6 +4392,7 @@ void setOpen(bool open) {
     s_confirmReset = false;
     s_confirmLauncher = false;
     s_confirmLogout = false;
+    s_confirmImportSaves = false;
     s_textEditing = false;
     if (open) s_raDolphin = -1;  // (Dolphin may have logged in meanwhile)
     if (open) s_padPsPressed = false;  // (the hints name port 1's controller's buttons until a press)
@@ -4347,6 +4403,20 @@ void setOpen(bool open) {
 }
 
 }  // namespace
+
+// Android: the title screen of a start after the app was left in play: the menu opens on QUICK, its
+// first row "Where you left off" (hle_game.cpp)
+void offerResume() {
+#ifdef __ANDROID__
+    if (s_open || !state::hasSuspend()) return;
+    if (getenv("R2_PAD_SCRIPT") || getenv("R2_TOUCH_SCRIPT") || getenv("R2_INPUT") || getenv("R2_KEY_SCRIPT")) {
+        logf("menu", "a suspend state to resume (not offered: a scripted run)");
+        return;
+    }
+    logf("menu", "offering to resume where the player left off");
+    setOpen(true);
+#endif
+}
 
 // ---------------------------------------------------------------------------------------
 // interface

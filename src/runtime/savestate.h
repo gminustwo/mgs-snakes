@@ -88,6 +88,16 @@ extern volatile bool g_pending;  // a request waits (checked by safepoint)
 void service(Ctx& c);            // safepoint: carry out the request
 
 constexpr int kSlots = 8;
+// Android: the suspend slot (not one of the menu's): a state saved when the app leaves for the
+// background in play, offered at the next start ("Resume where you left off")
+constexpr int kSuspendSlot = kSlots + 1;
+// Leaving for the background (the activity's onPause, before SDL hears of it: the game still runs):
+// a state in the suspend slot, taken at the next safepoint; waits until it is (at most timeoutMs).
+// Off the game thread only (Android's UI thread). False: none taken (not in play, the setting off, late).
+bool suspendAndWait(int timeoutMs);
+bool hasSuspend();         // the suspend slot holds a state
+void resumeSuspend();      // load it
+void dropSuspend();        // delete it (quit from the menu: the player ended the session)
 std::string slotPath(int slot);
 // "11-09 14:32" when the slot holds a state, "" when empty
 std::string slotInfo(int slot);
@@ -143,6 +153,30 @@ struct HostLayout {
     u64 exeBase, exeHash, guestBase, stacksBase;
 };
 HostLayout hostLayout();
+u64 hostImageSize();  // Android: the program's loaded extent from exeBase (its segments, code and data)
+
+namespace state {
+// Android: a state from an earlier session. The program loads somewhere else every start (and guest
+// memory and the stacks may too); the host addresses a state holds - jump buffers, the fibers'
+// stacks and exception frames, a context's fiber and jump buffer pointers - move with them. Set by
+// the load before the subsystems read their parts; empty when nothing moved.
+struct Reloc {
+    u64 lo, hi;  // the old range
+    s64 delta;   // to the new one
+};
+extern std::vector<Reloc> g_relocs;
+inline u64 relocate(u64 v) {
+    for (const Reloc& r : g_relocs)
+        if (v >= r.lo && v < r.hi) return u64(s64(v) + r.delta);
+    return v;
+}
+// every aligned 64-bit word in [p, p + n) that points into an old range
+inline void relocateWords(void* p, size_t n) {
+    if (g_relocs.empty()) return;
+    u64* w = static_cast<u64*>(p);
+    for (size_t i = 0; i < n / 8; i++) w[i] = relocate(w[i]);
+}
+}  // namespace state
 u8* fiberStackRegion();
 constexpr u32 kMaxFibers = 16;
 // as the main thread's (/STACK); 4 MiB on a 32-bit host (the Xbox 360: 512 MiB in all)

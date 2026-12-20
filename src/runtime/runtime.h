@@ -187,7 +187,18 @@ template <class F> void onThreadStack(F&& f) { f(); }
 // it off the render thread): the document's address, "" if canceled. openDocument: that document as
 // a disc path, "" if it cannot be opened. rememberDisc: the document is that disc (0 = disc 1) from
 // the next start on (its permission kept).
+// The session logs (main.cpp): this session's, the one before's (empty: none), and whether that one
+// ended in a crash (a FATAL line in it).
+std::string sessionLogPath();
+std::string previousLogPath();
+bool previousSessionCrashed();
 namespace android {
+// Android's share sheet with these logs (the menu's Logs row): Discord, mail, a drive...
+void shareLogs(const std::vector<std::string>& paths);
+// The menu's Saves rows: the memory card and save states to a .zip the player places, or back from one
+// (staged; the game restarts and the next start moves them in)
+void exportSaves();
+void importSaves();
 std::string pickDocument();
 std::string openDocument(const std::string& uri);
 void rememberDisc(int number, const std::string& uri);
@@ -228,6 +239,7 @@ bool cinematicSkip();                         // hle_game.cpp: a cinematic is be
 bool gameInPlay();                            // hle_game.cpp: a stage the player plays (area*), not a menu or cutscene
 bool codecOpen();                             // hle_game.cpp: the codec is on screen (in play)
 bool gameInTitle();                           // hle_game.cpp: the title stage (the title screen and its menus)
+bool gameRunOn();                             // hle_game.cpp: a stage of a run - play, a cutscene - not the boot, the title or its intro
 int gamePlaySeconds();                        // hle_game.cpp: the game's own play time, -1 while no run is on
 bool firstPersonAim();                        // hle_game.cpp: in play, the view is Snake's own (not the crawl view)
 // hle_game.cpp: turn the first-person view by this much at the game's next pad update (view units, 4096
@@ -275,6 +287,7 @@ bool vsyncAtStart();  // gx_bridge.cpp: V-Sync as Aurora was started with it
 bool launcherShowing();  // gfx/menu.cpp: the launcher is up (the game has not started)
 void toast(const std::string& text, double seconds = 2.5);  // gfx/menu.cpp: a short message on screen
 void requestPause();  // gfx/gx_bridge.cpp: hold the whole game until a touch, a button or a key (the touch PAUSE)
+void offerResume();   // gfx/menu.cpp: Android: open the menu on "Where you left off" when a suspend state is there
 // gfx/touch.cpp: on-screen touch controls (Android): every SDL event, drawn inside a frame,
 // merged into port 1's PADStatus (false: not in use)
 void touchEvent(const void* sdlEvent);
