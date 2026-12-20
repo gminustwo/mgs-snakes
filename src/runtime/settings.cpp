@@ -19,6 +19,7 @@ namespace rt::settings {
 namespace {
 
 Settings s_settings;
+bool s_firstStart = false;  // no settings file yet: the first start's defaults (Android: the GPU's follow)
 std::string s_path;  // empty: do not persist (automated runs)
 const char* const kHotkeyNames[HkCount] = {"save_state", "load_state", "next_slot", "previous_slot", "toggle_textures",
                                            "log_marker"};
@@ -172,6 +173,12 @@ void set(const std::string& key, const std::string& value) {
     }
     else if (key == "skip_logos") s.skipLogos = parseBool(value);
     else if (key == "auto_suspend") s.autoSuspend = parseBool(value);
+    else if (key == "match_refresh") s.matchRefresh = parseBool(value);
+    else if (key == "home_shortcuts") s.homeShortcuts = parseBool(value);
+    else if (key == "follow_game_mode") s.followGameMode = parseBool(value);
+    else if (key == "cool_down") s.coolDown = parseBool(value);
+    else if (key == "phone_gyro") s.phoneGyro = parseBool(value);
+    else if (key == "touch_context") s.touchContext = parseBool(value);
     else if (key == "fast_disc") s.fastDisc = parseBool(value);
     else if (key == "skip_cutscenes") {}  // (retired: the game skips its own cutscenes on Start)
     else if (key == "invincible") s.invincible = parseBool(value);
@@ -259,6 +266,7 @@ void parseLine(const std::string& line) {
 }  // namespace
 
 Settings& get() { return s_settings; }
+bool firstStart() { return s_firstStart; }
 
 void load() {
     const bool automated = envFlag("R2_BACKGROUND") || envFlag("R2_HEADLESS") || getenv("R2_INPUT");
@@ -296,6 +304,7 @@ void load() {
             s_settings.aspect = Aspect::Window;
             s_settings.resolution = Resolution::X2;
             s_settings.ubershaders = false;
+            s_firstStart = true;  // (the GPU's recommendation follows: gx_bridge.cpp)
             logf("config", "first start on Android: aspect of the screen, 960p");
 #endif
         }
@@ -478,6 +487,8 @@ bool save() {
     fprintf(f, "# start on the title screen (the logos and the intro movie skipped)\n");
     fprintf(f, "skip_logos=%d\n", s.skipLogos);
     fprintf(f, "auto_suspend=%d\n", s.autoSuspend);
+    fprintf(f, "match_refresh=%d\nhome_shortcuts=%d\nfollow_game_mode=%d\ncool_down=%d\nphone_gyro=%d\ntouch_context=%d\n", s.matchRefresh,
+            s.homeShortcuts, s.followGameMode, s.coolDown, s.phoneGyro, s.touchContext);
     fprintf(f, "# disc reads at SSD speed rather than the GameCube drive's 3 MB/s (shorter loading)\n");
     fprintf(f, "fast_disc=%d\n", s.fastDisc);
     fprintf(f, "# cheats: Snake's life kept full, every weapon's ammo kept at its most, the O2 gauge kept full\n");

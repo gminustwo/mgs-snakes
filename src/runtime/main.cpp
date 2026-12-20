@@ -584,6 +584,10 @@ static void onAbort(int) {
 // play from, and must not rotate the player's logs away.
 static std::string s_sessionLog;
 static std::string s_prevLog;  // the session before's log (empty: none)
+static std::string s_launchAction;  // Android: the home screen shortcut that started this run ("", resume, state, disc2)
+namespace rt {
+std::string launchAction() { return s_launchAction; }
+}  // namespace rt
 #ifdef __ANDROID__
 // Saves imported in the menu (Saves > IMPORT, TwinSnakesRecompActivity.importSaves): staged in
 // files/import/{saves,states}, moved in here before the card opens. What they replace goes to
@@ -1062,6 +1066,9 @@ int main(int argc, char** argv) {
     settings::load();  // after eventsInit: logging needs the time base
 #ifdef __ANDROID__
     applyImportedSaves();  // (before the memory card opens: hwInit)
+    s_launchAction = rt::android::callString("launchAction");
+    if (!s_launchAction.empty()) logf("session", "started from the home screen shortcut \"%s\"", s_launchAction.c_str());
+    rt::android::callVoidWithString("setShortcuts", settings::get().homeShortcuts ? "1" : "0");
 #endif
     // --import-dolphin[=saves,textures,codes]: bring this game's things over from Dolphin, exit
     for (int i = 1; i < argc; i++) {
@@ -1146,8 +1153,8 @@ int main(int argc, char** argv) {
     // Disc at start (setting start_disc, GAME > GAMEPLAY; R2_BOOT_DISC2 in tests): disc 2 when its
     // image is found. The game asks for the other disc when it needs it (a save from disc 1, the story
     // moving on) and the drive gets it by itself (hle DVDChangeDiskAsync).
-    if (envFlag("R2_BOOT_DISC2") || settings::get().startDisc == 2) {
-        if (discInsert(1)) logf("disc", "starting from disc 2 (%s)", envFlag("R2_BOOT_DISC2") ? "R2_BOOT_DISC2" : "the setting Disc at start");
+    if (envFlag("R2_BOOT_DISC2") || settings::get().startDisc == 2 || rt::launchAction() == "disc2") {
+        if (discInsert(1)) logf("disc", "starting from disc 2 (%s)", envFlag("R2_BOOT_DISC2") ? "R2_BOOT_DISC2" : rt::launchAction() == "disc2" ? "the home screen shortcut" : "the setting Disc at start");
         else if (envFlag("R2_BOOT_DISC2")) fatal("R2_BOOT_DISC2: no disc 2 image");
         else logf("disc", "Disc at start is disc 2, but no disc 2 image was found: starting from disc 1");
     }

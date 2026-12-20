@@ -16,6 +16,15 @@ import android.os.ParcelFileDescriptor;
 import android.os.Process;
 
 import android.widget.Toast;
+import android.app.GameManager;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.os.PowerManager;
+import android.view.Surface;
+import java.util.ArrayList;
+import java.util.List;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
@@ -56,6 +65,9 @@ public class TwinSnakesRecompActivity extends SDLActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);  // (loads libmain.so; the program starts later)
         testEnvironment(getIntent());
+        // a home screen shortcut started this run (updateShortcuts): what to do, read once by the native side
+        String launch = getIntent() != null ? getIntent().getStringExtra(EXTRA_LAUNCH) : null;
+        sLaunchAction = launch != null ? launch : "";
     }
 
     /** Test builds only (debuggable: tools/build_android.ps1 -Debuggable): the launch intent's R2_*
@@ -83,6 +95,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
     protected void onResume() {
         super.onResume();
         sNativeReady = true;  // (libmain.so is loaded by now: SDL loads it in onCreate)
+        applyFrameRate();     // (the surface may be a new one)
     }
 
     @Override
@@ -322,6 +335,108 @@ public class TwinSnakesRecompActivity extends SDLActivity {
         f.delete();
     }
 
+    // --- the display's refresh rate (DISPLAY > "Match the screen's refresh rate") ---------------
+    // Android 11+: the game's frame rate (59.94, 50) told to the surface, so a 120 Hz screen switches to
+    // a rate it divides (60 or 120) - steadier frames and less power. 0: no preference.
+    private static float sFrameRate = 0f;
+
+    public static void setFrameRate(String rate) {
+        try {
+            sFrameRate = Float.parseFloat(rate);
+        } catch (NumberFormatException e) {
+            sFrameRate = 0f;
+        }
+        mSingleton.runOnUiThread(TwinSnakesRecompActivity::applyFrameRate);
+    }
+
+    private static void applyFrameRate() {
+        if (Build.VERSION.SDK_INT < 30 || mSurface == null) return;
+        try {
+            Surface surface = mSurface.getHolder().getSurface();
+            if (surface != null && surface.isValid()) surface.setFrameRate(sFrameRate, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE);
+        } catch (Exception e) {
+            // (the surface went away meanwhile: set again on the next resume)
+        }
+    }
+
+    // --- Game Mode and heat (DISPLAY > "Follow Android's Game Mode", "Cool down when the phone heats up")
+    /** "<game mode>,<thermal status>": GameManager's mode (0 unsupported, 1 standard, 2 performance,
+     *  3 battery, 4 custom; Android 12+) and PowerManager's thermal status (0 none ... 6; Android 10+). */
+    public static String powerState() {
+        int mode = 0, thermal = 0;
+        try {
+            if (Build.VERSION.SDK_INT >= 31) {
+                GameManager gm = mSingleton.getSystemService(GameManager.class);
+                if (gm != null) mode = gm.getGameMode();
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                PowerManager pm = mSingleton.getSystemService(PowerManager.class);
+                if (pm != null) thermal = pm.getCurrentThermalStatus();
+            }
+        } catch (Exception e) {
+            // (as unknown)
+        }
+        return mode + "," + thermal;
+    }
+
+    // --- the app icon's shortcuts (GAME > "Home screen shortcuts") ------------------------------
+    // Long-press the icon: Resume where you left off (when a suspend state is there), Continue from a
+    // save state (when one is there), Start on disc 2. A shortcut starts the activity with
+    // EXTRA_LAUNCH; the native side reads it once (launchAction) and acts at the title (or at boot).
+    private static final String EXTRA_LAUNCH = "io.github.gminustwo.mgssnakes.LAUNCH";
+    private static String sLaunchAction = "";
+    private static boolean sShortcutsOn = false;
+
+    /** The shortcut that started this run ("resume", "state", "disc2"; "" for none), once. */
+    public static String launchAction() {
+        String a = sLaunchAction;
+        sLaunchAction = "";
+        return a;
+    }
+
+    public static void setShortcuts(String on) {
+        sShortcutsOn = "1".equals(on);
+        updateShortcuts();
+    }
+
+    private static boolean hasStateFile(String suffix) {
+        File dir = new File(mSingleton.getExternalFilesDir(null), "states");
+        File[] files = dir.listFiles();
+        if (files != null)
+            for (File f : files)
+                if (f.getName().matches(suffix)) return true;
+        return false;
+    }
+
+    private static void updateShortcuts() {
+        if (Build.VERSION.SDK_INT < 25) return;
+        try {
+            ShortcutManager sm = mSingleton.getSystemService(ShortcutManager.class);
+            if (sm == null) return;
+            if (!sShortcutsOn) {
+                sm.removeAllDynamicShortcuts();
+                return;
+            }
+            List<ShortcutInfo> list = new ArrayList<>();
+            Icon icon = Icon.createWithResource(mSingleton, mSingleton.getApplicationInfo().icon);
+            if (hasStateFile(".*_slot9\\.r2s")) list.add(shortcut("resume", "Resume where you left off", "Resume", icon, 0));
+            if (hasStateFile(".*_slot[1-8]\\.r2s")) list.add(shortcut("state", "Continue from the newest save state", "Save state", icon, 1));
+            list.add(shortcut("disc2", "Start on disc 2", "Disc 2", icon, 2));
+            sm.setDynamicShortcuts(list);
+        } catch (Exception e) {
+            // (a launcher without shortcuts)
+        }
+    }
+
+    private static ShortcutInfo shortcut(String action, String longLabel, String shortLabel, Icon icon, int rank) {
+        Intent i = new Intent(mSingleton, TwinSnakesRecompActivity.class);
+        i.setAction(Intent.ACTION_MAIN);
+        i.putExtra(EXTRA_LAUNCH, action);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+        return new ShortcutInfo.Builder(mSingleton, action).setShortLabel(shortLabel).setLongLabel(longLabel)
+                .setIcon(icon).setRank(rank).setIntent(i).build();
+    }
+
     // --- leaving the app (the menu's "Suspend in the background") ------------------------------
     /** A suspend state while the game still runs (the native side waits for its snapshot, at most
      *  1.5 s; nothing when not in play or the setting is off). Before SDL hears of the pause: once it
@@ -333,7 +448,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
     protected void onPause() {
         if (sNativeReady) {
             try {
-                nativeSuspend();
+                if (nativeSuspend()) updateShortcuts();  // (Resume where you left off appears)
             } catch (Throwable e) {
                 // (the library is not loaded)
             }

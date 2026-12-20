@@ -153,7 +153,54 @@ void aur(u16 sub) {
 u64 s_lastPollTb = 0;
 bool s_pauseRequested = false, s_paused = false;  // (pauseLoop, below)
 
+#ifdef __ANDROID__
+// --- Android: Game Mode and heat (DISPLAY > "Follow Android's Game Mode", "Cool down when the phone
+// heats up"): a cap on the internal resolution, over the player's own setting, never saved. Every 5 s
+// the activity reports Android's Game Mode (Battery: 480p) and the thermal status (moderate: 960p,
+// severe or worse: 480p; lifted after 60 s back at light or none).
+float s_capScale = 0.f;  // a frame buffer scale; 0: no cap
+u64 s_hotUntil = 0;
+float s_heatCap = 0.f;
+
+void powerTick() {
+    static u64 last = 0;
+    const u64 now = tbNow();
+    if (last && now - last < kTbClock * 5) return;
+    last = now;
+    const settings::Settings& s = settings::get();
+    int mode = 0, thermal = 0;
+    if (s.followGameMode || s.coolDown) {
+        const std::string st = android::callString("powerState");
+        sscanf(st.c_str(), "%d,%d", &mode, &thermal);
+    }
+    const float modeCap = s.followGameMode && mode == 3 ? 1.f : 0.f;
+    if (!s.coolDown) {
+        s_heatCap = 0.f;
+    } else if (thermal >= 3) {
+        s_heatCap = 1.f;
+        s_hotUntil = now + kTbClock * 60;
+    } else if (thermal == 2) {
+        if (s_heatCap == 0.f || s_heatCap > 2.f) s_heatCap = 2.f;
+        s_hotUntil = now + kTbClock * 60;
+    } else if (s_heatCap != 0.f && now > s_hotUntil) {
+        s_heatCap = 0.f;
+    }
+    float cap = 0.f;
+    for (float c : {modeCap, s_heatCap})
+        if (c > 0.f && (cap == 0.f || c < cap)) cap = c;
+    if (cap == s_capScale) return;
+    s_capScale = cap;
+    logf("display", "internal resolution capped: %s (Game Mode %d, thermal status %d)",
+         cap == 0.f ? "no cap" : cap == 1.f ? "480p" : "960p", mode, thermal);
+    if (cap != 0.f) toast(modeCap == cap ? "GAME MODE BATTERY: LOWER RESOLUTION" : "THE PHONE IS WARM: LOWER RESOLUTION FOR NOW");
+    applyDisplaySettings();
+}
+#endif
+
 void pollEvents() {
+#ifdef __ANDROID__
+    powerTick();
+#endif
     s_lastPollTb = tbNow();
     touchScriptTick();  // (R2_TOUCH_SCRIPT: test runs)
     // (on the thread's own stack: Aurora's cursor and window calls reach Java on Android)
@@ -2398,6 +2445,17 @@ bool init(int argc, char** argv, std::string& disc, const std::string& discNote)
     AuroraSetUberShaders(uberShaderMode());
     dlss::beforeDevice();
     const AuroraInfo info = aurora_initialize(argc, argv, &cfg);
+#ifdef __ANDROID__
+    // the first start: the internal resolution for this phone's GPU (a Mali or PowerVR one: 480p)
+    if (settings::firstStart()) {
+        const auto r = settings::Resolution(recommendedResolution());
+        logf("config", "first start: %s, so %s", gpuName().c_str(), settings::resolutionName(r));
+        if (settings::get().resolution != r) {
+            settings::get().resolution = r;
+            settings::save();
+        }
+    }
+#endif
     if (background) {
         if (SDL_Window* w = aurora_get_window()) {
             if (void* hwnd = SDL_GetPointerProperty(SDL_GetWindowProperties(w), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr))
@@ -2744,5 +2802,28 @@ void bridgeAfterLoad() {
 }
 
 bool vsyncAtStart() { return s_vsyncAtStart; }
+
+// Android: the resolution cap (powerTick) and the GPU's recommendation (the first start, the DISPLAY page)
+float resolutionCapScale() {
+#ifdef __ANDROID__
+    return s_capScale;
+#else
+    return 0.f;
+#endif
+}
+std::string gpuName() {
+    const std::string_view d = aurora::webgpu::g_adapterInfo.device;  // (wgpu::StringView)
+    return std::string(d);
+}
+// Mali and PowerVR GPUs (the phones of issues #65 and #90), and Adrenos before the 640: 480p; others 960p
+int recommendedResolution() {
+    const std::string g = gpuName();
+    if (g.find("Mali") != std::string::npos || g.find("PowerVR") != std::string::npos) return int(settings::Resolution::X1);
+    if (const size_t a = g.find("Adreno"); a != std::string::npos) {
+        const size_t d = g.find_first_of("0123456789", a);
+        if (d != std::string::npos && atoi(g.c_str() + d) < 640) return int(settings::Resolution::X1);
+    }
+    return int(settings::Resolution::X2);
+}
 
 }  // namespace rt::gfx

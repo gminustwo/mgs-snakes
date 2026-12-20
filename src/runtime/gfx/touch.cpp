@@ -182,12 +182,28 @@ void placeAll() {
     }
 }
 
+// TOUCH CONTROLS > "Only the buttons that apply": what a moment of the game has no use for is left out
+// - a cutscene: START (skip), PAUSE, SAVE / LOAD, the menu; the codec, the title and the game's menus:
+// the stick, the d-pad, OK, BACK, START, the menu (and LOAD at the title); in play: every button.
+bool contextHides(int ctl) {
+    if (!settings::get().touchContext) return false;  // (arranging the controls: drawn and hit "hidden too")
+    if (gameInPlay() && !codecOpen()) return false;
+    const bool scene = gameRunOn() && !gameInPlay();  // (a cutscene: not the title, not in play)
+    switch (ctl) {
+    case Start: case Pause: case MenuBtn: return false;
+    case SaveState: return !scene && !gameInPlay();  // (no save state before the title screen is over)
+    case LoadState: return false;
+    case Stick: case DPad: case A: case B: return scene;
+    default: return true;  // C-stick, X, Y, Z, L, R, CODEC
+    }
+}
+
 int hit(float x, float y, bool hiddenToo = false) {
     int best = -1;
     float bestD = 1e9f;
     for (int i = CStick; i < kCtlCount; i++) {
         const Place& c = s_place[i];
-        if (c.hidden && !hiddenToo) continue;
+        if ((c.hidden || contextHides(i)) && !hiddenToo) continue;
         const float d = std::hypot(x - c.x, y - c.y);
         if (d <= c.r * 1.25f && d / c.r < bestD) best = i, bestD = d / c.r;
     }
@@ -700,9 +716,21 @@ void touchDraw() {
                       std::max(1.5f, c.r * (selected ? 0.08f : 0.045f)));
         if (!pressed) dl->AddCircle(ImVec2(c.x, c.y), c.r * 0.82f, withAlpha(kGreen, 40.f * o * a), 40, 1.f);
     };
+    {
+        // (the session log: which set of buttons is up - "Only the buttons that apply")
+        static const char* last = nullptr;
+        const char* now = !settings::get().touchContext ? "all (the setting off)"
+                          : gameInPlay() && !codecOpen()  ? "play"
+                          : gameRunOn() && !gameInPlay()  ? "a cutscene"
+                                                          : "the codec or a menu";
+        if (now != last) {
+            last = now;
+            logf("input", "touch: buttons for %s", now);
+        }
+    }
     for (int i = 0; i < kCtlCount; i++) {
         const Place& c = s_place[i];
-        if (c.hidden && !s_editing) continue;
+        if ((c.hidden || contextHides(i)) && !s_editing) continue;
         const bool sel = s_editing && s_editSel == i;
         const float a = c.hidden ? 0.3f : 1.f;
         const ImU32 textCol = withAlpha(kText, 230.f * o * a);

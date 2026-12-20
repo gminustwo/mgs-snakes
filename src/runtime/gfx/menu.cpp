@@ -1706,6 +1706,12 @@ void pageGame(settings::Settings& s) {
                   "next start offers to resume it, also after Android closed the app. A save state of its own: the "
                   "slots above are left alone."))
         s_changed = true;
+    if (toggleRow("Home screen shortcuts", s.homeShortcuts,
+                  "Long-press the app's icon for Resume where you left off, Continue from the newest save state and "
+                  "Start on disc 2.")) {
+        s_changed = true;
+        android::callVoidWithString("setShortcuts", s.homeShortcuts ? "1" : "0");
+    }
 #endif
     heading("CINEMATICS");
     if (toggleRow("Skip intro logos", s.skipLogos,
@@ -2115,6 +2121,33 @@ void pageDisplay(settings::Settings& s) {
                   "The game blends a dither pattern over the picture, made for the GameCube's 640x480. At higher "
                   "resolutions it shows as a grid over smooth gradients. Off, like Dolphin's \"Disable Dithering\" code."))
         s_changed = true;
+#ifdef __ANDROID__
+    heading("THIS PHONE");
+    {
+        const auto rec = settings::Resolution(recommendedResolution());
+        const std::string gpu = gpuName();
+        const std::string caption = s.resolution == rec ? std::string("IN USE: ") + settings::resolutionName(rec)
+                                                        : std::string("USE ") + settings::resolutionName(rec);
+        const std::string help = "The internal resolution that suits this phone's graphics (" + (gpu.empty() ? std::string("?") : gpu) +
+                                 "): 480p for Mali and PowerVR GPUs and older Adrenos, 960p for others. Chosen at the first start.";
+        if (buttonRow("Recommended for this phone", caption.c_str(), help.c_str()) && s.resolution != rec) {
+            s.resolution = rec;
+            s_changed = s_display = true;
+        }
+    }
+    if (toggleRow("Match the screen's refresh rate", s.matchRefresh,
+                  "Tells Android the game runs at 60 frames a second (50 for the European release), so a 120 Hz screen "
+                  "switches to a rate that matches: steadier motion and less battery."))
+        s_changed = s_display = true;
+    if (toggleRow("Follow Android's Game Mode", s.followGameMode,
+                  "When Android's Game Mode for this app is Battery (the Game Dashboard, Samsung's Game Booster), the "
+                  "internal resolution drops to 480p while it is."))
+        s_changed = true;
+    if (toggleRow("Cool down when the phone heats up", s.coolDown,
+                  "When Android reports the phone getting hot, the internal resolution steps down (960p, then 480p) "
+                  "until it has been cool for a minute: fewer slowdowns from throttling. Your setting is kept."))
+        s_changed = true;
+#endif
     heading("PERFORMANCE");
     if (fpsRow("Frame rate", s.fps, "Above 60 the game runs more frames per second at its normal speed."))
         s_changed = s_display = true;
@@ -3518,6 +3551,10 @@ void pageTouch() {
                   "On: a touch on no button in the left half of the screen is the control stick, in the right half the "
                   "C-stick (the corner view), each centered where the thumb lands. Off: the stick only near its place."))
         s_changed = true;
+    if (toggleRow("Only the buttons that apply", st.touchContext,
+                  "In a cutscene only START (skip), PAUSE and the save state buttons; in the codec and the menus the "
+                  "d-pad, the stick, OK and BACK; in play all of them. Off: always every button."))
+        s_changed = true;
     if (s_launcher) {
         infoRow("Arrange controls", "IN GAME", "Start the game, then open this page with the menu button: the controls are arranged over the picture.", kDim);
     } else if (buttonRow("Arrange controls", "ARRANGE",
@@ -3737,6 +3774,12 @@ void pageControls() {
                               "for Twin Snakes Recomp (Properties > Controller)."
                             : "Gyro: " + pad + ".";
         if (enumRow("Gyro aiming", st.gyroMode, settings::gyroModeName, help.c_str())) s_changed = true;
+#ifdef __ANDROID__
+        if (toggleRow("Aim with the phone's gyro", st.phoneGyro,
+                      "In first-person view, tilt and turn the phone to aim, on top of the touch stick, when no controller "
+                      "with a gyro is in use. Gyro speed and Invert Y below apply."))
+            s_changed = true;
+#endif
     }
     {
         settings::Settings& st = settings::get();
@@ -4448,6 +4491,28 @@ void setOpen(bool open) {
 // first row "Where you left off" (hle_game.cpp)
 void offerResume() {
 #ifdef __ANDROID__
+    if (static bool acted = false; !acted) {  // a home screen shortcut started this run: done at once
+        acted = true;
+        const std::string a = launchAction();
+        if (a == "resume" && state::hasSuspend()) {
+            logf("menu", "shortcut: resuming where the player left off");
+            state::resumeSuspend();
+            return;
+        }
+        if (a == "state") {
+            int newest = 0;
+            std::string best;
+            for (int slot = 1; slot <= state::kSlots; slot++) {
+                const std::string info = state::slotInfo(slot);  // "12-19 14:57": sorts by time within a year
+                if (!info.empty() && info > best) best = info, newest = slot;
+            }
+            if (newest) {
+                logf("menu", "shortcut: the newest save state, slot %d (%s)", newest, best.c_str());
+                state::request(state::Op::Load, newest);
+                return;
+            }
+        }
+    }
     if (s_open || !state::hasSuspend()) return;
     if (getenv("R2_PAD_SCRIPT") || getenv("R2_TOUCH_SCRIPT") || getenv("R2_INPUT") || getenv("R2_KEY_SCRIPT")) {
         logf("menu", "a suspend state to resume (not offered: a scripted run)");
@@ -4754,7 +4819,20 @@ void pausedCard() {
 void applyDisplaySettings() {
     const settings::Settings& s = settings::get();
     applyVsync();
-    VISetFrameBufferScale(settings::resolutionScale(s.resolution));
+    {
+        // (Android: Game Mode Battery or a hot phone caps it for now: gx_bridge.cpp powerTick)
+        const float scale = settings::resolutionScale(s.resolution), cap = resolutionCapScale();
+        VISetFrameBufferScale(cap > 0.f && (scale == 0.f || scale > cap) ? cap : scale);
+    }
+#ifdef __ANDROID__
+    {
+        // the game's frame rate told to Android (a 120 Hz screen runs at a rate it divides)
+        const int fps = settings::appliedFps(s.fps);
+        char rate[16];
+        snprintf(rate, sizeof rate, "%.3f", s.matchRefresh ? (fps == 60 ? 60000.0 / 1001.0 : double(fps)) : 0.0);
+        android::callVoidWithString("setFrameRate", rate);
+    }
+#endif
     applyDisplayAspect();
     AuroraSetUberShaders(uberShaderMode());
     AuroraSetForcedAnisotropy(u16(s.anisotropy));  // (Aurora patch 0030)

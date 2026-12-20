@@ -187,6 +187,8 @@ template <class F> void onThreadStack(F&& f) { f(); }
 // it off the render thread): the document's address, "" if canceled. openDocument: that document as
 // a disc path, "" if it cannot be opened. rememberDisc: the document is that disc (0 = disc 1) from
 // the next start on (its permission kept).
+// Android (main.cpp): the home screen shortcut this run was started from ("", "resume", "state", "disc2")
+std::string launchAction();
 // The session logs (main.cpp): this session's, the one before's (empty: none), and whether that one
 // ended in a crash (a FATAL line in it).
 std::string sessionLogPath();
@@ -203,6 +205,7 @@ std::string pickDocument();
 std::string openDocument(const std::string& uri);
 void rememberDisc(int number, const std::string& uri);
 std::string callString(const char* name);  // a static method of the activity that returns a String
+void callVoidWithString(const char* name, const std::string& arg);  // one that takes a String
 }  // namespace android
 #endif
 // --- releases of the game (region.cpp) --------------------------------------------------------
@@ -302,6 +305,11 @@ bool launcherShowing();  // gfx/menu.cpp: the launcher is up (the game has not s
 void toast(const std::string& text, double seconds = 2.5);  // gfx/menu.cpp: a short message on screen
 void requestPause();  // gfx/gx_bridge.cpp: hold the whole game until a touch, a button or a key (the touch PAUSE)
 void offerResume();   // gfx/menu.cpp: Android: open the menu on "Where you left off" when a suspend state is there
+// gx_bridge.cpp (Android): the internal resolution's cap - Game Mode Battery, a hot phone - as a frame
+// buffer scale (0: none), and the GPU's recommended resolution (first start, the DISPLAY page)
+float resolutionCapScale();
+std::string gpuName();
+int recommendedResolution();  // a settings::Resolution
 // gfx/touch.cpp: on-screen touch controls (Android): every SDL event, drawn inside a frame,
 // merged into port 1's PADStatus (false: not in use)
 void touchEvent(const void* sdlEvent);
