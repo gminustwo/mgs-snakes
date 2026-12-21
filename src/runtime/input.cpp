@@ -1377,7 +1377,8 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
     const bool play = gameInPlay() && gfx::frameHadWorld();
     const bool codec = !play && codecOpen();
     const bool look = play && firstPersonAim() && !menu;
-    setRelative(look && focus && s_kbmActive);
+    const bool fpsLook = play && fps::active() && !menu;  // first-person mode: the mouse looks around
+    setRelative((look || fpsLook) && focus && s_kbmActive);
     setGrab(st.confineMouse && play && !menu && focus && s_kbmActive);
     if (!look) s_lookX = s_lookY = 0.f;
     // the pause and codec keys act when pressed (not with Alt: Alt + Tab), and not for a press the
@@ -1409,6 +1410,12 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
     if (cx != 0.f || cy != 0.f) {
         p.substickX = stickRaw(cx, kSubMax);
         p.substickY = stickRaw(cy, kSubMax);
+    }
+    // first-person mode (fps_mode.cpp): the mouse turns its camera, 0.5 of the game's units a count at 100% (as raw
+    // mouse look in the game's own first-person view)
+    if (fpsLook && !look) {
+        const float rad = kUnitsPerCount * float(std::clamp(st.mouseSpeed, 25, 400)) / 100.f * 6.2831853f / 4096.f;
+        fps::look(-mdx * rad, (st.invertY ? mdy : -mdy) * rad);
     }
     // the mouse in first-person view: what it moved, turned at the game's rate (up to its most a frame;
     // the rest the next frames, at most four frames' worth)
@@ -1755,6 +1762,44 @@ void poll() {
             st[0].err = PAD_ERR_NONE;
         }
         st[0].button |= PAD_BUTTON_START;
+    }
+    // First-person mode (fps_mode.cpp): while the world's camera is Snake's eyes the C-stick (the right stick, the
+    // keyboard's look keys) turns it, and the game gets none of it. Squared response: up to 200 degrees a second
+    // across, 130 up and down.
+    static u16 fpsButtonsWas = 0;
+    if (fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE) {
+        // the weapon, punch or action button pressed: Snake turns to the view first (fps_mode.cpp faceLook)
+        constexpr u16 kTurnButtons = PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_Y;
+        if ((st[0].button & kTurnButtons & ~fpsButtonsWas) != 0) fps::faceLook();
+        fpsButtonsWas = st[0].button;
+        auto norm = [](int v) {
+            const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kSubMax);
+            return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
+        };
+        const float x = norm(st[0].substickX), y = norm(st[0].substickY);
+        const float dt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f, deg = 3.14159265f / 180.f;
+        const float flip = settings::get().invertY ? -1.f : 1.f;
+        if (x != 0.f || y != 0.f) fps::look(-x * std::fabs(x) * 200.f * deg * dt, flip * y * std::fabs(y) * 130.f * deg * dt);
+        st[0].substickX = st[0].substickY = 0;
+        // The weapon raised (A held), standing and not at a wall: Snake faces where the player looks (fps_mode.cpp),
+        // and the game's own aiming walk (A + B + stick) takes him along his facing - ahead only. So a push ahead
+        // (within 67 degrees of up) walks him ahead, straight up for the game; any other push is left out. (A +
+        // stick alone would turn him: the look does that here.)
+        if ((st[0].button & PAD_BUTTON_A) && fps::aimWalk()) {
+            auto axis = [](int v) {
+                const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kStickMax);
+                return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
+            };
+            const float sx = axis(st[0].stickX), sy = axis(st[0].stickY), m = std::min(1.f, std::sqrt(sx * sx + sy * sy));
+            st[0].stickX = 0;
+            st[0].stickY = 0;
+            if (m > 0.1f && sy > 0.f && std::fabs(sx) <= 2.4f * sy) {
+                st[0].stickY = stickRaw(m, kStickMax);
+                st[0].button |= PAD_BUTTON_B;
+            }
+        }
+    } else {
+        fpsButtonsWas = st[0].err == PAD_ERR_NONE ? st[0].button : 0;
     }
     // The controller port (settings controller_port, GAME > GAMEPLAY): the player's controller and
     // keyboard reach the game on that port and port 1 is left empty. Psycho Mantis reads the mind of

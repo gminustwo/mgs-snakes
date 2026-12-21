@@ -81,6 +81,9 @@ hle     RadarUpdate
 # Run on diagonals: the main stick from the clamp's circle to a square, as a PS2 stick (src/runtime/hle_game.cpp)
 hle     PADClampCircle
 
+# First-person mode: the world's view from Snake's eyes, where the player looks (src/runtime/fps_mode.cpp)
+hle     CameraApply
+
 # Raw mouse look: the first-person view's object and which yaw it follows, for the turn at the next frame's start (src/runtime/hle_game.cpp)
 hle     FirstPersonView
 

@@ -945,7 +945,17 @@ void set(int, bool) {}
 // --- save states ----------------------------------------------------------------------------
 #include "savestate.h"
 namespace rt {
-void hleSaveState(state::Writer& w) { w.section("HLE "); }
-void hleLoadState(state::Reader& r) { r.section("HLE "); }
+void hleSaveState(state::Writer& w) {
+    w.section("HLE ");
+    u32 obj = 0, bits = 0;
+    fps::saveState(obj, bits);  // (first-person mode: Snake's body hidden)
+    w.pod(obj);
+    w.pod(bits);
+}
+void hleLoadState(state::Reader& r) {
+    r.section("HLE ");
+    const u32 obj = r.get<u32>(), bits = r.get<u32>();
+    fps::loadState(obj, bits);
+}
 void hleAfterLoad() {}
 }  // namespace rt

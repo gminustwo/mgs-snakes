@@ -77,6 +77,12 @@
 805B08FA MagazineRounds          # USA 8058093A: data near 80580938+2 (47 of 47 votes)
 # Cameras (the module): every 3D view's projection comes from MakeProjection, at exactly 4:3
 7F12FBEC ViewSetup               # USA 7F3BF15C: code 7F3BF15C+0 -> 7F12FBEC+0 (order-diff, aligned 0.98)
+7F12FF4C SetCameraLookAt         # USA 7F3BF4BC: code 7F3BF4BC+0 -> 7F12FF4C+0 (unique, same)
+7F01D848 CameraUpdate            # USA 7F0250A0: code 7F0250A0+0 -> 7F01D848+0 (unique, same)
+7F01DDE0 CameraPadOrigin         # USA 7F025638: code 7F025638+0 -> 7F01DDE0+0 (unique, same)
+7F47D910 GvPads                  # USA 7F4937B0: data exact (73 of 73 votes)
+805715C0 PadOrigin               # USA 805AC920: data exact (10 of 10 votes)
+7F01D9CC CameraApply             # USA 7F025224: code 7F025224+0 -> 7F01D9CC+0 (order-diff, aligned 0.96)
 7F116840 MakeProjection          # USA 7F114BA0: code 7F114BA0+0 -> 7F116840+0 (unique, same)
 7F11D1FC RenderView              # USA 7F3AA360: code 7F3AA360+0 -> 7F11D1FC+0 (unique, same)
 80045F04 GXSetProjection         # USA 800468B8: code 800468B8+0 -> 80045F04+0 (unique, same)

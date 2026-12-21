@@ -233,6 +233,14 @@ bool firstPersonAim();                        // hle_game.cpp: in play, the view
 // hle_game.cpp: turn the first-person view by this much at the game's next pad update (view units, 4096
 // a turn; positive yaw turns left, positive pitch looks down): raw mouse look
 void firstPersonTurn(float yaw, float pitch);
+namespace fps {  // fps_mode.cpp: first-person mode (setting fps_mode)
+bool active();                          // the world's camera is Snake's eyes now (the right stick and the mouse look)
+void look(float yaw, float pitch);      // radians: yaw left positive, pitch up positive (at the camera's next update)
+void faceLook();                         // Snake turned to where the view looks, now (a punch or an action about to be done)
+bool aimWalk();                          // the stick may walk him with the weapon raised (standing, not at a wall)
+void saveState(u32& hiddenObj, u32& hiddenBits);  // (save states: the body it hid, hle_game.cpp)
+void loadState(u32 hiddenObj, u32 hiddenBits);
+}  // namespace fps
 bool gamePaused();                            // hle_game.cpp: the pause screen is up (HudWindowFlags 0x40000)
 bool snakeAgainstWall();                      // hle_game.cpp: in play, Snake is up against a wall (his actor's +0x220)
 u32 statusField(u32 usaOffset);                 // hle_game.cpp: a field of the game's status record by its USA offset, 0: no record

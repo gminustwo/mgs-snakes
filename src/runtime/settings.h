@@ -175,6 +175,9 @@ struct Settings {
     // The staff roll at the end ends as it starts (issue #64; hle_StaffRollUpdate): the game goes on to the
     // scenes after it and the results
     bool skipCredits = false;
+    // First-person mode (fps_mode.cpp): in play the camera is Snake's eyes and the right stick or the mouse looks around;
+    // the codec, cutscenes, menus and the game's own first-person view keep the game's camera
+    bool fpsMode = false;
     // The GameCube port the player's controller (and keyboard) is plugged into, 1-4: Psycho Mantis
     // reads the mind of a player on port 1 (the game's own hint: move it to port 2). Not saved: every
     // start is on port 1.

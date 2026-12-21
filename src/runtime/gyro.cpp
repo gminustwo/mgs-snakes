@@ -46,6 +46,7 @@
 #include <cstring>
 #include <vector>
 
+#include "runtime.h"
 #include "settings.h"
 
 namespace rt::gyro {
@@ -546,7 +547,9 @@ void applyGyro(PADStatus& st, bool joy) {
     bool on = mode == settings::GyroMode::Always || (mode == settings::GyroMode::Held && held) ||
               (mode == settings::GyroMode::Toggle && s_toggle) || (mode == settings::GyroMode::Paused && !held);
     if (!test) on = on && rate(turn, pitch);
-    const bool active = (on || test) && s_flight && st.err == PAD_ERR_NONE;
+    // (first-person mode, fps_mode.cpp: the gyro turns its view, outside the game's own first-person view)
+    const bool fpsLook = !s_flight && fps::active();
+    const bool active = (on || test) && (s_flight || fpsLook) && st.err == PAD_ERR_NONE;
     if (!active) {
         s_carry[0] = s_carry[1] = 0.f;
         return;
@@ -556,6 +559,12 @@ void applyGyro(PADStatus& st, bool joy) {
     if (mag < kTighten) {
         turn *= mag / kTighten;
         pitch *= mag / kTighten;
+    }
+    if (fpsLook) {  // the controller's turn is the view's (1:1 at 100%), a poll's worth
+        const float dt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f, k = dt / kRadToDeg;
+        fps::look(-turn * float(s.gyroSpeedX) / 100.f * k, (s.gyroInvertY ? -pitch : pitch) * float(s.gyroSpeedY) / 100.f * k);
+        s_carry[0] = s_carry[1] = 0.f;
+        return;
     }
     // the view's rate the gyro asks for, as a fraction of its maximum: right = +x, the far edge
     // up = look up = stick up = +y (the game's first-person view; flight controls had it the

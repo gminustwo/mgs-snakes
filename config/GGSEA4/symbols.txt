@@ -73,7 +73,13 @@
 80580936 MagazineSize            # (bss) s16: the rounds a magazine of the weapon in hand holds (15 with the SOCOM)
 8058093A MagazineRounds          # (bss) s16: the rounds left in it
 # Cameras (the module): every 3D view's projection comes from MakeProjection, at exactly 4:3
-7F3BF15C ViewSetup               # at stage load: the view objects' matrices (MakeProjection, 7F114E64, 7F1146A0)
+7F3BF15C ViewSetup               # (view object r3, view matrix r4, zoom f1), every frame: the matrix at +0x40, its inverse (7F1146A0) at +0x80, the projections (MakeProjection, 7F114E64)
+7F3BF4BC SetCameraLookAt         # (view object r3, eye r4 (x, y, z, roll), target r5, zoom f1): a look-at matrix (7F3BF094), the roll, then ViewSetup
+7F0250A0 CameraUpdate            # (the camera actor r3, every frame): for views 0 and 1 the camera chosen (7F024C00), its state worked out, CameraApply
+7F025638 CameraPadOrigin         # (camera r3): with its flag 0x200, the pad origin = its yaw (+0x82) + 2048; 0x400 the one kept for it; else 0
+7F4937B0 GvPads                  # (module data) the GV pad records, 44 bytes a port: +4 buttons (PS2 bits: 0x1000 up ... 0x80 square), +0x10 direction (s16, -1 none: the stick's angle, up 2048, + PadOrigin) (7F3CB280 fills them every frame)
+805AC920 PadOrigin               # (bss) s32, 4096 a turn: added to every stick and D-pad direction in the GV pad records (7F3CBB84, 7F3CBB48): what the stick's up means in the world (MGS1's GV_PadOrigin; set by 7F3CBCD0)
+7F025224 CameraApply             # (view index r3, state r4: eye +0x00, target +0x10, zoom +0x20; camera r5, last state r6, setter r7 = SetCameraLookAt): the view set, the state kept with its angles, the eye and target into the status record +0x4CC
 7F114BA0 MakeProjection          # (out r3, zoom f1, x scale f2, y scale f3, offsets f4 f5, depth f6 f7, f8 + stack): zoom x projection
 7F3AA360 RenderView              # (view object r3): its 4 matrices (+0x00 .. +0xC0 = projection) to the renderer 0x805ACC24 +0xB80.., GXSetProjection
 800468B8 GXSetProjection         # (mtx r3, type r4: 0 perspective, 1 orthographic): XF 0x1020-0x1026

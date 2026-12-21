@@ -1545,6 +1545,11 @@ void pageGame(settings::Settings& s) {
             s_changed = true;
         }
     }
+    if (toggleRow("First-person mode", s.fpsMode,
+                  "Play from Snake's eyes: the camera is his view, the right stick or the mouse looks around and he "
+                  "moves where you look. The codec, cutscenes and the game's own first-person view keep the game's "
+                  "camera."))
+        s_changed = true;
     if (toggleRow("Pause in this menu", s.pauseInMenu,
                   "The game holds still while this menu is open in play: no time passes for it, sound stops, and it "
                   "goes on where it was when the menu closes. Off: the game keeps running behind the menu."))
@@ -4793,6 +4798,13 @@ void menuDraw() {
         drawText(fg, s_font, px, at, kGold, buf, 2.f * ui);
     }
     const float popupTop = speedrunOverlays(fg, s, ui, io.DisplaySize);
+    // First-person mode (fps_mode.cpp): a small dot where Snake looks, in the screen's middle
+    if (fps::active() && !s_open) {
+        const ImVec2 c(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f);
+        const float r = std::max(1.5f, 2.5f * ui);
+        fg->AddCircleFilled(c, r + std::max(1.f, ui), IM_COL32(0, 0, 0, 140), 12);
+        fg->AddCircleFilled(c, r, alpha(kGold, 220), 12);
+    }
     // save state messages: 2.5 s at the top (or as long as asked), fading out over the last half second
     if (!s_toast.empty()) {
         const double age = double(now - s_toastTb) / double(kTbClock);
