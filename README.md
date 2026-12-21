@@ -91,6 +91,12 @@ the quick ones: resume, the save state slot, save and load.
   changed this way gets an HD picture of its own, as the pack's are. Vibration goes from off to 200% (100% is
   the usual strength), and with the keyboard and mouse the pointer stays inside the game's window
   in play (GAME > "Keep mouse in window").
+- **First-person mode.** GAME > "First-person mode" plays the whole game from Snake's eyes: the
+  right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
+  shots, punches and actions go where you look. With the weapon raised he faces your view and walks
+  ahead only (the game's own aiming walk); the game's first-person view (RB, or the first-person
+  key) still gives aiming up and down, starting where you looked. The codec, cutscenes, crawling
+  through ducts and the game's other first-person views keep the game's own camera. Off by default.
 - **Play as another character.** GAME > "Play as" puts Snake's moves on another character's body:
   Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
   Vulcan Raven, the Ninja, Kenneth Baker, the DARPA Chief, or a Genome Soldier (arctic gear,

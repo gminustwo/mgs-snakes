@@ -65,6 +65,15 @@
       "defaults": { "language": "game" }
     },
     {
+      "id": "fps_mode", "label": "First-person mode", "group": "Game",
+      "help": "Play from Snake's eyes: the right stick or the mouse looks around and he moves where you look. The codec, cutscenes and the game's own first-person view keep the game's camera.",
+      "choices": [
+        { "label": "Off", "set": { "fps_mode": "0" } },
+        { "label": "On", "set": { "fps_mode": "1" } }
+      ],
+      "defaults": { "fps_mode": "0" }
+    },
+    {
       "id": "play_as", "label": "Play as", "group": "Game",
       "help": "Snake's body is another character's, moving with Snake's own moves: the game's own models, read from your disc. Cutscenes keep Snake.",
       "choices": [
