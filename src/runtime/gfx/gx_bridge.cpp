@@ -152,6 +152,7 @@ void aur(u16 sub) {
 // ---------------------------------------------------------------------------------------
 u64 s_lastPollTb = 0;
 bool s_pauseRequested = false, s_paused = false;  // (pauseLoop, below)
+bool s_pauseAfterSave = false;  // the card saved a state: paused again once it is saved
 
 #ifdef __ANDROID__
 // --- Android: Game Mode and heat (DISPLAY > "Follow Android's Game Mode", "Cool down when the phone
@@ -213,21 +214,8 @@ void pollEvents() {
         }
         if (e->type == AURORA_SDL_EVENT) {
             const auto t = e->sdl.type;
-            // (a touch resumes once lifted - a finger that went down during the pause, not PAUSE's own)
-            static bool fingerDownInPause = false;
-            if (!s_paused) fingerDownInPause = false;
-            if (s_pauseRequested && s_paused && t == SDL_EVENT_FINGER_DOWN) fingerDownInPause = true;
-            if (s_pauseRequested && s_paused && !menuOpen() &&
-                ((t == SDL_EVENT_FINGER_UP && fingerDownInPause) || t == SDL_EVENT_GAMEPAD_BUTTON_DOWN ||
-                 t == SDL_EVENT_MOUSE_BUTTON_DOWN || (t == SDL_EVENT_KEY_DOWN && !e->sdl.key.repeat && e->sdl.key.key != SDLK_F1))) {
-                s_pauseRequested = false;  // (that press is the resume, not the game's)
-                logf("gfx", "PAUSE: resumed by a %s", t == SDL_EVENT_FINGER_UP ? "touch" : t == SDL_EVENT_GAMEPAD_BUTTON_DOWN ? "button" : "key or click");
-                continue;
-            }
-            // (while PAUSE holds the game its touches go nowhere: no finger left held on a control after)
-            if (s_pauseRequested && s_paused && !menuOpen() &&
-                (t == SDL_EVENT_FINGER_DOWN || t == SDL_EVENT_FINGER_MOTION || t == SDL_EVENT_FINGER_UP || t == SDL_EVENT_FINGER_CANCELED))
-                continue;
+            // (while PAUSE holds the game the card takes its input: RESUME, SAVE STATE, LOAD STATE)
+            if (s_pauseRequested && s_paused && !menuOpen() && pausedCardEvent(&e->sdl)) continue;
             menuEvent(&e->sdl);
             touchEvent(&e->sdl);
             audio::deviceEvent(&e->sdl);
@@ -472,9 +460,15 @@ void msaaCheckFrame(u64 frames);  // (below: the 4x MSAA start check)
 // a state load moves them), so its time base stood still and no event comes due in a rush. A save
 // state asked for meanwhile ends it (the game services it at its next safepoint).
 void pauseLoop() {
+    bool again = false;  // (the card's SAVE STATE: back on the card, its choice kept)
+    if (s_pauseAfterSave && !state::g_pending) {
+        s_pauseAfterSave = false;
+        s_pauseRequested = again = true;
+    }
     const bool menu = menuOpen() && settings::get().pauseInMenu && !launcherShowing();
     if (s_paused || !(menu || s_pauseRequested) || state::g_pending || cinematicSkip()) return;
     s_paused = true;
+    if (!menu && !again) pausedCardReset();
     const u64 t0 = tbNow();
     logf("gfx", "game paused (%s)", menu ? "the menu is open" : "PAUSE");
     audio::flush();
@@ -2534,6 +2528,10 @@ u64 frames() { return s_frames; }
 void requestPause() {
     if (!launcherShowing()) s_pauseRequested = true;
 }
+
+void pauseResume() { s_pauseRequested = false; }
+
+void pauseAfterSave() { s_pauseAfterSave = true; }
 
 std::string stats() {
     const AuroraStats* st = aurora_get_stats();

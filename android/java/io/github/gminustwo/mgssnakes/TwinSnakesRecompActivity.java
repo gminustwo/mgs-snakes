@@ -53,6 +53,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
     private static final int REQUEST_DISC = 0x5453;
     private static final int REQUEST_EXPORT_SAVES = 0x5454;
     private static final int REQUEST_IMPORT_SAVES = 0x5455;
+    private static final int REQUEST_SAVE_LOGS = 0x5456;
     private static final String PREFS = "mgs_snakes";
     private static final String KEY_DISC = "disc_uri";
     private static final String KEY_DISC2 = "disc2_uri";
@@ -181,6 +182,10 @@ public class TwinSnakesRecompActivity extends SDLActivity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_SAVE_LOGS) {
+            if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null) writeLogsZip(data.getData());
+            return;
+        }
         if (requestCode == REQUEST_EXPORT_SAVES || requestCode == REQUEST_IMPORT_SAVES) {
             if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null && sSavesDir != null) {
                 if (requestCode == REQUEST_EXPORT_SAVES) writeSavesZip(data.getData());
@@ -486,6 +491,51 @@ public class TwinSnakesRecompActivity extends SDLActivity {
                 // (no app to share with)
             }
         });
+    }
+
+    /** The same logs into one .zip in a place the player picks (Downloads, a drive, a USB stick):
+     *  Android's own "save as" page, no storage permission. */
+    private static String[] sLogPaths;
+
+    public static void saveLogs(String paths) {
+        sLogPaths = paths.split("\n");
+        mSingleton.runOnUiThread(() -> {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("application/zip");
+            String when = new SimpleDateFormat("yyyy-MM-dd_HH-mm", Locale.US).format(new Date());
+            i.putExtra(Intent.EXTRA_TITLE, "TwinSnakesRecomp-logs-" + when + ".zip");
+            try {
+                mSingleton.startActivityForResult(i, REQUEST_SAVE_LOGS);
+            } catch (Exception e) {
+                toast("No app to save the file with");
+            }
+        });
+    }
+
+    private void writeLogsZip(Uri dest) {
+        final String[] paths = sLogPaths;
+        if (paths == null) return;
+        new Thread(() -> {
+            int n = 0;
+            try (OutputStream out = getContentResolver().openOutputStream(dest, "w");
+                 ZipOutputStream z = new ZipOutputStream(out)) {
+                byte[] buf = new byte[1 << 16];
+                for (String p : paths) {
+                    File f = new File(p);
+                    if (!f.isFile()) continue;
+                    z.putNextEntry(new ZipEntry(f.getName()));
+                    try (FileInputStream in = new FileInputStream(f)) {
+                        for (int r; (r = in.read(buf)) > 0; ) z.write(buf, 0, r);
+                    }
+                    z.closeEntry();
+                    n++;
+                }
+                toast(n == 1 ? "Log saved" : n + " logs saved");
+            } catch (Exception e) {
+                toast("The logs could not be saved: " + e.getMessage());
+            }
+        }, "save-logs").start();
     }
 
     // --- restart (the menu's reset, after importing a save) ------------------------------------

@@ -315,6 +315,14 @@ void shareLogs(const std::vector<std::string>& paths) {
         if (!p.empty()) list += (list.empty() ? "" : "\n") + p;
     if (!list.empty()) callVoidWithString("shareLogs", list);
 }
+// The same logs into a .zip where the player picks (Android's "save as" page)
+void saveLogs(const std::vector<std::string>& paths) {
+    rt::logw::sync();
+    std::string list;
+    for (const auto& p : paths)
+        if (!p.empty()) list += (list.empty() ? "" : "\n") + p;
+    if (!list.empty()) callVoidWithString("saveLogs", list);
+}
 void rememberDisc(int number, const std::string& uri) {
     callVoidWithString(number == 1 ? "saveDisc2Uri" : "saveDiscUri", uri);
     logf("disc", "disc %d remembered: %s", number + 1, uri.c_str());

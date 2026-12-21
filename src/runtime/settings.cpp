@@ -179,6 +179,7 @@ void set(const std::string& key, const std::string& value) {
     else if (key == "cool_down") s.coolDown = parseBool(value);
     else if (key == "phone_gyro") s.phoneGyro = parseBool(value);
     else if (key == "touch_context") s.touchContext = parseBool(value);
+    else if (key == "touch_fp_toggle") s.touchFpToggle = parseBool(value);
     else if (key == "fast_disc") s.fastDisc = parseBool(value);
     else if (key == "skip_cutscenes") {}  // (retired: the game skips its own cutscenes on Start)
     else if (key == "invincible") s.invincible = parseBool(value);
@@ -487,8 +488,8 @@ bool save() {
     fprintf(f, "# start on the title screen (the logos and the intro movie skipped)\n");
     fprintf(f, "skip_logos=%d\n", s.skipLogos);
     fprintf(f, "auto_suspend=%d\n", s.autoSuspend);
-    fprintf(f, "match_refresh=%d\nhome_shortcuts=%d\nfollow_game_mode=%d\ncool_down=%d\nphone_gyro=%d\ntouch_context=%d\n", s.matchRefresh,
-            s.homeShortcuts, s.followGameMode, s.coolDown, s.phoneGyro, s.touchContext);
+    fprintf(f, "match_refresh=%d\nhome_shortcuts=%d\nfollow_game_mode=%d\ncool_down=%d\nphone_gyro=%d\ntouch_context=%d\ntouch_fp_toggle=%d\n", s.matchRefresh,
+            s.homeShortcuts, s.followGameMode, s.coolDown, s.phoneGyro, s.touchContext, s.touchFpToggle);
     fprintf(f, "# disc reads at SSD speed rather than the GameCube drive's 3 MB/s (shorter loading)\n");
     fprintf(f, "fast_disc=%d\n", s.fastDisc);
     fprintf(f, "# cheats: Snake's life kept full, every weapon's ammo kept at its most, the O2 gauge kept full\n");

@@ -197,6 +197,7 @@ bool previousSessionCrashed();
 namespace android {
 // Android's share sheet with these logs (the menu's Logs row): Discord, mail, a drive...
 void shareLogs(const std::vector<std::string>& paths);
+void saveLogs(const std::vector<std::string>& paths);  // ... or into a .zip where the player picks
 // The menu's Saves rows: the memory card and save states to a .zip the player places, or back from one
 // (staged; the game restarts and the next start moves them in)
 void exportSaves();

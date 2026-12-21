@@ -89,7 +89,8 @@ Place defaultPlace(int i, float w, float h) {
     case B: return {ax - 0.19f * u, ay + 0.11f * u, 0.07f * u};
     case X: return {ax + 0.20f * u, ay - 0.06f * u, 0.07f * u};
     case Y: return {ax - 0.05f * u, ay - 0.20f * u, 0.07f * u};
-    case Z: return {ax + 0.20f * u, ay - 0.23f * u, 0.062f * u};
+    // (FIRST PERSON on the left, up and right of the stick: the right thumb stays on WEAPON while it draws)
+    case Z: return {m + 0.50f * u, h - m - 0.40f * u, 0.068f * u};
     case L: return {m + 0.10f * u, 0.32f * u, 0.075f * u};
     case R: return {w - m - 0.10f * u, 0.32f * u, 0.075f * u};
     case Start: return {w * 0.5f, m + 0.06f * u, 0.06f * u};
@@ -185,6 +186,10 @@ void placeAll() {
 // TOUCH CONTROLS > "Only the buttons that apply": what a moment of the game has no use for is left out
 // - a cutscene: START (skip), PAUSE, SAVE / LOAD, the menu; the codec, the title and the game's menus:
 // the stick, the d-pad, OK, BACK, START, the menu (and LOAD at the title); in play: every button.
+// TOUCH CONTROLS > "First person: tap to stay in": FIRST PERSON (Z) held by a tap until the next tap, so
+// the left thumb is free for the stick (aiming) and the right one for WEAPON; let go out of play
+bool s_zLatched = false;
+
 bool contextHides(int ctl) {
     if (!settings::get().touchContext) return false;  // (arranging the controls: drawn and hit "hidden too")
     if (gameInPlay() && !codecOpen()) return false;
@@ -606,6 +611,13 @@ void touchEvent(const void* p) {
             return;
         }
         case Codec: input::codecPress(); break;
+        case Z:
+            if (settings::get().touchFpToggle) {
+                s_zLatched = !s_zLatched;
+                logf("input", "touch: FIRST PERSON %s", s_zLatched ? "on (tap again to leave)" : "off");
+                return;
+            }
+            break;
         case Pause:  // the whole game held (its own pause screen: START)
             logf("input", "touch: PAUSE");
             requestPause();
@@ -678,6 +690,11 @@ bool touchApply(void* padStatus) {
             if (f.ctl == R) st.triggerRight = 255;
         }
     }
+    if (s_zLatched && (!gameInPlay() || codecOpen() || gamePaused() || !settings::get().touchFpToggle)) {
+        s_zLatched = false;
+        logf("input", "touch: FIRST PERSON off (out of play)");
+    }
+    if (s_zLatched) st.button |= kDefs[Z].bits;
     for (Finger& f : s_fingers) f.applied = true;
     s_fingers.erase(std::remove_if(s_fingers.begin(), s_fingers.end(), [](const Finger& f) { return f.released; }), s_fingers.end());
     return true;
@@ -703,6 +720,7 @@ void touchDraw() {
         if (f.ctl == SaveState || f.ctl == LoadState)
             hold[f.ctl] = f.fired ? 1.f : std::min(1.f, float(double(now - f.downNs) * 1e-9) / kHoldSeconds);
     }
+    if (s_zLatched) down[Z] = true;  // (lit while it holds)
     ImDrawList* dl = ImGui::GetForegroundDrawList();
     ImFont* font = static_cast<ImFont*>(menuFontHandle());
     if (!font) font = ImGui::GetFont();

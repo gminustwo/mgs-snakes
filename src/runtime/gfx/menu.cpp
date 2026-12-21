@@ -1551,6 +1551,14 @@ void pageGame(settings::Settings& s) {
             logf("menu", "logs: sharing %zu", paths.size());
             android::shareLogs(paths);
         }
+        if (buttonRow("Save logs", "SAVE",
+                      "Saves the same logs into one .zip on this phone, where you choose (Downloads, a folder, a drive), "
+                      "to send later or keep.")) {
+            std::vector<std::string> paths{sessionLogPath()};
+            if (!previousLogPath().empty()) paths.push_back(previousLogPath());
+            logf("menu", "logs: saving %zu", paths.size());
+            android::saveLogs(paths);
+        }
         // the memory card and the save states, to a .zip and back (a backup, another phone)
         if (buttonRow("Back up saves", "EXPORT",
                       "Writes the memory card (the game's own saves) and your save states into one .zip, where you "
@@ -3555,6 +3563,11 @@ void pageTouch() {
                   "In a cutscene only START (skip), PAUSE and the save state buttons; in the codec and the menus the "
                   "d-pad, the stick, OK and BACK; in play all of them. Off: always every button."))
         s_changed = true;
+    if (toggleRow("First person: tap to stay in", st.touchFpToggle,
+                  "On: a tap on FIRST PERSON keeps the first-person view until the next tap, so one thumb aims with the "
+                  "stick while the other holds WEAPON. It ends by itself in a cutscene or the codec. Off: hold it as on a "
+                  "controller."))
+        s_changed = true;
     if (s_launcher) {
         infoRow("Arrange controls", "IN GAME", "Start the game, then open this page with the menu button: the controls are arranged over the picture.", kDim);
     } else if (buttonRow("Arrange controls", "ARRANGE",
@@ -4797,7 +4810,216 @@ void applyLetterboxFill() {
 }
 
 // The touch controls' PAUSE holds the whole game (gx_bridge.cpp pauseLoop): the picture dimmed and a card
-// in the menus' look; a touch, a button or a key goes on.
+// in the menus' look. Its first page: RESUME, SAVE STATE, LOAD STATE. SAVE and LOAD open the 8 slots, each
+// with the time of its state: saving into an empty slot is one tap, a slot that holds a state asks for a
+// second tap (it is replaced); loading lists only the slots that hold one, the newest chosen first.
+// Saving keeps the game paused (gx_bridge.cpp pauseAfterSave), back on the first page; loading goes on
+// from the state. Touch, mouse, a controller (d-pad or stick, A choose, B back) or the keys (arrows or
+// WASD, Enter, Esc).
+namespace {
+enum PausePage { PageMain, PageSave, PageLoad };
+constexpr int kPauseMain = 3, kPauseBack = kPauseMain + state::kSlots, kPauseRects = kPauseBack + 1;
+// rects: 0 RESUME, 1 SAVE STATE, 2 LOAD STATE; 3.. slot 1..8; then BACK
+struct PauseRect { ImVec2 a, b; };
+PauseRect s_pauseRect[kPauseRects];
+bool s_pauseDrawn = false;
+PausePage s_pausePage = PageMain;
+int s_pauseSel = 0;        // the selected item (a rect index)
+int s_pauseFinger = -1;    // the item a finger went down on (-1: none)
+int s_pauseArmed = -1;     // SAVE: the slot (1..8) a first tap chose, to replace on the second
+bool s_pauseKeys = false;  // the last input came from a controller or the keys: show the selection
+bool s_pauseAxis[4] = {};  // the left stick past half way: left, right, up, down (one step each)
+
+bool inRect(const PauseRect& r, float x, float y) { return x >= r.a.x && x <= r.b.x && y >= r.a.y && y <= r.b.y; }
+bool slotFull(int slot) { return !state::slotInfo(slot).empty(); }
+
+int newestSlot() {
+    int best = 0;
+    std::filesystem::file_time_type t{};
+    for (int i = 1; i <= state::kSlots; ++i) {
+        std::error_code ec;
+        if (!slotFull(i)) continue;
+        const auto m = std::filesystem::last_write_time(state::slotPath(i), ec);
+        if (!ec && (!best || m > t)) best = i, t = m;
+    }
+    return best;
+}
+
+bool pauseUsable(int item) {
+    if (s_pausePage == PageMain) return item < kPauseMain && (item != 2 || newestSlot());
+    if (item == kPauseBack) return true;
+    if (item < kPauseMain || item >= kPauseBack) return false;
+    return s_pausePage == PageSave || slotFull(item - kPauseMain + 1);
+}
+
+void pauseOpenPage(PausePage page) {
+    s_pausePage = page;
+    s_pauseArmed = -1;
+    if (page == PageMain) return;
+    const int pick = page == PageLoad ? newestSlot() : std::clamp(settings::get().stateSlot, 1, state::kSlots);
+    s_pauseSel = kPauseMain + std::max(pick, 1) - 1;
+}
+
+void pausePress(int item) {
+    if (!pauseUsable(item)) return;
+    if (s_pausePage == PageMain) {
+        if (item == 0) {
+            logf("input", "pause: RESUME");
+            pauseResume();
+        } else {
+            logf("input", "pause: %s", item == 1 ? "SAVE STATE" : "LOAD STATE");
+            pauseOpenPage(item == 1 ? PageSave : PageLoad);
+        }
+        return;
+    }
+    if (item == kPauseBack) {
+        pauseOpenPage(PageMain);
+        s_pauseSel = s_pausePage == PageMain ? s_pauseSel : 0;
+        return;
+    }
+    const int slot = item - kPauseMain + 1;
+    settings::get().stateSlot = slot;  // (the slot the hotkeys and the touch SAVE/LOAD use from now on)
+    settings::save();
+    if (s_pausePage == PageSave) {
+        if (slotFull(slot) && s_pauseArmed != slot) {
+            s_pauseArmed = slot;
+            return;
+        }
+        logf("input", "pause: saved into slot %d", slot);
+        pauseOpenPage(PageMain);
+        s_pauseSel = 1;
+        pauseAfterSave();
+        state::request(state::Op::Save, slot);
+    } else {
+        logf("input", "pause: loading slot %d", slot);
+        pauseOpenPage(PageMain);
+        s_pauseSel = 0;
+        state::request(state::Op::Load, slot);
+    }
+}
+
+int pauseHit(float x, float y) {
+    if (!s_pauseDrawn) return -1;
+    const int lo = s_pausePage == PageMain ? 0 : kPauseMain, hi = s_pausePage == PageMain ? kPauseMain : kPauseRects;
+    for (int i = lo; i < hi; ++i)
+        if (inRect(s_pauseRect[i], x, y)) return i;
+    return -1;
+}
+
+// slots in 2 rows of 4, BACK below them
+void pauseNav(int dx, int dy) {
+    s_pauseKeys = true;
+    s_pauseArmed = -1;
+    if (s_pausePage == PageMain) {
+        if (dx) s_pauseSel = std::clamp(s_pauseSel + dx, 0, kPauseMain - 1);
+        return;
+    }
+    if (s_pauseSel == kPauseBack) {
+        if (dy < 0) s_pauseSel = kPauseMain + 4;
+        return;
+    }
+    int i = s_pauseSel - kPauseMain;
+    const int col = i % 4, row = i / 4;
+    if (dx) i = row * 4 + std::clamp(col + dx, 0, 3);
+    if (dy < 0 && row == 1) i -= 4;
+    if (dy > 0 && row == 0) i += 4;
+    else if (dy > 0 && row == 1) {
+        s_pauseSel = kPauseBack;
+        return;
+    }
+    s_pauseSel = kPauseMain + i;
+}
+
+void pauseBack() {
+    if (s_pausePage == PageMain) pausePress(0);
+    else {
+        const int was = s_pausePage == PageSave ? 1 : 2;
+        pauseOpenPage(PageMain);
+        s_pauseSel = was;
+    }
+}
+}  // namespace
+
+bool pausedCardEvent(const void* sdlEvent) {
+    const SDL_Event& e = *static_cast<const SDL_Event*>(sdlEvent);
+    const ImVec2 disp = ImGui::GetCurrentContext() ? ImGui::GetIO().DisplaySize : ImVec2(0, 0);
+    auto release = [&](float x, float y) {
+        const int was = s_pauseFinger, now = pauseHit(x, y);
+        s_pauseFinger = -1;
+        if (was < 0 || now != was) return;
+        s_pauseKeys = false;
+        if (s_pauseSel != now) s_pauseArmed = -1;
+        s_pauseSel = now;
+        pausePress(now);
+    };
+    switch (e.type) {
+    case SDL_EVENT_FINGER_DOWN: s_pauseFinger = pauseHit(e.tfinger.x * disp.x, e.tfinger.y * disp.y); return true;
+    case SDL_EVENT_FINGER_UP: release(e.tfinger.x * disp.x, e.tfinger.y * disp.y); return true;
+    case SDL_EVENT_FINGER_MOTION: return true;
+    case SDL_EVENT_FINGER_CANCELED: s_pauseFinger = -1; return true;
+    case SDL_EVENT_MOUSE_BUTTON_DOWN: case SDL_EVENT_MOUSE_BUTTON_UP: {
+        if (e.button.which == SDL_TOUCH_MOUSEID) return true;  // (the same touch, already seen as a finger)
+        float sx = 1.f, sy = 1.f;
+        int ww = 0, wh = 0;
+        if (SDL_Window* w = aurora_get_window(); w && SDL_GetWindowSize(w, &ww, &wh) && ww > 0 && wh > 0)
+            sx = disp.x / float(ww), sy = disp.y / float(wh);
+        if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) s_pauseFinger = pauseHit(e.button.x * sx, e.button.y * sy);
+        else release(e.button.x * sx, e.button.y * sy);
+        return true;
+    }
+    case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+        switch (e.gbutton.button) {
+        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: pauseNav(-1, 0); break;
+        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: pauseNav(1, 0); break;
+        case SDL_GAMEPAD_BUTTON_DPAD_UP: pauseNav(0, -1); break;
+        case SDL_GAMEPAD_BUTTON_DPAD_DOWN: pauseNav(0, 1); break;
+        case SDL_GAMEPAD_BUTTON_SOUTH: s_pauseKeys = true; pausePress(s_pauseSel); break;
+        case SDL_GAMEPAD_BUTTON_EAST: s_pauseKeys = true; pauseBack(); break;
+        case SDL_GAMEPAD_BUTTON_START: pauseResume(); break;
+        case SDL_GAMEPAD_BUTTON_BACK: return false;  // (the settings menu, as in play)
+        default: break;
+        }
+        return true;
+    case SDL_EVENT_GAMEPAD_AXIS_MOTION: {
+        if (e.gaxis.axis != SDL_GAMEPAD_AXIS_LEFTX && e.gaxis.axis != SDL_GAMEPAD_AXIS_LEFTY) return true;
+        const bool xAxis = e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFTX;
+        const int v = e.gaxis.value;
+        bool& neg = s_pauseAxis[xAxis ? 0 : 2];
+        bool& pos = s_pauseAxis[xAxis ? 1 : 3];
+        if (v < -16000 && !neg) neg = true, xAxis ? pauseNav(-1, 0) : pauseNav(0, -1);
+        if (v > 16000 && !pos) pos = true, xAxis ? pauseNav(1, 0) : pauseNav(0, 1);
+        if (v > -8000) neg = false;
+        if (v < 8000) pos = false;
+        return true;
+    }
+    case SDL_EVENT_GAMEPAD_BUTTON_UP: return true;
+    case SDL_EVENT_KEY_DOWN:
+        if (e.key.key == SDLK_F1) return false;  // (the settings menu)
+        if (e.key.repeat) return true;
+        switch (e.key.key) {
+        case SDLK_LEFT: case SDLK_A: pauseNav(-1, 0); break;
+        case SDLK_RIGHT: case SDLK_D: pauseNav(1, 0); break;
+        case SDLK_UP: case SDLK_W: pauseNav(0, -1); break;
+        case SDLK_DOWN: case SDLK_S: pauseNav(0, 1); break;
+        case SDLK_RETURN: case SDLK_SPACE: case SDLK_KP_ENTER: s_pauseKeys = true; pausePress(s_pauseSel); break;
+        case SDLK_ESCAPE: case SDLK_AC_BACK: case SDLK_BACKSPACE: pauseBack(); break;
+        case SDLK_P: pauseResume(); break;
+        default: break;
+        }
+        return true;
+    case SDL_EVENT_KEY_UP: return true;
+    default: return false;
+    }
+}
+
+void pausedCardReset() {
+    s_pausePage = PageMain;
+    s_pauseSel = 0;
+    s_pauseFinger = s_pauseArmed = -1;
+    s_pauseKeys = false;
+    for (bool& a : s_pauseAxis) a = false;
+}
+
 void pausedCard() {
     ImGuiContext* ctx = ImGui::GetCurrentContext();
     if (!ctx || !ctx->WithinFrameScope) return;
@@ -4805,15 +5027,81 @@ void pausedCard() {
     const float ui = std::clamp(disp.y / 1080.f, 0.6f, 3.f) * touchUiBoost(disp);
     ImDrawList* dl = ImGui::GetForegroundDrawList();
     dl->AddRectFilled(ImVec2(0, 0), disp, IM_COL32(0, 6, 3, 150));
-    const float w = std::min(disp.x * 0.8f, 720.f * ui), h = 190.f * ui;
+    const bool main = s_pausePage == PageMain;
+    const float w = std::min(disp.x * 0.9f, (main ? 900.f : 1100.f) * ui);
+    const float h = std::min(disp.y * 0.92f, (main ? 330.f : 560.f) * ui);
     const ImVec2 a((disp.x - w) * 0.5f, (disp.y - h) * 0.5f), b(a.x + w, a.y + h);
     panel(dl, a, b, 24.f * ui, kPanelTop, kPanelBottom, alpha(kGold, 200), 1.5f * ui);
     brackets(dl, a, b, 30.f * ui, kAmber, 2.f * ui);
-    const float px = 56.f * ui, tr = 12.f * ui;
-    drawText(dl, s_fontBig, px, ImVec2(disp.x * 0.5f - textWidth(s_fontBig, px, "PAUSED", tr) * 0.5f, a.y + 36.f * ui), kGold, "PAUSED", tr);
-    const char* sub = "TOUCH THE SCREEN OR PRESS A BUTTON TO GO ON";
-    const float spx = 20.f * ui, str = 2.f * ui;
-    drawText(dl, s_font, spx, ImVec2(disp.x * 0.5f - textWidth(s_font, spx, sub, str) * 0.5f, b.y - 56.f * ui), kHolo, sub, str);
+    const char* title = main ? "PAUSED" : s_pausePage == PageSave ? "SAVE STATE" : "LOAD STATE";
+    const float px = (main ? 52.f : 40.f) * ui, tr = (main ? 12.f : 8.f) * ui;
+    drawText(dl, s_fontBig, px, ImVec2(disp.x * 0.5f - textWidth(s_fontBig, px, title, tr) * 0.5f, a.y + 24.f * ui), kGold, title, tr);
+    auto button = [&](int item, ImVec2 ba, ImVec2 bb, const char* top, const char* bottom, bool accent) {
+        s_pauseRect[item] = {ba, bb};
+        const bool usable = pauseUsable(item);
+        const bool sel = s_pauseKeys && s_pauseSel == item, down = s_pauseFinger == item, armed = accent;
+        dl->AddRectFilled(ba, bb, down ? alpha(kAmber, 90) : armed ? alpha(kAlert, 70) : kFrame, 6.f * ui);
+        dl->AddRect(ba, bb, armed ? kAlert : sel || down ? kAmber : alpha(kGold, usable ? 160 : 60), 6.f * ui, 0,
+                    (sel || armed ? 3.f : 1.5f) * ui);
+        const ImU32 col = !usable ? kDim : sel || down ? kAmber : kText;
+        const float tpx = (bottom ? 24.f : 26.f) * ui, ttr = 3.f * ui, cx = (ba.x + bb.x) * 0.5f;
+        const float cy = (ba.y + bb.y) * 0.5f - (bottom ? tpx * 1.1f : tpx * 0.6f);
+        drawText(dl, s_font, tpx, ImVec2(cx - textWidth(s_font, tpx, top, ttr) * 0.5f, cy), col, top, ttr);
+        if (bottom) {
+            const float bpx = 20.f * ui, btr = 1.5f * ui;
+            drawText(dl, s_font, bpx, ImVec2(cx - textWidth(s_font, bpx, bottom, btr) * 0.5f, cy + tpx * 1.35f),
+                     armed ? kAlert : usable ? kHolo : kDim, bottom, btr);
+        }
+    };
+    const float pad = 34.f * ui, gap = 20.f * ui;
+    const char* sub;
+    if (main) {
+        const float bh = 100.f * ui, by = a.y + 110.f * ui, bw = (w - 2.f * pad - 2.f * gap) / 3.f;
+        static const char* const kNames[3] = {"RESUME", "SAVE STATE", "LOAD STATE"};
+        for (int i = 0; i < 3; ++i) {
+            const ImVec2 ba(a.x + pad + float(i) * (bw + gap), by);
+            button(i, ba, ImVec2(ba.x + bw, by + bh), kNames[i], nullptr, false);
+        }
+        sub = s_pauseKeys ? "A: CHOOSE    B: GO ON" : "SAVE UP TO 8 STATES, LOAD ANY OF THEM";
+    } else {
+        const int newest = newestSlot();
+        const float top = a.y + 92.f * ui, backH = 64.f * ui;
+        const float bw = (w - 2.f * pad - 3.f * gap) / 4.f, bh = (b.y - top - pad - backH - 2.f * gap - 40.f * ui) / 2.f;
+        for (int i = 0; i < state::kSlots; ++i) {
+            const int slot = i + 1, col = i % 4, row = i / 4;
+            const ImVec2 ba(a.x + pad + float(col) * (bw + gap), top + float(row) * (bh + gap));
+            const std::string info = state::slotInfo(slot);
+            char name[24], when[48];
+            snprintf(name, sizeof name, "SLOT %d", slot);
+            if (s_pauseArmed == slot) snprintf(when, sizeof when, "TAP TO REPLACE");
+            else if (info.empty()) snprintf(when, sizeof when, "EMPTY");
+            else snprintf(when, sizeof when, "%s%s", info.c_str(), slot == newest ? "  NEW" : "");
+            button(kPauseMain + i, ba, ImVec2(ba.x + bw, ba.y + bh), name, when, s_pauseArmed == slot);
+        }
+        const float bkw = std::min(320.f * ui, w * 0.4f), by = top + 2.f * bh + 2.f * gap;
+        button(kPauseBack, ImVec2(disp.x * 0.5f - bkw * 0.5f, by), ImVec2(disp.x * 0.5f + bkw * 0.5f, by + backH), "BACK", nullptr, false);
+        sub = s_pausePage == PageSave ? (s_pauseArmed > 0 ? "THAT SLOT HOLDS A STATE: CHOOSE IT AGAIN TO REPLACE IT"
+                                                          : "CHOOSE A SLOT TO SAVE INTO")
+                                      : "CHOOSE A STATE TO LOAD";
+    }
+    const float spx = 18.f * ui, str = 2.f * ui;
+    drawText(dl, s_font, spx, ImVec2(disp.x * 0.5f - textWidth(s_font, spx, sub, str) * 0.5f, b.y - 38.f * ui), kHolo, sub, str);
+    s_pauseDrawn = true;
+    // (the session log: where its buttons are, as fractions of the screen - for test runs)
+    static int loggedPage = -1;
+    static ImVec2 loggedSize{};
+    if (loggedPage != int(s_pausePage) || loggedSize.x != disp.x || loggedSize.y != disp.y) {
+        loggedPage = int(s_pausePage), loggedSize = disp;
+        std::string at;
+        const int lo = main ? 0 : kPauseMain, hi = main ? kPauseMain : kPauseRects;
+        for (int i = lo; i < hi; ++i) {
+            char one[40];
+            const PauseRect& r = s_pauseRect[i];
+            snprintf(one, sizeof one, " %d@%.3f,%.3f", i, (r.a.x + r.b.x) * 0.5f / disp.x, (r.a.y + r.b.y) * 0.5f / disp.y);
+            at += one;
+        }
+        logf("gfx", "pause card: %s,%s", main ? "main" : s_pausePage == PageSave ? "save" : "load", at.c_str());
+    }
 }
 
 void applyDisplaySettings() {
