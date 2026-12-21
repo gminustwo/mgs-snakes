@@ -83,6 +83,7 @@
 7F47D910 GvPads                  # USA 7F4937B0: data exact (73 of 73 votes)
 805715C0 PadOrigin               # USA 805AC920: data exact (10 of 10 votes)
 7F01D9CC CameraApply             # USA 7F025224: code 7F025224+0 -> 7F01D9CC+0 (order-diff, aligned 0.96)
+7F3BF904 FirstPersonArmsUpdate   # USA 7F28EB2C: code 7F28EB2C+0 -> 7F3BF904+0 (order, same)
 7F116840 MakeProjection          # USA 7F114BA0: code 7F114BA0+0 -> 7F116840+0 (unique, same)
 7F11D1FC RenderView              # USA 7F3AA360: code 7F3AA360+0 -> 7F11D1FC+0 (unique, same)
 80045F04 GXSetProjection         # USA 800468B8: code 800468B8+0 -> 80045F04+0 (unique, same)
