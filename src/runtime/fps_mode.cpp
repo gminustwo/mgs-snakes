@@ -26,6 +26,9 @@
 // the gyro (gyro.cpp). Snake faces the look while his weapon is raised (his shots go there) and turns to it when the
 // weapon, punch or action button goes down; the game's own first-person view (Z, ducts, the elevator's panel) begins
 // where the look was and the mode goes on from where it ended.
+//
+// His weapon: his body is out of the view, and so, with it, the weapon on his hand. While it is up the mode does what
+// the game's own first-person view does: his first-person arms in the view, the weapon's first-person model on them.
 #include "runtime.h"
 #include "settings.h"
 #include "table.h"
@@ -44,6 +47,7 @@ constexpr u32 kBodyField = 0x1D0;           // Snake's actor: his body (SnakeAct
 constexpr u32 kEye = 0xAD0;                 // his eyes (floats x, y, z)
 constexpr u32 kRoot = 0x500;                // his body's root (floats x, y, z: the pelvis, moving smoothly)
 constexpr float kEyeSmooth = 0.25f;         // the eye's offset from the root: this much of the change a frame
+constexpr float kStandEye = 574.f;          // his eyes above his root standing upright (1,633 over 1,059 in the hangar)
 constexpr u32 kFacing = 0x62;               // s16 yaw
 constexpr u32 kTurnTarget = 0x282;          // s16: the yaw his facing is brought to each frame (his turn's target)
 constexpr u32 kDrawFlags = 0x50;            // his drawn object's flags
@@ -59,6 +63,19 @@ constexpr u32 kGvButtons = 0x04;            // a GV pad record: its buttons (PS2
 constexpr u32 kGvWeapon = 0x80;
 constexpr u32 kGvDir = 0x10;                // ... its direction (s16: -1 none; up is 2048 + the origin)
 
+// His first-person arms (2026-12-21): a second model of his (21 bones like his body, 55 parts; 0x543505), posed by his
+// skeleton every frame and drawn only in the game's own first-person view. That view's start and end (7F2940F8) switch
+// two things on his actor: bit 0 of +0xAC4 (set: the arms left out of view 0; the arms' update, 7F28E1EC, sets their
+// object's flags from it every frame) and +0x9C0, the slot of the object his weapon hangs from (his body's, +0x1D0, or
+// the arms', their controller's +0x30; the weapon's update, 7F24A30C, then draws its first-person model on the arms'
+// hand while his body is out of the view, or nothing if the arms are out too - why first-person mode showed no weapon).
+constexpr u32 kHeldSlot = 0x9C0;
+constexpr u32 kViewBits = 0xAC4;
+constexpr u32 kArmsHidden = 1;
+constexpr u32 kArms = 0xAC8;                // his first-person arms' controller
+constexpr u32 kArmsSlot = 0x30;             // ... the slot of their object
+constexpr u32 kArmsTail = 45;               // retraces the arms stay after the weapon goes down (it fires as it is let go)
+
 float s_yaw = 0.f, s_pitch = 0.f;  // radians; pitch up is positive
 float s_turnYaw = 0.f, s_turnPitch = 0.f;
 bool s_on = false;     // view 0's camera was ours at its last update
@@ -73,6 +90,8 @@ bool s_standing = false;  // his eyes well above his root (~570 standing, ~0-100
 bool s_eyeSet = false;
 u32 s_hidObj = 0;      // the drawn object we hid, and the bits that were ours
 u32 s_hidBits = 0;
+u32 s_armsActor = 0;   // the actor whose first-person arms the mode shows (0: none)
+u32 s_weaponAt = 0;    // the retrace the weapon was last up
 
 u32 snakeActor() {
     static const u32 ptr = gameSym("SnakeActorPtr");
@@ -108,6 +127,42 @@ void hideBody(u32 actor) {
 bool gameFirstPerson() {
     static const u32 fpFlag = gameSym("FirstPersonFlag");
     return fpFlag && rd32(fpFlag) != 0;
+}
+
+// The arms' object in view 0 (their update leaves them out each frame unless the game's own first-person camera is on)
+void unhideArms(u32 slot) {
+    const u32 obj = rd32(slot);
+    if (isMem1(obj) && isMem1(obj + kDrawFlags + 4)) wr32(obj + kDrawFlags, rd32(obj + kDrawFlags) & ~0x1000u);
+}
+
+// His first-person arms' object slot (0: none)
+u32 armsSlot(u32 actor) {
+    const u32 ctl = rd32(actor + kArms);
+    if (!isMem1(ctl) || !isMem1(ctl + kArmsSlot + 4)) return 0;
+    return isMem1(rd32(ctl + kArmsSlot)) ? ctl + kArmsSlot : 0;
+}
+
+// The arms back out of view, his weapon back on his body - once the game's own first-person view, if it has them now,
+// is over (they stay as that view leaves them if it ends with them so); nothing if the actor is gone (another stage)
+void hideArms() {
+    const u32 a = s_armsActor;
+    if (!a || gameFirstPerson()) return;
+    s_armsActor = 0;
+    if (a != snakeActor()) return;
+    if (const u32 slot = armsSlot(a); slot && rd32(a + kHeldSlot) == slot) wr32(a + kHeldSlot, a + kBodyField);
+    wr32(a + kViewBits, rd32(a + kViewBits) | kArmsHidden);
+}
+
+// ... in view, with his weapon on their hand, as the game's own first-person view has them
+void showArms(u32 actor) {
+    if (s_armsActor && s_armsActor != actor) hideArms();
+    const u32 slot = armsSlot(actor);
+    if (!slot) return;
+    if (!s_armsActor) logf("fps", "his first-person arms shown (his weapon on them)");
+    s_armsActor = actor;
+    if (rd32(actor + kHeldSlot) == actor + kBodyField) wr32(actor + kHeldSlot, slot);
+    wr32(actor + kViewBits, rd32(actor + kViewBits) & ~kArmsHidden);
+    unhideArms(slot);
 }
 
 // The camera the game picked (its flags at +0x90, its mode at +0x98; 2026-12-21): the areas' are 0x2002 mode 6 (the dock as
@@ -174,6 +229,7 @@ void takeFromGameView() {
 }
 
 void end() {
+    hideArms();
     if (s_hidObj) showBody();
     if (!s_on) return;
     s_on = false;
@@ -183,18 +239,20 @@ void end() {
 
 bool active() { return s_on && viRetraceCount() - s_onAt < 10; }
 
-// Save states: the body the mode hid and which of its flags were the mode's (the state's memory has them set; loaded
-// with the mode off, Snake must show again). What was looked at goes with the old state: looking starts again from
-// Snake's facing.
-void saveState(u32& obj, u32& bits) {
+// Save states: the body the mode hid and which of its flags were the mode's, and whose first-person arms it showed (the
+// state's memory has them so; loaded with the mode off, Snake must show again and his weapon go back on his body). What
+// was looked at goes with the old state: looking starts again from Snake's facing.
+void saveState(u32& obj, u32& bits, u32& arms) {
     obj = s_hidObj;
     bits = s_hidBits;
+    arms = s_armsActor;
 }
-void loadState(u32 obj, u32 bits) {
+void loadState(u32 obj, u32 bits, u32 arms) {
     s_hidObj = obj;
     s_hidBits = bits;
+    s_armsActor = arms;
     s_on = s_have = s_gameFp = false;
-    s_gameFpAt = 0;
+    s_gameFpAt = s_weaponAt = 0;
 }
 
 // Snake turned to where the player looks, now (his facing and the target his turning brings it to)
@@ -207,6 +265,13 @@ void faceLook() {
 }
 
 bool aimWalk() { return active() && s_standing && !snakeAgainstWall(); }
+
+// After the arms' update (FirstPersonArmsUpdate): kept in view if the mode shows them - before his weapon's update looks
+// at them (it shows its first-person model on their hand only while they are in view)
+void armsUpdated(u32 ctl) {
+    if (!s_armsActor || !active() || !isMem1(s_armsActor + kArms + 4) || rd32(s_armsActor + kArms) != ctl) return;
+    if (const u32 slot = armsSlot(s_armsActor)) unhideArms(slot);
+}
 
 void look(float yaw, float pitch) {
     if (!active()) return;
@@ -294,10 +359,13 @@ void hle_CameraApply(Ctx& c) {
         const float root[3] = {rdf(actor + kRoot), rdf(actor + kRoot + 4), rdf(actor + kRoot + 8)};
         const float head[3] = {rdf(actor + kEye), rdf(actor + kEye + 4), rdf(actor + kEye + 8)};
         s_standing = head[1] - root[1] > 300.f;
+        // (his weapon up while he stands: not below his standing eyes - with the M9 he stands bent, his head ~200 lower
+        // and between his arms; the SOCOM's stance keeps it there, the FAMAS's ~30 lower)
+        const float eyeY = s_armsActor == actor && s_standing ? std::max(head[1], root[1] + kStandEye) : head[1];
         for (int i = 0; i < 3; i++) {
             // (across: the head's offset from the root, which goes where he walks; up: the height itself - the
             // root bobs as much as the head)
-            const float off = i == 1 ? head[i] : head[i] - root[i];
+            const float off = i == 1 ? eyeY : head[i] - root[i];
             // (a jump of more than a body's length: a new pose all at once - a climb, a fall - taken as it is)
             if (!s_eyeSet || std::fabs(off - s_eyeOff[i]) > 1500.f) s_eyeOff[i] = off;
             else s_eyeOff[i] += (off - s_eyeOff[i]) * kEyeSmooth;
@@ -319,12 +387,18 @@ void hle_CameraApply(Ctx& c) {
     wrf(state + 0x18, ez + fz * 1000.f);
     wrf(state + 0x20, kZoom);
     hideBody(actor);
+    // His weapon in view while it is up, and a moment after (it fires as it is let go, then he lowers it), the way the
+    // game's own first-person view shows it: his first-person arms holding it (they take his body's pose)
+    const bool weaponUp = weaponHeld();
+    if (weaponUp) s_weaponAt = now;
+    if (weaponUp || (s_weaponAt && now - s_weaponAt < kArmsTail)) showArms(actor);
+    else hideArms();
     static const bool trace = envFlag("R2_FPS_LOG");  // (tests: four times a second, where Snake is and looks)
     if (trace && now % 15 == 0) {
         static const u32 pads = gameSym("GvPads");
-        logf("fps", "eye %.0f %.0f %.0f, facing %d, look %d / %d, pad %08X dir %d, game camera %08X eye %.0f %.0f %.0f", ex, ey,
-             ez, s16(rd16(actor + kFacing)), units(s_yaw), units(s_pitch), pads ? peekGuest32(pads + 4) : 0, padDirection(),
-             c.r[5], bflt(saved[0]), bflt(saved[1]), bflt(saved[2]));
+        logf("fps", "eye %.0f %.0f %.0f (head %.0f, root %.0f), facing %d, look %d / %d, pad %08X dir %d, game camera %08X eye %.0f %.0f %.0f",
+             ex, ey, ez, rdf(actor + kEye + 4), rdf(actor + kRoot + 4), s16(rd16(actor + kFacing)), units(s_yaw), units(s_pitch),
+             pads ? peekGuest32(pads + 4) : 0, padDirection(), c.r[5], bflt(saved[0]), bflt(saved[1]), bflt(saved[2]));
     }
     orig(c);
     for (u32 i = 0; i < 9; i++) wr32(state + i * 4, saved[i]);
@@ -337,7 +411,15 @@ void hle_CameraApply(Ctx& c) {
     // him - turned to the look while standing, he would step on the spot each time the view turns, and the view
     // with his eyes - until the weapon, punch or action button goes down (input.cpp: faceLook at the press) or the
     // game's own first-person view begins (handToGameView). Against a wall he keeps his back to it.
-    if (weaponHeld()) faceLook();
+    if (weaponUp) faceLook();
+}
+
+void hle_FirstPersonArmsUpdate(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("FirstPersonArmsUpdate"));
+    if (!orig) fatal("hle_FirstPersonArmsUpdate: FirstPersonArmsUpdate is not hooked at its symbols.txt address");
+    const u32 ctl = c.r[3];
+    orig(c);
+    fps::armsUpdated(ctl);
 }
 
 }  // namespace rt

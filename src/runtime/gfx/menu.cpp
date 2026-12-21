@@ -1547,8 +1547,8 @@ void pageGame(settings::Settings& s) {
     }
     if (toggleRow("First-person mode", s.fpsMode,
                   "Play from Snake's eyes: the camera is his view, the right stick or the mouse looks around and he "
-                  "moves where you look. The codec, cutscenes and the game's own first-person view keep the game's "
-                  "camera."))
+                  "moves where you look. With his weapon raised you see it in his hands. The codec, cutscenes and the "
+                  "game's own first-person view keep the game's camera."))
         s_changed = true;
     if (toggleRow("Pause in this menu", s.pauseInMenu,
                   "The game holds still while this menu is open in play: no time passes for it, sound stops, and it "

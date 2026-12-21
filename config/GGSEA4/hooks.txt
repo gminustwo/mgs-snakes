@@ -83,6 +83,8 @@ hle     PADClampCircle
 
 # First-person mode: the world's view from Snake's eyes, where the player looks (src/runtime/fps_mode.cpp)
 hle     CameraApply
+# ... and his first-person arms (his weapon on them) kept in view while his weapon is up, after their update hid them
+hle     FirstPersonArmsUpdate
 
 # Raw mouse look: the first-person view's object and which yaw it follows, for the turn at the next frame's start (src/runtime/hle_game.cpp)
 hle     FirstPersonView
