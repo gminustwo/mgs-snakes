@@ -183,6 +183,7 @@ struct Settings {
     bool phoneGyro = true;        // first-person aiming with the phone's own gyro (no controller with one)
     bool touchContext = true;     // touch controls: only the buttons that apply (cutscene, codec, menus, play)
     bool touchFpToggle = true;    // touch controls: a tap on FIRST PERSON stays in it until the next tap
+    bool touchSwipe = true;       // touch controls: slide on ITEMS / WEAPONS to step through the window; a flick swaps
     // The staff roll at the end ends as it starts (issue #64; hle_StaffRollUpdate): the game goes on to the
     // scenes after it and the results
     bool skipCredits = false;

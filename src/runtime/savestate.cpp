@@ -380,6 +380,7 @@ void service(Ctx&) {
         ra::afterLoad();
         g_irqPending = 1;
         logf("state", "slot %d loaded", s_doneSlot);
+        touchAfterLoad();
         if (s_doneSlot == kSuspendSlot) gfx::toast("RESUMED WHERE YOU LEFT OFF");
         else message("STATE %d LOADED", s_doneSlot);
     }

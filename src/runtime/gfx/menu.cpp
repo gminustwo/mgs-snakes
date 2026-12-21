@@ -3568,6 +3568,11 @@ void pageTouch() {
                   "stick while the other holds WEAPON. It ends by itself in a cutscene or the codec. Off: hold it as on a "
                   "controller."))
         s_changed = true;
+    if (toggleRow("Slide for items and weapons", st.touchSwipe,
+                  "On: hold ITEMS or WEAPONS and slide the same thumb up or down to step through the window, then let "
+                  "go to equip; the other thumb stays on the stick. A quick flick swaps once without stopping. A tap is "
+                  "as before. Off: the d-pad steps through it."))
+        s_changed = true;
     if (s_launcher) {
         infoRow("Arrange controls", "IN GAME", "Start the game, then open this page with the menu button: the controls are arranged over the picture.", kDim);
     } else if (buttonRow("Arrange controls", "ARRANGE",

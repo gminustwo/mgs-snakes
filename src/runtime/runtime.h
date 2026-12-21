@@ -270,6 +270,7 @@ bool tortureRunning();                        // hle_game.cpp: in play, a sessio
 // hle_game.cpp: in play, the item window is open (-1, at the left), the weapon window (1, right), 0 neither;
 // *opening: that window is still opening (the usual HUD drawn with it)
 int hudWindowSide(bool* opening = nullptr);
+void touchAfterLoad();  // gfx/touch.cpp: a state was loaded (first person tapped in, a swipe under way: let go)
 void setGameAspect(double aspect);  // hle_game.cpp: the game's camera aspect (widescreen)
 // hw.cpp: a display copy to dest lands at this line of the VI's (front or back) frame buffer
 bool viLocateCopy(u32 dest, u32 strideBytes, u32& line, u32& lines);

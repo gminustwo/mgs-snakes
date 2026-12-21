@@ -113,6 +113,9 @@ struct Finger {
     bool applied = false;   // the game's controller has seen it (touchApply)
     bool floating = false;  // CStick: centered where the thumb landed (cx, cy), not at its place
     bool released = false;  // lifted before that: kept for one more poll, so a quick tap still presses
+    float swipeY = 0.f;     // ITEMS / WEAPONS: where the last step of a slide was counted (0: not yet)
+    float startY = 0.f;     // ... where the thumb went down
+    int stepped = 0;        // ... the steps its slide made (for the session log)
 };
 
 #ifdef __ANDROID__
@@ -189,6 +192,23 @@ void placeAll() {
 // TOUCH CONTROLS > "First person: tap to stay in": FIRST PERSON (Z) held by a tap until the next tap, so
 // the left thumb is free for the stick (aiming) and the right one for WEAPON; let go out of play
 bool s_zLatched = false;
+
+// TOUCH CONTROLS > "Slide for items and weapons": on ITEMS or WEAPONS a thumb slid up or down steps
+// through the open window (a d-pad press per step, as on a controller), the stick thumb left where it is;
+// a flick (a quick slide, then let go) opens the window, steps once and equips. A tap is as before.
+int s_steps = 0;          // d-pad steps waiting: < 0 up, > 0 down
+int s_pulse = 0;          // frames of the step being pressed (> 0) or of the gap after it (< 0)
+int s_pulseDir = 0;
+struct Flick { int ctl = -1, dir = 0, frames = 0; bool stepped = false; } s_flick;  // a flick still under way
+
+float swipeStep() { return 0.05f * std::min(s_w, s_h); }
+
+void afterLoadReset() {  // (savestate.cpp touchAfterLoad: a load - the view the state holds, not ours)
+    if (s_zLatched) logf("input", "touch: FIRST PERSON off (a state was loaded)");
+    s_zLatched = false;
+    s_steps = s_pulse = 0;
+    s_flick = {};
+}
 
 bool contextHides(int ctl) {
     if (!settings::get().touchContext) return false;  // (arranging the controls: drawn and hit "hidden too")
@@ -592,6 +612,17 @@ void touchEvent(const void* p) {
     auto it = std::find_if(s_fingers.begin(), s_fingers.end(), [&](const Finger& f) { return f.id == t.fingerID; });
     if (e.type == SDL_EVENT_FINGER_UP || e.type == SDL_EVENT_FINGER_CANCELED) {
         if (it == s_fingers.end()) return;
+        if (e.type == SDL_EVENT_FINGER_UP && (it->ctl == L || it->ctl == R) && settings::get().touchSwipe) {
+            const float dy = y - it->startY;
+            const double held = double(SDL_GetTicksNS() - it->downNs) * 1e-9;
+            if (it->stepped)
+                logf("input", "touch: %s slid %d step%s %s", it->ctl == L ? "ITEMS" : "WEAPONS", std::abs(it->stepped),
+                     std::abs(it->stepped) == 1 ? "" : "s", it->stepped < 0 ? "up" : "down");
+            if (std::fabs(dy) >= swipeStep() * 1.5f && held < 0.35 && it->swipeY == 0.f) {  // a flick, not a slide
+                s_flick = {it->ctl, dy < 0 ? -1 : 1, 0, false};
+                logf("input", "touch: %s flicked %s", it->ctl == L ? "ITEMS" : "WEAPONS", dy < 0 ? "up" : "down");
+            }
+        }
         // a tap shorter than a frame: the game reads the controller once a frame and would miss it
         if (e.type == SDL_EVENT_FINGER_UP && !it->applied && it->ctl >= DPad && it->ctl <= Start) it->released = true;
         else s_fingers.erase(it);
@@ -601,6 +632,7 @@ void touchEvent(const void* p) {
         if (!s_visible) logf("input", "touch: on-screen controls shown");
         s_visible = true;
         Finger f{t.fingerID, hit(x, y), x, y, 0.f, 0.f, SDL_GetTicksNS(), false};
+        f.startY = y;
         switch (f.ctl) {
         case MenuBtn: {  // the menu, as the back button: menuEvent's own path
             SDL_Event k{};
@@ -646,6 +678,19 @@ void touchEvent(const void* p) {
     }
     if (it == s_fingers.end()) return;  // motion
     it->x = x, it->y = y;
+    if ((it->ctl == L || it->ctl == R) && settings::get().touchSwipe) {
+        // steps once the window is open (the game ignores the d-pad while it opens)
+        bool opening = false;
+        const int side = hudWindowSide(&opening);
+        if (side != 0 && !opening) {
+            // (the windows are lists from top to bottom: a thumb slid up steps up, down steps down)
+            if (it->swipeY == 0.f) it->swipeY = it->startY;
+            const float step = swipeStep();
+            while (y - it->swipeY >= step) s_steps++, it->stepped++, it->swipeY += step;
+            while (it->swipeY - y >= step) s_steps--, it->stepped--, it->swipeY -= step;
+        }
+        return;  // (a slide stays on ITEMS / WEAPONS)
+    }
     if (it->ctl >= A && it->ctl <= R) {  // a thumb slides from one of the game's buttons to the next
         const int now = hit(x, y);
         if (now < 0 || (now >= A && now <= R)) it->ctl = now;
@@ -695,6 +740,28 @@ bool touchApply(void* padStatus) {
         logf("input", "touch: FIRST PERSON off (out of play)");
     }
     if (s_zLatched) st.button |= kDefs[Z].bits;
+    // a flick: its button held until its window is open, one step, then let go (the game equips)
+    if (s_flick.ctl >= 0) {
+        bool opening = false;
+        const int side = hudWindowSide(&opening);
+        st.button |= kDefs[s_flick.ctl].bits;
+        if (s_flick.ctl == L) st.triggerLeft = 255;
+        else st.triggerRight = 255;
+        if (!s_flick.stepped && side != 0 && !opening) s_steps += s_flick.dir, s_flick.stepped = true;
+        if ((s_flick.stepped && s_steps == 0 && s_pulse == 0) || ++s_flick.frames > 90 || !gameInPlay()) s_flick = {};
+    }
+    // the waiting steps as d-pad presses: 2 frames pressed, 2 released (the game counts each press)
+    if (s_pulse == 0 && s_steps != 0) {
+        s_pulseDir = s_steps < 0 ? -1 : 1;
+        s_steps -= s_pulseDir;
+        s_pulse = 2;
+    }
+    if (s_pulse > 0) {
+        st.button |= s_pulseDir < 0 ? PAD_BUTTON_UP : PAD_BUTTON_DOWN;
+        if (--s_pulse == 0) s_pulse = -2;
+    } else if (s_pulse < 0) {
+        ++s_pulse;
+    }
     for (Finger& f : s_fingers) f.applied = true;
     s_fingers.erase(std::remove_if(s_fingers.begin(), s_fingers.end(), [](const Finger& f) { return f.released; }), s_fingers.end());
     return true;
@@ -837,3 +904,7 @@ void touchDraw() {
 }
 
 }  // namespace rt::gfx
+
+namespace rt {
+void touchAfterLoad() { gfx::afterLoadReset(); }
+}  // namespace rt
