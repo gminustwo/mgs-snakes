@@ -322,6 +322,7 @@ namespace input {
 void init(bool pads);  // pads: Aurora PAD (after the window exists); false = R2_INPUT script only
 void poll();  // once per frame: Aurora pads/keyboard -> SI controller state
 bool shooterAiming();  // first-person mode's shooter controls aim now (L2, the right mouse button: the game's first-person view)
+bool shooterAimHeld();  // ... L2 / the right button held with a weapon, standing or moving (moving: the game's walking aim)
 void rumble(int chan, u32 cmd);  // SI motor bits: 0 stop, 1 rumble, 2 hard stop
 void previewRumble();  // the Vibration setting changed: a short rumble at its strength
 // Android: where the rumble goes when both can shake - 0 the controller, 1 the phone or tablet; -1 no choice

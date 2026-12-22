@@ -93,9 +93,10 @@ the quick ones: resume, the save state slot, save and load.
   in play (GAME > "Keep mouse in window").
 - **First-person and over-the-shoulder cameras.** GAME > "Camera" set to FIRST PERSON plays the whole
   game from Snake's eyes; OVER THE SHOULDER plays it from behind him, over his right shoulder, with
-  the same look and controls; aiming there (L2) brings the view in closer over his shoulder while he
-  stands still, his weapon raised, and the shot goes where you aim (GAME > "Shoulder distance" sets
-  how far behind him the view sits). The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
+  the same look and controls; aiming there (L2) brings the view in closer over his shoulder, his gun
+  follows your aim up and down and the shot goes where you aim (GAME > "Shoulder distance" sets how
+  far behind him the view sits). In both views you can walk ahead while aiming: the gun stays raised
+  and the shots go level until you stop (the game's own walking aim; it only walks ahead). The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
   shots, punches and actions go where you look. With the weapon raised you see it in his hands, as
   in the game's own first-person view; he faces your view and walks ahead only (the game's own
   aiming walk). Its controls on a controller are a first-person shooter's (GAME > "Camera

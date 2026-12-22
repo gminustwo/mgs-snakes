@@ -89,13 +89,17 @@ constexpr float kBodyEyeAhead = 150.f;
 constexpr float kShoulderRight = 140.f, kShoulderUp = 120.f;
 bool shoulderView() { return settings::get().fpsMode == 2; }
 float s_aimBlend = 0.f;  // over the shoulder: 0 walking, 1 aiming (L2) - the view eased in closer, as aiming games do
+float s_tilt = 0.f;      // over the shoulder, aiming: his chest tilted by the aim's pitch (radians, up +; ObjectPose)
+u32 s_tiltObj = 0;       // ... the drawn object (his body) it is for
 
 // the shoulder view's place from his eyes and the look (yaw, pitch in radians; blend: walking 0 .. aiming 1)
 void shoulderPlace(float yaw, float pitch, float blend, float& ex, float& ey, float& ez) {
     const float back = float(std::clamp(settings::get().shoulderDistance, 40, 200)) * 10.f * (1.f - 0.35f * blend);
     const float right = kShoulderRight + 160.f * blend, up = kShoulderUp - 40.f * blend;
-    const float cp = std::cos(pitch);
-    const float fx = std::sin(yaw) * cp, fy = std::sin(pitch), fz = std::cos(yaw) * cp;
+    // (aiming, the view swings up and down around him less than it looks: he stays in it as the aim tilts)
+    const float orbit = pitch * (1.f - 0.6f * blend);
+    const float cp = std::cos(orbit);
+    const float fx = std::sin(yaw) * cp, fy = std::sin(orbit), fz = std::cos(yaw) * cp;
     ex += -fx * back - std::cos(yaw) * right;
     ey += -fy * back + up;
     ez += -fz * back + std::sin(yaw) * right;
@@ -262,6 +266,8 @@ void takeFromGameView() {
 }
 
 void end() {
+    s_tilt = 0.f;
+    s_tiltObj = 0;
     hideArms();
     if (s_hidObj) showBody();
     if (!s_on) return;
@@ -416,6 +422,8 @@ void hle_CameraApply(Ctx& c) {
         eyeAt(actor, ex, ey, ez);
         if (shoulderView()) {
             s_aimBlend += (1.f - s_aimBlend) * 0.2f;
+            s_tilt = pitch;
+            s_tiltObj = rd32(actor + kBodyField);
             shoulderPlace(yaw, pitch, s_aimBlend, ex, ey, ez);
             const u32 obj = rd32(actor + kBodyField);
             if (isMem1(obj) && isMem1(obj + kDrawFlags + 4)) wr32(obj + kDrawFlags, rd32(obj + kDrawFlags) & ~kHideBits);
@@ -496,7 +504,9 @@ void hle_CameraApply(Ctx& c) {
     ahead += ((body && !shoulder ? kBodyEyeAhead : 0.f) - ahead) * 0.25f;
     ex += std::sin(s_yaw) * ahead;
     ez += std::cos(s_yaw) * ahead;
-    s_aimBlend += (0.f - s_aimBlend) * 0.2f;
+    s_aimBlend += ((shoulder && input::shooterAimHeld() ? 1.f : 0.f) - s_aimBlend) * 0.2f;
+    s_tilt = 0.f;
+    s_tiltObj = 0;
     if (shoulder) shoulderPlace(s_yaw, s_pitch, s_aimBlend, ex, ey, ez);  // (behind him, over his right shoulder)
     u32 saved[9];
     for (u32 i = 0; i < 9; i++) saved[i] = rd32(state + i * 4);
@@ -531,6 +541,48 @@ void hle_CameraApply(Ctx& c) {
     // with his eyes - until the weapon, punch or action button goes down (input.cpp: faceLook at the press) or the
     // game's own first-person view begins (handToGameView). Against a wall he keeps his back to it.
     if (weaponUp) faceLook();
+}
+
+// Before the game poses a drawn object: over the shoulder, while he aims, Snake's upper body turned up or down by the aim's
+// pitch - the game keeps his aiming pose level whatever its first-person
+// view looks at. His pose's rotations are quaternions (pose +0x34, 16 bytes a bone), made again each frame: the turn goes
+// in for this pose and the quaternion is put back after it.
+void hle_ObjectPose(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("ObjectPose"));
+    if (!orig) fatal("hle_ObjectPose: ObjectPose is not hooked at its symbols.txt address");
+    using namespace fps;
+    const u32 pose = c.r[3], obj = c.r[4];
+    if (!s_tiltObj || obj != s_tiltObj || s_tilt == 0.f || !isMem1(pose) || !isMem1(pose + 0x40)) {
+        orig(c);
+        return;
+    }
+    // (each bone's rotation is his body's own, not its parent's: turned alone, the chest only moved where the arms hang,
+    // not where they point - measured, the gun's matrix unchanged. So his whole upper body turns together: the chest 2,
+    // the arms 3-10, the neck 11 and the head 12, about the line across his body (model X); the positions follow.)
+    constexpr u32 kFirstBone = 2, kLastBone = 12;
+    const u32 rots = rd32(pose + 0x34);
+    if (!isMem1(rots) || !isMem1(rots + (kLastBone + 1) * 16)) {
+        orig(c);
+        return;
+    }
+    u32 saved[(kLastBone - kFirstBone + 1) * 4];
+    // (measured from the gun's matrix, aiming 31 degrees down: this way its barrel pointed 35 down, the other way 26 up)
+    static const float sign = getenv("R2_TILT_SIGN") ? float(atof(getenv("R2_TILT_SIGN"))) : -1.f;  // (tests)
+    const float h = sign * s_tilt * 0.5f, rx = std::sin(h), rw = std::cos(h);
+    for (u32 b = kFirstBone; b <= kLastBone; b++) {
+        const u32 q = rots + b * 16;
+        u32* sv = saved + (b - kFirstBone) * 4;
+        for (u32 i = 0; i < 4; i++) sv[i] = rd32(q + i * 4);
+        const float x = bflt(sv[0]), y = bflt(sv[1]), z = bflt(sv[2]), w = bflt(sv[3]);
+        // r * q, r a turn about model X
+        wr32(q + 0, fbits(rw * x + rx * w));
+        wr32(q + 4, fbits(rw * y - rx * z));
+        wr32(q + 8, fbits(rw * z + rx * y));
+        wr32(q + 12, fbits(rw * w - rx * x));
+    }
+    orig(c);
+    for (u32 b = kFirstBone; b <= kLastBone; b++)
+        for (u32 i = 0; i < 4; i++) wr32(rots + b * 16 + i * 4, saved[(b - kFirstBone) * 4 + i]);
 }
 
 void hle_FirstPersonArmsUpdate(Ctx& c) {

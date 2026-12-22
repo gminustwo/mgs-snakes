@@ -84,6 +84,7 @@
 805AC930 PadOrigin               # USA 805AC920: data exact (10 of 10 votes)
 7F025224 CameraApply             # USA 7F025224: code 7F025224+0 -> 7F025224+0 (order-diff, aligned 0.96)
 7F317F40 LoadMenuUpdate          # USA 7F317D98: code 7F317D98+0 -> 7F317F40+0 (unique, same)
+7F1102D0 ObjectPose              # USA 7F110178: code 7F110178+0 -> 7F1102D0+0 (unique, same)
 7F28EC84 FirstPersonArmsUpdate   # USA 7F28EB2C: code 7F28EB2C+0 -> 7F28EC84+0 (order, same)
 7F114CF8 MakeProjection          # USA 7F114BA0: code 7F114BA0+0 -> 7F114CF8+0 (unique, same)
 7F3AA508 RenderView              # USA 7F3AA360: code 7F3AA360+0 -> 7F3AA508+0 (unique, same)
