@@ -235,6 +235,7 @@ bool firstPersonAim();                        // hle_game.cpp: in play, the view
 void firstPersonTurn(float yaw, float pitch);
 void firstPersonAimFrom(int yaw, int pitch);  // hle_game.cpp: first-person mode's own aim in the game's view begins there
 bool firstPersonAimSession();                // ... it lasts (the game's view still up after L2 was let go)
+bool firstPersonAimView(float& yaw, float& pitch);  // ... its angles now (the game's units), while it holds
 bool firstPersonOwnAim(int& yaw, int& pitch);  // ... the angles last aimed at (false: none lately)
 namespace fps {  // fps_mode.cpp: first-person mode (setting fps_mode)
 bool active();                          // the world's camera is Snake's eyes now (the right stick and the mouse look)

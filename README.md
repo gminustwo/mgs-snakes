@@ -93,14 +93,16 @@ the quick ones: resume, the save state slot, save and load.
   in play (GAME > "Keep mouse in window").
 - **First-person and over-the-shoulder cameras.** GAME > "Camera" set to FIRST PERSON plays the whole
   game from Snake's eyes; OVER THE SHOULDER plays it from behind him, over his right shoulder, with
-  the same look, controls and aiming. The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
+  the same look and controls; aiming there (L2) brings the view in closer over his shoulder while he
+  stands still, his weapon raised, and the shot goes where you aim (GAME > "Shoulder distance" sets
+  how far behind him the view sits). The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
   shots, punches and actions go where you look. With the weapon raised you see it in his hands, as
   in the game's own first-person view; he faces your view and walks ahead only (the game's own
   aiming walk). Its controls on a controller are a first-person shooter's (GAME > "Camera
   controls", SHOOTER by default): L2 aims down the sights in the game's own first-person view, where
   the shot goes where the right stick looks, up and down too (the game keeps Snake still there), and
   R2 fires (alone, from the hip); L1 and R1 the items and weapons (a tap changes, held opens the
-  window), R3 the game's first-person view; the face buttons, Start and View stay. The right stick
+  window; the weapon window moves with the right stick), R3 the game's first-person view; the face buttons, Start and View stay. The right stick
   turns like a modern shooter's: fine near the middle, a turn that speeds up when held at the edge,
   and a quick, smooth stop. The game's auto-aim does not pull your aim. On the keyboard and mouse the
   right button aims and the left one fires. GAME > "Snake's body" draws his own body too (off by

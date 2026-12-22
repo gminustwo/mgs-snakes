@@ -88,6 +88,18 @@ constexpr float kBodyEyeAhead = 150.f;
 // (the distance behind him: setting shoulder_distance, centimeters; across: a little right of him, kept near the middle)
 constexpr float kShoulderRight = 140.f, kShoulderUp = 120.f;
 bool shoulderView() { return settings::get().fpsMode == 2; }
+float s_aimBlend = 0.f;  // over the shoulder: 0 walking, 1 aiming (L2) - the view eased in closer, as aiming games do
+
+// the shoulder view's place from his eyes and the look (yaw, pitch in radians; blend: walking 0 .. aiming 1)
+void shoulderPlace(float yaw, float pitch, float blend, float& ex, float& ey, float& ez) {
+    const float back = float(std::clamp(settings::get().shoulderDistance, 40, 200)) * 10.f * (1.f - 0.35f * blend);
+    const float right = kShoulderRight + 160.f * blend, up = kShoulderUp - 40.f * blend;
+    const float cp = std::cos(pitch);
+    const float fx = std::sin(yaw) * cp, fy = std::sin(pitch), fz = std::cos(yaw) * cp;
+    ex += -fx * back - std::cos(yaw) * right;
+    ey += -fy * back + up;
+    ez += -fz * back + std::sin(yaw) * right;
+}
 
 float s_yaw = 0.f, s_pitch = 0.f;  // radians; pitch up is positive
 float s_turnYaw = 0.f, s_turnPitch = 0.f;
@@ -300,6 +312,28 @@ void look(float yaw, float pitch) {
     s_turnPitch += pitch;
 }
 
+// Snake's eyes for the view (smoothed: across, the head's offset from the root; up, its height)
+void eyeAt(u32 actor, float& ex, float& ey, float& ez) {
+    const float root[3] = {rdf(actor + kRoot), rdf(actor + kRoot + 4), rdf(actor + kRoot + 8)};
+    const float head[3] = {rdf(actor + kEye), rdf(actor + kEye + 4), rdf(actor + kEye + 8)};
+    s_standing = head[1] - root[1] > 300.f;
+    // (his weapon up while he stands: not below his standing eyes - with the M9 he stands bent, his head ~200 lower
+    // and between his arms; the SOCOM's stance keeps it there, the FAMAS's ~30 lower)
+    const float eyeY = s_armsActor == actor && s_standing ? std::max(head[1], root[1] + kStandEye) : head[1];
+    for (int i = 0; i < 3; i++) {
+        // (across: the head's offset from the root, which goes where he walks; up: the height itself - the
+        // root bobs as much as the head)
+        const float off = i == 1 ? eyeY : head[i] - root[i];
+        // (a jump of more than a body's length: a new pose all at once - a climb, a fall - taken as it is)
+        if (!s_eyeSet || std::fabs(off - s_eyeOff[i]) > 1500.f) s_eyeOff[i] = off;
+        else s_eyeOff[i] += (off - s_eyeOff[i]) * kEyeSmooth;
+    }
+    s_eyeSet = true;
+    ex = root[0] + s_eyeOff[0];
+    ey = s_eyeOff[1];
+    ez = root[2] + s_eyeOff[2];
+}
+
 }  // namespace fps
 
 void hle_CameraApply(Ctx& c) {
@@ -368,6 +402,56 @@ void hle_CameraApply(Ctx& c) {
             wrf(state + 0x10 + i * 4, s_shown[3 + i]);
         }
     }
+    // The aiming view (L2, the right mouse button: the game's own first-person view, where the shot goes where it looks):
+    // the mode draws it too, from the angles it keeps there (hle_game.cpp: the player's alone, no auto-aim) - the game's
+    // own camera of that view moved on its own at times (the user: "still some snapping of the camera to enemies").
+    // First person: from his eyes. Over the shoulder (as aiming works in third-person shooters): the view eases in
+    // closer behind his shoulder and he stays in it, his weapon in his own hands - his body shown again (the game hides
+    // it in its first-person view: flags 0x3000), his first-person arms left out and his weapon back on his body (+0xAC4
+    // bit 0, +0x9C0: as the game's view leaves them when it ends). He stands still while he aims, as the game keeps him.
+    if (float aimYaw, aimPitch; gameFp && s_have && isMem1(state) && isMem1(state + 0x24) && firstPersonAimView(aimYaw, aimPitch)) {
+        end();
+        const float yaw = aimYaw * kUnit, pitch = std::clamp(-aimPitch * kUnit, -kMaxPitch, kMaxPitch);
+        float ex, ey, ez;
+        eyeAt(actor, ex, ey, ez);
+        if (shoulderView()) {
+            s_aimBlend += (1.f - s_aimBlend) * 0.2f;
+            shoulderPlace(yaw, pitch, s_aimBlend, ex, ey, ez);
+            const u32 obj = rd32(actor + kBodyField);
+            if (isMem1(obj) && isMem1(obj + kDrawFlags + 4)) wr32(obj + kDrawFlags, rd32(obj + kDrawFlags) & ~kHideBits);
+            // (the game's view hides each of his parts too: the parts' flags, +0xC0 of each record 0x144 apart from
+            // +0x1BC, count s16 at +0x5C - its 7F2BBD04 / 7F2BBC84 set 0x1000 << his view there as the view begins)
+            if (isMem1(obj) && isMem1(obj + 0x60)) {
+                const int parts = std::clamp(int(s16(rd16(obj + 0x5C))), 0, 64);
+                for (int i = 0; i < parts; i++) {
+                    const u32 f = obj + 0x1BC + u32(i) * 0x144 + 0xC0;
+                    if (isMem1(f + 4)) wr32(f, rd32(f) & ~kHideBits);
+                }
+            }
+            wr32(actor + kHeldSlot, actor + kBodyField);
+            wr32(actor + kViewBits, rd32(actor + kViewBits) | kArmsHidden);
+        }
+        const float cp = std::cos(pitch);
+        const float fx = std::sin(yaw) * cp, fy = std::sin(pitch), fz = std::cos(yaw) * cp;
+        u32 saved[9];
+        for (u32 i = 0; i < 9; i++) saved[i] = rd32(state + i * 4);
+        wrf(state + 0x00, ex);
+        wrf(state + 0x04, ey);
+        wrf(state + 0x08, ez);
+        wrf(state + 0x10, ex + fx * 1000.f);
+        wrf(state + 0x14, ey + fy * 1000.f);
+        wrf(state + 0x18, ez + fz * 1000.f);
+        wrf(state + 0x20, kZoom);
+        if (static const bool trace = envFlag("R2_FPS_LOG"); trace && now % 15 == 0)
+            logf("fps", "aiming view: camera %.0f %.0f %.0f, yaw %d pitch %d, his root %.0f %.0f %.0f", ex, ey, ez, int(aimYaw),
+                 int(aimPitch), rdf(actor + kRoot), rdf(actor + kRoot + 4), rdf(actor + kRoot + 8));
+        static int lines = 0;
+        if (lines++ < 20 && (now - s_handAt) == 1)
+            logf("fps", "aiming view drawn by the mode (%s)", shoulderView() ? "over the shoulder" : "first person");
+        orig(c);
+        for (u32 i = 0; i < 9; i++) wr32(state + i * 4, saved[i]);
+        return;
+    }
     if (!wanted(actor, c.r[5]) || !isMem1(state) || !isMem1(state + 0x24)) {
         end();
         orig(c);
@@ -395,26 +479,7 @@ void hle_CameraApply(Ctx& c) {
     s_pitch = std::clamp(s_pitch + s_turnPitch, -kMaxPitch, kMaxPitch);
     s_turnYaw = s_turnPitch = 0.f;
     float ex, ey, ez;
-    {
-        const float root[3] = {rdf(actor + kRoot), rdf(actor + kRoot + 4), rdf(actor + kRoot + 8)};
-        const float head[3] = {rdf(actor + kEye), rdf(actor + kEye + 4), rdf(actor + kEye + 8)};
-        s_standing = head[1] - root[1] > 300.f;
-        // (his weapon up while he stands: not below his standing eyes - with the M9 he stands bent, his head ~200 lower
-        // and between his arms; the SOCOM's stance keeps it there, the FAMAS's ~30 lower)
-        const float eyeY = s_armsActor == actor && s_standing ? std::max(head[1], root[1] + kStandEye) : head[1];
-        for (int i = 0; i < 3; i++) {
-            // (across: the head's offset from the root, which goes where he walks; up: the height itself - the
-            // root bobs as much as the head)
-            const float off = i == 1 ? eyeY : head[i] - root[i];
-            // (a jump of more than a body's length: a new pose all at once - a climb, a fall - taken as it is)
-            if (!s_eyeSet || std::fabs(off - s_eyeOff[i]) > 1500.f) s_eyeOff[i] = off;
-            else s_eyeOff[i] += (off - s_eyeOff[i]) * kEyeSmooth;
-        }
-        s_eyeSet = true;
-        ex = root[0] + s_eyeOff[0];
-        ey = s_eyeOff[1];
-        ez = root[2] + s_eyeOff[2];
-    }
+    eyeAt(actor, ex, ey, ez);
     const float cp = std::cos(s_pitch);
     const float fx = std::sin(s_yaw) * cp, fy = std::sin(s_pitch), fz = std::cos(s_yaw) * cp;
     // His weapon in view while it is up, and a moment after (it fires as it is let go, then he lowers it), the way the
@@ -431,12 +496,8 @@ void hle_CameraApply(Ctx& c) {
     ahead += ((body && !shoulder ? kBodyEyeAhead : 0.f) - ahead) * 0.25f;
     ex += std::sin(s_yaw) * ahead;
     ez += std::cos(s_yaw) * ahead;
-    if (shoulder) {  // behind him and over his right shoulder, looking the same way (right = (-cos, 0, sin) of the yaw)
-        const float kShoulderBack = float(std::clamp(settings::get().shoulderDistance, 40, 200)) * 10.f;
-        ex += -fx * kShoulderBack - std::cos(s_yaw) * kShoulderRight;
-        ey += -fy * kShoulderBack + kShoulderUp;
-        ez += -fz * kShoulderBack + std::sin(s_yaw) * kShoulderRight;
-    }
+    s_aimBlend += (0.f - s_aimBlend) * 0.2f;
+    if (shoulder) shoulderPlace(s_yaw, s_pitch, s_aimBlend, ex, ey, ez);  // (behind him, over his right shoulder)
     u32 saved[9];
     for (u32 i = 0; i < 9; i++) saved[i] = rd32(state + i * 4);
     wrf(state + 0x00, ex);

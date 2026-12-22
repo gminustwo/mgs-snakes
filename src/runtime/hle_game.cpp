@@ -638,6 +638,12 @@ static bool ownAimWanted() {
     return settings::get().fpsMode && firstPersonAim() && (input::shooterAiming() || s_aimSession);
 }
 bool firstPersonAimSession() { return s_aimSession && firstPersonAim(); }
+bool firstPersonAimView(float& yaw, float& pitch) {
+    if (!s_ownAim || !ownAimWanted()) return false;
+    yaw = s_ownYaw;
+    pitch = s_ownPitch;
+    return true;
+}
 bool firstPersonOwnAim(int& yaw, int& pitch) {
     if (!s_ownLastAt || viRetraceCount() - s_ownLastAt > 30) return false;
     yaw = s_ownLastYaw;

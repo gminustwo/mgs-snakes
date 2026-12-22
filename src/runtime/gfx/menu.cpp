@@ -1549,7 +1549,9 @@ void pageGame(settings::Settings& s) {
         const bool sel = rowBegin("Camera",
                                   "FIRST PERSON: play from Snake's eyes - the right stick or the mouse looks around and he "
                                   "moves where you look; with his weapon raised you see it in his hands. OVER THE SHOULDER: "
-                                  "the same, from behind him and over his right shoulder. THE GAME'S: the game's own "
+                                  "the same, from behind him and over his right shoulder; aiming (L2) brings the view in "
+                                  "closer over his shoulder, he stands still and the shot goes where you aim, up and down "
+                                  "too. THE GAME'S: the game's own "
                                   "cameras. The codec, cutscenes and the game's own first-person view keep the game's camera.");
         const int cur = std::clamp(s.fpsMode, 0, 2);
         static const char* const names[] = {"THE GAME'S", "FIRST PERSON", "OVER THE SHOULDER"};
@@ -1564,7 +1566,8 @@ void pageGame(settings::Settings& s) {
                                   "SHOOTER: as first-person shooters lay out a controller - L2 aims down the sights (the "
                                   "game's own first-person view: the shot goes where the right stick looks, up and down "
                                   "too; Snake stands still there), R2 fires (alone, from the hip), L1 the items and R1 the "
-                                  "weapons (a tap changes, held opens the window), R3 the game's first-person view; the "
+                                  "weapons (a tap changes, held opens the window: the item window moves with the left stick, "
+                                  "the weapon window with the right one), R3 the game's first-person view; the "
                                   "face buttons, Start and View stay. On the keyboard and mouse the right button aims and "
                                   "the left one fires. THE GAME'S: the usual controls.");
         const int cur = s.fpsShooter ? 0 : 1;
