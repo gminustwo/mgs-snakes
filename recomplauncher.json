@@ -83,6 +83,15 @@
       "defaults": { "fps_controls": "shooter" }
     },
     {
+      "id": "fps_body", "label": "Snake's body (first person)", "group": "Game",
+      "help": "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were not made for a first-person view: his arms and head can cross the view.",
+      "choices": [
+        { "label": "Off", "set": { "fps_body": "0" } },
+        { "label": "On", "set": { "fps_body": "1" } }
+      ],
+      "defaults": { "fps_body": "0" }
+    },
+    {
       "id": "play_as", "label": "Play as", "group": "Game",
       "help": "Snake's body is another character's, moving with Snake's own moves: the game's own models, read from your disc. Cutscenes keep Snake.",
       "choices": [

@@ -1565,6 +1565,11 @@ void pageGame(settings::Settings& s) {
             s.fpsShooter = next == 0;
             s_changed = true;
         }
+        if (toggleRow("Snake's body", s.fpsBody,
+                      "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were "
+                      "not made for a first-person view: his raised arm, his swinging arms and his leaning head can cross "
+                      "the view. Off: none of him, as in the game's own first-person view."))
+            s_changed = true;
     }
     if (toggleRow("Pause in this menu", s.pauseInMenu,
                   "The game holds still while this menu is open in play: no time passes for it, sound stops, and it "

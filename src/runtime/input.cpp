@@ -1740,6 +1740,8 @@ bool kbmCustomized() {
     return false;
 }
 
+bool shooterAiming() { return s_shooterAiming; }
+
 bool mgs2LayoutInUse() { return settings::get().buttonLayout == 0 && s_physValid; }
 
 // --- the controller's actions (MGS2 layout), for the menu and the hotkeys -----------------------

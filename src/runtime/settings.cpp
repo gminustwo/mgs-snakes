@@ -109,6 +109,7 @@ void set(const std::string& key, const std::string& value) {
     else if (key == "skip_credits") s.skipCredits = parseBool(value);
     else if (key == "fps_mode") s.fpsMode = parseBool(value);
     else if (key == "fps_controls") s.fpsShooter = value != "game";
+    else if (key == "fps_body") s.fpsBody = parseBool(value);
     // auto / on / off (1.1.1 wrote 0 or 1: its 0 was everyone's default, so it reads as auto)
     else if (key == "vsync") s.vsync = value == "on" || value == "1" ? 1 : value == "off" ? 0 : -1;
     else if (key == "pause_in_menu") s.pauseInMenu = parseBool(value);
@@ -326,12 +327,12 @@ std::string summary() {
     char b[4096];
     snprintf(b, sizeof b,
              "disc_path=%s disc2_path=%s launcher=%d check_updates=%d discord_presence=%d fullscreen=%d resolution=%s msaa=%d dlss=%s anisotropy=%d aspect=%s fps=%d ubershaders=%d precompile_shaders=%d full_cpu_speed=%d hud_edges=%d tile_menus=%d game_dither=%d crt_gamma=%d hdr=%d hdr_peak=%d hdr_paper=%d "
-             "show_fps=%d show_game_time=%s show_input=%s skip_credits=%d fps_mode=%d fps_controls=%s vsync=%s pause_in_menu=%d confine_mouse=%d volume=%d background_audio=%d speakers=%s no_letterbox=%d crawl_shade=%d start_disc=%d language=%s play_as=%s controller_port=%d mantis_card=%s mantis_saves=%s skip_logos=%d fast_disc=%d invincible=%d pass_torture=%d "
+             "show_fps=%d show_game_time=%s show_input=%s skip_credits=%d fps_mode=%d fps_controls=%s fps_body=%d vsync=%s pause_in_menu=%d confine_mouse=%d volume=%d background_audio=%d speakers=%s no_letterbox=%d crawl_shade=%d start_disc=%d language=%s play_as=%s controller_port=%d mantis_card=%s mantis_saves=%s skip_logos=%d fast_disc=%d invincible=%d pass_torture=%d "
              "infinite_ammo=%d infinite_o2=%d infinite_grip=%d no_reload=%d stealth_suit=%d bandana=%d custom_textures=%d prefetch_textures=%d "
              "textures_folder=%s button_layout=%s keyboard_layout=%s lower_weapon=%s mouse_speed=%d mouse_raw=%d aim_mouse=%d kbm_own=%d pad_own=%d trigger_quick=%d button_prompts=%s stick_deadzone=%d stick_sensitivity=%d stick_curve=%s cstick_deadzone=%d cstick_sensitivity=%d invert_y=%d diagonal_run=%d rumble_strength=%d gyro=%s gyro_button=%s gyro_speed=%d/%d gyro_invert_y=%d touch_controls=%d touch_size=%d touch_opacity=%d touch_layout=%s state_slot=%d achievements=%d ra_account=%s ra_notifications=%d ra_encore=%d",
              s.discPath.empty() ? "-" : s.discPath.c_str(), s.disc2Path.empty() ? "-" : s.disc2Path.c_str(), s.launcher, s.checkUpdates, s.discordPresence, s.fullscreen, resolutionName(s.resolution), s.msaa, kDlssKeys[std::clamp(s.dlss, 0, kDlssModes - 1)], s.anisotropy, aspectName(s.aspect), s.fps, s.ubershaders, s.precompileShaders, s.fullCpuSpeed, s.hudEdges,
              s.tileMenus, s.gameDither, s.crtGamma, s.hdr, s.hdrPeak, s.hdrPaper, s.showFps, kOverlayPlaceNames[std::clamp(s.gameTime, 0, kOverlayPlaceCount - 1)],
-             kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)], s.skipCredits, s.fpsMode, s.fpsShooter ? "shooter" : "game", s.vsync < 0 ? "auto" : s.vsync ? "on" : "off", s.pauseInMenu, s.confineMouse, s.volume, s.backgroundAudio, speakersName(s.speakers), s.noLetterbox, s.crawlShade, s.startDisc,
+             kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)], s.skipCredits, s.fpsMode, s.fpsShooter ? "shooter" : "game", s.fpsBody, s.vsync < 0 ? "auto" : s.vsync ? "on" : "off", s.pauseInMenu, s.confineMouse, s.volume, s.backgroundAudio, speakersName(s.speakers), s.noLetterbox, s.crawlShade, s.startDisc,
              kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)], chars::kList[std::clamp(s.playAs, 0, chars::kCount - 1)].key, s.controllerPort,
              kMantisCardNames[std::clamp(s.mantisCard, -1, kMantisCardCount - 2) + 1], kMantisSavesNames[std::clamp(s.mantisSaves, -1, 1) + 1], s.skipLogos,
              s.fastDisc, s.invincible, s.passTorture, s.infiniteAmmo, s.infiniteO2, s.infiniteGrip, s.noReload, s.stealthSuit, s.bandana,
@@ -395,6 +396,8 @@ bool save() {
     fprintf(f, "# its controls on a controller: shooter (L2 raises the weapon, R2 fires, L1 items, R1 weapons, R3 the game's\n");
     fprintf(f, "# first-person view) or game (the usual ones)\n");
     fprintf(f, "fps_controls=%s\n", s.fpsShooter ? "shooter" : "game");
+    fprintf(f, "# 1: Snake's body in view in first-person mode (his arms and head can cross the view); 0: none of him, as the game's first-person view\n");
+    fprintf(f, "fps_body=%d\n", s.fpsBody);
     fprintf(f, "# V-Sync: frames wait for the display's refresh (0: shown as soon as they are ready)\n");
     fprintf(f, "# V-Sync: auto (on where a laptop shows its dedicated graphics chip's frames through the other), on or off\n");
     fprintf(f, "vsync=%s\n", s.vsync < 0 ? "auto" : s.vsync ? "on" : "off");

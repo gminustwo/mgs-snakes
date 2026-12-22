@@ -617,7 +617,29 @@ void firstPersonTurn(float yaw, float pitch) {
     s_turnPitch += pitch;
 }
 
+// The aim first-person mode keeps (2026-12-21): while its shooter controls aim (L2, the right mouse button) the angles
+// of the game's first-person view are the player's alone. The game also turns that view on its own - its auto-aim swung
+// it 34 degrees onto a guard in the hangar with no input, then followed him (Snake's facing, the view's targets +0xAE0
+// / +0xAE2 and its angles all moved) - so the mode holds its own yaw and pitch, turns them by the player's input, and
+// writes them over the game's before each update of the view: the view (and the shot) stay where the player aims.
+// Begun where the mode looked (fps_mode.cpp handToGameView: firstPersonAimFrom), else where the view was.
+constexpr u32 kViewTurnTarget = 0x282, kViewTargetPitch = 0xAE0, kViewTargetYaw = 0xAE2;
+static bool s_ownAim = false;
+static float s_ownYaw = 0.f, s_ownPitch = 0.f;  // the game's units
+static bool ownAimWanted() { return settings::get().fpsMode && input::shooterAiming() && firstPersonAim(); }
+void firstPersonAimFrom(int yaw, int pitch) {
+    s_ownAim = true;
+    s_ownYaw = float(s16(yaw));
+    s_ownPitch = float(std::clamp(pitch, kPitchUp, kPitchDown));
+}
+
 static void applyFirstPersonTurn() {
+    if (s_ownAim && ownAimWanted()) {  // (the mode's own aim: written in hle_FirstPersonView)
+        s_ownYaw = std::remainder(s_ownYaw + s_turnYaw, 4096.f);
+        s_ownPitch = std::clamp(s_ownPitch + s_turnPitch, float(kPitchUp), float(kPitchDown));
+        s_turnYaw = s_turnPitch = 0.f;
+        return;
+    }
     if (s_turnYaw == 0.f && s_turnPitch == 0.f) return;
     static const u32 yawAddr = gameSym("FirstPersonYaw"), pitchAddr = gameSym("FirstPersonPitch");
     const u32 obj = s_viewObj;
@@ -637,7 +659,21 @@ void hle_FirstPersonView(Ctx& c) {
     static const GuestFn orig = lookupOrig(gameSym("FirstPersonView"));
     if (!orig) fatal("hle_FirstPersonView: FirstPersonView is not hooked at its symbols.txt address");
     static const u32 yawAddr = gameSym("FirstPersonYaw");
+    static const u32 pitchAddr = gameSym("FirstPersonPitch");
     const u32 obj = c.r[3];
+    if (ownAimWanted() && yawAddr && pitchAddr && isMem1(obj) && isMem1(obj + 0xB00)) {
+        if (!s_ownAim) firstPersonAimFrom(s16(rd16(obj + kViewFacing)), s16(rd16(pitchAddr)));
+        const u16 yaw = u16(s16(int(std::lround(s_ownYaw)))), pitch = u16(s16(int(std::lround(s_ownPitch))));
+        for (u32 a : {obj + kViewFacing, obj + kViewTurnTarget, obj + kViewTargetYaw, yawAddr}) wr16(a, yaw);
+        for (u32 a : {obj + kViewTargetPitch, pitchAddr}) wr16(a, pitch);
+        static bool logged = false;
+        if (!logged) {
+            logged = true;
+            logf("fps", "aiming: the view's angles are the player's (the game's auto-aim does not turn it)");
+        }
+    } else {
+        s_ownAim = false;
+    }
     orig(c);
     if (!yawAddr || !isMem1(obj) || !isMem1(obj + 0x100)) return;
     s_viewObj = obj;

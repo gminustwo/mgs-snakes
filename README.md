@@ -101,7 +101,9 @@ the quick ones: resume, the save state slot, save and load.
   R2 fires (alone, from the hip); L1 and R1 the items and weapons (a tap changes, held opens the
   window), R3 the game's first-person view; the face buttons, Start and View stay. The right stick
   turns like a modern shooter's: fine near the middle, a turn that speeds up when held at the edge,
-  and a quick, smooth stop. On the keyboard and mouse the right button aims and the left one fires. The codec, cutscenes, crawling
+  and a quick, smooth stop. The game's auto-aim does not pull your aim. On the keyboard and mouse the
+  right button aims and the left one fires. GAME > "Snake's body" draws his own body too (off by
+  default: his animations were not made for a first-person view). The codec, cutscenes, crawling
   through ducts and the game's other first-person views keep the game's own camera. Off by default.
 - **Play as another character.** GAME > "Play as" puts Snake's moves on another character's body:
   Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
