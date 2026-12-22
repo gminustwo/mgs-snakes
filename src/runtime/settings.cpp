@@ -107,7 +107,7 @@ void set(const std::string& key, const std::string& value) {
             if (value == kOverlayPlaceNames[i]) place = i;
     }
     else if (key == "skip_credits") s.skipCredits = parseBool(value);
-    else if (key == "fps_mode") s.fpsMode = parseBool(value);
+    else if (key == "fps_mode") s.fpsMode = value == "2" ? 2 : parseBool(value) ? 1 : 0;
     else if (key == "fps_controls") s.fpsShooter = value != "game";
     else if (key == "fps_body") s.fpsBody = parseBool(value);
     // auto / on / off (1.1.1 wrote 0 or 1: its 0 was everyone's default, so it reads as auto)
@@ -391,7 +391,8 @@ bool save() {
     fprintf(f, "show_input=%s\n", kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)]);
     fprintf(f, "# 1: the staff roll at the end of the game is skipped (the scenes after it still play)\n");
     fprintf(f, "skip_credits=%d\n", s.skipCredits);
-    fprintf(f, "# 1: first-person mode - in play the camera is Snake's eyes, the right stick or the mouse looks around\n");
+    fprintf(f, "# 1: first-person mode - in play the camera is Snake's eyes, the right stick or the mouse looks around;\n");
+    fprintf(f, "# 2: the same over his shoulder (third person); 0: the game's own camera\n");
     fprintf(f, "fps_mode=%d\n", s.fpsMode);
     fprintf(f, "# its controls on a controller: shooter (L2 raises the weapon, R2 fires, L1 items, R1 weapons, R3 the game's\n");
     fprintf(f, "# first-person view) or game (the usual ones)\n");

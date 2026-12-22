@@ -91,11 +91,12 @@ the quick ones: resume, the save state slot, save and load.
   changed this way gets an HD picture of its own, as the pack's are. Vibration goes from off to 200% (100% is
   the usual strength), and with the keyboard and mouse the pointer stays inside the game's window
   in play (GAME > "Keep mouse in window").
-- **First-person mode.** GAME > "First-person mode" plays the whole game from Snake's eyes: the
-  right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
+- **First-person and over-the-shoulder cameras.** GAME > "Camera" set to FIRST PERSON plays the whole
+  game from Snake's eyes; OVER THE SHOULDER plays it from behind him, over his right shoulder, with
+  the same look, controls and aiming. The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
   shots, punches and actions go where you look. With the weapon raised you see it in his hands, as
   in the game's own first-person view; he faces your view and walks ahead only (the game's own
-  aiming walk). Its controls on a controller are a first-person shooter's (GAME > "First-person
+  aiming walk). Its controls on a controller are a first-person shooter's (GAME > "Camera
   controls", SHOOTER by default): L2 aims down the sights in the game's own first-person view, where
   the shot goes where the right stick looks, up and down too (the game keeps Snake still there), and
   R2 fires (alone, from the hip); L1 and R1 the items and weapons (a tap changes, held opens the
@@ -104,7 +105,8 @@ the quick ones: resume, the save state slot, save and load.
   and a quick, smooth stop. The game's auto-aim does not pull your aim. On the keyboard and mouse the
   right button aims and the left one fires. GAME > "Snake's body" draws his own body too (off by
   default: his animations were not made for a first-person view). The codec, cutscenes, crawling
-  through ducts and the game's other first-person views keep the game's own camera. Off by default.
+  through ducts and the game's other first-person views keep the game's own camera. The game's own
+  camera by default.
 - **Play as another character.** GAME > "Play as" puts Snake's moves on another character's body:
   Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
   Vulcan Raven, the Ninja, Kenneth Baker, the DARPA Chief, or a Genome Soldier (arctic gear,

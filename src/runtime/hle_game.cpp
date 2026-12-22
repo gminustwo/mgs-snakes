@@ -624,9 +624,24 @@ void firstPersonTurn(float yaw, float pitch) {
 // writes them over the game's before each update of the view: the view (and the shot) stay where the player aims.
 // Begun where the mode looked (fps_mode.cpp handToGameView: firstPersonAimFrom), else where the view was.
 constexpr u32 kViewTurnTarget = 0x282, kViewTargetPitch = 0xAE0, kViewTargetYaw = 0xAE2;
-static bool s_ownAim = false;
+// Once begun it lasts as long as the game keeps its first-person view up - about a second after L2 is let go (the weapon
+// lowered): before, the game's auto-aim (and the left stick, which turns that view) moved it then, and its pitch went
+// back to level, and the mode took back that moved view (the user's clip: aimed at yaw -268, back at -842). The mode then
+// goes on from the last angles the player aimed at (firstPersonOwnAim).
+static bool s_ownAim = false, s_aimSession = false;
 static float s_ownYaw = 0.f, s_ownPitch = 0.f;  // the game's units
-static bool ownAimWanted() { return settings::get().fpsMode && input::shooterAiming() && firstPersonAim(); }
+static int s_ownLastYaw = 0, s_ownLastPitch = 0;
+static u32 s_ownLastAt = 0;
+static bool ownAimWanted() {
+    return settings::get().fpsMode && firstPersonAim() && (input::shooterAiming() || s_aimSession);
+}
+bool firstPersonAimSession() { return s_aimSession && firstPersonAim(); }
+bool firstPersonOwnAim(int& yaw, int& pitch) {
+    if (!s_ownLastAt || viRetraceCount() - s_ownLastAt > 30) return false;
+    yaw = s_ownLastYaw;
+    pitch = s_ownLastPitch;
+    return true;
+}
 void firstPersonAimFrom(int yaw, int pitch) {
     s_ownAim = true;
     s_ownYaw = float(s16(yaw));
@@ -666,13 +681,17 @@ void hle_FirstPersonView(Ctx& c) {
         const u16 yaw = u16(s16(int(std::lround(s_ownYaw)))), pitch = u16(s16(int(std::lround(s_ownPitch))));
         for (u32 a : {obj + kViewFacing, obj + kViewTurnTarget, obj + kViewTargetYaw, yawAddr}) wr16(a, yaw);
         for (u32 a : {obj + kViewTargetPitch, pitchAddr}) wr16(a, pitch);
+        s_aimSession = true;
+        s_ownLastYaw = s16(yaw);
+        s_ownLastPitch = s16(pitch);
+        s_ownLastAt = viRetraceCount();
         static bool logged = false;
         if (!logged) {
             logged = true;
             logf("fps", "aiming: the view's angles are the player's (the game's auto-aim does not turn it)");
         }
     } else {
-        s_ownAim = false;
+        s_ownAim = s_aimSession = false;
     }
     orig(c);
     if (!yawAddr || !isMem1(obj) || !isMem1(obj + 0x100)) return;

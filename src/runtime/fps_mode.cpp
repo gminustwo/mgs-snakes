@@ -82,6 +82,12 @@ constexpr u32 kArmsTail = 45;               // retraces the arms stay after the 
 // So with his body shown the view sits ahead of his face, across (not with the pitch), clear of his head.
 constexpr float kBodyEyeAhead = 150.f;
 
+// Over the shoulder (setting fps_mode 2; 2026-12-21): the same camera, look, controls and aiming as first-person mode, but
+// the view sits behind Snake and over his right shoulder - orbiting his eyes as the view turns and tilts - and he is in
+// it, his weapon in his own hands. L2 still aims in the game's own first-person view (the shot where it looks).
+constexpr float kShoulderBack = 900.f, kShoulderRight = 300.f, kShoulderUp = 120.f;
+bool shoulderView() { return settings::get().fpsMode == 2; }
+
 float s_yaw = 0.f, s_pitch = 0.f;  // radians; pitch up is positive
 float s_turnYaw = 0.f, s_turnPitch = 0.f;
 bool s_on = false;     // view 0's camera was ours at its last update
@@ -232,6 +238,11 @@ void handToGameView(u32 actor) {
 // ... and ends: first-person mode goes on looking where it looked last
 void takeFromGameView() {
     static const u32 pitchAddr = gameSym("FirstPersonPitch"), yawAddr = gameSym("FirstPersonYaw");
+    if (int yaw, pitch; firstPersonOwnAim(yaw, pitch)) {  // (aimed with L2: where the player aimed last)
+        s_yaw = float(s16(yaw)) * kUnit;
+        s_pitch = std::clamp(-float(pitch) * kUnit, -kMaxPitch, kMaxPitch);
+        return;
+    }
     if (!pitchAddr || !yawAddr) return;
     s_yaw = float(s16(rd16(yawAddr))) * kUnit;
     s_pitch = std::clamp(-float(s16(rd16(pitchAddr))) * kUnit, -kMaxPitch, kMaxPitch);
@@ -308,8 +319,8 @@ void hle_CameraApply(Ctx& c) {
         char* end = nullptr;
         const double at = next && *next ? strtod(next, &end) : -1.0;
         if (at >= 0.0 && end && *end == ':' && double(tbNow() - t0) / double(kTbClock) >= at) {
-            settings::get().fpsMode = end[1] == '1';
-            logf("fps", "test: first-person mode %s", settings::get().fpsMode ? "on" : "off");
+            settings::get().fpsMode = std::clamp(end[1] - '0', 0, 2);
+            logf("fps", "test: first-person mode %d", settings::get().fpsMode);
             next = strchr(end, ',');
             if (next) next++;
         }
@@ -409,15 +420,21 @@ void hle_CameraApply(Ctx& c) {
     // game's own first-person view shows it: his first-person arms holding it (they take his body's pose). His body: in
     // view (setting fps_body), or out of the view while his first-person arms show (his weapon goes on them only then, and
     // his own arms would be a second pair); shown, the view sits ahead of his face (kBodyEyeAhead).
+    const bool shoulder = shoulderView();
     const bool weaponUp = weaponHeld();
     if (weaponUp) s_weaponAt = now;
-    const bool arms = weaponUp || (s_weaponAt && now - s_weaponAt < kArmsTail);
-    const bool body = settings::get().fpsBody && !arms;
+    const bool arms = !shoulder && (weaponUp || (s_weaponAt && now - s_weaponAt < kArmsTail));
+    const bool body = shoulder || (settings::get().fpsBody && !arms);
     // (eased in and out: the weapon raised and lowered moves the view along, not in a jump)
     static float ahead = 0.f;
-    ahead += ((body ? kBodyEyeAhead : 0.f) - ahead) * 0.25f;
+    ahead += ((body && !shoulder ? kBodyEyeAhead : 0.f) - ahead) * 0.25f;
     ex += std::sin(s_yaw) * ahead;
     ez += std::cos(s_yaw) * ahead;
+    if (shoulder) {  // behind him and over his right shoulder, looking the same way (right = (-cos, 0, sin) of the yaw)
+        ex += -fx * kShoulderBack - std::cos(s_yaw) * kShoulderRight;
+        ey += -fy * kShoulderBack + kShoulderUp;
+        ez += -fz * kShoulderBack + std::sin(s_yaw) * kShoulderRight;
+    }
     u32 saved[9];
     for (u32 i = 0; i < 9; i++) saved[i] = rd32(state + i * 4);
     wrf(state + 0x00, ex);

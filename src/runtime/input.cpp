@@ -1967,7 +1967,8 @@ void poll() {
     };
     const float lookDt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f;
     const float lookFlip = settings::get().invertY ? -1.f : 1.f;
-    const bool aimView = s_shooterAiming && firstPersonAim() && !fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE;
+    const bool aimView = (s_shooterAiming || firstPersonAimSession()) && firstPersonAim() && !fps::active() && !gfx::menuOpen() &&
+                         st[0].err == PAD_ERR_NONE;
     if (aimView) {
         constexpr float kAimScale = 0.6f, kUnitsPerRad = 4096.f / (2.f * 3.14159265f);
         float yaw = 0.f, pitch = 0.f;
