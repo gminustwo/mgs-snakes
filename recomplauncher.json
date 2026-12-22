@@ -84,6 +84,12 @@
       "defaults": { "fps_controls": "shooter" }
     },
     {
+      "id": "shoulder_distance", "label": "Shoulder distance", "group": "Game",
+      "help": "Centimeters. How far behind Snake the over-the-shoulder view sits.",
+      "slider": { "key": "shoulder_distance", "min": 40, "max": 200, "step": 5, "format": "%d" },
+      "defaults": { "shoulder_distance": "90" }
+    },
+    {
       "id": "fps_body", "label": "Snake's body (first person)", "group": "Game",
       "help": "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were not made for a first-person view: his arms and head can cross the view.",
       "choices": [

@@ -1098,7 +1098,8 @@ void lowerWeapon(PADStatus& p, bool muted) {
 // holds it, R2 lets go of it 4 frames (a shot) and it is held again, L2 let go without a shot puts the weapon
 // down (the lower step) instead of firing; R2 alone taps it (fired from the hip). The FAMAS fires the whole
 // time it is held (25 rounds in 2.4 s): R2 holds it, a short pull at least 24 frames (the raise comes first),
-// L2 alone does nothing (the game has no aiming without firing for it). No weapon: the triggers do nothing.
+// L2 alone pulses it (12 frames on, 1 off: raised and aimed in the game's first-person view, never firing). No
+// weapon: the triggers do nothing.
 enum class WeaponFire { None, OnRelease, WhileHeld };
 WeaponFire equippedFire() {
     // the status record: s16, the weapon slot in hand (1 M9, 3 SOCOM, 18 FAMAS; 0 none - an R1 tap put it away); the
@@ -1114,6 +1115,7 @@ struct Shooter {
     bool aimWas = false, fireWas = false;
     int letGo = 0;  // frames the weapon button is still let go (a shot with the weapon raised)
     int tap = 0;    // frames the weapon button is still held for a pull of R2 (from the hip, or the FAMAS)
+    int pulse = 0;  // the FAMAS aimed without firing: frames into its pulses
     // the game's weapon button for these triggers; *lower: the weapon goes down now (lowerWeapon)
     u16 apply(bool aim, bool fire, WeaponFire kind, bool* lower) {
         const bool pulled = fire && !fireWas;
@@ -1121,7 +1123,17 @@ struct Shooter {
         static int lines = 0;
         if (kind == WeaponFire::WhileHeld) {
             if (pulled) tap = 24;
-            if (fire || tap > 0) b |= PAD_BUTTON_A;
+            if (fire || tap > 0) {
+                b |= PAD_BUTTON_A;
+                pulse = 0;
+            } else if (aim) {
+                // L2 alone: raised and aimed, not firing. It fires ~16 frames into a press; pressed 12 frames and let go
+                // for 1, over and over, it stays raised and never fires (measured in its first-person view: no round
+                // spent in 2 s, the gun up the whole time; 6 frames on and 1 off fired)
+                if (pulse++ % 12 != 11) b |= PAD_BUTTON_A;
+            } else {
+                pulse = 0;
+            }
             letGo = 0;
         } else if (kind == WeaponFire::OnRelease && aim) {
             if (pulled && letGo == 0) {
