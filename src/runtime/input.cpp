@@ -1809,6 +1809,12 @@ bool padCustomized() {
 // own skip to the title. Port 1 counts as connected meanwhile (as for a scripted press).
 static bool s_holdStart = false;
 void holdStartForGame(bool on) { s_holdStart = on; }
+static u16 s_tapButtons = 0;
+static int s_tapPolls = 0;
+void tapForGame(u16 buttons, int polls) {
+    s_tapButtons = buttons;
+    s_tapPolls = polls;
+}
 
 void poll() {
     if (!s_ready) return;
@@ -1955,6 +1961,14 @@ void poll() {
             st[0].err = PAD_ERR_NONE;
         }
         st[0].button |= PAD_BUTTON_START;
+    }
+    if (s_tapPolls > 0) {  // (tapForGame: the port answers a question of the game's for the player)
+        s_tapPolls--;
+        if (st[0].err != PAD_ERR_NONE) {
+            st[0] = PADStatus{};
+            st[0].err = PAD_ERR_NONE;
+        }
+        st[0].button |= s_tapButtons;
     }
     // First-person mode (fps_mode.cpp): while the world's camera is Snake's eyes the C-stick (the right stick, the
     // keyboard's look keys) turns it, and the game gets none of it (LookModel: a modern shooter's turn). While the

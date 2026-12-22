@@ -5,6 +5,8 @@
 // Rogue Leader (frame delta at high frame rates, cutscene skip, widescreen cameras and culling,
 // HUD anchoring, cheats) are found again here one by one; Red Two's hle_game.cpp shows what each
 // needed there.
+#include <dolphin/pad.h>
+
 #include "code_patch.h"
 #include "runtime.h"
 #include "achievements.h"
@@ -704,6 +706,34 @@ void hle_FirstPersonView(Ctx& c) {
             logf("input", "first-person view: its yaw %s (raw mouse look turns that)",
                  facing ? "follows Snake's facing" : "is its own");
     }
+}
+
+// --- Skip the mission log (setting skip_mission_log; the user, 2026-12-21) ----------------------------
+// After a save loads the load screen asks "Read Mission Log?" (YES / NO, YES first). Its object (LoadMenuUpdate r3, every
+// frame) keeps its step at +0x8C - 10 while it asks (memory dumps with YES and with NO chosen: 2 the save list, 5 "Load
+// file?", 6-8 reading the card, 0x13-0x15 starting the game after NO) - and the cursor at +0x97 (0 YES, 1 NO). With the
+// setting the port moves the cursor to NO and presses A once for the player, through the game's own menu; a moment
+// after the question appears (the menu takes no press while it fades in), again if it is still there a second later.
+void hle_LoadMenuUpdate(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("LoadMenuUpdate"));
+    if (!orig) fatal("hle_LoadMenuUpdate: LoadMenuUpdate is not hooked at its symbols.txt address");
+    constexpr u32 kStep = 0x8C, kCursor = 0x97, kMissionLogQuestion = 10;
+    const u32 obj = c.r[3];
+    static u32 askedAt = 0;
+    if (settings::get().skipMissionLog && isMem1(obj) && isMem1(obj + 0x100) && rd32(obj + kStep) == kMissionLogQuestion &&
+        rd8(obj + kCursor) <= 1) {
+        const u32 now = viRetraceCount();
+        if (!askedAt) askedAt = now;
+        wr8(obj + kCursor, 1);
+        const u32 since = now - askedAt;
+        if (since == 20 || (since >= 80 && since % 60 == 20)) {
+            input::tapForGame(PAD_BUTTON_A, 6);
+            if (since == 20) logf("game", "Read Mission Log? answered NO (setting skip_mission_log)");
+        }
+    } else {
+        askedAt = 0;
+    }
+    orig(c);
 }
 
 // --- Run on diagonals (issue #12) ------------------------------------------------------------

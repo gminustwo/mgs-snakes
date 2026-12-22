@@ -1660,6 +1660,10 @@ void pageGame(settings::Settings& s) {
                   "At the end of the game the staff roll (over five minutes, and Start does not skip it) ends at "
                   "once: the game goes straight on to the scenes after it and the results."))
         s_changed = true;
+    if (toggleRow("Skip the mission log", s.skipMissionLog,
+                  "After a save loads, the game's question \"Read Mission Log?\" is answered NO for you: the game "
+                  "goes straight on to where you saved."))
+        s_changed = true;
     {
         const bool sel = rowBegin("Letterbox",
                                   "The black bars of cutscenes and the game's event cameras. Remove: they are left out and "
