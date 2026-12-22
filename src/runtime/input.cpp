@@ -1982,6 +1982,18 @@ void poll() {
         }
         st[0].button |= s_tapButtons;
     }
+    // Shooter controls: the weapon window (R1) moves with the right stick, as R1 sits on the right; the item window (L1)
+    // keeps the left one. (The game moves both windows' cursors with the stick: the right stick is put there, the left one
+    // left out - and the look does not turn meanwhile.)
+    if (st[0].err == PAD_ERR_NONE && settings::get().buttonLayout == 0 && shooterControls() &&
+        (hudWindowSide() == 1 || (s_physValid && (s_phys & kPhysRb)))) {
+        static int lines = 0;
+        if ((st[0].substickX || st[0].substickY) && lines++ < 5)
+            logf("input", "shooter controls: the right stick moves the weapon window (%d, %d)", st[0].substickX, st[0].substickY);
+        st[0].stickX = st[0].substickX;
+        st[0].stickY = st[0].substickY;
+        st[0].substickX = st[0].substickY = 0;
+    }
     // First-person mode (fps_mode.cpp): while the world's camera is Snake's eyes the C-stick (the right stick, the
     // keyboard's look keys) turns it, and the game gets none of it (LookModel: a modern shooter's turn). While the
     // shooter controls aim (L2: the game's own first-person view) the right stick turns that view the same way, a
