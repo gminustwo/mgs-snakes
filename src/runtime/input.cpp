@@ -1089,7 +1089,8 @@ void lowerWeapon(PADStatus& p, bool muted) {
 }
 
 // --- first-person mode's shooter controls (setting fps_controls; the user's design, 2026-12-21) ----------
-// On a controller, as first-person shooters lay one out: L2 raises the weapon and R2 fires, L1 the items and
+// On a controller, as first-person shooters lay one out: L2 aims (down the sights: the game's own first-person view,
+// turned by the right stick - the only view where the game aims up and down) and R2 fires, L1 the items and
 // R1 the weapons (a tap the quick change, held the window: the triggers' own way, Quick change on taps), R3 the
 // game's own first-person view (it aims up and down). The face buttons, Start and View stay. The game has one
 // weapon button, so the triggers play it as the weapon needs (measured in the hangar, the magazine's rounds
@@ -1151,6 +1152,47 @@ struct Shooter {
     }
 };
 Shooter s_padShooter, s_mouseShooter;
+bool s_shooterAiming = false;  // L2 held with a weapon in hand: the game's own first-person view, aimed by the right stick
+
+// --- the right stick's look in first-person mode (and its aiming view) --------------------------------------
+// As modern console shooters turn (the user asked for it: "how the movement accelerates and stops"), our own
+// model, not any game's code: a curve that keeps small pushes fine (0.15 r + 0.85 r^2.4 past a small dead zone, the
+// edge reached a little before the stick's rim), a turn boost across when the stick stays at its edge (after
+// 0.12 s it builds over 0.35 s from 170 to 360 degrees a second; up and down stay at 110), and the turn's speed
+// eased toward the stick's: 70 ms to speed up, 35 ms to slow down and stop - quick, never a jolt.
+struct LookModel {
+    float vYaw = 0.f, vPitch = 0.f;  // radians a second: the turn now (yaw left +, pitch up +)
+    float edge = 0.f;                // seconds the stick has stayed at its edge
+    // x, y: the stick, -1..1 (right +, up +); scale: the speed's share (the aiming view's is lower); out: this
+    // frame's turn in radians
+    void step(float x, float y, float dt, float scale, float& yaw, float& pitch) {
+        constexpr float kDead = 0.06f, kRim = 0.92f, deg = 3.14159265f / 180.f;
+        constexpr float kYaw = 170.f * deg, kYawBoost = 190.f * deg, kPitch = 110.f * deg;
+        const float m = std::sqrt(x * x + y * y);
+        float tYaw = 0.f, tPitch = 0.f;
+        if (m > kDead) {
+            const float r = std::min(1.f, (m - kDead) / (kRim - kDead));
+            const float c = 0.15f * r + 0.85f * std::pow(r, 2.4f);
+            const float ux = x / m, uy = y / m;
+            edge = r >= 1.f ? edge + dt : 0.f;
+            const float boost = std::clamp((edge - 0.12f) / 0.35f, 0.f, 1.f);
+            tYaw = -ux * (c * kYaw + boost * std::fabs(ux) * kYawBoost) * scale;
+            tPitch = uy * c * kPitch * scale;
+        } else {
+            edge = 0.f;
+        }
+        auto ease = [dt](float& v, float t) {
+            const bool faster = std::fabs(t) > std::fabs(v) && t * v >= 0.f;
+            v += (t - v) * (1.f - std::exp(-dt / (faster ? 0.07f : 0.035f)));
+            if (t == 0.f && std::fabs(v) < 0.2f * 3.14159265f / 180.f) v = 0.f;
+        };
+        ease(vYaw, tYaw);
+        ease(vPitch, tPitch);
+        yaw = vYaw * dt;
+        pitch = vPitch * dt;
+    }
+};
+LookModel s_look;
 
 bool shooterControls() {
     const auto& s = settings::get();
@@ -1163,12 +1205,13 @@ void shooterPad(PADStatus& p, bool muted) {
     if (settings::get().buttonLayout != 0 || !s_physValid || p.err != PAD_ERR_NONE || muted || !gfx::frameHadWorld() ||
         !shooterControls()) {
         s_padShooter = {};
+        s_shooterAiming = false;
         logged = false;
         return;
     }
     if (!logged) {
         logged = true;
-        logf("input", "shooter controls: L2 raises the weapon, R2 fires, L1 items, R1 weapons, R3 the game's first-person view");
+        logf("input", "shooter controls: L2 aims (the game's first-person view), R2 fires, L1 items, R1 weapons, R3 the game's first-person view");
     }
     // the game's triggers come from L1 / R1 here, not from L2 / R2 (and Aurora's bindings of these buttons are left out)
     p.button &= u16(~(PAD_TRIGGER_L | PAD_TRIGGER_R | PAD_TRIGGER_Z | auroraBitsOf(s_phys & kShooterPhys)));
@@ -1182,8 +1225,15 @@ void shooterPad(PADStatus& p, bool muted) {
         p.triggerRight = 200;
     }
     if (s_phys & kPhysR3) p.button |= PAD_TRIGGER_Z;
+    // L2 with a weapon in hand aims down its sights: the game's own first-person view (Z held), the one view where the
+    // game aims where it looks, up and down too - first-person mode hands it its look (fps_mode.cpp) and the right
+    // stick turns it (poll). The game keeps Snake still in it.
+    const WeaponFire kind = equippedFire();
+    const bool aim = (s_phys & kPhysLt) != 0;
+    s_shooterAiming = aim && kind != WeaponFire::None;
+    if (s_shooterAiming) p.button |= PAD_TRIGGER_Z;
     bool lower = false;
-    p.button |= s_padShooter.apply((s_phys & kPhysLt) != 0, (s_phys & kPhysRt) != 0, equippedFire(), &lower);
+    p.button |= s_padShooter.apply(aim, (s_phys & kPhysRt) != 0, kind, &lower);
     if (lower) s_kbmLower = true;
 }
 
@@ -1563,7 +1613,13 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
             // first-person mode's shooter controls: the right button raises the weapon, the left one fires (Shooter);
             // the weapon key still holds the weapon button unless it is one of those two
             bool lower = false;
-            b |= s_mouseShooter.apply(rmb, lmb, equippedFire(), &lower);
+            const WeaponFire kind = equippedFire();
+            b |= s_mouseShooter.apply(rmb, lmb, kind, &lower);
+            // the right button aims down the sights as L2 does: the game's own first-person view (the mouse turns it)
+            if (rmb && kind != WeaponFire::None) {
+                b |= PAD_TRIGGER_Z;
+                s_shooterAiming = true;
+            }
             if (lower && s_kbmActive) s_kbmLower = true;
             if (heldOffAim(KbmWeapon)) b |= PAD_BUTTON_A;
         } else if (st.aimMouse) {
@@ -1899,22 +1955,33 @@ void poll() {
         st[0].button |= PAD_BUTTON_START;
     }
     // First-person mode (fps_mode.cpp): while the world's camera is Snake's eyes the C-stick (the right stick, the
-    // keyboard's look keys) turns it, and the game gets none of it. Squared response: up to 200 degrees a second
-    // across, 130 up and down.
+    // keyboard's look keys) turns it, and the game gets none of it (LookModel: a modern shooter's turn). While the
+    // shooter controls aim (L2: the game's own first-person view) the right stick turns that view the same way, a
+    // little slower, and the left stick is left out (the game would look with it; Snake stands still there).
     static u16 fpsButtonsWas = 0;
+    auto cNorm = [](int v) {
+        const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kSubMax);
+        return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
+    };
+    const float lookDt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f;
+    const float lookFlip = settings::get().invertY ? -1.f : 1.f;
+    const bool aimView = s_shooterAiming && firstPersonAim() && !fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE;
+    if (aimView) {
+        constexpr float kAimScale = 0.6f, kUnitsPerRad = 4096.f / (2.f * 3.14159265f);
+        float yaw = 0.f, pitch = 0.f;
+        s_look.step(cNorm(st[0].substickX), lookFlip * cNorm(st[0].substickY), lookDt, kAimScale, yaw, pitch);
+        if (yaw != 0.f || pitch != 0.f) firstPersonTurn(yaw * kUnitsPerRad, -pitch * kUnitsPerRad);
+        st[0].substickX = st[0].substickY = 0;
+        st[0].stickX = st[0].stickY = 0;
+    }
     if (fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE) {
         // the weapon, punch or action button pressed: Snake turns to the view first (fps_mode.cpp faceLook)
         constexpr u16 kTurnButtons = PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_Y;
         if ((st[0].button & kTurnButtons & ~fpsButtonsWas) != 0) fps::faceLook();
         fpsButtonsWas = st[0].button;
-        auto norm = [](int v) {
-            const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kSubMax);
-            return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
-        };
-        const float x = norm(st[0].substickX), y = norm(st[0].substickY);
-        const float dt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f, deg = 3.14159265f / 180.f;
-        const float flip = settings::get().invertY ? -1.f : 1.f;
-        if (x != 0.f || y != 0.f) fps::look(-x * std::fabs(x) * 200.f * deg * dt, flip * y * std::fabs(y) * 130.f * deg * dt);
+        float yaw = 0.f, pitch = 0.f;
+        s_look.step(cNorm(st[0].substickX), lookFlip * cNorm(st[0].substickY), lookDt, 1.f, yaw, pitch);
+        if (yaw != 0.f || pitch != 0.f) fps::look(yaw, pitch);
         st[0].substickX = st[0].substickY = 0;
         // The weapon raised (A held), standing and not at a wall: Snake faces where the player looks (fps_mode.cpp),
         // and the game's own aiming walk (A + B + stick) takes him along his facing - ahead only. So a push ahead
@@ -1935,6 +2002,7 @@ void poll() {
         }
     } else {
         fpsButtonsWas = st[0].err == PAD_ERR_NONE ? st[0].button : 0;
+        if (!aimView) s_look = {};
     }
     // The controller port (settings controller_port, GAME > GAMEPLAY): the player's controller and
     // keyboard reach the game on that port and port 1 is left empty. Psycho Mantis reads the mind of
