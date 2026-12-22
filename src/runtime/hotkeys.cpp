@@ -149,7 +149,8 @@ std::string s_modifierKey;  // the combinations the modifiers were computed for
 void refreshModifiers() {
     const auto set = aurora::pad::binding_set(0);
     const settings::Settings& st = settings::get();
-    std::string key = std::to_string(input::padActionButtons()) + "/" + std::to_string(st.lowerWeapon) + ";";
+    std::string key = std::to_string(input::padActionButtons()) + "/" + std::to_string(st.lowerWeapon) + "/" +
+                      std::to_string(int(st.fpsMode && st.fpsShooter)) + ";";
     for (int a = 0; a < settings::HkCount; a++) key += combo(a, 0).size() > 1 ? setting(a, true) + ";" : ";";
     if (set.get() == s_bindingsSeen && key == s_modifierKey) return;
     s_bindingsSeen = set.get();
@@ -177,6 +178,11 @@ void refreshModifiers() {
         if (actions & (1u << x)) bound.push_back(x);
     if (st.lowerWeapon & 1) bound.push_back(SDL_GAMEPAD_BUTTON_LEFT_STICK);
     if (st.lowerWeapon & 2) bound.push_back(SDL_GAMEPAD_BUTTON_RIGHT_STICK);
+    // first-person mode's shooter controls (input.cpp shooterPad): L1 / R1 the items and weapons, R3 the game's
+    // first-person view
+    if (st.fpsMode && st.fpsShooter)
+        for (int x : {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_STICK})
+            bound.push_back(x);
     s_modifiers.clear();
     for (int a = 0; a < settings::HkCount; a++) {
         const Set& c = combo(a, 0);

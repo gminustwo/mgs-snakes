@@ -1550,6 +1550,21 @@ void pageGame(settings::Settings& s) {
                   "moves where you look. With his weapon raised you see it in his hands. The codec, cutscenes and the "
                   "game's own first-person view keep the game's camera."))
         s_changed = true;
+    if (s.fpsMode) {  // its controls on a controller (input.cpp shooterPad)
+        const bool sel = rowBegin("First-person controls",
+                                  "SHOOTER: as first-person shooters lay out a controller - L2 raises the weapon and R2 fires "
+                                  "(alone, from the hip), L1 the items and R1 the weapons (a tap changes, held opens the "
+                                  "window), R3 the game's own first-person view to aim up and down; the face buttons, Start "
+                                  "and View stay. On the keyboard and mouse the right button aims and the left one fires. "
+                                  "THE GAME'S: the usual controls.");
+        const int cur = s.fpsShooter ? 0 : 1;
+        static const char* const names[] = {"SHOOTER", "THE GAME'S"};
+        const int next = choiceStep(cur, 2, selector("fpscontrols", names[cur], cur > 0, cur < 1, sel), sel);
+        if (next != cur) {
+            s.fpsShooter = next == 0;
+            s_changed = true;
+        }
+    }
     if (toggleRow("Pause in this menu", s.pauseInMenu,
                   "The game holds still while this menu is open in play: no time passes for it, sound stops, and it "
                   "goes on where it was when the menu closes. Off: the game keeps running behind the menu."))
