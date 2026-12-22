@@ -82,6 +82,8 @@ bool s_on = false;     // view 0's camera was ours at its last update
 bool s_have = false;   // s_yaw / s_pitch are this stage's (kept while the game has the camera for a moment)
 u32 s_onAt = 0;        // the retrace of that update
 u32 s_gameFpAt = 0;    // the retrace the game's own first-person view was last seen
+u32 s_handAt = 0;      // the retrace the mode last handed its look to the game's first-person view
+float s_shown[6] = {}; // the eye and the point looked at the mode gave view 0 last (x y z, x y z)
 bool s_gameFp = false; // ... and whether it is on now
 u32 s_actorSeen = 0;   // Snake's actor at the last update (a new one: a new stage)
 float s_eyeOff[3] = {}; // the eye's offset from the root across, and its height: smoothed (his head bobs as he walks)
@@ -325,9 +327,28 @@ void hle_CameraApply(Ctx& c) {
     if (actor != s_actorSeen) s_actorSeen = actor;
     if (!gameInPlay()) s_have = false;
     const bool gameFp = settings::get().fpsMode && actor && gameFirstPerson();
-    if (gameFp && !s_gameFp && s_have && now - s_onAt < 30) handToGameView(actor);
+    if (gameFp && !s_gameFp && s_have && now - s_onAt < 30) {
+        handToGameView(actor);
+        s_handAt = now;
+    }
     s_gameFp = gameFp;
     if (gameFp) s_gameFpAt = now;
+    // The game eases its view from the camera it had to the one it picks (its state here keeps the view and moves a step
+    // a frame toward the camera): under first-person mode the camera it had is its own area camera, far above (the mode
+    // puts that state back after each frame), so its first-person view swept down from there to Snake's eyes - through
+    // walls and ceilings each time L2 aimed (the user's clip; the state was 6,600 above the eyes). Handed over from the
+    // mode, the state starts where the mode's view was (its eye and the point it looked at), and the game eases on from
+    // there to its own first-person camera: the same eyes, the same way.
+    if (gameFp && s_handAt == now && isMem1(state) && isMem1(state + 0x24)) {
+        static const bool trace = envFlag("R2_FPS_LOG");
+        if (trace)
+            logf("fps", "hand-over: the view's state %.0f %.0f %.0f -> the mode's eye %.0f %.0f %.0f", rdf(state), rdf(state + 4),
+                 rdf(state + 8), s_shown[0], s_shown[1], s_shown[2]);
+        for (u32 i = 0; i < 3; i++) {
+            wrf(state + i * 4, s_shown[i]);
+            wrf(state + 0x10 + i * 4, s_shown[3 + i]);
+        }
+    }
     if (!wanted(actor, c.r[5]) || !isMem1(state) || !isMem1(state + 0x24)) {
         end();
         orig(c);
@@ -386,6 +407,7 @@ void hle_CameraApply(Ctx& c) {
     wrf(state + 0x14, ey + fy * 1000.f);
     wrf(state + 0x18, ez + fz * 1000.f);
     wrf(state + 0x20, kZoom);
+    for (u32 i = 0; i < 6; i++) s_shown[i] = rdf(state + (i < 3 ? i * 4 : 0x10 + (i - 3) * 4));
     hideBody(actor);
     // His weapon in view while it is up, and a moment after (it fires as it is let go, then he lowers it), the way the
     // game's own first-person view shows it: his first-person arms holding it (they take his body's pose)
