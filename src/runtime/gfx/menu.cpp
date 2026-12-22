@@ -1545,13 +1545,22 @@ void pageGame(settings::Settings& s) {
             s_changed = true;
         }
     }
-    if (toggleRow("First-person mode", s.fpsMode,
-                  "Play from Snake's eyes: the camera is his view, the right stick or the mouse looks around and he "
-                  "moves where you look. With his weapon raised you see it in his hands. The codec, cutscenes and the "
-                  "game's own first-person view keep the game's camera."))
-        s_changed = true;
+    {  // the camera in play (fps_mode.cpp): the game's, first person, over the shoulder
+        const bool sel = rowBegin("Camera",
+                                  "FIRST PERSON: play from Snake's eyes - the right stick or the mouse looks around and he "
+                                  "moves where you look; with his weapon raised you see it in his hands. OVER THE SHOULDER: "
+                                  "the same, from behind him and over his right shoulder. THE GAME'S: the game's own "
+                                  "cameras. The codec, cutscenes and the game's own first-person view keep the game's camera.");
+        const int cur = std::clamp(s.fpsMode, 0, 2);
+        static const char* const names[] = {"THE GAME'S", "FIRST PERSON", "OVER THE SHOULDER"};
+        const int next = choiceStep(cur, 3, selector("fpsmode", names[cur], cur > 0, cur < 2, sel), sel);
+        if (next != cur) {
+            s.fpsMode = next;
+            s_changed = true;
+        }
+    }
     if (s.fpsMode) {  // its controls on a controller (input.cpp shooterPad)
-        const bool sel = rowBegin("First-person controls",
+        const bool sel = rowBegin("Camera controls",
                                   "SHOOTER: as first-person shooters lay out a controller - L2 aims down the sights (the "
                                   "game's own first-person view: the shot goes where the right stick looks, up and down "
                                   "too; Snake stands still there), R2 fires (alone, from the hip), L1 the items and R1 the "
@@ -1565,7 +1574,7 @@ void pageGame(settings::Settings& s) {
             s.fpsShooter = next == 0;
             s_changed = true;
         }
-        if (toggleRow("Snake's body", s.fpsBody,
+        if (s.fpsMode == 1 && toggleRow("Snake's body", s.fpsBody,
                       "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were "
                       "not made for a first-person view: his raised arm, his swinging arms and his leaning head can cross "
                       "the view. Off: none of him, as in the game's own first-person view."))

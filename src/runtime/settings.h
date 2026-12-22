@@ -177,7 +177,7 @@ struct Settings {
     bool skipCredits = false;
     // First-person mode (fps_mode.cpp): in play the camera is Snake's eyes and the right stick or the mouse looks around;
     // the codec, cutscenes, menus and the game's own first-person view keep the game's camera
-    bool fpsMode = false;
+    int fpsMode = 0;  // 0 the game's camera, 1 first person, 2 over the shoulder (fps_mode.cpp)
     // ... its controls on a controller (input.cpp shooterPad): as first-person shooters (L2 raises the weapon, R2
     // fires, L1 items, R1 weapons, R3 the game's own first-person view), or the usual ones (false)
     bool fpsShooter = true;

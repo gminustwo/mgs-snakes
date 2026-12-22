@@ -65,16 +65,17 @@
       "defaults": { "language": "game" }
     },
     {
-      "id": "fps_mode", "label": "First-person mode", "group": "Game",
-      "help": "Play from Snake's eyes: the right stick or the mouse looks around and he moves where you look. The codec, cutscenes and the game's own first-person view keep the game's camera.",
+      "id": "fps_mode", "label": "Camera", "group": "Game",
+      "help": "First person: play from Snake's eyes - the right stick or the mouse looks around and he moves where you look. Over the shoulder: the same from behind him, over his right shoulder. The codec, cutscenes and the game's own first-person view keep the game's camera.",
       "choices": [
-        { "label": "Off", "set": { "fps_mode": "0" } },
-        { "label": "On", "set": { "fps_mode": "1" } }
+        { "label": "The game's", "set": { "fps_mode": "0" } },
+        { "label": "First person", "set": { "fps_mode": "1" } },
+        { "label": "Over the shoulder", "set": { "fps_mode": "2" } }
       ],
       "defaults": { "fps_mode": "0" }
     },
     {
-      "id": "fps_controls", "label": "First-person controls", "group": "Game",
+      "id": "fps_controls", "label": "Camera controls", "group": "Game",
       "help": "First-person mode's controls on a controller. Shooter: L2 aims down the sights (the shot goes where you look, up and down too), R2 fires, L1 items, R1 weapons, R3 the game's own first-person view; on the keyboard and mouse the right button aims and the left one fires. The game's: the usual controls.",
       "choices": [
         { "label": "Shooter", "set": { "fps_controls": "shooter" } },
