@@ -85,7 +85,8 @@ constexpr float kBodyEyeAhead = 150.f;
 // Over the shoulder (setting fps_mode 2; 2026-12-21): the same camera, look, controls and aiming as first-person mode, but
 // the view sits behind Snake and over his right shoulder - orbiting his eyes as the view turns and tilts - and he is in
 // it, his weapon in his own hands. L2 still aims in the game's own first-person view (the shot where it looks).
-constexpr float kShoulderBack = 900.f, kShoulderRight = 300.f, kShoulderUp = 120.f;
+// (the distance behind him: setting shoulder_distance, centimeters; across: a little right of him, kept near the middle)
+constexpr float kShoulderRight = 140.f, kShoulderUp = 120.f;
 bool shoulderView() { return settings::get().fpsMode == 2; }
 
 float s_yaw = 0.f, s_pitch = 0.f;  // radians; pitch up is positive
@@ -431,6 +432,7 @@ void hle_CameraApply(Ctx& c) {
     ex += std::sin(s_yaw) * ahead;
     ez += std::cos(s_yaw) * ahead;
     if (shoulder) {  // behind him and over his right shoulder, looking the same way (right = (-cos, 0, sin) of the yaw)
+        const float kShoulderBack = float(std::clamp(settings::get().shoulderDistance, 40, 200)) * 10.f;
         ex += -fx * kShoulderBack - std::cos(s_yaw) * kShoulderRight;
         ey += -fy * kShoulderBack + kShoulderUp;
         ez += -fz * kShoulderBack + std::sin(s_yaw) * kShoulderRight;

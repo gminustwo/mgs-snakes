@@ -1574,6 +1574,9 @@ void pageGame(settings::Settings& s) {
             s.fpsShooter = next == 0;
             s_changed = true;
         }
+        if (s.fpsMode == 2 && percentRow("Shoulder distance", s.shoulderDistance,
+                                         "How far behind Snake the over-the-shoulder view sits.", 40, 200, 5, "%d CM"))
+            s_changed = true;
         if (s.fpsMode == 1 && toggleRow("Snake's body", s.fpsBody,
                       "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were "
                       "not made for a first-person view: his raised arm, his swinging arms and his leaning head can cross "
