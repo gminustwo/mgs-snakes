@@ -755,6 +755,7 @@ void hle_PADClampCircle(Ctx& c) {
     static const GuestFn orig = lookupOrig(gameSym("PADClampCircle"));
     if (!orig) fatal("hle_PADClampCircle: PADClampCircle is not hooked at its symbols.txt address");
     applyFirstPersonTurn();  // (raw mouse look, above: at the start of the frame)
+    fps::frameStart();       // (strafing while aiming: turned toward the push before the game moves him)
     const u32 status = c.r[3];
     orig(c);
     if (!settings::get().diagonalRun || !status) return;
