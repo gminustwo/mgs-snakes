@@ -76,6 +76,12 @@ constexpr u32 kArms = 0xAC8;                // his first-person arms' controller
 constexpr u32 kArmsSlot = 0x30;             // ... the slot of their object
 constexpr u32 kArmsTail = 45;               // retraces the arms stay after the weapon goes down (it fires as it is let go)
 
+// His body in view (setting fps_body; 2026-12-21): drawn as the game draws it, his head too - seen from inside, the game
+// draws none of its faces (it leaves out faces turned away), so looking down shows his shoulders, arms, chest and legs.
+// But he leans as he walks and his head moved in front of his eyes' smoothed place: the back of his head filled the view.
+// So with his body shown the view sits ahead of his face, across (not with the pitch), clear of his head.
+constexpr float kBodyEyeAhead = 150.f;
+
 float s_yaw = 0.f, s_pitch = 0.f;  // radians; pitch up is positive
 float s_turnYaw = 0.f, s_turnPitch = 0.f;
 bool s_on = false;     // view 0's camera was ours at its last update
@@ -219,6 +225,7 @@ void handToGameView(u32 actor) {
     wr16(actor + kFpTargetPitch, u16(pitch));
     if (yawAddr) wr16(yawAddr, u16(yaw));
     if (pitchAddr) wr16(pitchAddr, u16(pitch));
+    firstPersonAimFrom(yaw, pitch);
     logf("fps", "the game's first-person view takes over, looking at yaw %d, pitch %d", yaw, pitch);
 }
 
@@ -398,6 +405,19 @@ void hle_CameraApply(Ctx& c) {
     }
     const float cp = std::cos(s_pitch);
     const float fx = std::sin(s_yaw) * cp, fy = std::sin(s_pitch), fz = std::cos(s_yaw) * cp;
+    // His weapon in view while it is up, and a moment after (it fires as it is let go, then he lowers it), the way the
+    // game's own first-person view shows it: his first-person arms holding it (they take his body's pose). His body: in
+    // view (setting fps_body), or out of the view while his first-person arms show (his weapon goes on them only then, and
+    // his own arms would be a second pair); shown, the view sits ahead of his face (kBodyEyeAhead).
+    const bool weaponUp = weaponHeld();
+    if (weaponUp) s_weaponAt = now;
+    const bool arms = weaponUp || (s_weaponAt && now - s_weaponAt < kArmsTail);
+    const bool body = settings::get().fpsBody && !arms;
+    // (eased in and out: the weapon raised and lowered moves the view along, not in a jump)
+    static float ahead = 0.f;
+    ahead += ((body ? kBodyEyeAhead : 0.f) - ahead) * 0.25f;
+    ex += std::sin(s_yaw) * ahead;
+    ez += std::cos(s_yaw) * ahead;
     u32 saved[9];
     for (u32 i = 0; i < 9; i++) saved[i] = rd32(state + i * 4);
     wrf(state + 0x00, ex);
@@ -408,13 +428,10 @@ void hle_CameraApply(Ctx& c) {
     wrf(state + 0x18, ez + fz * 1000.f);
     wrf(state + 0x20, kZoom);
     for (u32 i = 0; i < 6; i++) s_shown[i] = rdf(state + (i < 3 ? i * 4 : 0x10 + (i - 3) * 4));
-    hideBody(actor);
-    // His weapon in view while it is up, and a moment after (it fires as it is let go, then he lowers it), the way the
-    // game's own first-person view shows it: his first-person arms holding it (they take his body's pose)
-    const bool weaponUp = weaponHeld();
-    if (weaponUp) s_weaponAt = now;
-    if (weaponUp || (s_weaponAt && now - s_weaponAt < kArmsTail)) showArms(actor);
+    if (arms) showArms(actor);
     else hideArms();
+    if (body) showBody();
+    else hideBody(actor);
     static const bool trace = envFlag("R2_FPS_LOG");  // (tests: four times a second, where Snake is and looks)
     if (trace && now % 15 == 0) {
         static const u32 pads = gameSym("GvPads");

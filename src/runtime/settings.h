@@ -181,6 +181,10 @@ struct Settings {
     // ... its controls on a controller (input.cpp shooterPad): as first-person shooters (L2 raises the weapon, R2
     // fires, L1 items, R1 weapons, R3 the game's own first-person view), or the usual ones (false)
     bool fpsShooter = true;
+    // ... Snake's body in view (fps_mode.cpp: the view ahead of his face): looking down shows him; his own animations
+    // were not made for it (his raised arm, his swinging arms and leaning head cross the view), so off by default -
+    // none of him, as the game's own first-person view
+    bool fpsBody = false;
     // The GameCube port the player's controller (and keyboard) is plugged into, 1-4: Psycho Mantis
     // reads the mind of a player on port 1 (the game's own hint: move it to port 2). Not saved: every
     // start is on port 1.

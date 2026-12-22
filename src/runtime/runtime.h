@@ -233,6 +233,7 @@ bool firstPersonAim();                        // hle_game.cpp: in play, the view
 // hle_game.cpp: turn the first-person view by this much at the game's next pad update (view units, 4096
 // a turn; positive yaw turns left, positive pitch looks down): raw mouse look
 void firstPersonTurn(float yaw, float pitch);
+void firstPersonAimFrom(int yaw, int pitch);  // hle_game.cpp: first-person mode's own aim in the game's view begins there
 namespace fps {  // fps_mode.cpp: first-person mode (setting fps_mode)
 bool active();                          // the world's camera is Snake's eyes now (the right stick and the mouse look)
 void look(float yaw, float pitch);      // radians: yaw left positive, pitch up positive (at the camera's next update)
@@ -317,6 +318,7 @@ void setXfbScaleX(float scale); // gfx/gx_bridge.cpp: the VI's horizontal scaler
 namespace input {
 void init(bool pads);  // pads: Aurora PAD (after the window exists); false = R2_INPUT script only
 void poll();  // once per frame: Aurora pads/keyboard -> SI controller state
+bool shooterAiming();  // first-person mode's shooter controls aim now (L2, the right mouse button: the game's first-person view)
 void rumble(int chan, u32 cmd);  // SI motor bits: 0 stop, 1 rumble, 2 hard stop
 void previewRumble();  // the Vibration setting changed: a short rumble at its strength
 // Android: where the rumble goes when both can shake - 0 the controller, 1 the phone or tablet; -1 no choice
