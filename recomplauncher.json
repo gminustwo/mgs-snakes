@@ -134,6 +134,15 @@
       "defaults": { "skip_credits": "0" }
     },
     {
+      "id": "skip_mission_log", "label": "Skip the mission log", "group": "Game",
+      "help": "After a save loads, the game's question \"Read Mission Log?\" is answered NO for you: the game goes straight on to where you saved.",
+      "choices": [
+        { "label": "Off", "set": { "skip_mission_log": "0" } },
+        { "label": "On", "set": { "skip_mission_log": "1" } }
+      ],
+      "defaults": { "skip_mission_log": "0" }
+    },
+    {
       "id": "show_game_time", "label": "In-game time", "group": "Game",
       "help": "The game's own play time over the game, the one its saves and the results screen show.",
       "choices": [

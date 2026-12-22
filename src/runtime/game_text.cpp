@@ -530,6 +530,11 @@ void hle_TextLayout(Ctx& c) {
         for (u32 i = 0; p && i < kSlot && p[i]; i++) in += char(p[i]);
         std::string out;
         bool symbols = false;
+        if (static const bool textLog = envFlag("R2_TEXT_LOG"); textLog) {  // (tests: every string laid out)
+            std::string shown = in.substr(0, 80);
+            std::replace(shown.begin(), shown.end(), '\n', '/');
+            logf("text", "layout %08X from lr %08X: \"%s\"", str, c.lr, shown.c_str());
+        }
         if (in.find("Button") != std::string::npos || in.find("Stick") != std::string::npos) {
             if (rewrite(in, out)) {
                 if (const u32 copy = copyFor(str, in, out)) {

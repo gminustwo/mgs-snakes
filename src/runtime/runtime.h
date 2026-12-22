@@ -357,6 +357,7 @@ void padResetBindings();
 bool padCustomized();
 // Start held on port 1 for the game while on (hle_game.cpp: Skip intro logos skips the intro)
 void holdStartForGame(bool on);
+void tapForGame(u16 buttons, int polls);  // these GameCube buttons pressed for the game for that many polls
 bool isPlayStation(int sdlGamepadType);  // an SDL_GamepadType of a PS3 / PS4 / PS5 controller
 bool port1PlayStation();  // port 1's controller is a PlayStation one (as of the last poll; button prompts)
 // the settings' deadzone (round, rescaled) and sensitivity of the control stick or the C-stick; -1..1
