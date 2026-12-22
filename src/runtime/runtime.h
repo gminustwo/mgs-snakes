@@ -242,6 +242,8 @@ bool active();                          // the world's camera is Snake's eyes no
 void look(float yaw, float pitch);      // radians: yaw left positive, pitch up positive (at the camera's next update)
 void faceLook();                         // Snake turned to where the view looks, now (a punch or an action about to be done)
 bool aimWalk();                          // the stick may walk him with the weapon raised (standing, not at a wall)
+void strafe(bool on, float angle);       // walking aim: he goes this way from the aim (radians, left +), facing the aim
+void frameStart();                       // hle_game.cpp: the game frame begins (before the game moves him)
 void saveState(u32& hiddenObj, u32& hiddenBits, u32& armsActor);  // (save states: the body it hid, the arms it showed;
 void loadState(u32 hiddenObj, u32 hiddenBits, u32 armsActor);       // hle_game.cpp)
 }  // namespace fps

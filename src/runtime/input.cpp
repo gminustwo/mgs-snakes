@@ -2054,12 +2054,27 @@ void poll() {
                 return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
             };
             const float sx = axis(st[0].stickX), sy = axis(st[0].stickY), m = std::min(1.f, std::sqrt(sx * sx + sy * sy));
-            st[0].stickX = 0;
-            st[0].stickY = 0;
-            if (m > 0.1f && sy > 0.f && std::fabs(sx) <= 2.4f * sy) {
-                st[0].stickY = stickRaw(m, kStickMax);
+            // Any push walks him that way, facing the aim (fps_mode.cpp strafe: turned to the push before the game moves
+            // him, back to the aim after) - but not while a shot goes (R2 or the left button held, a shot's let-go frames:
+            // the game fires the way he faces as it moves him): then ahead only.
+            const bool firing = (s_physValid && (s_phys & kPhysRt)) || s_padShooter.letGo > 0 || s_mouseShooter.letGo > 0 ||
+                                s_mouseShooter.fireWas;
+            const bool ahead = sy > 0.f && std::fabs(sx) <= 2.4f * sy;
+            if (m > 0.1f && (ahead || !firing)) {
+                const float angle = ahead ? 0.f : std::atan2(-sx, sy);
+                fps::strafe(!ahead, angle);
+                if (ahead) {
+                    st[0].stickX = 0;
+                    st[0].stickY = stickRaw(m, kStickMax);
+                }
                 st[0].button |= PAD_BUTTON_B;
+            } else {
+                fps::strafe(false, 0.f);
+                st[0].stickX = 0;
+                st[0].stickY = 0;
             }
+        } else {
+            fps::strafe(false, 0.f);
         }
     } else {
         fpsButtonsWas = st[0].err == PAD_ERR_NONE ? st[0].button : 0;

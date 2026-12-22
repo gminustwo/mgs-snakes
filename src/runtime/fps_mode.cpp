@@ -305,6 +305,32 @@ void faceLook() {
 
 bool aimWalk() { return active() && s_standing && !snakeAgainstWall(); }
 
+// Strafing while aiming (2026-12-21): the game's walking aim walks Snake the way he faces and turns him toward the stick,
+// so it only ever walks ahead of the aim. The mode turns him toward the push at the start of each game frame (frameStart,
+// before the game moves him: its own walk and walls), and back to the aim after the game's update (CameraApply's
+// faceLook) - he goes sideways or back, facing the aim.
+bool s_strafe = false;
+float s_strafeAngle = 0.f;  // the push's direction from the aim (radians, left +)
+float s_turnBack = 0.f;     // ... his drawn pose turned back by this (ObjectPose), for these drawn objects (his body, his
+u32 s_turnObj = 0, s_turnArms = 0;  // first-person arms: the same pose)
+void strafe(bool on, float angle) {
+    s_strafe = on;
+    s_strafeAngle = angle;
+}
+void frameStart() {
+    s_turnBack = 0.f;
+    s_turnObj = s_turnArms = 0;
+    if (!s_strafe || !active() || snakeAgainstWall()) return;
+    const u32 actor = snakeActor();
+    if (!actor || actor != s_actorSeen) return;
+    s_turnBack = -s_strafeAngle;
+    s_turnObj = rd32(actor + kBodyField);
+    if (const u32 slot = armsSlot(actor)) s_turnArms = rd32(slot);
+    const u16 yaw = u16(units(s_yaw + s_strafeAngle));
+    wr16(actor + kFacing, yaw);
+    wr16(actor + kTurnTarget, yaw);
+}
+
 // After the arms' update (FirstPersonArmsUpdate): kept in view if the mode shows them - before his weapon's update looks
 // at them (it shows its first-person model on their hand only while they are in view)
 void armsUpdated(u32 ctl) {
@@ -552,37 +578,57 @@ void hle_ObjectPose(Ctx& c) {
     if (!orig) fatal("hle_ObjectPose: ObjectPose is not hooked at its symbols.txt address");
     using namespace fps;
     const u32 pose = c.r[3], obj = c.r[4];
-    if (!s_tiltObj || obj != s_tiltObj || s_tilt == 0.f || !isMem1(pose) || !isMem1(pose + 0x40)) {
+    const bool tilt = s_tiltObj && obj == s_tiltObj && s_tilt != 0.f;
+    const bool turn = s_turnBack != 0.f && obj && (obj == s_turnObj || obj == s_turnArms);
+    const u32 rots = (tilt || turn) && isMem1(pose) && isMem1(pose + 0x40) ? rd32(pose + 0x34) : 0;
+    constexpr u32 kBones = 21;
+    if (!rots || !isMem1(rots) || !isMem1(rots + kBones * 16)) {
         orig(c);
         return;
     }
+    u32 saved[kBones * 4];
+    for (u32 i = 0; i < kBones * 4; i++) saved[i] = rd32(rots + i * 4);
+    auto get = [&](u32 b, float q[4]) {
+        for (u32 i = 0; i < 4; i++) q[i] = bflt(rd32(rots + b * 16 + i * 4));
+    };
+    auto put = [&](u32 b, const float q[4]) {
+        for (u32 i = 0; i < 4; i++) wr32(rots + b * 16 + i * 4, fbits(q[i]));
+    };
     // (each bone's rotation is his body's own, not its parent's: turned alone, the chest only moved where the arms hang,
     // not where they point - measured, the gun's matrix unchanged. So his whole upper body turns together: the chest 2,
     // the arms 3-10, the neck 11 and the head 12, about the line across his body (model X); the positions follow.)
-    constexpr u32 kFirstBone = 2, kLastBone = 12;
-    const u32 rots = rd32(pose + 0x34);
-    if (!isMem1(rots) || !isMem1(rots + (kLastBone + 1) * 16)) {
-        orig(c);
-        return;
+    if (tilt) {
+        // (measured from the gun's matrix, aiming 31 degrees down: this way its barrel pointed 35 down, the other way 26 up)
+        static const float sign = getenv("R2_TILT_SIGN") ? float(atof(getenv("R2_TILT_SIGN"))) : -1.f;  // (tests)
+        const float h = sign * s_tilt * 0.5f, rx = std::sin(h), rw = std::cos(h);
+        for (u32 b = 2; b <= 12; b++) {  // r * q, r a turn about model X
+            float q[4], n[4];
+            get(b, q);
+            n[0] = rw * q[0] + rx * q[3];
+            n[1] = rw * q[1] - rx * q[2];
+            n[2] = rw * q[2] + rx * q[1];
+            n[3] = rw * q[3] - rx * q[0];
+            put(b, n);
+        }
     }
-    u32 saved[(kLastBone - kFirstBone + 1) * 4];
-    // (measured from the gun's matrix, aiming 31 degrees down: this way its barrel pointed 35 down, the other way 26 up)
-    static const float sign = getenv("R2_TILT_SIGN") ? float(atof(getenv("R2_TILT_SIGN"))) : -1.f;  // (tests)
-    const float h = sign * s_tilt * 0.5f, rx = std::sin(h), rw = std::cos(h);
-    for (u32 b = kFirstBone; b <= kLastBone; b++) {
-        const u32 q = rots + b * 16;
-        u32* sv = saved + (b - kFirstBone) * 4;
-        for (u32 i = 0; i < 4; i++) sv[i] = rd32(q + i * 4);
-        const float x = bflt(sv[0]), y = bflt(sv[1]), z = bflt(sv[2]), w = bflt(sv[3]);
-        // r * q, r a turn about model X
-        wr32(q + 0, fbits(rw * x + rx * w));
-        wr32(q + 4, fbits(rw * y - rx * z));
-        wr32(q + 8, fbits(rw * z + rx * y));
-        wr32(q + 12, fbits(rw * w - rx * x));
+    // Strafing: the game drew him the way he moved (the facing he had as it moved him); all of him turned back to the aim
+    // about the upright (model Y), round his root
+    if (turn) {
+        // (seen strafing right: this way he faces the aim; the other way he turned twice as far)
+        static const float sign = getenv("R2_TURN_SIGN") ? float(atof(getenv("R2_TURN_SIGN"))) : 1.f;  // (tests)
+        const float h = sign * s_turnBack * 0.5f, ry = std::sin(h), rw = std::cos(h);
+        for (u32 b = 0; b < kBones; b++) {  // r * q, r a turn about model Y
+            float q[4], n[4];
+            get(b, q);
+            n[0] = rw * q[0] + ry * q[2];
+            n[1] = rw * q[1] + ry * q[3];
+            n[2] = rw * q[2] - ry * q[0];
+            n[3] = rw * q[3] - ry * q[1];
+            put(b, n);
+        }
     }
     orig(c);
-    for (u32 b = kFirstBone; b <= kLastBone; b++)
-        for (u32 i = 0; i < 4; i++) wr32(rots + b * 16 + i * 4, saved[(b - kFirstBone) * 4 + i]);
+    for (u32 i = 0; i < kBones * 4; i++) wr32(rots + i * 4, saved[i]);
 }
 
 void hle_FirstPersonArmsUpdate(Ctx& c) {

@@ -1551,8 +1551,8 @@ void pageGame(settings::Settings& s) {
                                   "moves where you look; with his weapon raised you see it in his hands. OVER THE SHOULDER: "
                                   "the same, from behind him and over his right shoulder; aiming (L2) brings the view in "
                                   "closer over his shoulder, his gun follows your aim and the shot goes where you aim, up "
-                                  "and down too. Aiming you can still walk ahead (the gun raised, shots level until you "
-                                  "stop). THE GAME'S: the game's own "
+                                  "and down too. Aiming you can still move, ahead, back or to the sides (the gun raised, "
+                                  "shots level until you stop). THE GAME'S: the game's own "
                                   "cameras. The codec, cutscenes and the game's own first-person view keep the game's camera.");
         const int cur = std::clamp(s.fpsMode, 0, 2);
         static const char* const names[] = {"THE GAME'S", "FIRST PERSON", "OVER THE SHOULDER"};
