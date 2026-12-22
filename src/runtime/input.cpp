@@ -1165,6 +1165,7 @@ struct Shooter {
 };
 Shooter s_padShooter, s_mouseShooter;
 bool s_shooterAiming = false;  // L2 held with a weapon in hand: the game's own first-person view, aimed by the right stick
+bool s_shooterAimHeld = false; // ... L2 held with a weapon, standing or moving (moving: the game's walking aim instead)
 
 // --- the right stick's look in first-person mode (and its aiming view) --------------------------------------
 // As modern console shooters turn (the user asked for it: "how the movement accelerates and stops"), our own
@@ -1217,7 +1218,7 @@ void shooterPad(PADStatus& p, bool muted) {
     if (settings::get().buttonLayout != 0 || !s_physValid || p.err != PAD_ERR_NONE || muted || !gfx::frameHadWorld() ||
         !shooterControls()) {
         s_padShooter = {};
-        s_shooterAiming = false;
+        s_shooterAiming = s_shooterAimHeld = false;
         logged = false;
         return;
     }
@@ -1242,7 +1243,7 @@ void shooterPad(PADStatus& p, bool muted) {
     // stick turns it (poll). The game keeps Snake still in it.
     const WeaponFire kind = equippedFire();
     const bool aim = (s_phys & kPhysLt) != 0;
-    s_shooterAiming = aim && kind != WeaponFire::None;
+    s_shooterAiming = s_shooterAimHeld = aim && kind != WeaponFire::None;
     if (s_shooterAiming) p.button |= PAD_TRIGGER_Z;
     bool lower = false;
     p.button |= s_padShooter.apply(aim, (s_phys & kPhysRt) != 0, kind, &lower);
@@ -1630,7 +1631,7 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
             // the right button aims down the sights as L2 does: the game's own first-person view (the mouse turns it)
             if (rmb && kind != WeaponFire::None) {
                 b |= PAD_TRIGGER_Z;
-                s_shooterAiming = true;
+                s_shooterAiming = s_shooterAimHeld = true;
             }
             if (lower && s_kbmActive) s_kbmLower = true;
             if (heldOffAim(KbmWeapon)) b |= PAD_BUTTON_A;
@@ -1753,6 +1754,7 @@ bool kbmCustomized() {
 }
 
 bool shooterAiming() { return s_shooterAiming; }
+bool shooterAimHeld() { return s_shooterAimHeld; }
 
 bool mgs2LayoutInUse() { return settings::get().buttonLayout == 0 && s_physValid; }
 
@@ -1981,6 +1983,24 @@ void poll() {
             st[0].err = PAD_ERR_NONE;
         }
         st[0].button |= s_tapButtons;
+    }
+    // Moving while aiming: the game keeps Snake still in its first-person view (the left stick looks there), so while the
+    // left stick moves him the aim is the game's walking aim instead - the first-person view let go (it ends at once with
+    // the weapon still held), the weapon still raised, first-person mode's camera all the while - and a moment after he
+    // stops the first-person aim comes back (where the shot goes up and down too). The walking aim walks him ahead only
+    // (pushed back or to a side the game turns him that way: fps_mode.cpp aimWalk).
+    {
+        static int movedPolls = 0;
+        const bool moving = std::abs(int(st[0].stickX)) > 30 || std::abs(int(st[0].stickY)) > 30;
+        if (s_shooterAimHeld && st[0].err == PAD_ERR_NONE) {
+            movedPolls = moving ? 12 : std::max(0, movedPolls - 1);
+            if (movedPolls > 0) {
+                st[0].button &= u16(~PAD_TRIGGER_Z);
+                s_shooterAiming = false;
+            }
+        } else {
+            movedPolls = 0;
+        }
     }
     // Shooter controls: the weapon window (R1) moves with the right stick, as R1 sits on the right; the item window (L1)
     // keeps the left one. (The game moves both windows' cursors with the stick: the right stick is put there, the left one
