@@ -95,8 +95,11 @@ the quick ones: resume, the save state slot, save and load.
   right stick, the mouse or the gyro looks around, the left stick moves him where you look, and his
   shots, punches and actions go where you look. With the weapon raised you see it in his hands, as
   in the game's own first-person view; he faces your view and walks ahead only (the game's own
-  aiming walk). The game's first-person view (RB, or the first-person
-  key) still gives aiming up and down, starting where you looked. The codec, cutscenes, crawling
+  aiming walk). Its controls on a controller are a first-person shooter's (GAME > "First-person
+  controls", SHOOTER by default): L2 raises the weapon and R2 fires (alone, from the hip), L1 and R1
+  the items and weapons (a tap changes, held opens the window), R3 the game's own first-person view,
+  which aims up and down starting where you looked; the face buttons, Start and View stay. On the
+  keyboard and mouse the right button aims and the left one fires. The codec, cutscenes, crawling
   through ducts and the game's other first-person views keep the game's own camera. Off by default.
 - **Play as another character.** GAME > "Play as" puts Snake's moves on another character's body:
   Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,

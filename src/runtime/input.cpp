@@ -788,9 +788,11 @@ enum : u32 {
     kPhysWest = 1u << SDL_GAMEPAD_BUTTON_WEST, kPhysNorth = 1u << SDL_GAMEPAD_BUTTON_NORTH,
     kPhysBack = 1u << SDL_GAMEPAD_BUTTON_BACK, kPhysStart = 1u << SDL_GAMEPAD_BUTTON_START,
     kPhysRb = 1u << SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, kPhysLb = 1u << SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,
-    kPhysL3 = 1u << SDL_GAMEPAD_BUTTON_LEFT_STICK, kPhysR3 = 1u << SDL_GAMEPAD_BUTTON_RIGHT_STICK
+    kPhysL3 = 1u << SDL_GAMEPAD_BUTTON_LEFT_STICK, kPhysR3 = 1u << SDL_GAMEPAD_BUTTON_RIGHT_STICK,
+    // (not buttons) the triggers pulled well in: first-person mode's shooter controls read them as buttons
+    kPhysLt = 1u << 28, kPhysRt = 1u << 29
 };
-static_assert(SDL_GAMEPAD_BUTTON_COUNT < 30);
+static_assert(SDL_GAMEPAD_BUTTON_COUNT < 28);
 u32 s_phys = 0;  // port 1's controller's buttons as last read (JoystickAccess held)
 bool s_physValid = false;
 // a combination sent for a moment: `first` from the start, `second` added after 3 retraces (the
@@ -850,7 +852,8 @@ bool padScript() {
             u32 bits;
         } names[] = {{"south", kPhysSouth}, {"east", kPhysEast}, {"west", kPhysWest}, {"north", kPhysNorth},
                      {"start", kPhysStart}, {"rb", kPhysRb},     {"lb", kPhysLb},       {"view", 0},
-                     {"pad", 1u << 30},     {"l3", kPhysL3},       {"r3", kPhysR3}};  // (pad: no button's bit)
+                     {"pad", 1u << 30},     {"l3", kPhysL3},       {"r3", kPhysR3},       {"lt", kPhysLt},
+                     {"rt", kPhysRt}};  // (pad: no button's bit; lt / rt: the triggers pulled in)
         while (s && *s) {
             char* end;
             const double at = strtod(s, &end);
@@ -904,6 +907,14 @@ void readPhysical() {
     s_phys = 0;
     for (int b = 0; b < SDL_GAMEPAD_BUTTON_COUNT; b++)
         if (SDL_GetGamepadButton(g, SDL_GamepadButton(b))) s_phys |= 1u << b;
+    // the triggers as buttons: in past a third of their travel, out again under a fifth
+    static bool pulled[2] = {};
+    const SDL_GamepadAxis axes[2] = {SDL_GAMEPAD_AXIS_LEFT_TRIGGER, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER};
+    for (int i = 0; i < 2; i++) {
+        const int v = SDL_GetGamepadAxis(g, axes[i]);
+        pulled[i] = v > (pulled[i] ? 6500 : 11000);
+        if (pulled[i]) s_phys |= i ? kPhysRt : kPhysLt;
+    }
 }
 
 // --- the MGS2 layout's actions on the controller (settings pad_<name>; issue #46) ----------------
@@ -977,6 +988,9 @@ void startPulse(u16 first, u16 second, const char* what) {
     logf("input", "%s (the game's %s)", what, second == PAD_BUTTON_A ? "Start + A" : "Start + B");
 }
 
+bool shooterControls();
+constexpr u32 kShooterPhys = kPhysLb | kPhysRb | kPhysR3 | kPhysLt | kPhysRt;  // (the buttons shooterPad gives their actions)
+
 // port 1's buttons in the MGS2 layout (st: after the hotkeys' mute; muted: leave it)
 void mgs2Layout(PADStatus& p, bool muted) {
     if ((s_layoutTestAt >= 0 || !s_padScript.empty()) && s_physValid && p.err != PAD_ERR_NONE) {  // (a test's scripted pad)
@@ -991,9 +1005,11 @@ void mgs2Layout(PADStatus& p, bool muted) {
     const bool codec = !play && codecOpen();
     u32 used = 0;  // every button bound to an action
     for (int i = 0; i < settings::kPadActionCount; i++) used |= padMask(i);
+    // first-person mode's shooter controls take the shoulder buttons, the triggers and R3 (shooterPad)
+    const u32 phys = play && shooterControls() ? s_phys & ~kShooterPhys : s_phys;
     u16 b = p.button & ~u16(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_BUTTON_START | PAD_TRIGGER_Z);
-    b &= ~auroraBitsOf(used & s_phys);  // (a bound button plays its action only)
-    const auto held = [&](int action) { return (s_phys & padMask(action)) != 0; };
+    b &= ~auroraBitsOf(used & phys);  // (a bound button plays its action only)
+    const auto held = [&](int action) { return (phys & padMask(action)) != 0; };
     if (play) {
         if (held(settings::PadWeapon)) b |= PAD_BUTTON_A;
         if (held(settings::PadPunch)) b |= PAD_BUTTON_B;
@@ -1049,7 +1065,8 @@ int s_lowerFrame = -1;
 void lowerWeapon(PADStatus& p, bool muted) {
     static u32 physWas = 0;
     const int which = settings::get().lowerWeapon;  // 0 off, 1 L3, 2 R3, 3 either
-    const u32 clicks = (which & 1 ? kPhysL3 : 0) | (which & 2 ? kPhysR3 : 0);
+    u32 clicks = (which & 1 ? kPhysL3 : 0) | (which & 2 ? kPhysR3 : 0);
+    if (shooterControls()) clicks &= ~kPhysR3;  // (R3 is the game's first-person view there)
     const u32 phys = s_physValid ? s_phys : 0;
     const bool click = ((phys & ~physWas) & clicks) || s_kbmLower;
     physWas = phys;
@@ -1069,6 +1086,105 @@ void lowerWeapon(PADStatus& p, bool muted) {
         p.button &= u16(~PAD_BUTTON_A);
         if (!weaponHeld) s_lowerFrame = -1;  // the player let go of the weapon button
     }
+}
+
+// --- first-person mode's shooter controls (setting fps_controls; the user's design, 2026-12-21) ----------
+// On a controller, as first-person shooters lay one out: L2 raises the weapon and R2 fires, L1 the items and
+// R1 the weapons (a tap the quick change, held the window: the triggers' own way, Quick change on taps), R3 the
+// game's own first-person view (it aims up and down). The face buttons, Start and View stay. The game has one
+// weapon button, so the triggers play it as the weapon needs (measured in the hangar, the magazine's rounds
+// peeked): the SOCOM, the M9, the PSG1 and grenades fire as the button is let go (held: raised, aimed) - L2
+// holds it, R2 lets go of it 4 frames (a shot) and it is held again, L2 let go without a shot puts the weapon
+// down (the lower step) instead of firing; R2 alone taps it (fired from the hip). The FAMAS fires the whole
+// time it is held (25 rounds in 2.4 s): R2 holds it, a short pull at least 24 frames (the raise comes first),
+// L2 alone does nothing (the game has no aiming without firing for it). No weapon: the triggers do nothing.
+enum class WeaponFire { None, OnRelease, WhileHeld };
+WeaponFire equippedFire() {
+    // the status record: s16, the weapon slot in hand (1 M9, 3 SOCOM, 18 FAMAS; 0 none - an R1 tap put it away); the
+    // item's at +0x12A (8 the stealth camouflage, 0 none)
+    constexpr u32 kEquippedWeapon = 0x128;
+    constexpr s16 kFamas = 18;
+    const u32 f = statusField(kEquippedWeapon);
+    if (!f) return WeaponFire::OnRelease;
+    const s16 w = s16(rd16(f));
+    return w <= 0 ? WeaponFire::None : w == kFamas ? WeaponFire::WhileHeld : WeaponFire::OnRelease;
+}
+struct Shooter {
+    bool aimWas = false, fireWas = false;
+    int letGo = 0;  // frames the weapon button is still let go (a shot with the weapon raised)
+    int tap = 0;    // frames the weapon button is still held for a pull of R2 (from the hip, or the FAMAS)
+    // the game's weapon button for these triggers; *lower: the weapon goes down now (lowerWeapon)
+    u16 apply(bool aim, bool fire, WeaponFire kind, bool* lower) {
+        const bool pulled = fire && !fireWas;
+        u16 b = 0;
+        static int lines = 0;
+        if (kind == WeaponFire::WhileHeld) {
+            if (pulled) tap = 24;
+            if (fire || tap > 0) b |= PAD_BUTTON_A;
+            letGo = 0;
+        } else if (kind == WeaponFire::OnRelease && aim) {
+            if (pulled && letGo == 0) {
+                letGo = 4;
+                if (lines++ < 40) logf("input", "shooter controls: fire (the weapon button let go 4 frames)");
+            }
+            if (letGo > 0) letGo--;
+            else b |= PAD_BUTTON_A;
+            tap = 0;
+        } else if (kind == WeaponFire::OnRelease) {
+            if (aimWas && letGo == 0) {
+                b |= PAD_BUTTON_A;  // (held this one frame more: lowerWeapon takes the press from here)
+                *lower = true;
+            }
+            letGo = 0;
+            if (pulled) {
+                tap = 4;
+                if (lines++ < 40) logf("input", "shooter controls: fire from the hip (a tap of the weapon button)");
+            }
+            if (tap > 0) b |= PAD_BUTTON_A;
+        } else {
+            letGo = tap = 0;
+        }
+        if (tap > 0 && !(kind == WeaponFire::OnRelease && aim)) tap--;
+        aimWas = aim && kind == WeaponFire::OnRelease;
+        fireWas = fire;
+        return b;
+    }
+};
+Shooter s_padShooter, s_mouseShooter;
+
+bool shooterControls() {
+    const auto& s = settings::get();
+    return s.fpsMode && s.fpsShooter && gameInPlay() && !codecOpen() && !gamePaused() && !gfx::menuOpen() && !tortureRunning();
+}
+
+// port 1's controller in the shooter controls (after mgs2Layout, which leaves these buttons to it)
+void shooterPad(PADStatus& p, bool muted) {
+    static bool logged = false;
+    if (settings::get().buttonLayout != 0 || !s_physValid || p.err != PAD_ERR_NONE || muted || !gfx::frameHadWorld() ||
+        !shooterControls()) {
+        s_padShooter = {};
+        logged = false;
+        return;
+    }
+    if (!logged) {
+        logged = true;
+        logf("input", "shooter controls: L2 raises the weapon, R2 fires, L1 items, R1 weapons, R3 the game's first-person view");
+    }
+    // the game's triggers come from L1 / R1 here, not from L2 / R2 (and Aurora's bindings of these buttons are left out)
+    p.button &= u16(~(PAD_TRIGGER_L | PAD_TRIGGER_R | PAD_TRIGGER_Z | auroraBitsOf(s_phys & kShooterPhys)));
+    p.triggerLeft = p.triggerRight = 0;
+    if (s_phys & kPhysLb) {
+        p.button |= PAD_TRIGGER_L;
+        p.triggerLeft = 200;
+    }
+    if (s_phys & kPhysRb) {
+        p.button |= PAD_TRIGGER_R;
+        p.triggerRight = 200;
+    }
+    if (s_phys & kPhysR3) p.button |= PAD_TRIGGER_Z;
+    bool lower = false;
+    p.button |= s_padShooter.apply((s_phys & kPhysLt) != 0, (s_phys & kPhysRt) != 0, equippedFire(), &lower);
+    if (lower) s_kbmLower = true;
 }
 
 }  // namespace
@@ -1390,7 +1506,13 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
     pauseWas = pause;
     codecWas = codecKey;
     static bool lowerWas = false;  // the lower key: a press (lowerWeapon)
-    const bool lower = !st.aimMouse && held(KbmLower);
+    // (the shooter controls take the left and right mouse buttons: an action bound to them waits)
+    const bool shooter = shooterControls();
+    auto heldOffAim = [&](int a) {
+        auto one = [&](int c) { return !(shooter && (c == kMouseLeft || c == kMouseRight)) && inHeld(c); };
+        return one(k[a][0]) || one(k[a][1]);
+    };
+    const bool lower = !st.aimMouse && heldOffAim(KbmLower);
     if (lower && !lowerWas && s_kbmActive) s_kbmLower = true;
     lowerWas = lower;
     if (p.err != PAD_ERR_NONE) {  // (no controller: the keyboard is port 1's, the menu open or not)
@@ -1437,8 +1559,20 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
         if (held(KbmCrawl)) b |= PAD_BUTTON_X;
         if (held(KbmPunch)) b |= PAD_BUTTON_B;
         if (held(KbmUse)) b |= PAD_BUTTON_Y;
-        if (st.aimMouse) b |= aimWithMouse(rmb, lmb, s_kbmActive, tortureRunning());
-        else if (held(KbmWeapon)) b |= PAD_BUTTON_A;
+        if (shooterControls()) {
+            // first-person mode's shooter controls: the right button raises the weapon, the left one fires (Shooter);
+            // the weapon key still holds the weapon button unless it is one of those two
+            bool lower = false;
+            b |= s_mouseShooter.apply(rmb, lmb, equippedFire(), &lower);
+            if (lower && s_kbmActive) s_kbmLower = true;
+            if (heldOffAim(KbmWeapon)) b |= PAD_BUTTON_A;
+        } else if (st.aimMouse) {
+            s_mouseShooter = {};
+            b |= aimWithMouse(rmb, lmb, s_kbmActive, tortureRunning());
+        } else if (held(KbmWeapon)) {
+            s_mouseShooter = {};
+            b |= PAD_BUTTON_A;
+        }
         if (held(KbmFirst)) b |= PAD_TRIGGER_Z;
         if (held(KbmItems)) {
             b |= PAD_TRIGGER_L;
@@ -1678,6 +1812,7 @@ void poll() {
             e.triggerLeft = e.triggerRight = 0;
         }
     if (s_pads) mgs2Layout(st[0], muted);
+    if (s_pads) shooterPad(st[0], muted);
     if (s_pads) kbmApply(st[0], muted, padActive);
     if (s_pads) lowerWeapon(st[0], muted);
     const bool pulsing = s_pulse.frame >= 3 && s_pulse.frame < 10;

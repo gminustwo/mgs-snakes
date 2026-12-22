@@ -74,6 +74,15 @@
       "defaults": { "fps_mode": "0" }
     },
     {
+      "id": "fps_controls", "label": "First-person controls", "group": "Game",
+      "help": "First-person mode's controls on a controller. Shooter: L2 raises the weapon, R2 fires, L1 items, R1 weapons, R3 the game's own first-person view; on the keyboard and mouse the right button aims and the left one fires. The game's: the usual controls.",
+      "choices": [
+        { "label": "Shooter", "set": { "fps_controls": "shooter" } },
+        { "label": "The game's", "set": { "fps_controls": "game" } }
+      ],
+      "defaults": { "fps_controls": "shooter" }
+    },
+    {
       "id": "play_as", "label": "Play as", "group": "Game",
       "help": "Snake's body is another character's, moving with Snake's own moves: the game's own models, read from your disc. Cutscenes keep Snake.",
       "choices": [
