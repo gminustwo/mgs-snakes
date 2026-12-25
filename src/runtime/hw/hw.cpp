@@ -280,7 +280,11 @@ void viWrite(u32 off, u16 v) {
 u32 di[0x10] = {};
 enum { DISR = 0, DICVR, DICMD0, DICMD1, DICMD2, DIMAR, DILEN, DICR, DIIMM, DICFG };
 u32 s_diPendingErr = 0;
-const bool s_dvdLog = envFlag("R2_DVD_LOG");
+// (read when first needed: on Android the launch intent's R2_* extras are set after the library loads)
+static bool dvdLog() {
+    static const bool on = envFlag("R2_DVD_LOG");
+    return on;
+}
 
 void diUpdateIrq() {
     const u32 sr = di[DISR];
@@ -355,7 +359,7 @@ void diStart() {
         if (fast && forced <= 0) latencyTb = kTbClock / 50000;  // (20 us: the interrupt still comes after the command's return)
         latencyTb += u64(double(s_diOp.len) * double(kTbClock) / (mbps * 1024.0 * 1024.0));
         latencyTb = u64(double(latencyTb) / s_dvdBoost);
-        if (s_dvdLog)
+        if (dvdLog())
             logf("dvd", "read %08llX len %X -> %08X at %g MB/s  %s%s", (unsigned long long)o, s_diOp.len, s_diOp.mar,
                  mbps, (cmd0 & 0xC0) == 0x40 ? "(disc ID) " : "", discFileAt(o).c_str());
         break;
@@ -376,7 +380,7 @@ void diStart() {
     case 0xE3: break;  // stop motor
     default: logf("dvd", "unknown command %08X %08X %08X", cmd0, di[DICMD1], di[DICMD2]); break;
     }
-    if (s_dvdLog && cmd != 0xA8) logf("dvd", "command %08X %08X %08X", cmd0, di[DICMD1], di[DICMD2]);
+    if (dvdLog() && cmd != 0xA8) logf("dvd", "command %08X %08X %08X", cmd0, di[DICMD1], di[DICMD2]);
     schedule(EV_DI, tbNow() + latencyTb);
 }
 
@@ -451,7 +455,7 @@ void diWrite(u32 off, u32 v) {
         break;
     }
     case DICVR: {
-        if (s_dvdLog) logf("dvd", "cover register written %X (was %X)", v, di[DICVR]);
+        if (dvdLog()) logf("dvd", "cover register written %X (was %X)", v, di[DICVR]);
         di[DICVR] = (di[DICVR] & ~0x02u) | (v & 0x02);
         if (v & 0x04) di[DICVR] &= ~0x04u;
         diUpdateIrq();

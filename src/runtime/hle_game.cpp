@@ -223,6 +223,16 @@ const char* stageKind(const std::string& n) {
     return "";
 }
 
+// The story's progress: an s16 of the status record (+0x15DA), the counter the stage scripts check
+// and set at each event of the story (stage.dat's scripts name it as variable 0x8015DA, their most
+// used one: 18 and 19 at the heliport; the holding cells, area05a, set 25, 27, 29, 37 and 39 before
+// their cutscenes, and demo05a picks its scene by it). The stage lines show it, so a log says where
+// in the story the game was.
+constexpr u32 kProgress = 0x15DA;
+
+// A stage of a run (not the boot, the title or its intro): the record holds a game there
+bool runStage(const std::string& n) { return !n.empty() && n != "init" && n != "demo50a" && n.rfind("n_", 0) != 0; }
+
 // Slot A takes a new stage first and slot B follows it a moment later (B: the stage before).
 std::string areaText() {
     const std::string a = stageName("StageSlotA"), b = stageName("StageSlotB");
@@ -232,7 +242,33 @@ std::string areaText() {
     std::string s = (a != b && !a.empty() && !b.empty() ? "loading stage " : "stage ") + cur;
     if (*k) s += std::string(" (") + k + ")";
     if (a != b && !a.empty() && !b.empty()) s += " from " + b;
+    if (const u32 p = runStage(cur) ? statusField(kProgress) : 0) s += ", progress " + std::to_string(s16(rd16(p)));
     return s;
+}
+
+// R2_PROGRESS=<n>[:<stage>] (tests): the story's progress set to n, once, as the record first names
+// <stage> (by default R2_STAGE's, else the first stage of a run), before that stage's script starts.
+// With R2_STAGE, a new game that starts at a moment of the story: R2_STAGE=demo01a:area05a
+// R2_PROGRESS=34 is the holding cells after Meryl's cutscene (#92).
+void progressTestTick() {
+    static int want = -2;
+    static std::string at;
+    if (want == -2) {
+        want = -1;
+        if (const char* v = getenv("R2_PROGRESS"); v && *v) {
+            want = atoi(v);
+            if (const char* c = strchr(v, ':')) at = c + 1;
+            else if (const char* s = getenv("R2_STAGE"); s && strchr(s, ':')) at = strchr(s, ':') + 1;
+        }
+    }
+    if (want < 0) return;
+    const std::string a = stageName("StageSlotA");
+    if (!runStage(a) || (!at.empty() && a != at)) return;
+    const u32 p = statusField(kProgress);
+    if (!p) return;
+    logf("state", "test: story progress %d in %s (it was %d)", want, a.c_str(), int(s16(rd16(p))));
+    wr16(p, u16(want));
+    want = -1;
 }
 
 // For marker and state lines: what the game is doing.
@@ -743,6 +779,7 @@ void gameStateTick() {
     static u32 n = 0;
     bootSkipTick();
     rollSkipTick();
+    progressTestTick();
     cheatsTick();
     {  // gyro aiming and Invert Y: in first-person view only (firstPersonAim, below)
         static bool was = false;

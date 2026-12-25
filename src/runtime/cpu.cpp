@@ -125,6 +125,27 @@ bool g_watch = false;
 // name from its caller's copy, 40 bytes: changed there. Every later load of <from> is left alone.
 static std::string s_stageFrom, s_stageTo;
 static u32 s_stageFn = 0;
+// R2_GROUPS=<resident>[,<group>[,<group>]] (tests, with R2_STAGE): the stage swapped in loads these resource groups
+// of stage.dat, as a load command of the game's script names them: the resident one (the record's +0x20; r_sna is
+// Snake in play - a new game's load names r_demo, which only cutscene stages can start with: Snake's setup reads a
+// model that is not there) and up to two more (+0x40, +0x50, 16 bytes each: in the holding cells one of Meryl's,
+// mrl_def / mrl_dis). The load command (7F0190E0) sets those two before StageNameSet - written at the swap - and the
+// resident one after it, through StageResidentSet (debugRegionChosen): its name changed there.
+static std::string s_groupResident, s_groupMore[2];
+// R2_LOADMODE=<d> (with R2_STAGE): the load command's d option, which it stores in 80556CC0 as d | 0x80 (a load
+// without one: 1); read while the stage changes. area05a's loads of the cutscene stage demo05a pass 1 (C2: the script's
+// small numbers are (byte & 0x3F) - 1). Also set at
+// StageResidentSet, which the command calls after that store, so the USA release only too.
+static int s_loadMode = -1;
+// R2_RECORD=<file.gci> (tests, USA): a card save's status record put into the live one (StageSlotA, 0x1B64 bytes) at
+// the new game's first load (demo01a; R2_STAGE's swap, its target the stage the save names), with the save's resident
+// group (R2_GROUPS' swap) - the stage then loads as the save left it: its story, items, groups, without the title's
+// LOAD GAME. The save's body: the GCI's data from +0x2000 (after the banner block); bytes 0x10-0x3794 a running sum
+// (each stored byte the previous one plus the true one), the record from +0x20.
+static std::vector<u8> s_record;
+constexpr u32 kRecordSize = 0x1B64;  // (StageSlotB - StageSlotA)
+static u32 s_residentFn = 0;
+static bool s_residentNext = false;
 
 void debugInit() {
 #ifndef R2_STORE_WATCH
@@ -146,6 +167,36 @@ void debugInit() {
         if (const size_t colon = spec.find(':'); colon != std::string::npos && spec.size() - colon < 40)
             s_stageFrom = spec.substr(0, colon), s_stageTo = spec.substr(colon + 1);
     }
+    if (const char* v = getenv("R2_RECORD"); v && *v) {
+        std::vector<u8> g(0x40 + 3 * 0x2000);
+        FILE* f = fopen(v, "rb");
+        const size_t n = f ? fread(g.data(), 1, g.size(), f) : 0;
+        if (f) fclose(f);
+        if (n == g.size() && !memcmp(g.data(), "GGSE", 4)) {
+            const u8* b = g.data() + 0x40 + 0x2000;
+            std::vector<u8> body(b, b + 0x20 + kRecordSize);
+            for (u32 i = 0x10; i < body.size(); i++) body[i] = u8(b[i] - b[i - 1]);
+            s_record.assign(body.begin() + 0x20, body.end());
+            const auto name = [&](u32 o) {
+                std::string out;
+                for (u32 i = o; i < o + 16 && s_record[i]; i++) out += char(s_record[i]);
+                return out;
+            };
+            if (s_stageTo.empty()) s_stageFrom = "demo01a", s_stageTo = name(0x30);
+            if (const std::string r = name(0x20); !r.empty() && r.size() <= 7) s_groupResident = r;
+        } else {
+            logf("state", "test: R2_RECORD %s: %s", v, !f ? "cannot be read" : "not a USA Twin Snakes save (.gci)");
+        }
+    }
+    if (const char* v = getenv("R2_GROUPS"); v && *v && !s_stageTo.empty()) {
+        std::string part[3];
+        int k = 0;
+        for (const char* p = v; *p && k < 3; p++) *p == ',' ? void(k++) : void(part[k] += *p);
+        if (part[0].size() <= 7) s_groupResident = part[0];  // (the load command's own buffer for it: 8 bytes)
+        for (int i = 0; i < 2; i++)
+            if (part[i + 1].size() <= 15) s_groupMore[i] = part[i + 1];
+    }
+    if (const char* v = getenv("R2_LOADMODE"); v && *v && !s_stageTo.empty()) s_loadMode = int(strtol(v, nullptr, 0) & 0x7F);
     if (const char* v = getenv("R2_WATCH")) {
         char* end = nullptr;
         s_watchLo = u32(strtoul(v, &end, 16));
@@ -237,6 +288,19 @@ void debugRegionChosen() {
     if (!s_stageTo.empty() && (s_stageFn = gameSym("StageNameSet")))
         for (u32 i = 0; i < g_funcCount; i++)
             if (g_funcTable[i].addr == s_stageFn) g_fnFlags[i] |= kFnTraced;
+    // StageResidentSet (r3 name: into the record's +0x20; a change sets 805560E8, the group is loaded again) is the
+    // function just before StageNameSet in the USA release. Not named in symbols.txt - the recompiler reads that
+    // file too, and a test hook is not worth recompiling the game for - so the USA release only.
+    if (!s_record.empty() && s_stageFn != 0x7F0121F0u) {
+        logf("state", "test: R2_RECORD is known in the USA release only");
+        s_record.clear(), s_stageTo.clear(), s_groupResident.clear();
+    }
+    const bool atResident = !s_groupResident.empty() || s_loadMode >= 0;
+    if (atResident && s_stageFn == 0x7F0121F0u) s_residentFn = 0x7F012184u;
+    if (s_residentFn)
+        for (u32 i = 0; i < g_funcCount; i++)
+            if (g_funcTable[i].addr == s_residentFn) g_fnFlags[i] |= kFnTraced;
+    if (atResident && !s_residentFn) logf("state", "test: R2_GROUPS' resident group and R2_LOADMODE are known in the USA release only");
 }
 
 void traceFlagsApply() {
@@ -250,11 +314,58 @@ static void stageSwap(const Ctx& c) {  // R2_STAGE
         if (rd8(c.r[4] + u32(i)) != (i < s_stageFrom.size() ? u8(s_stageFrom[i]) : 0)) return;
     logf("state", "test: stage %s instead of %s", s_stageTo.c_str(), s_stageFrom.c_str());
     for (size_t i = 0; i <= s_stageTo.size(); i++) wr8(c.r[4] + u32(i), i < s_stageTo.size() ? u8(s_stageTo[i]) : 0);
+    const std::string target = s_stageTo;
     s_stageTo.clear();
+    if (const u32 rec = !s_record.empty() ? gameSym("StageSlotA") : 0; isMem1(rec) && isMem1(rec + kRecordSize - 1)) {
+        // R2_RECORD (StageNameSet writes the name again). Not the resident group's name (+0x20): StageResidentSet loads
+        // that group again only if the name it is given differs from the one there (the save's: residentSwap)
+        const auto name = [&](u32 o) {
+            std::string out;
+            for (u32 i = o; i < o + 16 && s_record[i]; i++) out += char(s_record[i]);
+            return out;
+        };
+        // a stage other than the save's (R2_STAGE): the record as the load command leaves it when it loads that stage
+        // from the save's - the stage history moved on (+0xE8..+0xF3 to +0xEC..), the save's stage's hash at +0xE8
+        // and +0xF8 (where the next stage finds where it came from); StageNameSet then sets +0xE0 and the name
+        std::vector<u8> r = s_record;
+        if (target != name(0x30)) {
+            for (u32 i = 0; i < 12; i++) r[0xEC + i] = s_record[0xE8 + i];
+            for (u32 i = 0; i < 4; i++) r[0xE8 + i] = r[0xF8 + i] = s_record[0xE0 + i];
+            logf("state", "test: the save's record as a load from its stage %s leaves it", name(0x30).c_str());
+        }
+        for (u32 i = 0; i < kRecordSize; i++)
+            if (i < 0x20 || i >= 0x30) wr8(rec + i, r[i]);
+        logf("state", "test: the save's status record put in: stage %s, story progress %d, resident group %s, groups %s %s",
+             name(0x30).c_str(), int(s16(rd16(rec + 0x15DA))), name(0x20).c_str(), name(0x40).c_str(), name(0x50).c_str());
+        s_record.clear();
+    }
+    if (const u32 rec = !s_groupMore[0].empty() ? gameSym("StageSlotA") : 0; isMem1(rec)) {  // R2_GROUPS
+        for (int g = 0; g < 2; g++)
+            for (u32 j = 0; j < 16; j++) wr8(rec + 0x40 + 16 * u32(g) + j, j < s_groupMore[g].size() ? u8(s_groupMore[g][j]) : 0);
+        logf("state", "test: groups %s%s%s", s_groupMore[0].c_str(), s_groupMore[1].empty() ? "" : ", ", s_groupMore[1].c_str());
+    }
+    s_residentNext = s_residentFn != 0;
+}
+
+static void residentSwap(const Ctx& c) {  // R2_GROUPS, R2_LOADMODE: the load command that StageNameSet just swapped
+    s_residentNext = false;
+    if (!s_groupResident.empty() && isMem1(c.r[3])) {
+        std::string was;
+        for (u32 i = 0; i < 8 && rd8(c.r[3] + i); i++) was += char(rd8(c.r[3] + i));
+        logf("state", "test: resident group %s instead of %s", s_groupResident.c_str(), was.c_str());
+        for (size_t i = 0; i <= s_groupResident.size(); i++) wr8(c.r[3] + u32(i), i < s_groupResident.size() ? u8(s_groupResident[i]) : 0);
+    }
+    if (s_loadMode >= 0) {
+        constexpr u32 kLoadMode = 0x80556CC0u;
+        const u32 mode = s_loadMode ? u32(s_loadMode) | 0x80u : 1u;
+        logf("state", "test: load mode %X instead of %X", mode, rd32(kLoadMode));
+        wr32(kLoadMode, mode);
+    }
 }
 
 void traceEnter(Ctx& c, u32 addr) {
     if (addr == s_stageFn && addr) [[unlikely]] stageSwap(c);
+    if (addr == s_residentFn && addr && s_residentNext) [[unlikely]] residentSwap(c);
     c.curFn = addr;
     s_ring[s_ringPos & 63] = addr;
     s_ringPos = s_ringPos + 1;

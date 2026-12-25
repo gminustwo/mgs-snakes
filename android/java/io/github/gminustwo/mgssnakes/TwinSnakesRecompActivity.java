@@ -53,7 +53,8 @@ public class TwinSnakesRecompActivity extends SDLActivity {
         if (extras == null) return;
         for (String key : extras.keySet()) {
             Object value = extras.get(key);
-            if (!key.startsWith("R2_") || value == null) continue;
+            // (and Aurora's AURORA_* switches, e.g. AURORA_ROBUSTNESS)
+            if (!(key.startsWith("R2_") || key.startsWith("AURORA_")) || value == null) continue;
             try {
                 nativeSetenv(key, value.toString());
             } catch (Throwable e) {
