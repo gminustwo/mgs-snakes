@@ -1,0 +1,82 @@
+Arm Mali: keep Dawn's robustness on in release builds
+
+Release builds turn Dawn's robustness off ("disable_robustness") for speed. On Arm Mali GPUs keep it
+on. Arm's GPU errata for application developers (SDEN-3735689, November 2025) list two driver
+issues, open on all current Mali GPUs with no fixed driver, in which a shader still runs buffer
+loads it should skip: storage buffer loads in a branch that isn't taken (3779191) and vertices that
+no index refers to, shaded in groups of four (3781554). Both list incorrect rendering among the
+results, and Arm's workaround for both is robust buffer access. The GX vertex shaders read all
+their vertex data from storage buffers behind a bounds check (load_word), so on these drivers that
+check doesn't stop the read. Robustness clamps every access into its buffer. Chrome runs WebGPU on
+Mali with robustness always on.
+
+AURORA_ROBUSTNESS=1 or 0 forces it on or off on any GPU, for comparisons. Debug builds already
+keep it on. The log says when it stays on.
+
+--- a/lib/webgpu/gpu.cpp
++++ b/lib/webgpu/gpu.cpp
+@@ -6,6 +6,7 @@
+ #include <cmath>
+ #include <map>
+ #include <cstdint>
++#include <cstdlib>
+ #include <span>
+ #include <string>
+ #include <string_view>
+@@ -700,6 +701,24 @@
+   pass.End();
+ }
+ 
++#if defined(WEBGPU_DAWN) && defined(NDEBUG)
++// Dawn's robustness keeps every buffer access in a shader inside its buffer. Release builds turn
++// it off for speed, except on Arm Mali GPUs. Arm's GPU errata for application developers
++// (SDEN-3735689) list two driver issues, open on all current Mali GPUs with no fixed driver, in
++// which a shader still runs buffer loads it should skip: loads in a branch that isn't taken
++// (3779191) and vertices that no index refers to (3781554). The vertex shaders load all their
++// vertex data that way, so with robustness off such a load can read outside its buffer. Arm's
++// workaround is robust buffer access. Chrome runs WebGPU on Mali with robustness always on.
++// AURORA_ROBUSTNESS=1 or 0 forces it on or off on any GPU, for comparisons.
++static bool keep_robustness(const wgpu::AdapterInfo& info) noexcept {
++  if (const char* env = std::getenv("AURORA_ROBUSTNESS"); env != nullptr && env[0] != '\0') {
++    return env[0] != '0';
++  }
++  constexpr uint32_t ArmVendorId = 0x13B5;
++  return info.vendorID == ArmVendorId;
++}
++#endif
++
+ static wgpu::BackendType to_wgpu_backend(AuroraBackend backend) {
+   switch (backend) {
+   case BACKEND_WEBGPU:
+@@ -943,7 +962,7 @@
+           store_to_cache(key.data(), key.size(), value.data(), value.size(), nullptr);
+         });
+ 
+-    constexpr std::array enableToggles{
++    std::vector<const char*> enableToggles{
+ #if _WIN32
+         "use_dxc",
+ #ifndef NDEBUG
+@@ -952,7 +971,6 @@
+ #endif
+ #ifdef NDEBUG
+         "skip_validation",
+-        "disable_robustness",
+ #endif
+ #ifndef ANDROID
+         "use_user_defined_labels_in_backend",
+@@ -961,6 +979,14 @@
+         "enable_immediate_error_handling",
+         "gl_allow_context_on_multi_threads",
+     };
++#ifdef NDEBUG
++    if (keep_robustness(g_adapterInfo)) {
++      Log.info("Keeping WebGPU robustness on (bounds-checked buffer access in shaders): {}",
++               g_adapterInfo.vendorID == 0x13B5 ? "Arm GPU, Arm errata 3779191 and 3781554" : "AURORA_ROBUSTNESS");
++    } else {
++      enableToggles.push_back("disable_robustness");
++    }
++#endif
+     constexpr std::array disableToggles{
+         "timestamp_quantization",
+         // Adreno strikes again!
