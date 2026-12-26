@@ -2,6 +2,7 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "name": "Twin Snakes Recomp",
+  "handles_discord_presence": true,
   "repo": "gminustwo/mgs-snakes",
   "inputs": [
     {
@@ -28,7 +29,8 @@
   },
   "start": {
     "program": ["mgs_snakes.exe", "Twin Snakes Recomp.app", "TwinSnakesRecomp.AppImage"],
-    "args": ["--play", "--disc1={input:disc1}", "--disc2={input:disc2}"]
+    "args": ["--play", "--disc1={input:disc1}", "--disc2={input:disc2}"],
+    "opens": "game"
   },
   "config": [
     {
@@ -802,8 +804,20 @@
     "4": "Twin Snakes Recomp crashed. The newest session log (Log folder) says where."
   },
   "system": {
-    "windows": { "version": "10" },
-    "linux": { "glibc": "2.38" },
-    "macos": { "version": "13" }
+    "windows": {
+      "version": "10",
+      "minimum": {
+        "os": "Windows 10 / 11 (x64, AVX2)",
+        "cpu": "A CPU with AVX2 (Intel Haswell / AMD Ryzen or newer). For older processors there is a compat download"
+      }
+    },
+    "linux": {
+      "glibc": "2.38",
+      "minimum": {
+        "os": "Linux / Steam Deck (x86_64)",
+        "cpu": "A CPU with AVX2 (Intel Haswell / AMD Ryzen or newer). For older processors there is a compat download"
+      }
+    },
+    "macos": { "version": "13", "minimum": { "os": "macOS 13+ (Apple Silicon)" } }
   }
 }
