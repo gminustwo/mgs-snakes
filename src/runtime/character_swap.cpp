@@ -313,6 +313,10 @@ bool fill() {
     if (f->tri2Id) put(tri2, f->tri2);
     setSt(kStTri2, f->tri2Id), setSt(kStTri2At, tri2);
     put(kSlotModel, f->model);
+    // A name of its own (its header's +0x10, the name's 24-bit hash; the game's own never have a higher bit): the
+    // game keeps what it prepares to draw a model by that name, and a guard with the very same model in the area
+    // (the character's own group) was drawn with this copy's - his body burst into spikes (issue #94)
+    wr32(kSlotModel + 0x10, rd32(kSlotModel + 0x10) | 0x01000000);
     u32 at = kSlotModel + u32(f->model.size()), n = 0;
     for (const auto& [id, part] : f->parts) {
         at = (at + 63) & ~63u;
