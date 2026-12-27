@@ -407,8 +407,8 @@ target_link_libraries(mgs_snakes PRIVATE r2game aurora::core aurora::gx aurora::
 if(WIN32)
     target_link_libraries(mgs_snakes PRIVATE winmm dbghelp winhttp ws2_32 dxgi)
 elseif(ANDROID)
-    # Android: position-independent (save states then load only within a session: the system
-    # puts the library anywhere), no stack protector (as the generated code), segments aligned
+    # Android: position-independent (the system puts the library anywhere: a save state from an
+    # earlier session has its addresses moved, savestate.h), no stack protector (as the generated code), segments aligned
     # for devices with 16 KiB pages. The C++ runtime is linked in (ANDROID_STL=c++_static).
     target_compile_options(mgs_snakes PRIVATE -fno-strict-aliasing -fno-stack-protector)
     # -Bsymbolic: the program's calls to its own functions go straight there. Without it a shared
@@ -418,7 +418,7 @@ elseif(ANDROID)
     target_link_libraries(mgs_snakes PRIVATE android log dl)
 elseif(APPLE)
     # macOS: position-independent (the arm64 loader requires it; save states then load only
-    # within a session, as on Android), no stack protector (as the generated code), a 16 MiB
+    # within a session), no stack protector (as the generated code), a 16 MiB
     # main-thread stack as on Windows. Built as Twin Snakes Recomp.app (tools/build_macos.sh).
     target_compile_options(mgs_snakes PRIVATE -fno-strict-aliasing -fno-stack-protector)
     target_link_options(mgs_snakes PRIVATE -Wl,-stack_size,0x1000000)

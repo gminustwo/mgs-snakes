@@ -14,6 +14,9 @@
 #include <xxhash.h>
 #include <zstd.h>
 
+#include <condition_variable>
+#include <mutex>
+#include <chrono>
 #include <cstdio>
 #include <ctime>
 #include <filesystem>
@@ -30,6 +33,7 @@
 namespace rt::state {
 
 volatile bool g_pending = false;
+std::vector<Reloc> g_relocs;
 
 namespace {
 
@@ -199,7 +203,19 @@ bool readState(int slot) {
         s_error = buf;
         return false;
     }
-    if (h.exeBase != lay.exeBase) {  // (Android, macOS: the program loads somewhere else every start)
+    g_relocs.clear();
+#ifdef __ANDROID__
+    // an earlier session's: the program, guest memory and the stacks moved (the same build: the same
+    // sizes); the addresses the state holds move with them (state::Reloc)
+    const auto moved = [](u64 from, u64 to, u64 size) {
+        if (from != to) g_relocs.push_back({from, from + size, s64(to) - s64(from)});
+    };
+    moved(h.exeBase, lay.exeBase, hostImageSize());
+    moved(h.guestBase, lay.guestBase, 0x100000000ull);
+    moved(h.stacksBase, lay.stacksBase, u64(kMaxFibers) * kFiberStackSize);
+    if (!g_relocs.empty()) logf("state", "slot %d: from an earlier session, its host addresses moved (%zu ranges)", slot, g_relocs.size());
+#else
+    if (h.exeBase != lay.exeBase) {  // (macOS: the program loads somewhere else every start)
         snprintf(buf, sizeof buf, "STATE %d IS FROM AN EARLIER SESSION", slot);
         s_error = buf;
         return false;
@@ -209,6 +225,7 @@ bool readState(int slot) {
         s_error = buf;
         return false;
     }
+#endif
     s_loadPayload.resize(size_t(h.payloadSize));
     const size_t n = ZSTD_decompress(s_loadPayload.data(), s_loadPayload.size(), z.data(), z.size());
     if (ZSTD_isError(n) || n != h.payloadSize || XXH3_64bits(s_loadPayload.data(), n) != h.payloadHash) {
@@ -237,24 +254,27 @@ std::string slotPath(int slot) {
     return stateDir() + name;
 }
 
-std::string slotInfo(int slot) {
-    struct Cache {
-        std::filesystem::file_time_type mtime{};
-        bool exists = false;
-        std::string text;
-    };
-    static Cache cache[kSlots + 1];
-    if (slot < 1 || slot > kSlots) return {};
+// What a slot's file is, read again only when the file changes (the menu asks every frame)
+struct SlotFile {
+    std::filesystem::file_time_type mtime{};
+    bool exists = false;
+    bool loads = false;  // made by this build, for this release of the game: readState takes it
+    std::string text;
+};
+static const SlotFile& slotFile(int slot) {
+    static SlotFile cache[kSuspendSlot + 1];  // ([0]: no such slot)
+    if (slot < 1 || slot > kSuspendSlot) return cache[0];
     std::error_code ec;
     const std::string path = slotPath(slot);
     const bool exists = std::filesystem::exists(path, ec);
     const auto mtime = exists ? std::filesystem::last_write_time(path, ec) : std::filesystem::file_time_type{};
-    Cache& c = cache[slot];
-    if (c.exists == exists && c.mtime == mtime && (!exists || !c.text.empty())) return c.text;
+    SlotFile& c = cache[slot];
+    if (c.exists == exists && c.mtime == mtime && (!exists || !c.text.empty())) return c;
     c.exists = exists;
     c.mtime = mtime;
+    c.loads = false;
     c.text.clear();
-    if (!exists) return {};
+    if (!exists) return c;
     if (FILE* f = fopen(path.c_str(), "rb")) {
         Header h{};
         if (fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "R2ST", 4)) {
@@ -269,15 +289,44 @@ std::string slotInfo(int slot) {
             strftime(buf, sizeof buf, "%m-%d %H:%M", &lt);
             c.text = buf;
             const HostLayout lay = hostLayout();
-            if (h.version != kVersion || h.exeHash != lay.exeHash) c.text += " (OLD)";
+            const bool old = h.version != kVersion || h.exeHash != lay.exeHash;
+            if (old) c.text += " (OLD)";
+            c.loads = !old && !memcmp(h.game, regionId(), 6);
         }
         fclose(f);
     }
-    return c.text;
+    return c;
+}
+
+std::string slotInfo(int slot) { return slotFile(slot).text; }
+
+std::mutex s_suspendMu;
+std::condition_variable s_suspendCv;
+bool s_suspendTaken = false;
+
+bool suspendAndWait(int timeoutMs) {
+    // in play, in the codec, in a cutscene: not at the boot, the title or its intro (nothing to come back to)
+    if (!settings::get().autoSuspend || !gameRunOn() || cinematicSkip()) return false;
+    const u64 t0 = tbNow();
+    std::unique_lock lk(s_suspendMu);
+    s_suspendTaken = false;
+    request(Op::Save, kSuspendSlot);
+    const bool taken = s_suspendCv.wait_for(lk, std::chrono::milliseconds(timeoutMs), [] { return s_suspendTaken; });
+    logf("state", "leaving for the background: %s after %.0f ms", taken ? "suspended" : "no suspend state (the game did not get there)",
+         double(tbNow() - t0) * 1000.0 / double(kTbClock));
+    return taken;
+}
+// (one the version before an update made cannot load: nothing to offer)
+bool hasSuspend() { return slotFile(kSuspendSlot).loads; }
+void resumeSuspend() { request(Op::Load, kSuspendSlot); }
+void dropSuspend() {
+    std::error_code ec;
+    finishWrite();
+    if (std::filesystem::remove(slotPath(kSuspendSlot), ec)) logf("state", "suspend state dropped");
 }
 
 void request(Op op, int slot) {
-    if (slot < 1 || slot > kSlots) return;
+    if (slot < 1 || slot > kSuspendSlot) return;
     s_op = op;
     s_slot = slot;
     g_pending = true;
@@ -314,7 +363,13 @@ void service(Ctx&) {
     if (s_done == Done::Saved) {
         startWrite(s_doneSlot);
         logf("state", "slot %d saved", s_doneSlot);
-        message("STATE %d SAVED", s_doneSlot);
+        if (s_doneSlot == kSuspendSlot) {  // (the snapshot is taken; the file is written meanwhile)
+            std::lock_guard lk(s_suspendMu);
+            s_suspendTaken = true;
+            s_suspendCv.notify_all();
+        } else {
+            message("STATE %d SAVED", s_doneSlot);
+        }
     } else if (s_done == Done::Loaded) {
         s_loadPayload.clear();
         s_loadPayload.shrink_to_fit();
@@ -325,7 +380,8 @@ void service(Ctx&) {
         ra::afterLoad();
         g_irqPending = 1;
         logf("state", "slot %d loaded", s_doneSlot);
-        message("STATE %d LOADED", s_doneSlot);
+        if (s_doneSlot == kSuspendSlot) gfx::toast("RESUMED WHERE YOU LEFT OFF");
+        else message("STATE %d LOADED", s_doneSlot);
     }
     s_done = Done::None;
 }

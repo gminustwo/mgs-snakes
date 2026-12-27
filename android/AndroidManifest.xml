@@ -46,6 +46,11 @@
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
             </intent-filter>
         </activity>
+        <!-- the session logs for the share sheet (the menu's Logs row): read-only, by permission grant -->
+        <provider android:name=".LogProvider"
+            android:authorities="io.github.gminustwo.mgssnakes.logs"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <activity android:name=".RestartActivity"
             android:process=":restart"
             android:exported="false"

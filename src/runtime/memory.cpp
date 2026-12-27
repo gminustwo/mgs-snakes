@@ -10,7 +10,7 @@
 #elif defined(__APPLE__)
 // macOS: no memfd (a POSIX shared memory object, unlinked at once), no MAP_FIXED_NOREPLACE (a
 // plain hint, checked below), Mach-O instead of ELF, and the PIE the arm64 loader insists on:
-// as on Android, a state loads only into the session that made it.
+// a state loads only into the session that made it (Android moves its addresses: state::Reloc).
 #include <fcntl.h>
 #include <mach-o/dyld.h>
 #include <mach-o/getsect.h>
@@ -415,7 +415,7 @@ u8* physPtr(u32 phys, u32 len) {
 // the build that saved it.
 #if defined(__ANDROID__)
 // Android: the program is a shared library (libmain.so) the system loads at a random address,
-// so a state loads only into the session that made it (the base is part of the identity). Its
+// so a state from an earlier session has its host addresses moved by the load (state::Reloc). Its
 // code: the executable segments of the object holding this function.
 HostLayout hostLayout() {
     static u64 base = 0, hash = 0;
@@ -441,6 +441,22 @@ HostLayout hostLayout() {
             nullptr);
     }
     return {base, hash, u64(g_base), u64(s_stacks)};
+}
+u64 hostImageSize() {
+    static u64 size = 0;
+    if (!size) {
+        dl_iterate_phdr(
+            [](dl_phdr_info* info, size_t, void*) -> int {
+                if (info->dlpi_addr != hostLayout().exeBase) return 0;
+                for (int i = 0; i < info->dlpi_phnum; i++) {
+                    const auto& ph = info->dlpi_phdr[i];
+                    if (ph.p_type == PT_LOAD) size = std::max<u64>(size, ph.p_vaddr + ph.p_memsz);
+                }
+                return 1;
+            },
+            nullptr);
+    }
+    return size;
 }
 #elif defined(__APPLE__)
 // macOS: the main image (index 0) at its ASLR slide; its code is the __TEXT,__text section.

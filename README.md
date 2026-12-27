@@ -172,8 +172,8 @@ Known limits:
 
 - The game runs at 60 fps. Higher frame rates are not supported yet: the game's logic is tied to
   its frame rate.
-- A save state loads only into the version that made it (on macOS and Android, only in the same
-  session). The game's own saves on the memory card are not affected.
+- A save state loads only into the version that made it (on macOS, only in the same session). The
+  game's own saves on the memory card are not affected.
 
 ## Building (Windows)
 
@@ -224,7 +224,7 @@ tools/build_macos.sh --disc "<your Twin Snakes disc 1.rvz>"     # -> build/macos
 Copy `Twin Snakes Recomp.app` anywhere; disc images in the same folder as the app are found by
 themselves. Settings, saves, states and logs live in
 `~/Library/Application Support/Twin Snakes Recomp/`. The arm64 loader allows only
-position-independent programs, so (as on Android) a save state loads only into the session that
+position-independent programs, so a save state loads only into the session that
 made it; the game's own saves on the memory card are not affected.
 
 If the app or the discs are in Downloads, Desktop or Documents, macOS asks once whether the app
@@ -252,13 +252,21 @@ view), each where the thumb lands. On a phone the menu is drawn larger, across t
 CONTROLS > TOUCH CONTROLS sets their size and opacity, and "Arrange controls" moves, sizes or hides
 each one. A controller's vibration needs Android 12 or newer and a controller whose motors Android
 can drive; with any other one the phone or tablet vibrates instead, if it can (the log's controller
-line says which). The back button or gesture, or the menu button at the left, opens the menu. A save state
-loads only in the session that made it. Updates: the menu says when a new version is out and
-opens its page; install the new APK over the old one.
+line says which). The back button or gesture, or the menu button at the left, opens the menu.
+
+Leaving the app during the game (Home, a call, the screen off) saves it as it is, and the next start
+offers to go on from there: "Where you left off" at the top of the GAME tab ("Suspend in the
+background" turns this off). It works until an update, like every save state. Android deletes the
+saves with the app, so the GAME tab can back them up: "Back up saves" writes the memory card and the
+save states into one .zip where you choose, and "Restore saves" brings them back. "Logs" shares the
+session logs with another app, for a bug report.
+
+Updates: the menu says when a new version is out and opens its page; install the new APK over the
+old one.
 
 To build it (on Windows): `powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 -Disc
 "<your disc 1.rvz>"` after `tools\build.ps1` (it needs the Android SDK with an NDK, build-tools,
-platforms;android-35 and a JDK 17+).
+platforms;android-35 and a JDK 17+). On Linux: `tools/build_android.sh --disc "<your disc 1.rvz>"`.
 
 ## Reporting a problem
 
@@ -279,7 +287,8 @@ where others can upvote them. What to have at hand for a bug report:
   - Windows: `user\logs` next to `mgs_snakes.exe`
   - Steam Deck / Linux: `~/.local/share/Twin Snakes Recomp/logs`
   - macOS: `~/Library/Application Support/Twin Snakes Recomp/logs`
-  - Android: `Android/data/io.github.gminustwo.mgssnakes/files/logs` (over USB from a PC)
+  - Android: "Logs" on the menu's GAME tab shares this session's log and the one before (1.1.4 and
+    older: `Android/data/io.github.gminustwo.mgssnakes/files/logs`, over USB from a PC)
   - Started from RecompLauncher: the **Log folder** button on the game's page there
 
   It lists your settings, the frame rate and memory use every 30 seconds, and what the game was doing in a
