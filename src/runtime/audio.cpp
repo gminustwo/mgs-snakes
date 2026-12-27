@@ -99,9 +99,16 @@ std::string deviceName(SDL_AudioDeviceID id) {
     return n ? n : "?";
 }
 
-// the default playback device's channels (the system's speaker setup), 0 when unknown
+// the default playback device's channels (the system's speaker setup), 0 when unknown. A device can
+// report others while it is open than before (THX Spatial Audio: 2, then the 8 it mixes)
 int deviceChannels() {
     if (!s_sdlAudio) return 0;
+    // R2_AUDIO_CHANNELS=<closed>,<open> (tests): such a device, with an event at each opening (openStream)
+    static const char* test = getenv("R2_AUDIO_CHANNELS");
+    if (test && *test) {
+        const char* open = strchr(test, ',');
+        return atoi(s_stream && open ? open + 1 : test);
+    }
     SDL_AudioSpec spec{};
     if (!SDL_GetAudioDeviceFormat(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr)) return 0;
     return spec.channels;
@@ -131,6 +138,18 @@ bool openStream() {
         logf("audio", "no audio device: %s", SDL_GetError());
         return false;
     }
+    // The open device's own answer counts (Auto): laid out by the closed one's, every device event found
+    // the two different and opened it again, and each opening can bring the next event - the game hung
+    // at its start (issue #97)
+    if (const int n = channelsFor(s_speakers); n != s_channels) {
+        const SDL_AudioSpec in{SDL_AUDIO_S16, n, int(s_rate)};
+        if (SDL_SetAudioStreamFormat(s_stream, &in, nullptr)) s_channels = n;
+    }
+    if (getenv("R2_AUDIO_CHANNELS")) {
+        SDL_Event e{};
+        e.type = SDL_EVENT_AUDIO_DEVICE_ADDED;
+        SDL_PushEvent(&e);
+    }
     SDL_SetAudioStreamGain(s_stream, s_gain);
     s_playing = false;
     s_ratio = 1.f;
@@ -150,7 +169,20 @@ void reopen(const char* why, bool trouble = true) {
 
 // the speakers setting or the device's channels changed what the output should be
 void checkLayout(const char* why) {
-    if (s_stream && channelsFor(s_speakers) != s_channels) reopen(why, false);
+    if (!s_stream || channelsFor(s_speakers) == s_channels) return;
+    // A device whose answer keeps changing is left as it is after three openings in ten seconds (issue #97)
+    static u64 since = 0;
+    static int count = 0;
+    const u64 now = tbNow();
+    if (!since || now - since > 10ull * kTbClock) {
+        since = now;
+        count = 0;
+    }
+    if (++count > 3) {
+        if (count == 4) logf("audio", "the device's speaker setup keeps changing: staying with %s for now", layoutName(s_channels));
+        return;
+    }
+    reopen(why, false);
 }
 
 // R2_AUDIO_LOG=1: once a second

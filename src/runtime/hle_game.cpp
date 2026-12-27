@@ -866,6 +866,8 @@ void hle_MantisReadCard(Ctx& c) {
     if (rec) wr16(rec + recOff(kSaves), real);
 }
 
+static void areaRingTick();  // (below, with firstPersonAim)
+
 // Every retrace (hw.cpp onVi): the cheats, and a [state] line whenever the area changes.
 void gameStateTick() {
     static std::string last;
@@ -874,6 +876,7 @@ void gameStateTick() {
     rollSkipTick();
     progressTestTick();
     cheatsTick();
+    areaRingTick();
     {  // gyro aiming and Invert Y: in first-person view only (firstPersonAim, below)
         static bool was = false;
         static int lines = 0;
@@ -1046,10 +1049,32 @@ bool snakeAgainstWall() {
     return rd32(actor + 0x220) != 0xFFFFFFFFu;
 }
 
+// The ring is not always the crawl view's: Communication Tower A (area17a) draws the same one all the time, its
+// dark edges, and first-person view was never seen there - no mouse look, Invert Y or gyro (issue #83, "on the
+// second disc"). The crawl view sets the flag as well; a ring that stays for half a second with the flag clear is
+// the area's own, until it goes (every retrace: gameStateTick).
+static bool s_areaRing = false;
+static bool ringDrawn() {
+    const u32 ring = gfx::shadeRingSeenAt();
+    return ring && viRetraceCount() - ring < 10;
+}
+static void areaRingTick() {
+    static const u32 flag = gameSym("FirstPersonFlag");
+    static u32 n = 0;
+    if (!s_inPlay || !flag || !ringDrawn()) {
+        n = 0;
+        s_areaRing = false;
+    } else if (!s_areaRing && rd32(flag) != 1 && ++n >= 30) {
+        s_areaRing = true;
+        static int lines = 0;
+        if (lines++ < 5) logf("state", "the dark ring here is the area's own, not the crawl view's");
+    }
+}
+
 bool firstPersonAim() {
     static const u32 flag = gameSym("FirstPersonFlag");
     if (!s_inPlay || !flag || codecOpen()) return false;
-    if (const u32 ring = gfx::shadeRingSeenAt(); ring && viRetraceCount() - ring < 10) return false;
+    if (ringDrawn() && !s_areaRing) return false;
     return rd32(flag) == 1;
 }
 

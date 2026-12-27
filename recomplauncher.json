@@ -68,11 +68,11 @@
     },
     {
       "id": "fps_mode", "label": "Camera", "group": "Game",
-      "help": "First person: play from Snake's eyes - the right stick or the mouse looks around and he moves where you look. Over the shoulder: the same from behind him, over his right shoulder. The codec, cutscenes and the game's own first-person view keep the game's camera.",
+      "help": "First person and Over the shoulder are highly experimental: the game was not made for them, so expect rough edges. First person: play from Snake's eyes - the right stick or the mouse looks around and he moves where you look. Over the shoulder: the same from behind him, over his right shoulder. The codec, cutscenes and the game's own first-person view keep the game's camera.",
       "choices": [
         { "label": "The game's", "set": { "fps_mode": "0" } },
-        { "label": "First person", "set": { "fps_mode": "1" } },
-        { "label": "Over the shoulder", "set": { "fps_mode": "2" } }
+        { "label": "First person (highly experimental)", "set": { "fps_mode": "1" } },
+        { "label": "Over the shoulder (highly experimental)", "set": { "fps_mode": "2" } }
       ],
       "defaults": { "fps_mode": "0" }
     },
