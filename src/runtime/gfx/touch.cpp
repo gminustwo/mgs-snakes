@@ -491,7 +491,13 @@ void touchScriptTick() {
     static u64 t0 = 0;
     if (!init) {
         init = true;
+#ifdef __ANDROID__
+        // (Android: R2_* variables reach only a debuggable test build, through the launch intent's
+        // extras - TwinSnakesRecompActivity.testEnvironment - so a script given is a test run's)
+        scriptParse();
+#else
         if (envFlag("R2_BACKGROUND") || envFlag("R2_HEADLESS")) scriptParse();  // (test runs only)
+#endif
         t0 = SDL_GetTicksNS();
     }
     if (s_script.empty()) return;

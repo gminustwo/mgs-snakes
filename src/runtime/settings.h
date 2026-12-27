@@ -172,6 +172,9 @@ struct Settings {
     // shown as the game draws it (a soft gradient toward the screen's edges), or left out
     bool crawlShade = true;
     bool skipLogos = false;      // boot straight to the title screen (past the logos and the intro)
+    // Android: leaving the app in play saves a state of its own (the suspend slot); the next start
+    // offers to resume it (savestate.cpp, gfx/menu.cpp)
+    bool autoSuspend = true;
     // The staff roll at the end ends as it starts (issue #64; hle_StaffRollUpdate): the game goes on to the
     // scenes after it and the results
     bool skipCredits = false;

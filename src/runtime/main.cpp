@@ -288,6 +288,33 @@ std::string openDocument(const std::string& uri) {
     const int fd = uri.empty() ? -1 : callIntWithString("openUriFd", uri);
     return fd >= 0 ? "fd:" + std::to_string(fd) : std::string();
 }
+// The activity's onPause (TwinSnakesRecompActivity.java), on Android's UI thread, before SDL hears of
+// it: a suspend state while the game still runs (savestate.cpp; at most 1.5 s)
+extern "C" JNIEXPORT jboolean JNICALL Java_io_github_gminustwo_mgssnakes_TwinSnakesRecompActivity_nativeSuspend(JNIEnv*, jclass) {
+    return rt::state::suspendAndWait(1500) ? JNI_TRUE : JNI_FALSE;
+}
+// The menu's Saves rows: the memory card and the save states to one .zip in a place the player picks
+// (Drive, Downloads, a USB stick), or back from one. Java does the picking and the zip; an import is
+// staged (files/import) and the game restarts: the next start moves it in before the card opens
+// (applyImportedSaves), so the game running now cannot write over it.
+void exportSaves() {
+    rt::cardFlushNow();
+    rt::state::finishWrites();
+    callVoidWithString("exportSaves", rt::mods::userDir());
+}
+void importSaves() {
+    rt::cardFlushNow();
+    rt::state::finishWrites();
+    callVoidWithString("importSaves", rt::mods::userDir());
+}
+// The share sheet with these logs (up to date: what was written so far is in the file first)
+void shareLogs(const std::vector<std::string>& paths) {
+    rt::logw::sync();
+    std::string list;
+    for (const auto& p : paths)
+        if (!p.empty()) list += (list.empty() ? "" : "\n") + p;
+    if (!list.empty()) callVoidWithString("shareLogs", list);
+}
 void rememberDisc(int number, const std::string& uri) {
     callVoidWithString(number == 1 ? "saveDisc2Uri" : "saveDiscUri", uri);
     logf("disc", "disc %d remembered: %s", number + 1, uri.c_str());
@@ -556,6 +583,71 @@ static void onAbort(int) {
 // stderr, unless R2_LOG_DIR names a folder: they run from the build folder the player may also
 // play from, and must not rotate the player's logs away.
 static std::string s_sessionLog;
+static std::string s_prevLog;  // the session before's log (empty: none)
+#ifdef __ANDROID__
+// Saves imported in the menu (Saves > IMPORT, TwinSnakesRecompActivity.importSaves): staged in
+// files/import/{saves,states}, moved in here before the card opens. What they replace goes to
+// files/backup/<date>/ first: an import never loses the saves that were there.
+static void applyImportedSaves() {
+    namespace fs = std::filesystem;
+    const std::string u = rt::mods::userDir();
+    if (u.empty()) return;
+    std::error_code ec;
+    const fs::path import = fs::path(u) / "import";
+    if (!fs::is_directory(import, ec) || !fs::exists(import / "ready", ec)) {
+        if (fs::exists(import, ec)) fs::remove_all(import, ec);  // (an import that did not finish)
+        return;
+    }
+    const time_t t = time(nullptr);
+    tm lt{};
+    localtime_r(&t, &lt);
+    char stamp[32];
+    strftime(stamp, sizeof stamp, "%Y-%m-%d_%H-%M-%S", &lt);
+    const fs::path backup = fs::path(u) / "backup" / stamp;
+    int moved = 0, kept = 0;
+    for (const char* sub : {"saves", "states"}) {
+        const fs::path from = import / sub;
+        if (!fs::is_directory(from, ec)) continue;
+        fs::create_directories(fs::path(u) / sub, ec);
+        for (const auto& e : fs::directory_iterator(from, ec)) {
+            if (!e.is_regular_file(ec)) continue;
+            const fs::path to = fs::path(u) / sub / e.path().filename();
+            if (fs::exists(to, ec)) {
+                fs::create_directories(backup / sub, ec);
+                fs::rename(to, backup / sub / e.path().filename(), ec);
+                if (!ec) kept++;
+            }
+            fs::rename(e.path(), to, ec);
+            if (!ec) moved++;
+        }
+    }
+    fs::remove_all(import, ec);
+    rt::logf("saves", "imported %d file(s)%s%s", moved, kept ? "; the ones they replaced are in " : "",
+         kept ? backup.string().c_str() : "");
+}
+#endif
+namespace rt {
+std::string sessionLogPath() { return s_sessionLog; }
+std::string previousLogPath() { return s_prevLog; }
+// The session before ended in a crash: its log has a FATAL line (a process the system ended has
+// none, and no exit line either). Read once, from the log's last 256 KB.
+bool previousSessionCrashed() {
+    static int crashed = -1;
+    if (crashed < 0) {
+        crashed = 0;
+        if (FILE* f = s_prevLog.empty() ? nullptr : fopen(s_prevLog.c_str(), "rb")) {
+            fseek(f, 0, SEEK_END);
+            const long size = ftell(f);
+            fseek(f, size > (256 << 10) ? size - (256 << 10) : 0, SEEK_SET);
+            std::string tail(size_t(std::min(size, 256l << 10)), '\0');
+            tail.resize(fread(tail.data(), 1, tail.size(), f));
+            fclose(f);
+            crashed = tail.find("FATAL") != std::string::npos;
+        }
+    }
+    return crashed != 0;
+}
+}  // namespace rt
 
 static bool automatedRun() { return getenv("R2_BACKGROUND") || getenv("R2_HEADLESS") || getenv("R2_INPUT"); }
 
@@ -584,6 +676,7 @@ static void setupLogOutput(int, char**) {
             closedir(d);
         }
         std::sort(old.begin(), old.end());
+        if (!old.empty()) s_prevLog = dir + "/" + old.back();
         for (size_t i = 0; i + 9 < old.size(); i++) unlink((dir + "/" + old[i]).c_str());
         const time_t t = time(nullptr);
         tm lt{};
@@ -621,6 +714,7 @@ static void logSessionHeader(int argc, char** argv) {
     logf("session", "Twin Snakes Recomp %s started %s; exe %s (file written %s)%s", rt::update::version(), now, exe, built.c_str(), args.c_str());
     logf("session", "working directory %s%s%s%s%s", cwd, s_sessionLog.empty() ? "" : "; log ", s_sessionLog.c_str(),
          getenv("APPIMAGE") ? "; AppImage " : "", getenv("APPIMAGE") ? getenv("APPIMAGE") : "");
+    if (rt::previousSessionCrashed()) logf("session", "the session before ended in a crash: %s", s_prevLog.c_str());
 }
 #else
 static void setupLogOutput(int argc, char** argv) {
@@ -952,6 +1046,9 @@ int main(int argc, char** argv) {
     logSessionHeader(argc, argv);
     rt::sysinfo::logStart();
     settings::load();  // after eventsInit: logging needs the time base
+#ifdef __ANDROID__
+    applyImportedSaves();  // (before the memory card opens: hwInit)
+#endif
     // --import-dolphin[=saves,textures,codes]: bring this game's things over from Dolphin, exit
     for (int i = 1; i < argc; i++) {
         if (!strncmp(argv[i], "--import-dolphin", 16) && (argv[i][16] == 0 || argv[i][16] == '='))
