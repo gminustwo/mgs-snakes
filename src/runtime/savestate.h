@@ -95,7 +95,7 @@ constexpr int kSuspendSlot = kSlots + 1;
 // a state in the suspend slot, taken at the next safepoint; waits until it is (at most timeoutMs).
 // Off the game thread only (Android's UI thread). False: none taken (not in play, the setting off, late).
 bool suspendAndWait(int timeoutMs);
-bool hasSuspend();         // the suspend slot holds a state
+bool hasSuspend();         // the suspend slot holds a state this build can load
 void resumeSuspend();      // load it
 void dropSuspend();        // delete it (quit from the menu: the player ended the session)
 std::string slotPath(int slot);

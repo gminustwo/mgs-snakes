@@ -59,7 +59,7 @@ body:
         - **Windows**: the `user\logs` folder next to `mgs_snakes.exe` (an older install without a `user` folder: `%APPDATA%\Twin Snakes Recomp\logs`)
         - **Steam Deck / Linux**: `~/.local/share/Twin Snakes Recomp/logs`
         - **macOS**: `~/Library/Application Support/Twin Snakes Recomp/logs`
-        - **Android**: `Android/data/io.github.gminustwo.mgssnakes/files/logs` (over USB from a PC)
+        - **Android**: **Logs** on the menu's GAME tab shares this session's log and the one before (1.1.4 and older: `Android/data/io.github.gminustwo.mgssnakes/files/logs`, over USB from a PC)
         - **Started from RecompLauncher**: the game's page there has a **Log folder** button
 
         It lists your settings, the frame rate every 30 seconds, and what the game was doing in a freeze or a crash. It also shows folder paths, which can include your user name: edit those out if you like.

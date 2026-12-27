@@ -605,6 +605,20 @@ static void applyImportedSaves() {
     strftime(stamp, sizeof stamp, "%Y-%m-%d_%H-%M-%S", &lt);
     const fs::path backup = fs::path(u) / "backup" / stamp;
     int moved = 0, kept = 0;
+    // The suspend state goes too, also when the import has none of its own: it is the game from before
+    // the import (leaving for the file picker and the restart each made one), and "Where you left off"
+    // would go on with that game over the restored card.
+    {
+        const std::string suspend = "_slot" + std::to_string(rt::state::kSuspendSlot) + ".r2s";
+        std::vector<fs::path> old;
+        for (const auto& e : fs::directory_iterator(fs::path(u) / "states", ec))
+            if (e.path().filename().string().ends_with(suspend)) old.push_back(e.path());
+        for (const fs::path& p : old) {
+            fs::create_directories(backup / "states", ec);
+            fs::rename(p, backup / "states" / p.filename(), ec);
+            if (!ec) kept++;
+        }
+    }
     for (const char* sub : {"saves", "states"}) {
         const fs::path from = import / sub;
         if (!fs::is_directory(from, ec)) continue;

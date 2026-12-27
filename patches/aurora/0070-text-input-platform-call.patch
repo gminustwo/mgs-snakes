@@ -3,16 +3,19 @@ Text input: the SDL calls through a hook the program may define
 On Android SDL starts and stops the on-screen keyboard through Java. A program that draws its UI
 somewhere Java calls fail from (Twin Snakes Recomp: the menu on a guest thread's fiber, whose
 stack ART does not know) can say where those calls run: aurora_platform_call, a weak symbol;
-without it they are plain calls, as before.
+without it they are plain calls, as before. Android only: Apple's linker refuses a weak symbol that
+nothing defines, and SDL needs no such hook elsewhere.
 
 --- a/lib/input/sdl_input.cpp
 +++ b/lib/input/sdl_input.cpp
-@@ -17,12 +17,26 @@
+@@ -17,12 +17,30 @@
  
  #include <algorithm>
  
-+// (sdl_input.cpp: TextBackend; the program defines it to choose where such calls run)
++#ifdef __ANDROID__
++// (SdlTextInputBackend, below; the program defines it to choose where such calls run)
 +extern "C" __attribute__((weak)) void aurora_platform_call(void (*fn)(void*), void* arg);
++#endif
 +
  namespace aurora::input {
  namespace {
@@ -22,19 +25,21 @@ without it they are plain calls, as before.
  public:
 +  // The program may run the calls that reach the platform's UI (Android: SDL's text input goes
 +  // through Java, which the program may not reach from where it draws its UI) somewhere of its own
-+  // choosing: a weak symbol, a plain call without it.
++  // choosing: a weak symbol, a plain call without it (and on every other system).
 +  static void platform_call(void (*fn)(void*), void* arg) {
++#ifdef __ANDROID__
 +    if (aurora_platform_call) {
 +      aurora_platform_call(fn, arg);
-+    } else {
-+      fn(arg);
++      return;
 +    }
++#endif
++    fn(arg);
 +  }
 +
    bool start(const TextInputOptions& options) override {
      auto* window = window::get_sdl_window();
      if (!window) {
-@@ -40,12 +54,26 @@
+@@ -40,12 +58,26 @@
        configured = SDL_SetNumberProperty(props, SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER, SDL_CAPITALIZE_NONE) &&
                     SDL_SetBooleanProperty(props, SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN, false);
      }

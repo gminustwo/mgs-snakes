@@ -254,24 +254,27 @@ std::string slotPath(int slot) {
     return stateDir() + name;
 }
 
-std::string slotInfo(int slot) {
-    struct Cache {
-        std::filesystem::file_time_type mtime{};
-        bool exists = false;
-        std::string text;
-    };
-    static Cache cache[kSuspendSlot + 1];
-    if (slot < 1 || slot > kSuspendSlot) return {};
+// What a slot's file is, read again only when the file changes (the menu asks every frame)
+struct SlotFile {
+    std::filesystem::file_time_type mtime{};
+    bool exists = false;
+    bool loads = false;  // made by this build, for this release of the game: readState takes it
+    std::string text;
+};
+static const SlotFile& slotFile(int slot) {
+    static SlotFile cache[kSuspendSlot + 1];  // ([0]: no such slot)
+    if (slot < 1 || slot > kSuspendSlot) return cache[0];
     std::error_code ec;
     const std::string path = slotPath(slot);
     const bool exists = std::filesystem::exists(path, ec);
     const auto mtime = exists ? std::filesystem::last_write_time(path, ec) : std::filesystem::file_time_type{};
-    Cache& c = cache[slot];
-    if (c.exists == exists && c.mtime == mtime && (!exists || !c.text.empty())) return c.text;
+    SlotFile& c = cache[slot];
+    if (c.exists == exists && c.mtime == mtime && (!exists || !c.text.empty())) return c;
     c.exists = exists;
     c.mtime = mtime;
+    c.loads = false;
     c.text.clear();
-    if (!exists) return {};
+    if (!exists) return c;
     if (FILE* f = fopen(path.c_str(), "rb")) {
         Header h{};
         if (fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "R2ST", 4)) {
@@ -286,12 +289,16 @@ std::string slotInfo(int slot) {
             strftime(buf, sizeof buf, "%m-%d %H:%M", &lt);
             c.text = buf;
             const HostLayout lay = hostLayout();
-            if (h.version != kVersion || h.exeHash != lay.exeHash) c.text += " (OLD)";
+            const bool old = h.version != kVersion || h.exeHash != lay.exeHash;
+            if (old) c.text += " (OLD)";
+            c.loads = !old && !memcmp(h.game, regionId(), 6);
         }
         fclose(f);
     }
-    return c.text;
+    return c;
 }
+
+std::string slotInfo(int slot) { return slotFile(slot).text; }
 
 std::mutex s_suspendMu;
 std::condition_variable s_suspendCv;
@@ -309,10 +316,8 @@ bool suspendAndWait(int timeoutMs) {
          double(tbNow() - t0) * 1000.0 / double(kTbClock));
     return taken;
 }
-bool hasSuspend() {
-    std::error_code ec;
-    return std::filesystem::exists(slotPath(kSuspendSlot), ec);
-}
+// (one the version before an update made cannot load: nothing to offer)
+bool hasSuspend() { return slotFile(kSuspendSlot).loads; }
 void resumeSuspend() { request(Op::Load, kSuspendSlot); }
 void dropSuspend() {
     std::error_code ec;
