@@ -277,7 +277,7 @@ requests go to [Discussions > Feature Requests](../../discussions/categories/fea
 where others can upvote them. What to have at hand for a bug report:
 
 - **The version**: under the menu's title (F1, or the controller's Back / Select), e.g.
-  "VERSION 1.1.4". Newer versions may already fix it: the menu offers updates at the top of its
+  "VERSION 1.2.0". Newer versions may already fix it: the menu offers updates at the top of its
   first page.
 - **What happened and where**: the area (or menu, cutscene, codec call) and the moment, whether
   it happens every time, and how to get there.
