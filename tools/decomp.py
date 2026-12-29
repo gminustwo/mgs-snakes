@@ -16,6 +16,7 @@ Reads  <gen>/interface.txt (mgsrecomp): which registers the recompiled code hand
 Writes <gen>/decomp_NN.cpp, <gen>/decomp.h (the functions replaced) and <gen>/decomp.txt (the ones kept, with the reason).
 """
 import argparse
+import bisect
 import collections
 import concurrent.futures as cf
 import hashlib
@@ -157,6 +158,7 @@ class Module:
                 g = re.search(r'\b(global|constant)\s+', body)
                 t, rest = take_type(body[g.end():])
                 self.globals[name] = dict(external='external' in body[:g.start()].split(), constant=g[1] == 'constant', type=t,
+                                          public=not {'internal', 'private'} & set(body[:g.start()].split()),
                                           init=rest.strip(), align=int((re.search(r'align (\d+)\s*(?:#\d+)?$', rest) or [0, 4])[1]))
             elif ln.startswith('define'):
                 body = []
@@ -1309,6 +1311,82 @@ class Data:
         return c.to_bytes(size, 'big')
 
 
+def copies(names, us, done, index):
+    """The game's own constants (numbers, texts, tables) that a function of ours has copies of or worked into its code, where the game's function reads
+    them from its data. A mod may change those: the runtime then runs the game's function instead (code_patch.cpp).
+    [(address, size, FNV-1a of its bytes, [index in the function table])]"""
+    game, need, marks, refs = names.game, {}, set(), {}
+    pictures = range(0x80066660, 0x80146660)        # (the two pictures the console shows in turn)
+
+    def inside(x):
+        i = bisect.bisect_right(game.entries, x) - 1
+        return i >= 0 and x < game.entries[i] + game.size[game.entries[i]]
+    for at in game.entries:
+        # (the module refers to eight places of the main program, no constants: what else looks like one there is a number)
+        refs[at] = {x for x in game.refs(at).values() if game.bytes(x, 1) and not inside(x) and not at < 0x80000000 <= x and x not in pictures}
+        marks |= refs[at]
+    marks = sorted(marks)
+    # A variable that other files know: clang never takes its contents for granted, at most leaves out a read that nothing uses.
+    public = sorted((unit.at(n), unit.at(n) + unit.m.layout(g['type'])[0]) for unit in us.values() for n, g in unit.m.globals.items()
+                    if g['public'] and not g['external'] and not g['constant'] and unit.at(n))
+
+    def is_public(x):
+        i = bisect.bisect_right(public, (x, 1 << 32)) - 1
+        return i >= 0 and x < public[i][1]
+    home = {r[4]: (u, n) for u, res in done.items() for n, r in res.items() if r[4] is not None}
+    direct, known = {}, sorted(set(game.names) | set(names.statics.values()))
+
+    def names_of(u, n):
+        """What a function names itself: [(from, to)] of the game's variables, [(unit, function)] it calls."""
+        if (u, n) not in direct:
+            unit, spots, calls = us[u], [], []
+            for x in set(re.findall(r'@(' + NAME + r')', '\n'.join(unit.m.fns[n]['body']))):
+                x = x.strip('"')
+                if x in unit.m.globals:
+                    try:
+                        a, size = unit.address(x), unit.m.layout(unit.m.globals[x]['type'])[0]
+                    except Skip:
+                        continue
+                    if not DATA <= a < DATA + DATA_MAX:
+                        k = bisect.bisect_right(known, a)       # (a table declared without its length: up to the next name)
+                        spots.append((a, a + size if size else known[k] if k < len(known) else a + 4))
+                elif unit.at(x) in home:
+                    calls.append(home[unit.at(x)])
+                elif x in unit.m.fns:
+                    calls.append((u, x))
+                elif unit.at(x) is not None:        # (it stays recompiled)
+                    spots += [(a, a + 4) for a in refs.get(unit.at(x), ())]
+            direct[u, n] = spots, calls
+        return direct[u, n]
+    for at, (u, n) in home.items():
+        if not refs.get(at):
+            continue
+        # its own variables, and those of what it calls: the game's compiler may have expanded that here
+        spots, seen, now = [], {(u, n)}, [(u, n)]
+        for _ in range(4):
+            new = []
+            for f in now:
+                s, calls = names_of(*f)
+                spots += s
+                new += [c for c in calls if c not in seen and not seen.add(c)]
+            now = new
+        for x in refs[at]:
+            if not is_public(x) and not any(a <= x < b for a, b in spots):
+                need.setdefault(x, set()).add(at)
+    out = []
+    for x in sorted(need):
+        i = bisect.bisect_right(marks, x)
+        size = min(marks[i] - x if i < len(marks) else 8, 0x1000)
+        for at in need[x]:      # a switch's table: only its own places in the code
+            if at <= game.word(x) < at + game.size[at]:
+                size = next((k for k in range(0, size, 4) if not at <= game.word(x + k) < at + game.size[at]), size)
+        b, h = game.bytes(x, size), 0x811C9DC5
+        for c in b:
+            h = (h ^ c) * 0x01000193 & 0xFFFFFFFF
+        out.append((x, len(b), h, sorted(index[f] for f in need[x])))
+    return out
+
+
 # ---- everything ------------------------------------------------------------------------------------------------------
 class Control:
     pass
@@ -1421,7 +1499,6 @@ def main():
             if 'k' in w[2]:
                 kept[at] = 'the hook list names a place in it'
     starts = sorted(ctl.known)
-    import bisect
     for path, note in ((a.keep, 'kept'),):
         for ln in open(path, encoding='utf-8') if path else ():
             ln, _, why = ln.partition('#')
@@ -1584,13 +1661,22 @@ def main():
         write(os.path.join(gen, f'decomp_{k:02}.cpp'),
               head + '#include "funcs.h"\n#include "decomp_gen.h"\n\n' + space + ' {\n\n' + '\n'.join(p) + '\n}\n')
     b = bytes(ctl.data.bytes)
+    own = [] if a.test else copies(names, us, done, ctl.index)
+    users = [i for x in own for i in x[3]]
+    rows, k = [], 0
+    for x, size, h, fns in own:
+        rows.append(f'    {{{x:#x}u, {size}, {h:#x}u, {k}, {len(fns)}}},\n')
+        k += len(fns)
     write(os.path.join(gen, 'decomp_data.cpp'), head + '#include "runtime.h"\n\nnamespace rt {\nextern const u8 g_decompData[] = {\n' +
-          ''.join('    ' + ', '.join(str(x) for x in b[i:i + 32]) + ',\n' for i in range(0, len(b), 32)) + f'    0}};\nextern const u32 g_decompDataSize = {len(b)}u;\nextern const u32 g_decompFunctions = {count}u;\n}}\n')
+          ''.join('    ' + ', '.join(str(x) for x in b[i:i + 32]) + ',\n' for i in range(0, len(b), 32)) + f'    0}};\nextern const u32 g_decompDataSize = {len(b)}u;\nextern const u32 g_decompFunctions = {count}u;\n' +
+          ('' if a.test else 'extern const DecompCopy g_decompCopies[] = {\n' + ''.join(rows) + f'    {{0, 0, 0, 0, 0}}}};\nextern const u32 g_decompCopyCount = {len(own)}u;\nextern const u16 g_decompCopyUsers[] = {{\n' +
+           ''.join('    ' + ', '.join(str(x) for x in users[i:i + 24]) + ',\n' for i in range(0, len(users), 24)) + '    0};\n') + '}\n')
     write(os.path.join(gen, 'decomp.h'), head + '#pragma once\n' + ''.join(f'#define R2_DECOMP_{at:08X} 1\n' for at in sorted(ctl.owner)))
     lines = [f'{at:08X} {names.game.name(at)}: {kept.get(at, "not in the decompilation")}' for at in starts if at not in ctl.owner]
     write(os.path.join(gen, 'decomp.txt'), '\n'.join(lines) + '\n')
     kinds = collections.Counter(re.sub(r'[@%]?\b(?:_Z\w+|[0-9A-F]{8}|fn_\w+)\b.*', '...', kept.get(at, 'not in the decompilation')) for at in starts if at not in ctl.owner)
     print(f'decomp: {count} of {len(starts)} functions from the decompilation, {len(lines)} stay recompiled, {len(b)} bytes of constants')
+    print(f'  {len(own)} of the game\'s constants are in our code too, in {len(set(users))} functions (a mod that changes one gets the game\'s own function)')
     for why, n in kinds.most_common(40):
         print(f'  {n:5} {why}')
     odd = [(at, r[3].extra) for u in done for r in done[u].values() for at in [r[4]] if at and hasattr(r[3], 'extra')]

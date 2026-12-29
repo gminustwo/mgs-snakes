@@ -50,7 +50,7 @@ void write8(u32 a, u32 v) {
     u8* p = memPtr(a, true);
     if (!p || *p == u8(v)) return;
     *p = u8(v);
-    if (isCodeAddr(a)) codepatch::touched(a, 1);  // the game's code: that function is interpreted
+    codepatch::touched(a >= 0xC0000000u && a < 0xC1800000u ? a - 0x40000000u : a, 1);  // the game's code or constants: those functions are interpreted
 }
 void write16(u32 a, u32 v) {
     write8(a, v >> 8);

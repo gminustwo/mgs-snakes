@@ -46,6 +46,18 @@ static_assert(kDecompData == 0x8F090000);
 #ifdef R2_DECOMP
 extern const u8 g_decompData[];
 extern const u32 g_decompDataSize, g_decompFunctions;
+// The game's constants (numbers, texts, tables) those functions have copies of: the game's function reads them from its data,
+// where a mod may change them (code_patch.cpp). FNV-1a 32 of the bytes; users: indices in the function table.
+struct DecompCopy {
+    u32 addr;
+    u16 size;
+    u32 hash;
+    u32 first;
+    u16 users;
+};
+extern const DecompCopy g_decompCopies[];
+extern const u32 g_decompCopyCount;
+extern const u16 g_decompCopyUsers[];
 #endif
 constexpr u32 kPortMapped = kPortArenaSize + kPagerStackSize + kDecompDataSize;
 // The game's heap extension: 8 MiB of RAM right after MEM1 (physical 0x01800000-0x01FFFFFF,
