@@ -92,6 +92,10 @@ hle     CameraApply
 hle     FirstPersonArmsUpdate
 # Over the shoulder: his chest tilted with the aim (before his pose: the gun follows the aim up and down)
 hle     ObjectPose
+# ... and his gun's laser and shots go where the view's middle shows (src/runtime/fps_mode.cpp)
+hle     HeldGunUpdate
+# ... and how hard the weapon button is pressed, for the shooter controls (the FAMAS raised without firing)
+hle     PadsUpdate
 # The question after a save loads, "Read Mission Log?", answered NO (setting skip_mission_log)
 hle     LoadMenuUpdate
 

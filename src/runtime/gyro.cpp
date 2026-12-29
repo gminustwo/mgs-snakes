@@ -569,6 +569,13 @@ void applyGyro(PADStatus& st, bool joy) {
     // the view's rate the gyro asks for, as a fraction of its maximum: right = +x, the far edge
     // up = look up = stick up = +y (the game's first-person view; flight controls had it the
     // other way)
+    // (the camera modes' own aim there: 1:1 as their camera, not through the stick)
+    if (firstPersonOwnNow()) {
+        const float dt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f, k = dt * 4096.f / 360.f;
+        firstPersonTurn(-turn * float(s.gyroSpeedX) / 100.f * k, (s.gyroInvertY ? pitch : -pitch) * float(s.gyroSpeedY) / 100.f * k);
+        s_carry[0] = s_carry[1] = 0.f;
+        return;
+    }
     const float g[2] = {turn * float(s.gyroSpeedX) / 100.f / kCraftRateX,
                         (s.gyroInvertY ? -pitch : pitch) * float(s.gyroSpeedY) / 100.f / kCraftRateY};
     int phys[2] = {st.stickX, st.stickY};

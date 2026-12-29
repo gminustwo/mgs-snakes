@@ -96,24 +96,28 @@ the quick ones: resume, the save state slot, save and load.
 - **First-person and over-the-shoulder cameras (highly experimental).** The game was not made for
   them, so expect rough edges; the game's own cameras are the default. GAME > "Camera" set to FIRST
   PERSON plays the whole game from Snake's eyes; OVER THE SHOULDER plays it from behind him, over
-  his right shoulder, with the same look and controls; aiming there (L2) brings the view in closer
-  over his shoulder, his gun follows your aim up and down and the shot goes where you aim (GAME >
-  "Shoulder distance" sets how far behind him the view sits). In both views you can move while
-  aiming, ahead, back or to the sides, facing your aim: the gun stays raised and the shots go level
-  until you stop (his legs walk as the game walks him ahead; he holds still for the moment a shot
-  goes). The right stick, the mouse or the gyro looks around, the left stick moves him where you
-  look, and his shots, punches and actions go where you look. With the weapon raised you see it in
-  his hands, as in the game's own first-person view. Its controls on a controller are a first-person
-  shooter's (GAME > "Camera controls", SHOOTER by default): L2 aims down the sights in the game's
-  own first-person view, where the shot goes where the right stick looks, up and down too, and R2
-  fires (alone, from the hip); L1 and R1 the items and weapons (a tap changes, held opens the
-  window; the weapon window moves with the right stick), R3 the game's first-person view; the face
-  buttons, Start and View stay. The right stick turns like a modern shooter's: fine near the middle,
-  a turn that speeds up when held at the edge, and a quick, smooth stop. The game's auto-aim does
-  not pull your aim. On the keyboard and mouse the right button aims and the left one fires. GAME >
-  "Snake's body" draws his own body too (off by default: his animations were not made for a
-  first-person view). The codec, cutscenes, crawling through ducts and the game's other first-person
-  views keep the game's own camera.
+  his right shoulder, as far back as GAME > "Shoulder distance" says (up to 4 m) and nearer where a
+  wall is in the way. View and the right stick pressed in, or F2, changes the camera at any moment.
+  The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and
+  his punches and actions go where you look. Shots go where the middle of the view points: the dot
+  there marks it (GAME > "Reticle": always, only while aiming, or off), and the game's auto-aim does
+  not pull your aim. Aiming over the shoulder brings the view in closer, and in both views you can
+  move while aiming, ahead, back or to the sides (he holds still for the moment a shot goes).
+
+  On a controller the controls are a shooter's (GAME > "Camera controls", SHOOTER by default): L2
+  aims and R2 fires (alone, from the hip), also with the FAMAS (it fires as long as R2 is held), the
+  Nikita (either stick steers the missile; letting go of L2 puts it down unfired), the PSG1 and the
+  Stinger; R2 lays a Claymore or C4 and, with bare hands, grabs a guard and chokes him. L1 and R1 are
+  the items and weapons (a tap changes, held opens the window; the weapon window moves with the right
+  stick), and R3 is the game's own first-person view, held or switched on and off by presses (GAME >
+  "First-person view: switch"); the right stick looks around in that view too, with every kind of
+  controls. The face buttons, Start and View stay. On the keyboard and mouse the right button aims
+  and the left one fires. The right stick turns like a modern shooter's: fine near the middle, a turn
+  that speeds up when held at the edge, and a quick, smooth stop.
+
+  GAME > "Snake's body" draws his own body in first person too (off by default: his animations were
+  not made for it). Cutscenes, the codec, lockers, ducts and the game's other first-person views keep
+  the game's own camera, and so do the moments when the game takes the controls to show you something.
 - **Play as another character.** The CHARACTERS page shows every character turning in front of you
   and puts Snake's moves on their body: Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
   Vulcan Raven, the Ninja, Kenneth Baker, the DARPA Chief, or a Genome Soldier (arctic gear,

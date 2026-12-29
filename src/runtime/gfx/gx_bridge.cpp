@@ -1081,6 +1081,10 @@ constexpr u32 kScreenSpaceMagic = 0x5C5200;
 // reticle: every orthographic draw in screen space.)
 constexpr u32 kScreenSpaceAllMagic = 0x5C5220;
 constexpr u32 kDropMagic = 0x5C5230;
+// ... and with this one every piece of a first-person view goes: rings, masks and their tint - the over-the-shoulder aim is the
+// game's own first-person view for the game, seen from behind him (fps_mode.cpp)
+constexpr u32 kFromBehindMagic = 0x5C5240;
+bool s_fromBehindWindow = false;
 bool s_dropWindow = false;
 bool s_ringDraw = false;   // the draw being sent is one of the crawl view's ring quads
 bool s_scopeDraw = false;  // ... one of a sniper scope's mask quads (kept round: ringKind)
@@ -1198,6 +1202,20 @@ void pushScopeOuter(u8* q) {
         v[2] = u8(ny >> 8);
         v[3] = u8(ny);
     }
+}
+// A tint over the whole 512x448 frame: one quad of one translucent color
+bool wholeFrameTint(const u8* p, u32 len) {
+    if (s_vcdLo != 0x2200 || (s_vcdHi & 0xFFFF) != 1 || (p[0] & 0xF8) != 0x80 || be16(p + 1) != 4 || len != 3 + 4 * 12) return false;
+    const u32 A = s_vatA[p[0] & 7];
+    if ((A & 1) || ((A >> 1) & 7) != 3 || ((A >> 14) & 7) != 5 || ((A >> 4) & 0x1F) != 0) return false;
+    int x0 = 32767, x1 = -32768, y0 = 32767, y1 = -32768;
+    for (u32 i = 0; i < 4; i++) {
+        const u8* v = p + 3 + i * 12;
+        if (v[7] == 0xFF || memcmp(v + 4, p + 3 + 4, 4)) return false;
+        x0 = std::min<int>(x0, s16(be16(v))), x1 = std::max<int>(x1, s16(be16(v)));
+        y0 = std::min<int>(y0, s16(be16(v + 2))), y1 = std::max<int>(y1, s16(be16(v + 2)));
+    }
+    return x0 <= 32 && x1 >= 8192 - 32 && y1 - y0 >= 7168 * 3 / 4;
 }
 constexpr u32 kRingQuadsMin = 16;  // ring quads in one pass: the crawl view (it draws 64)
 
@@ -1839,12 +1857,13 @@ void onCommand(const u8* p, u32 len) {
         if (cinematicSkip()) return;
         if (skipDraw(op)) [[unlikely]]
             return;
-        const int ring = s_dropWindow || s_screenSpaceAllWindow ? ringKind(p, len) : 0;
+        const int ring = s_dropWindow || s_screenSpaceAllWindow || s_fromBehindWindow ? ringKind(p, len) : 0;
         s_ringDraw = ring == 1;
         s_scopeDraw = ring >= 2;  // (kept at 4:3: a scope's and a mask's pieces)
         if (s_ringDraw) s_ringDraws++;
         if (ring == 2 || ring == 3) s_scopeDraws++;
         if (ring == 4 || ring == 5) s_maskDraws++;
+        if (s_fromBehindWindow && (ring == 1 || ring == 4 || ring == 5 || wholeFrameTint(p, len))) return;
         if (s_ringDraw && s_dropWindow) return;  // (hle_OverlayDraw: the crawl view's ring left out)
         if (s_seamPending && !isTileDraw()) seamBlend();  // the background is complete
         screenSpace2D();
@@ -1922,10 +1941,10 @@ void onCommand(const u8* p, u32 len) {
             s_screenSpaceWindow = raw & 1;  // hle_TargetingPass's bracket: not for the GPU (and
             return;                         // a pending BP mask stays for the game's next write)
         }
-        if (reg == kScreenSpaceMarker && ((raw & 0xFFFFFE) == kScreenSpaceAllMagic || (raw & 0xFFFFFE) == kDropMagic)) {
+        if (reg == kScreenSpaceMarker && ((raw & 0xFFFFFE) == kScreenSpaceAllMagic || (raw & 0xFFFFFE) == kDropMagic || (raw & 0xFFFFFE) == kFromBehindMagic)) {
             // hle_OverlayDraw's bracket (drop: the ring off)
             const bool drop = (raw & 0xFFFFFE) == kDropMagic;
-            (drop ? s_dropWindow : s_screenSpaceAllWindow) = raw & 1;
+            (drop ? s_dropWindow : (raw & 0xFFFFFE) == kFromBehindMagic ? s_fromBehindWindow : s_screenSpaceAllWindow) = raw & 1;
             if (!(raw & 1)) {
                 if (s_ringDraws && s_ringDraws < kRingQuadsMin) {
                     static int odd = 0;
@@ -2032,8 +2051,9 @@ void onCommand(const u8* p, u32 len) {
             bool hiddenPicture = false;
             if (completes) {
                 const u32 flips = viFlipCount();
-                hiddenPicture = dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
-                                s_hiddenRun < 120 && s_frameDraws < 40000;
+                hiddenPicture = pictureNotShown(dest) ||  // (the game's own word)
+                                (dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
+                                 s_hiddenRun < 120 && s_frameDraws < 40000);
                 s_lastPictureDest = dest;
                 s_lastPictureFlips = flips;
                 if (hiddenPicture) {

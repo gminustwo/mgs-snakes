@@ -69,7 +69,7 @@
     },
     {
       "id": "fps_controls", "label": "Camera controls", "group": "Game",
-      "help": "First-person mode's controls on a controller. Shooter: L2 aims down the sights (the shot goes where you look, up and down too), R2 fires, L1 items, R1 weapons, R3 the game's own first-person view; on the keyboard and mouse the right button aims and the left one fires. The game's: the usual controls.",
+      "help": "First-person mode's controls on a controller. Shooter: L2 aims (the shot goes where the middle of the view points), R2 fires and grabs with bare hands, L1 items, R1 weapons, R3 the game's own first-person view; on the keyboard and mouse the right button aims and the left one fires. The game's: the usual controls.",
       "choices": [
         { "label": "Shooter", "set": { "fps_controls": "shooter" } },
         { "label": "The game's", "set": { "fps_controls": "game" } }
@@ -78,9 +78,28 @@
     },
     {
       "id": "shoulder_distance", "label": "Shoulder distance", "group": "Game",
-      "help": "Centimeters. How far behind Snake the over-the-shoulder view sits.",
-      "slider": { "key": "shoulder_distance", "min": 40, "max": 200, "step": 5, "format": "%d" },
+      "help": "Centimeters. How far behind Snake the over-the-shoulder view sits (nearer where a wall is in the way).",
+      "slider": { "key": "shoulder_distance", "min": 40, "max": 400, "step": 5, "format": "%d" },
       "defaults": { "shoulder_distance": "90" }
+    },
+    {
+      "id": "fps_reticle", "label": "Reticle", "group": "Game",
+      "help": "First person and Over the shoulder: the dot in the picture's middle, where Snake looks and shoots.",
+      "choices": [
+        { "label": "Always", "set": { "fps_reticle": "always" } },
+        { "label": "While aiming", "set": { "fps_reticle": "aiming" } },
+        { "label": "Off", "set": { "fps_reticle": "off" } }
+      ],
+      "defaults": { "fps_reticle": "always" }
+    },
+    {
+      "id": "first_person_toggle", "label": "First-person view: switch", "group": "Game",
+      "help": "The button for the game's first-person view turns it on, and off again with the next press. Off: the view lasts while the button is held, as in the game.",
+      "choices": [
+        { "label": "Off", "set": { "first_person_toggle": "0" } },
+        { "label": "On", "set": { "first_person_toggle": "1" } }
+      ],
+      "defaults": { "first_person_toggle": "0" }
     },
     {
       "id": "fps_body", "label": "Snake's body (first person)", "group": "Game",

@@ -1581,8 +1581,8 @@ void pageGame(settings::Settings& s) {
     }
     if (s.fpsMode) {  // its controls on a controller (input.cpp shooterPad)
         const bool sel = rowBegin("Camera controls",
-                                  "SHOOTER: L2 aims, R2 fires, L1 the items, R1 the weapons (a tap changes, held opens the "
-                                  "window), R3 the game's first-person view; with the mouse, right aims and left fires. "
+                                  "SHOOTER: L2 aims, R2 fires (and grabs with bare hands), L1 the items, R1 the weapons (a tap changes, "
+                                  "held opens the window), R3 the game's first-person view; with the mouse, right aims and left fires. "
                                   "THE GAME'S: the usual controls.");
         const int cur = s.fpsShooter ? 0 : 1;
         static const char* const names[] = {"SHOOTER", "THE GAME'S"};
@@ -1592,14 +1592,30 @@ void pageGame(settings::Settings& s) {
             s_changed = true;
         }
         if (s.fpsMode == 2 && percentRow("Shoulder distance", s.shoulderDistance,
-                                         "How far behind Snake the over-the-shoulder view sits.", 40, 200, 5, "%d CM"))
+                                         "How far behind Snake the over-the-shoulder view sits. With a wall behind him it comes "
+                                         "as near as the wall lets it.", 40, 400, 5, "%d CM"))
             s_changed = true;
+        {
+            const bool rsel = rowBegin("Reticle", "The dot in the picture's middle, where Snake looks and shoots: always there, only "
+                                                  "while a weapon is aimed, or never.");
+            const int rcur = std::clamp(s.fpsReticle, 0, 2);
+            static const char* const rnames[] = {"ALWAYS", "WHILE AIMING", "OFF"};
+            const int rnext = choiceStep(rcur, 3, selector("fpsreticle", rnames[rcur], rcur > 0, rcur < 2, rsel), rsel);
+            if (rnext != rcur) {
+                s.fpsReticle = rnext;
+                s_changed = true;
+            }
+        }
         if (s.fpsMode == 1 && toggleRow("Snake's body", s.fpsBody,
                       "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were "
                       "not made for a first-person view: his raised arm, his swinging arms and his leaning head can cross "
                       "the view. Off: none of him, as in the game's own first-person view."))
             s_changed = true;
     }
+    if (toggleRow("First-person view: switch", s.firstPersonToggle,
+                  "The button for the game's first-person view turns it on, and off again with the next press. Off: the "
+                  "view lasts while the button is held, as in the game."))
+        s_changed = true;
     if (toggleRow("Pause in this menu", s.pauseInMenu,
                   "The game holds still while this menu is open in play: no time passes for it, sound stops, and it "
                   "goes on where it was when the menu closes. Off: the game keeps running behind the menu."))
@@ -4047,7 +4063,7 @@ void pageControls() {
     }
     heading("HOTKEYS");
     static const char* const kHotkeyNames[settings::HkCount] = {"Save state", "Load state", "Next slot", "Previous slot",
-                                                                "Texture packs on / off", "Log marker"};
+                                                                "Texture packs on / off", "Log marker", "Next camera"};
     for (int a = 0; a < settings::HkCount; a++) {
         ImGui::PushID(100 + a);
         const bool capturing = hotkeys::captureAction() == a || s_pendingHotkey == a;
@@ -5165,7 +5181,9 @@ void menuDraw() {
     const float popupTop = speedrunOverlays(fg, s, ui, io.DisplaySize);
     if (!s_open && !s_launcher) coopOverlay(fg, ui, io.DisplaySize);
     // First-person mode (fps_mode.cpp): a small dot where Snake looks, in the screen's middle
-    if (fps::active() && !s_open) {
+    // ... or aims; not where the game draws a sight of its own (its first-person view, the scopes)
+    const bool aimed = fps::aims() || (fps::active() && input::shooterAimHeld());
+    if (!s_open && (s.fpsReticle == 0 ? fps::active() || aimed : s.fpsReticle == 1 && aimed)) {
         const ImVec2 c(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f);
         const float r = std::max(1.5f, 2.5f * ui);
         fg->AddCircleFilled(c, r + std::max(1.f, ui), IM_COL32(0, 0, 0, 140), 12);

@@ -992,6 +992,9 @@ void startPulse(u16 first, u16 second, const char* what) {
 bool shooterControls();
 constexpr u32 kShooterPhys = kPhysLb | kPhysRb | kPhysR3 | kPhysLt | kPhysRt;  // (the buttons shooterPad gives their actions)
 
+bool s_viewKey = false;   // the first-person view button is down this poll (whichever controls)
+bool s_viewHeld = false;  // ... and the view is on by it (held, or switched on: setting first_person_toggle)
+
 // port 1's buttons in the MGS2 layout (st: after the hotkeys' mute; muted: leave it)
 void mgs2Layout(PADStatus& p, bool muted) {
     if ((s_layoutTestAt >= 0 || !s_padScript.empty()) && s_physValid && p.err != PAD_ERR_NONE) {  // (a test's scripted pad)
@@ -1022,7 +1025,10 @@ void mgs2Layout(PADStatus& p, bool muted) {
         if (s_phys & kPhysWest) b |= PAD_BUTTON_X;
         if (s_phys & kPhysNorth) b |= PAD_BUTTON_Y;
     }
-    if (held(settings::PadFirst)) b |= PAD_TRIGGER_Z;  // (first person view)
+    if (held(settings::PadFirst)) {  // (first person view)
+        b |= PAD_TRIGGER_Z;
+        s_viewKey = true;
+    }
     // Move with the weapon up (LB; issues #31, #34): as L1 does in the Master Collection. The game's own
     // move is the weapon button with B held (measured in the hangar: the weapon held and the stick only
     // turns Snake; with B too he moves, the weapon still up, and fires when it is let go) - on a
@@ -1097,43 +1103,55 @@ void lowerWeapon(PADStatus& p, bool muted) {
 // weapon button, so the triggers play it as the weapon needs (measured in the hangar, the magazine's rounds
 // peeked): the SOCOM, the M9, the PSG1 and grenades fire as the button is let go (held: raised, aimed) - L2
 // holds it, R2 lets go of it 4 frames (a shot) and it is held again, L2 let go without a shot puts the weapon
-// down (the lower step) instead of firing; R2 alone taps it (fired from the hip). The FAMAS fires the whole
-// time it is held (25 rounds in 2.4 s): R2 holds it, a short pull at least 24 frames (the raise comes first),
-// L2 alone pulses it (12 frames on, 1 off: raised and aimed in the game's first-person view, never firing). No
-// weapon: the triggers do nothing.
-enum class WeaponFire { None, OnRelease, WhileHeld };
-WeaponFire equippedFire() {
-    // the status record: s16, the weapon slot in hand (1 M9, 3 SOCOM, 18 FAMAS; 0 none - an R1 tap put it away); the
-    // item's at +0x12A (8 the stealth camouflage, 0 none)
-    constexpr u32 kEquippedWeapon = 0x128;
-    constexpr s16 kFamas = 18;
-    const u32 f = statusField(kEquippedWeapon);
-    if (!f) return WeaponFire::OnRelease;
-    const s16 w = s16(rd16(f));
-    return w <= 0 ? WeaponFire::None : w == kFamas ? WeaponFire::WhileHeld : WeaponFire::OnRelease;
+// down (the lower step) instead of firing; R2 alone taps it (fired from the hip). The game was written for a pad that
+// feels how hard its buttons are pressed (hle_PadsUpdate puts that in for them): the FAMAS is raised by a light press and
+// fires while it is pressed hard - L2 a light one, R2 a hard one; and a Nikita is not fired when the button is let go
+// from a light press - what L2 let go does. The PSG1 and the Stinger look through their scope all the time and fire as the
+// button goes down, and mines, C4 and the book are laid then: R2 alone. No weapon: the button grips, throws and chokes: R2.
+enum class WeaponFire { None, OnRelease, ByPressure, OnPress };
+constexpr int kNikita = 6;
+WeaponFire equippedFire(int* slotOut = nullptr) {
+    constexpr int kFamas = 18;
+    constexpr u32 kShootsOnPress = 0x10, kLaid = 0x1000000;  // (of the game's weapon table)
+    int slot = 0;
+    u32 flags = 0;
+    bool ownView = false;
+    if (!fps::heldWeapon(slot, flags, ownView)) {
+        // the status record: s16, the weapon slot in hand (1 M9, 3 SOCOM, 18 FAMAS; 0 none - an R1 tap put it away); the
+        // item's at +0x12A (8 the stealth camouflage, 0 none)
+        const u32 f = statusField(0x128);
+        slot = f ? int(s16(rd16(f))) : 1;
+    }
+    if (slotOut) *slotOut = slot;
+    if (slot <= 0) return WeaponFire::None;
+    if (ownView || (flags & kLaid)) return WeaponFire::OnPress;
+    return slot == kFamas || (flags & kShootsOnPress) ? WeaponFire::ByPressure : WeaponFire::OnRelease;
 }
+int s_pressure = -1;  // how hard the weapon button is pressed for the game this poll (-1: as the pad says)
 struct Shooter {
+    static constexpr int kRaises = 40, kPutsDown = 10;  // (the game's: 24 raises, 60 fires the FAMAS; under 24 nothing goes off)
     bool aimWas = false, fireWas = false;
     int letGo = 0;  // frames the weapon button is still let go (a shot with the weapon raised)
     int tap = 0;    // frames the weapon button is still held for a pull of R2 (from the hip, or the FAMAS)
-    int pulse = 0;  // the FAMAS aimed without firing: frames into its pulses
+    int light = 0;  // the Nikita put down: frames the button is still pressed lightly
     // the game's weapon button for these triggers; *lower: the weapon goes down now (lowerWeapon)
-    u16 apply(bool aim, bool fire, WeaponFire kind, bool* lower) {
+    u16 apply(bool aim, bool fire, bool* lower) {
+        int slot = 0;
+        const WeaponFire kind = equippedFire(&slot);
+        if (fps::missileFlies()) {  // (steered with the stick; the button would only be refused)
+            *this = {};
+            return 0;
+        }
         const bool pulled = fire && !fireWas;
         u16 b = 0;
         static int lines = 0;
-        if (kind == WeaponFire::WhileHeld) {
-            if (pulled) tap = 24;
+        if (kind == WeaponFire::ByPressure) {
+            if (pulled) tap = aim ? 3 : 24;  // (from the hip the raise comes first)
             if (fire || tap > 0) {
                 b |= PAD_BUTTON_A;
-                pulse = 0;
             } else if (aim) {
-                // L2 alone: raised and aimed, not firing. It fires ~16 frames into a press; pressed 12 frames and let go
-                // for 1, over and over, it stays raised and never fires (measured in its first-person view: no round
-                // spent in 2 s, the gun up the whole time; 6 frames on and 1 off fired)
-                if (pulse++ % 12 != 11) b |= PAD_BUTTON_A;
-            } else {
-                pulse = 0;
+                b |= PAD_BUTTON_A;
+                s_pressure = kRaises;
             }
             letGo = 0;
         } else if (kind == WeaponFire::OnRelease && aim) {
@@ -1146,8 +1164,12 @@ struct Shooter {
             tap = 0;
         } else if (kind == WeaponFire::OnRelease) {
             if (aimWas && letGo == 0) {
-                b |= PAD_BUTTON_A;  // (held this one frame more: lowerWeapon takes the press from here)
-                *lower = true;
+                if (slot == kNikita) {
+                    light = 6;
+                } else {
+                    b |= PAD_BUTTON_A;  // (held this one frame more: lowerWeapon takes the press from here)
+                    *lower = true;
+                }
             }
             letGo = 0;
             if (pulled) {
@@ -1155,8 +1177,14 @@ struct Shooter {
                 if (lines++ < 40) logf("input", "shooter controls: fire from the hip (a tap of the weapon button)");
             }
             if (tap > 0) b |= PAD_BUTTON_A;
-        } else {
+        } else {  // (OnPress, None: R2 is the button)
+            if (fire) b |= PAD_BUTTON_A;
             letGo = tap = 0;
+        }
+        if (light > 0) {
+            light--;
+            b |= PAD_BUTTON_A;
+            s_pressure = kPutsDown;
         }
         if (tap > 0 && !(kind == WeaponFire::OnRelease && aim)) tap--;
         aimWas = aim && kind == WeaponFire::OnRelease;
@@ -1164,6 +1192,17 @@ struct Shooter {
         return b;
     }
 };
+// L2 / the right button with this weapon: aimed in the game's first-person view (Z), or only held up (the Nikita: its act has
+// that view itself)
+bool aimsWithZ() {
+    int slot = 0;
+    const WeaponFire kind = equippedFire(&slot);
+    return (kind == WeaponFire::OnRelease && slot != kNikita) || kind == WeaponFire::ByPressure;
+}
+bool raisedByAim() {
+    const WeaponFire kind = equippedFire();
+    return kind == WeaponFire::OnRelease || kind == WeaponFire::ByPressure;
+}
 Shooter s_padShooter, s_mouseShooter;
 bool s_shooterAiming = false;  // L2 held with a weapon in hand: the game's own first-person view, aimed by the right stick
 bool s_shooterAimHeld = false; // ... L2 held with a weapon, standing or moving (moving: the game's walking aim instead)
@@ -1238,16 +1277,19 @@ void shooterPad(PADStatus& p, bool muted) {
         p.button |= PAD_TRIGGER_R;
         p.triggerRight = 200;
     }
-    if (s_phys & kPhysR3) p.button |= PAD_TRIGGER_Z;
+    if (s_phys & kPhysR3) {
+        p.button |= PAD_TRIGGER_Z;
+        s_viewKey = true;
+    }
     // L2 with a weapon in hand aims down its sights: the game's own first-person view (Z held), the one view where the
     // game aims where it looks, up and down too - first-person mode hands it its look (fps_mode.cpp) and the right
     // stick turns it (poll). The game keeps Snake still in it.
-    const WeaponFire kind = equippedFire();
-    const bool aim = (s_phys & kPhysLt) != 0;
-    s_shooterAiming = s_shooterAimHeld = aim && kind != WeaponFire::None;
+    const bool aim = (s_phys & kPhysLt) != 0 && !fps::missileFlies();
+    s_shooterAimHeld = aim && raisedByAim();
+    s_shooterAiming = aim && aimsWithZ();
     if (s_shooterAiming) p.button |= PAD_TRIGGER_Z;
     bool lower = false;
-    p.button |= s_padShooter.apply(aim, (s_phys & kPhysRt) != 0, kind, &lower);
+    p.button |= s_padShooter.apply(aim, (s_phys & kPhysRt) != 0, &lower);
     if (lower) s_kbmLower = true;
 }
 
@@ -1627,12 +1669,14 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
             // first-person mode's shooter controls: the right button raises the weapon, the left one fires (Shooter);
             // the weapon key still holds the weapon button unless it is one of those two
             bool lower = false;
-            const WeaponFire kind = equippedFire();
-            b |= s_mouseShooter.apply(rmb, lmb, kind, &lower);
+            b |= s_mouseShooter.apply(rmb, lmb, &lower);
             // the right button aims down the sights as L2 does: the game's own first-person view (the mouse turns it)
-            if (rmb && kind != WeaponFire::None) {
-                b |= PAD_TRIGGER_Z;
-                s_shooterAiming = s_shooterAimHeld = true;
+            if (rmb && !fps::missileFlies()) {
+                if (raisedByAim()) s_shooterAimHeld = true;
+                if (aimsWithZ()) {
+                    b |= PAD_TRIGGER_Z;
+                    s_shooterAiming = true;
+                }
             }
             if (lower && s_kbmActive) s_kbmLower = true;
             if (heldOffAim(KbmWeapon)) b |= PAD_BUTTON_A;
@@ -1643,7 +1687,10 @@ void kbmApply(PADStatus& p, bool muted, bool padActive) {
             s_mouseShooter = {};
             b |= PAD_BUTTON_A;
         }
-        if (held(KbmFirst)) b |= PAD_TRIGGER_Z;
+        if (held(KbmFirst)) {
+            b |= PAD_TRIGGER_Z;
+            s_viewKey = true;
+        }
         if (held(KbmItems)) {
             b |= PAD_TRIGGER_L;
             p.triggerLeft = 200;
@@ -1755,6 +1802,8 @@ bool kbmCustomized() {
 }
 
 bool shooterAiming() { return s_shooterAiming; }
+bool firstPersonHeld() { return s_viewHeld; }
+int weaponPressure() { return s_pressure; }
 bool shooterAimHeld() { return s_shooterAimHeld; }
 
 bool mgs2LayoutInUse() { return settings::get().buttonLayout == 0 && s_physValid; }
@@ -1884,10 +1933,25 @@ void poll() {
             e.button = 0;
             e.triggerLeft = e.triggerRight = 0;
         }
+    s_pressure = -1;
+    s_viewKey = settings::get().buttonLayout != 0 && st[0].err == PAD_ERR_NONE && (st[0].button & PAD_TRIGGER_Z);
     if (s_pads) mgs2Layout(st[0], muted);
     if (s_pads) shooterPad(st[0], muted);
     if (s_pads) kbmApply(st[0], muted, padActive);
     if (s_pads) lowerWeapon(st[0], muted);
+    {  // The first-person view button as a switch (setting first_person_toggle): a press turns the view on, the next one off
+        static bool on = false, was = false;
+        const bool play = gameInPlay() && !codecOpen() && !gamePaused() && st[0].err == PAD_ERR_NONE;
+        if (settings::get().firstPersonToggle && play) {
+            if (s_viewKey && !was) on = !on;
+            if (on) st[0].button |= PAD_TRIGGER_Z;
+            else if (!s_shooterAiming) st[0].button &= u16(~PAD_TRIGGER_Z);
+        } else {
+            on = false;
+        }
+        was = s_viewKey;
+        s_viewHeld = settings::get().firstPersonToggle ? on : s_viewKey;
+    }
     const bool pulsing = s_pulse.frame >= 3 && s_pulse.frame < 10;
     applyPulse(st[0]);
     if (s_layoutTestLog >= 0 || (s_layoutTestAt >= 0 && pulsing && s_pulse.frame == 6)) {
@@ -1981,7 +2045,8 @@ void poll() {
         const bool moving = std::abs(int(st[0].stickX)) > 30 || std::abs(int(st[0].stickY)) > 30;
         if (s_shooterAimHeld && st[0].err == PAD_ERR_NONE) {
             movedPolls = moving ? 12 : std::max(0, movedPolls - 1);
-            if (movedPolls > 0) {
+            // (not with the player's own first-person view on: there the stick looks; nor with the Nikita up)
+            if (movedPolls > 0 && !s_viewHeld && s_shooterAiming) {
                 st[0].button &= u16(~PAD_TRIGGER_Z);
                 s_shooterAiming = false;
             }
@@ -2014,15 +2079,31 @@ void poll() {
     };
     const float lookDt = settings::palTiming() ? 1.f / 50.f : 1.f / 59.94f;
     const float lookFlip = settings::get().invertY ? -1.f : 1.f;
-    const bool aimView = (s_shooterAiming || firstPersonAimSession()) && firstPersonAim() && !fps::active() && !gfx::menuOpen() &&
-                         st[0].err == PAD_ERR_NONE;
-    if (aimView) {
+    const bool gameView = settings::get().fpsMode && gameInPlay() && !fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE;
+    auto mNorm = [](int v) {
+        const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kStickMax);
+        return std::min(1.f, m) * (v < 0 ? -1.f : 1.f);
+    };
+    if (gameView && firstPersonAim() && fps::freeAct()) {
+        // his own first-person view, aiming or just looking: its angles are the player's (hle_game.cpp), turned as the
+        // mode's camera, a little slower with the weapon up. Just looking, the left stick turns it as well, as the game's
         constexpr float kAimScale = 0.6f, kUnitsPerRad = 4096.f / (2.f * 3.14159265f);
+        const bool aiming = s_shooterAiming || firstPersonAimSession();
+        float x = cNorm(st[0].substickX), y = lookFlip * cNorm(st[0].substickY);
+        if (x == 0.f && y == 0.f && !(aiming && !s_viewHeld)) x = mNorm(st[0].stickX), y = mNorm(st[0].stickY);
         float yaw = 0.f, pitch = 0.f;
-        s_look.step(cNorm(st[0].substickX), lookFlip * cNorm(st[0].substickY), lookDt, kAimScale, yaw, pitch);
+        s_look.step(x, y, lookDt, aiming || (st[0].button & PAD_BUTTON_A) ? kAimScale : 1.f, yaw, pitch);
         if (yaw != 0.f || pitch != 0.f) firstPersonTurn(yaw * kUnitsPerRad, -pitch * kUnitsPerRad);
         st[0].substickX = st[0].substickY = 0;
         st[0].stickX = st[0].stickY = 0;
+    } else if (gameView && (firstPersonAim() || fps::aimAct() || fps::lockerAct())) {
+        // the game's other views (a scope, a missile, a locker's slits, a duct): it turns them with the left stick, and the
+        // right one does the same here
+        if (std::abs(int(st[0].stickX)) <= kStickDead && std::abs(int(st[0].stickY)) <= kStickDead) {
+            st[0].stickX = st[0].substickX;
+            st[0].stickY = s8(std::clamp(int(lookFlip * float(st[0].substickY)), -127, 127));
+        }
+        st[0].substickX = st[0].substickY = 0;
     }
     if (fps::active() && !gfx::menuOpen() && st[0].err == PAD_ERR_NONE) {
         // the weapon, punch or action button pressed: Snake turns to the view first (fps_mode.cpp faceLook)
@@ -2067,7 +2148,7 @@ void poll() {
         }
     } else {
         fpsButtonsWas = st[0].err == PAD_ERR_NONE ? st[0].button : 0;
-        if (!aimView) s_look = {};
+        if (!(gameView && firstPersonAim() && fps::freeAct())) s_look = {};
     }
     // The controller port (settings controller_port, GAME > GAMEPLAY): the player's controller and
     // keyboard reach the game on that port and port 1 is left empty. Psycho Mantis reads the mind of
