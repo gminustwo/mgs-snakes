@@ -11,6 +11,7 @@
 //   * palettes: TMEM TLUT loads are remembered and bound to Aurora TLUT slots at draw time
 //   * EFB copies: source rect, destination size/format/address; display copies end the frame
 // Display lists are inlined by the CP model (hw/gx_fifo.cpp), so CALL_DL never arrives here.
+#include "../coop.h"
 #include "dlss.h"
 #include "../sysinfo.h"
 #include "gx_bridge.h"
@@ -426,7 +427,8 @@ void msaaCheckFrame(u64 frames);  // (below: the 4x MSAA start check)
 // state asked for meanwhile ends it (the game services it at its next safepoint).
 void pauseLoop() {
     const bool menu = menuOpen() && settings::get().pauseInMenu && !launcherShowing();
-    if (s_paused || !(menu || s_pauseRequested) || state::g_pending || cinematicSkip()) return;
+    if (coop::session()) s_pauseRequested = false;  // (online co-op: the partner's game goes on)
+    if (s_paused || !(menu || s_pauseRequested) || state::g_pending || cinematicSkip() || coop::session()) return;
     s_paused = true;
     const u64 t0 = tbNow();
     logf("gfx", "game paused (%s)", menu ? "the menu is open" : "PAUSE");

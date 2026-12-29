@@ -288,6 +288,24 @@
       "defaults": { "discord_presence": "1" }
     },
     {
+      "id": "coop_listed", "label": "Co-op: in the list of open games", "group": "Game",
+      "help": "Online co-op (highly experimental): a game you host can be found by anyone in the game's CO-OP tab. Off: only by its code.",
+      "choices": [
+        { "label": "Off", "set": { "coop_listed": "0" } },
+        { "label": "On", "set": { "coop_listed": "1" } }
+      ],
+      "defaults": { "coop_listed": "0" }
+    },
+    {
+      "id": "coop_direct", "label": "Co-op: direct connection", "group": "Game",
+      "help": "Off: through a relay. On: straight to your partner's computer, which is faster; each of you could then see the other's internet address.",
+      "choices": [
+        { "label": "Off", "set": { "coop_direct": "0" } },
+        { "label": "On", "set": { "coop_direct": "1" } }
+      ],
+      "defaults": { "coop_direct": "0" }
+    },
+    {
       "id": "fullscreen", "label": "Fullscreen", "group": "Display",
       "help": "F11 or Alt+Enter also switches in the game. Big Picture starts fullscreen either way.",
       "choices": [

@@ -158,3 +158,66 @@
 7F1310CC ArcticGear              # (parent r3, body r4): B12CDD x2, B130DD; soldier model 26E012
 7F131068 ArmorGear               # (parent r3, body r4): B12CDE x2, B130DE x2; soldier model 914575
 7F130F3C HazmatGear              # (parent r3, body r4): B12CDE x2, 845C91 x2; soldier model 112BEC
+# Online co-op (src/runtime/coop.cpp): what a stage is made of, the partner's body, the usual guards, hits and the scripts' traps
+7F3C8480 ResourceGet             # (id r3) -> the file in the resource cache, 0: none
+7F3B699C TextureArchiveFind      # (name's hash r3) -> the texture archive, 0: not loaded
+7F04272C BodyNew                 # (body r3: 0x2C bytes; model's name r4, flags r5): its drawn object, shown
+7F042AAC BodyEnd                 # (body r3): its motion and its drawn object gone
+7F3BC518 ObjectSetLighting       # (object r3, lighting r4: 0x80 bytes, not copied)
+7F3BBF3C LightsAt                # (place r3, lighting r4, sources r5: the object's +0x9C)
+7F0426F8 ObjectUseTextures       # (object r3, map's bit r4)
+7F0120F4 RadarAdd                # (mark r3: 0x24 bytes, position r4, flags r5, map r6)
+7F012144 RadarRemove             # (mark r3)
+7F3C7E50 ActorNew                # (list r3, flags r4, size r5, order r6) -> a new actor
+7F3C7F18 ActorSetFuncs           # (actor r3, update r4, end r5)
+7F024068 CoopActorUpdate         # an empty function of the game's (Control.c): the update of the port's own actor, by its address
+7F0FEDB8 CoopActorEnd            # another one (DataFiles.c): its end
+7F0FF8F4 TrapRun                 # (trap r3, watch r4, event r5, is it still there r6): a trap of the script's runs its code
+80563440 EventTraps              # (bss) up to 512 of 0x40 bytes: box +0, who +4, when +8, map +0xC, options +0x10, conditions +0x12, code +0x18
+8056B440 EventTrapCount
+7F014DF8 TargetHurt              # (attack r3, target r4) -> its life: what the attack does to it
+80556600 TargetList              # (bss) -> the actor with all targets: the first one's list at +0x38
+7F0171A0 TargetsFirst            # -> the first target
+7F01FAC0 StageChange             # -> 0: not yet; the main task leaves a stage: the state is saved or put back, the next one's files asked for
+80556CC0 StageLoadFlags          # (bss) not 0: a stage is to be loaded: 1, 0x10 saves the state, 0x40 the same stage, 0x100 puts the saved state back, 0x200 a retry
+805560E8 StageReturns            # (bss) 1: the resident files are loaded again on the way
+80556CE0 MainTask                # (bss) the main task's actor: +0x20 0: a stage starts, 1: it runs; +0x24 frames until the next one loads
+7F01F67C PlayStopForLoad         # the play has stopped (game over, a scene's end): the load goes on all the same
+7F01F590 PlayHasStopped          # -> 1
+80556CC8 PlayStop                # (bss) flags: why the play has stopped
+80556CC4 PlayStopWait            # (bss)
+805A8F18 PauseFlags              # (bss) 2: the player's pause, others the codec and the scripts
+7F3C897C PauseClear              # (bits r3)
+7F011604 SoundCommandNow         # (command r3)
+805A16F4 ScriptFileName          # (bss) the script to load with a stage, a name's hash
+80580B64 SnakeSelfPtr            # (bss) -> Snake's actor (SnakeActorPtr is its body, at +0x1D0)
+80580B60 SnakeControlPtr         # (bss) -> his control: place +0, step +0x10, angles +0x20, name +0x4C, map's bit +0xA0
+80556908 CurrentMap              # (bss) the map's bit for what is made or drawn now
+80580940 SnakeLifeLater          # (bss) life he gets or loses in his next frame
+7F2B8934 SnakeUpdate             # (Snake's actor r3): his frame
+7F155DF4 GuardUpdate             # (guard r3: 0x2880 bytes, Watcher of Game/WatcherActor.c): his frame
+7F155E3C GuardEnd                # (guard r3)
+7F38944C StormUpdate             # (r3: 0x32C0 bytes, Storm of Game/Storm.c): the same for those who come in teams
+7F38959C StormEnd                # (r3)
+7F3883A0 StormLooks              # (r3): as GuardLooks
+7F38D34C StormShield             # (his work r3)
+7F1250B8 NewGuardDown            # (files r3, place r4, angles r5, body whose pose r6, motion r7, how he lies r8, scars r9, state r10, stack: his acts, options): the actor of one who lies there dead
+7F2D8CF0 ScarsNew                # (object r3, model's name r4)
+7F154F0C GuardLooks              # (guard r3): messages of the script, what he sees and hears, his mark on the radar
+7F12DF84 GuardMoves              # (his work r3: guard + 0x2480): his motion, his place, his pose
+7F12E500 GuardMessages           # (his work r3)
+7F12E604 GuardBoxes              # (his work r3): where he can be hit goes where he is
+7F12EBF8 GuardClears             # (his work r3): what counts for one frame
+7F12ED84 GuardFlagsDone          # (his work r3): what his flags say is done: body, gun, radar
+805724C0 GuardSquad              # (bss) what the guards of a stage have in common: alarm +0x20, the least alarm for a frame +0x38
+8058093C SnakeLifeNow            # (bss) damage (below 0) or life that his next frame gives him
+8059915C WorldView               # (bss) the view of the world: view x projection +0x00, view +0x40, its inverse +0x80, projection +0xC0
+7F02445C ActorTableFind          # (a command's name r3) -> the function that the script's "chara" or "command" calls
+7F3C9494 MessageSend             # (message r3: to whom +0): the game's messages between actors
+7F022090 NoiseMake               # (how loud r3, place r4, maps r5): what the guards hear in this frame; only a louder one takes its place
+7F0117B8 SoundPlayAt             # (sound r3, place r4, kind r5)
+7F011718 SoundVolumeAt           # (place r3, kind r4) -> how loud it is from there
+7F128DA4 GuardSays               # (line r3, volume r4, place r5): one guard's voice at a time
+7F090F84 NewBullet               # (gun's matrix r3, flags r4, side r5, size r6, force r7, range r8, speed r9, weapon r10, stack: ricochets)
+7F01BA5C ControlSetMaps          # (control r3, map's bits r4): which part of the stage he is in
+7F024090 ControlSetPosition      # (control r3, place r4): puts him there, his feet and the ground under him with it

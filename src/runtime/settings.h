@@ -75,6 +75,11 @@ struct Settings {
     // Discord Rich Presence (discord.cpp): the player's Discord profile shows the area Snake is in
     // and what he is doing, through the Discord app on this computer. Off: nothing goes to Discord.
     bool discordPresence = true;
+    // Online co-op (coop.cpp; the CO-OP page): the name the partner sees, whether a hosted game is in the list of open
+    // games (else only its code finds it), and whether the two computers may connect directly (each then learns the
+    // other's internet address; else everything goes through a relay)
+    std::string coopName = "Snake";
+    bool coopListed = false, coopDirect = false;
     // Disc 1's image chosen in the launcher (its disc page): used at every start unless --disc
     // gives another; empty or unusable: found next to the program, else asked for.
     std::string discPath;

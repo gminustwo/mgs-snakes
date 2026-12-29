@@ -127,6 +127,17 @@ the quick ones: resume, the save state slot, save and load.
   itself) or a PlayStation 2 disc image, Metal Gear Solid 3 from a PlayStation 2 disc image: choose
   it on the page, or put the `.iso` in the `characters` folder next to your saves. Nothing of
   either game comes with this program, and nothing is written to your copy.
+- **Online co-op for two (highly experimental).** The CO-OP page opens a game for a partner, or joins
+  one by its code or from the list of open games. Each of you plays your own copy of the game, and the
+  two are linked: you see each other as the characters you chose, fight the same guards, raise the same
+  alarm, find the same weapons and items, and go from area to area together. Someone who joins starts
+  at the host's last checkpoint. Out of life, you are down for ten seconds and get up beside your
+  partner; with both of you down the game is over, and Continue takes both back to the checkpoint. Both
+  need the same release of the game and the same version of the port. The game was made for one player,
+  so expect rough edges: guards fight the player they are nearest to, each of you sees cutscenes,
+  the codec and menus alone (the game goes on for the other one), and save states are off while you are
+  linked. With "Direct connection" on, each of you could see the other's internet address; with it off
+  (the default) everything goes through the room service's relay.
 - **Psycho Mantis.** Move the controller to port 2, 3 or 4 from the menu, and choose which games
   he finds on your memory card and how many saves he counts. The menu also has Meryl's codec
   frequency, for anyone without the case's back.
@@ -204,6 +215,10 @@ takes the few functions it lacks from your disc. It says "The USA release's game
 does; without Python or a recent clang that knows PowerPC (23 works, 18 is too old) it says so and recompiles
 everything. CMake's `R2_DECOMP_CLANG` and `R2_DECOMP_PYTHON` name others, `R2_DECOMP=OFF` leaves the decompiled
 code out.
+
+**Online co-op.** Its network libraries (libdatachannel, libjuice, usrsctp and Mbed TLS) are built once,
+before CMake is configured: `powershell -ExecutionPolicy Bypass -File tools\build_netdeps.ps1` (Linux and
+macOS: `tools/build_netdeps.sh`). Without them the port builds without co-op.
 
 The code generated from your disc ends up in `build/` and is yours alone: never share it.
 `tools\rvz.py` (Python + libzstd) can extract a disc or convert it to ISO.

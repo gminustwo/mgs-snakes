@@ -8,6 +8,7 @@
 #include "../common/cast_model.h"
 #include "character_list.h"
 #include "../common/disc_image.h"
+#include "ctx.h"
 
 namespace rt::chars {
 
@@ -38,6 +39,12 @@ uint32_t modelId(int who);
 uint32_t generation();
 // Another game's character as The Twin Snakes' files (waits for the search)
 bool guestFiles(int who, cast::GameFiles& out, std::string& where, std::string& err);
+
+// ---- the partner's body in online co-op (character_swap.cpp, on the game's thread) ----
+// Its files into this stage (again after each change of the stage); the name to make the body by, 0: not possible
+u32 loadPartner(Ctx& c, int who);
+// Its hair and gear, children of `actor`
+void hangPartnerParts(Ctx& c, int who, u32 actor, u32 body);
 
 // ---- the menu's picture of a character ----
 // This game's own, from an image of its disc (character_swap.cpp): the body and its hair

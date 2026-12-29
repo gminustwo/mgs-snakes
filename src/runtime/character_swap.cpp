@@ -454,16 +454,6 @@ void hle_LoadFile(Ctx& c) {
     if (body == kSlotModel) loadParts(c, orig, 3);
 }
 
-namespace {
-// Is the body (Snake's: *SnakeActorPtr, his actor's +0x1D0; its first word the drawn object) the character's model?
-bool bodySwapped(u32 body) {
-    if (st(0) != kStateMagic || !st(kStModel) || !isMem1(body)) return false;
-    const u32 obj = rd32(body);
-    if (!isMem1(obj)) return false;
-    for (u32 o = 0; o < 0x80; o += 4)
-        if (rd32(obj + o) == kSlotModel) return true;
-    return false;
-}
 // A game function called from here: its arguments from the ninth on are on the stack (args: from the first)
 void callGame(Ctx& c, GuestFn fn, std::initializer_list<u32> args) {
     const u32 sp = c.r[1], lr = c.lr;
@@ -479,6 +469,17 @@ void callGame(Ctx& c, GuestFn fn, std::initializer_list<u32> args) {
     fn(c);
     c.r[1] = sp, c.lr = lr;
 }
+
+namespace {
+// Is the body (Snake's: *SnakeActorPtr, his actor's +0x1D0; its first word the drawn object) the character's model?
+bool bodySwapped(u32 body) {
+    if (st(0) != kStateMagic || !st(kStModel) || !isMem1(body)) return false;
+    const u32 obj = rd32(body);
+    if (!isMem1(obj)) return false;
+    for (u32 o = 0; o < 0x80; o += 4)
+        if (rd32(obj + o) == kSlotModel) return true;
+    return false;
+}
 // three zeros for the hair actor's offset and angles, after the state
 constexpr u32 kZeros = kSlotState + 0x100;
 bool haveModel(u32 hash) {  // loaded with the body
@@ -486,14 +487,102 @@ bool haveModel(u32 hash) {  // loaded with the body
         if (st(kStPart0 + k * 8) == (0x0A000000 | hash)) return true;
     return false;
 }
+// A character's hair, coat tails and belt gear made as children of an actor, on its body
+bool hangParts(Ctx& c, const chars::Character* who, u32 actor, u32 body, bool (*have)(u32), int& made, int& wanted) {
+    static const GuestFn hairNew = lookupFn(gameSym("HairNew")), link = lookupFn(gameSym("ActorLink"));
+    if (!hairNew || !link) fatal("hangParts: HairNew or ActorLink is not at its symbols.txt address");
+    for (u32 i = 0; i < 3; i++) wr32(kZeros + i * 4, 0);
+    for (int i = 0; who && i < 3 && who->parts[i].model; i++) {
+        const chars::Part& p = who->parts[i];
+        wanted++;
+        if (!have(p.model) || !have(p.collision)) continue;
+        c.f[1] = p.f;
+        callGame(c, hairNew, {p.name, p.model, u32(p.kind), body, kZeros, kZeros, 0, 0, p.collision});
+        const u32 part = c.r[3];
+        if (!part) continue;
+        callGame(c, link, {actor, part});
+        made++;
+    }
+    bool gear = false;
+    if (who && who->gear && have(who->gearModels[0]) && (!who->gearModels[1] || have(who->gearModels[1])))
+        if (const GuestFn fn = lookupFn(gameSym(who->gear))) {
+            if (who->gearLinks) callGame(c, fn, {actor, body});
+            else callGame(c, fn, {body});
+            const u32 worn = c.r[3];
+            gear = worn != 0;
+            if (worn && !who->gearLinks) callGame(c, link, {actor, worn});
+        }
+    return gear;
+}
+
+// --- the partner's body (online co-op, coop.cpp) ---
+// The same files in memory of their own, under a name of their own: the partner may look like Snake here, or like
+// nobody in this area. What the area has already under the same ids (Snake's textures, another of the same character)
+// is used as it is.
+constexpr u32 kPartnerAt = 0x81C90000, kPartnerEnd = 0x82000000;
+constexpr u32 kPartnerModel = 0xC0091E;  // (the hash that stands for the name)
+Ctx* s_partnerCtx = nullptr;             // (the game thread's, during the calls below)
+bool inCache(u32 hash) {
+    static const GuestFn get = lookupFn(gameSym("ResourceGet"));
+    Ctx& c = *s_partnerCtx;
+    callGame(c, get, {0x0A000000 | hash});
+    return c.r[3] != 0;
+}
 }  // namespace
+
+u32 chars::loadPartner(Ctx& c, int who) {
+    static const GuestFn load = lookupOrig(gameSym("LoadFile")), archive = lookupFn(gameSym("TextureArchiveFind"));
+    if (!load || !archive || !gameSym("ResourceGet")) fatal("loadPartner: LoadFile, TextureArchiveFind or ResourceGet is not at its symbols.txt address");
+    s_partnerCtx = &c;
+    // the same stage again, from the checkpoint: the game kept its files, the partner's among them (another character: from the next area on)
+    if (inCache(kPartnerModel)) return kPartnerModel;
+    Source src = sourceOf(std::clamp(who, 0, kCount - 1));
+    if (!src.model) src.group = "r_sna", src.model = kSnakeBody;
+    const Files* f = filesFor(src, std::string(kList[std::clamp(who, 0, kCount - 1)].label) + " (the partner)");
+    if (!f) return 0;
+    u32 at = kPartnerAt;
+    auto place = [&](const std::vector<u8>& bytes) -> u32 {
+        const u32 to = at;
+        if (to + bytes.size() > kPartnerEnd) return 0;
+        put(to, bytes);
+        at = (to + u32(bytes.size()) + 63) & ~63u;
+        return to;
+    };
+    auto textures = [&](u32 id, const std::vector<u8>& bytes) {
+        if (!id) return true;
+        callGame(c, archive, {id & 0xFFFFFF});
+        if (c.r[3]) return true;
+        const u32 to = place(bytes);
+        if (to) loadAlso(c, load, to, id, 2);
+        return to != 0;
+    };
+    bool fits = textures(f->triId, f->tri) && textures(f->tri2Id, f->tri2);
+    for (const auto& [id, part] : f->parts) {
+        if (!fits || inCache(id & 0xFFFFFF)) continue;
+        if (const u32 to = place(part)) loadAlso(c, load, to, id, 2);
+        else fits = false;
+    }
+    const u32 model = fits ? place(f->model) : 0;
+    if (!model) {
+        logf("coop", "the partner's body is too big (%zu KB of textures, %zu KB)", (f->tri.size() + f->tri2.size()) >> 10, f->model.size() >> 10);
+        return 0;
+    }
+    wr32(model + 0x10, rd32(model + 0x10) | 0x02000000);  // (as Snake's above: a name of its own to draw it by)
+    loadAlso(c, load, model, 0x0A000000 | kPartnerModel, 2);
+    return kPartnerModel;
+}
+void chars::hangPartnerParts(Ctx& c, int who, u32 actor, u32 body) {
+    s_partnerCtx = &c;
+    int made = 0, wanted = 0;
+    const Character& ch = kList[std::clamp(who, 0, kCount - 1)];
+    hangParts(c, &ch, actor, body, inCache, made, wanted);
+}
 
 // SnakeGear (Snake's actor r3, costume r4): six pouches and a holster on his body (the actor's +0x1D0), as he comes
 // into a stage
 void hle_SnakeGear(Ctx& c) {
     static const GuestFn orig = lookupOrig(gameSym("SnakeGear"));
-    static const GuestFn hairNew = lookupFn(gameSym("HairNew")), link = lookupFn(gameSym("ActorLink"));
-    if (!orig || !hairNew || !link) fatal("hle_SnakeGear: SnakeGear, HairNew or ActorLink is not at its symbols.txt address");
+    if (!orig) fatal("hle_SnakeGear: SnakeGear is not hooked at its symbols.txt address");
     const u32 actor = c.r[3], body = actor + 0x1D0;
     if (!bodySwapped(body)) {
         orig(c);
@@ -503,28 +592,8 @@ void hle_SnakeGear(Ctx& c) {
     const chars::Character* who = nullptr;
     for (int i = 0; i < chars::kCount; i++)
         if (st(kStModel) && chars::modelId(i) == st(kStModel)) who = &chars::kList[i];
-    for (u32 i = 0; i < 3; i++) wr32(kZeros + i * 4, 0);
     int made = 0, wanted = 0;
-    for (int i = 0; who && i < 3 && who->parts[i].model; i++) {
-        const chars::Part& p = who->parts[i];
-        wanted++;
-        if (!haveModel(p.model) || !haveModel(p.collision)) continue;
-        c.f[1] = p.f;
-        callGame(c, hairNew, {p.name, p.model, u32(p.kind), body, kZeros, kZeros, 0, 0, p.collision});
-        const u32 part = c.r[3];
-        if (!part) continue;
-        callGame(c, link, {actor, part});
-        made++;
-    }
-    bool gear = false;
-    if (who && who->gear && haveModel(who->gearModels[0]) && (!who->gearModels[1] || haveModel(who->gearModels[1])))
-        if (const GuestFn fn = lookupFn(gameSym(who->gear))) {
-            if (who->gearLinks) callGame(c, fn, {actor, body});
-            else callGame(c, fn, {body});
-            const u32 worn = c.r[3];
-            gear = worn != 0;
-            if (worn && !who->gearLinks) callGame(c, link, {actor, worn});
-        }
+    const bool gear = hangParts(c, who, actor, body, haveModel, made, wanted);
     static u32 s_told = 0;
     if (s_told != st(kStModel)) {
         s_told = st(kStModel);

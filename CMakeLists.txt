@@ -365,6 +365,9 @@ set(R2_RUNTIME_SOURCES
     src/runtime/character_swap.cpp
     src/runtime/characters.cpp
     src/runtime/fps_mode.cpp
+    src/runtime/coop.cpp
+    src/runtime/coop_net.cpp
+    src/runtime/netrelay.cpp
     src/runtime/mods.cpp
     src/runtime/codes.cpp
     src/runtime/code_patch.cpp
@@ -493,8 +496,39 @@ target_compile_definitions(mgs_snakes PRIVATE ${R2_DEFS})
 target_compile_options(mgs_snakes PRIVATE ${_r2_arch} ${_r2_fp})
 target_link_libraries(mgs_snakes PRIVATE r2game aurora::core aurora::gx aurora::vi aurora::pad xxHash::xxhash zstd::libzstd
     ZLIB::ZLIB rcheevos PNG::PNG nlohmann_json::nlohmann_json)
+# Online co-op's transport (netrelay.cpp): libdatachannel over Mbed TLS, built once by
+# tools/build_netdeps.ps1 (Windows) / tools/build_netdeps.sh. Not there: the build has no online co-op.
 if(WIN32)
-    target_link_libraries(mgs_snakes PRIVATE winmm dbghelp winhttp ws2_32 dxgi)
+    set(_r2_netdeps_default "${CMAKE_SOURCE_DIR}/build/netdeps-win")
+elseif(ANDROID)
+    set(_r2_netdeps_default "${CMAKE_SOURCE_DIR}/build/netdeps-android")
+elseif(APPLE)
+    set(_r2_netdeps_default "${CMAKE_SOURCE_DIR}/build/netdeps-macos")
+else()
+    set(_r2_netdeps_default "${CMAKE_SOURCE_DIR}/build/netdeps-linux")
+endif()
+set(R2_NETDEPS "${_r2_netdeps_default}" CACHE PATH "online co-op's libraries (tools/build_netdeps.*)")
+if(EXISTS "${R2_NETDEPS}/include/rtc/rtc.hpp")
+    set_source_files_properties(src/runtime/netrelay.cpp PROPERTIES
+        COMPILE_DEFINITIONS "NET_WEBRTC;RTC_STATIC" INCLUDE_DIRECTORIES "${R2_NETDEPS}/include")
+    set(_r2_net_libs "")
+    foreach(_l datachannel juice usrsctp mbedtls mbedx509 mbedcrypto)
+        if(WIN32)
+            list(APPEND _r2_net_libs "${R2_NETDEPS}/lib/${_l}.lib")
+        else()
+            list(APPEND _r2_net_libs "${R2_NETDEPS}/lib/lib${_l}.a")
+        endif()
+    endforeach()
+    target_link_libraries(mgs_snakes PRIVATE ${_r2_net_libs})
+    if(WIN32)
+        target_link_libraries(mgs_snakes PRIVATE bcrypt crypt32)
+    endif()
+    message(STATUS "Online co-op: ${R2_NETDEPS}")
+else()
+    message(STATUS "Online co-op: left out (no ${R2_NETDEPS}: tools/build_netdeps.ps1 / .sh)")
+endif()
+if(WIN32)
+    target_link_libraries(mgs_snakes PRIVATE winmm dbghelp winhttp ws2_32 iphlpapi dxgi)
 elseif(ANDROID)
     # Android: position-independent (the system puts the library anywhere: a save state from an
     # earlier session has its addresses moved, savestate.h), no stack protector (as the generated code), segments aligned

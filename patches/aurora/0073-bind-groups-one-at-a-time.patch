@@ -1,0 +1,271 @@
+diff --git a/lib/gfx/present_target.cpp b/lib/gfx/present_target.cpp
+index 5fa87ef..d5c2cd5 100644
+--- a/lib/gfx/present_target.cpp
++++ b/lib/gfx/present_target.cpp
+@@ -1,4 +1,5 @@
+ #include "present_target.hpp"
++#include "resource_cache.hpp"
+ 
+ #include "efb.hpp"
+ #include "frame.hpp"
+@@ -413,7 +414,7 @@ void hdr_present(const wgpu::CommandEncoder& encoder, const wgpu::TextureView& v
+         wgpu::BindGroupEntry{.binding = 3, .buffer = uniform, .size = sizeof(HdrUniform)},
+     };
+     const wgpu::BindGroupDescriptor bindDesc{.layout = r.layout, .entryCount = entries.size(), .entries = entries.data()};
+-    return webgpu::g_device.CreateBindGroup(&bindDesc);
++    return create_bind_group(bindDesc);
+   };
+   const auto bindGroup = bind(r.uniform);
+   const wgpu::RenderPassColorAttachment attachment{
+diff --git a/lib/gfx/readback/copy_pack.cpp b/lib/gfx/readback/copy_pack.cpp
+index 64ddc24..1f5219c 100644
+--- a/lib/gfx/readback/copy_pack.cpp
++++ b/lib/gfx/readback/copy_pack.cpp
+@@ -1,4 +1,5 @@
+ #include "gpu.hpp"
++#include "../resource_cache.hpp"
+ 
+ #include "../efb_wgsl.hpp"
+ #include "../resources.hpp"
+@@ -225,7 +226,7 @@ void encode_copy_pack(const wgpu::CommandEncoder& cmd, const Job& job, const wgp
+         .entryCount = entries.size(),
+         .entries = entries.data(),
+     };
+-    pass.SetBindGroup(0, g_device.CreateBindGroup(&bindGroupDescriptor));
++    pass.SetBindGroup(0, create_bind_group(bindGroupDescriptor));
+     dispatch_linear(pass, (source.wordCount + WorkgroupSize - 1) / WorkgroupSize);
+   }
+   pass.End();
+diff --git a/lib/gfx/readback/efb_gather.cpp b/lib/gfx/readback/efb_gather.cpp
+index e7e3249..aff5e14 100644
+--- a/lib/gfx/readback/efb_gather.cpp
++++ b/lib/gfx/readback/efb_gather.cpp
+@@ -1,4 +1,5 @@
+ #include "gpu.hpp"
++#include "../resource_cache.hpp"
+ 
+ #include "../efb_wgsl.hpp"
+ #include "../resources.hpp"
+@@ -203,7 +204,7 @@ void encode_efb_gather(const wgpu::CommandEncoder& cmd, const Job& job, const wg
+       .entryCount = entries.size(),
+       .entries = entries.data(),
+   };
+-  const auto bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++  const auto bindGroup = create_bind_group(bindGroupDescriptor);
+   const wgpu::ComputePassDescriptor passDescriptor{
+       .label = "Readback EFB Gather",
+       .timestampWrites = webgpu::gpu_prof::pass_writes("Readback gather"),
+diff --git a/lib/gfx/resource_cache.cpp b/lib/gfx/resource_cache.cpp
+index 8c131ab..1ab1364 100644
+--- a/lib/gfx/resource_cache.cpp
++++ b/lib/gfx/resource_cache.cpp
+@@ -7,6 +7,7 @@
+ #include <cstddef>
+ #include <cstdint>
+ #include <mutex>
++#include <vector>
+ 
+ #include <absl/container/flat_hash_map.h>
+ #include <tracy/Tracy.hpp>
+@@ -47,6 +48,63 @@ absl::flat_hash_map<SamplerRef, wgpu::Sampler> g_cachedSamplers;
+ std::mutex g_bindGroupCacheMutex;
+ std::mutex g_samplerCacheMutex;
+ 
++// Dawn's Direct3D 12 backend shares the descriptors of bind groups with the same samplers through a table of its own
++// (SamplerHeapCache), changed without a lock when a bind group brings a new set of samplers and when the last bind group
++// with a set goes. The game thread makes bind groups (draws) while the render worker does (copies, the present), and
++// either may drop the last one. So: one at a time, and one bind group of only the samplers keeps each set for good.
++std::mutex g_createBindGroupMutex;
++absl::flat_hash_map<HashType, wgpu::BindGroup> g_samplerSets;
++
++void keep_sampler_set(const WGPUBindGroupDescriptor& descriptor) {
++  if (webgpu::g_backendType != wgpu::BackendType::D3D12) {
++    return;
++  }
++  std::vector<wgpu::BindGroupEntry> entries;
++  for (size_t i = 0; i < descriptor.entryCount; ++i) {
++    if (descriptor.entries[i].sampler != nullptr) {
++      entries.push_back({.binding = descriptor.entries[i].binding, .sampler = wgpu::Sampler(descriptor.entries[i].sampler)});
++    }
++  }
++  if (entries.empty()) {
++    return;
++  }
++  HashType id = 0;
++  for (const auto& entry : entries) {
++    const auto sampler = entry.sampler.Get();
++    id = xxh3_hash_s(&entry.binding, sizeof(entry.binding), xxh3_hash_s(&sampler, sizeof(sampler), id));
++  }
++  if (g_samplerSets.contains(id)) {
++    return;
++  }
++  std::vector<wgpu::BindGroupLayoutEntry> layoutEntries;
++  for (const auto& entry : entries) {
++    layoutEntries.push_back({
++        .binding = entry.binding,
++        .visibility = wgpu::ShaderStage::Fragment,
++        .sampler = {.type = wgpu::SamplerBindingType::Filtering},
++    });
++  }
++  const wgpu::BindGroupLayoutDescriptor layoutDescriptor{
++      .label = "Kept sampler set layout",
++      .entryCount = layoutEntries.size(),
++      .entries = layoutEntries.data(),
++  };
++  const auto layout = webgpu::g_device.CreateBindGroupLayout(&layoutDescriptor);
++  const wgpu::BindGroupDescriptor kept{
++      .label = "Kept sampler set",
++      .layout = layout,
++      .entryCount = entries.size(),
++      .entries = entries.data(),
++  };
++  g_samplerSets.emplace(id, webgpu::g_device.CreateBindGroup(&kept));
++}
++
++wgpu::BindGroup make_bind_group(const WGPUBindGroupDescriptor& descriptor) {
++  std::lock_guard lock{g_createBindGroupMutex};
++  keep_sampler_set(descriptor);
++  return wgpu::BindGroup::Acquire(wgpuDeviceCreateBindGroup(webgpu::g_device.Get(), &descriptor));
++}
++
+ } // namespace
+ 
+ namespace detail {
+@@ -75,6 +133,10 @@ void expire_cached_bind_groups() {
+ 
+ void shutdown_resource_cache() {
+   clear_bind_group_cache();
++  {
++    std::lock_guard lock{g_createBindGroupMutex};
++    g_samplerSets.clear();
++  }
+   std::lock_guard lock{g_samplerCacheMutex};
+   g_cachedSamplers.clear();
+ }
+@@ -86,7 +148,7 @@ BindGroupRef bind_group_ref(const WGPUBindGroupDescriptor& descriptor) {
+   std::lock_guard lock{g_bindGroupCacheMutex};
+   const auto it = g_cachedBindGroups.find(id);
+   if (it == g_cachedBindGroups.end()) {
+-    auto bindGroup = wgpu::BindGroup::Acquire(wgpuDeviceCreateBindGroup(webgpu::g_device.Get(), &descriptor));
++    auto bindGroup = make_bind_group(descriptor);
+     g_cachedBindGroups.emplace(id, CachedBindGroup{
+                                        .bindGroup = std::move(bindGroup),
+                                        .lastUsedFrame = current_frame(),
+@@ -97,6 +159,10 @@ BindGroupRef bind_group_ref(const WGPUBindGroupDescriptor& descriptor) {
+   return id;
+ }
+ 
++wgpu::BindGroup create_bind_group(const wgpu::BindGroupDescriptor& descriptor) {
++  return make_bind_group(reinterpret_cast<const WGPUBindGroupDescriptor&>(descriptor));
++}
++
+ wgpu::BindGroup find_bind_group(BindGroupRef id) {
+   std::lock_guard lock{g_bindGroupCacheMutex};
+   const auto it = g_cachedBindGroups.find(id);
+diff --git a/lib/gfx/resource_cache.hpp b/lib/gfx/resource_cache.hpp
+index c133abd..ccd8007 100644
+--- a/lib/gfx/resource_cache.hpp
++++ b/lib/gfx/resource_cache.hpp
+@@ -5,6 +5,9 @@
+ namespace aurora::gfx {
+ 
+ BindGroupRef bind_group_ref(const WGPUBindGroupDescriptor& descriptor);
++// A bind group outside the cache. Every bind group made while frames are drawn goes through here or bind_group_ref:
++// Dawn's Direct3D 12 backend keeps the sampler sets of bind groups in a table that two threads must not change at once.
++wgpu::BindGroup create_bind_group(const wgpu::BindGroupDescriptor& descriptor);
+ wgpu::BindGroup find_bind_group(BindGroupRef id);
+ wgpu::Sampler sampler_ref(const wgpu::SamplerDescriptor& descriptor);
+ 
+diff --git a/lib/gfx/temporal.cpp b/lib/gfx/temporal.cpp
+index 9451fc6..c878e65 100644
+--- a/lib/gfx/temporal.cpp
++++ b/lib/gfx/temporal.cpp
+@@ -1,4 +1,5 @@
+ #include "temporal.hpp"
++#include "resource_cache.hpp"
+ 
+ #include "frame.hpp"
+ #include "frame_packet.hpp"
+@@ -408,7 +409,7 @@ void encode_inputs(const wgpu::CommandEncoder& cmd, const Task& task) {
+   {
+     const wgpu::BindGroupEntry entry{.binding = 0, .textureView = task.sceneDepth.view};
+     const wgpu::BindGroupDescriptor bindDesc{.layout = r.depthLayout, .entryCount = 1, .entries = &entry};
+-    const auto bindGroup = g_device.CreateBindGroup(&bindDesc);
++    const auto bindGroup = create_bind_group(bindDesc);
+     const wgpu::RenderPassColorAttachment attachment{
+         .view = motionView, .loadOp = wgpu::LoadOp::Clear, .storeOp = wgpu::StoreOp::Store};
+     const wgpu::RenderPassDescriptor passDesc{.label = "Camera motion",
+@@ -445,7 +446,7 @@ void encode_placement(const wgpu::CommandEncoder& cmd, const Task& task) {
+   };
+   const wgpu::BindGroupDescriptor bindDesc{
+       .layout = r.placeLayout, .entryCount = entries.size(), .entries = entries.data()};
+-  const auto bindGroup = g_device.CreateBindGroup(&bindDesc);
++  const auto bindGroup = create_bind_group(bindDesc);
+   const wgpu::RenderPassColorAttachment attachment{
+       .view = task.color.view,
+       .loadOp = task.scaled ? wgpu::LoadOp::Clear : wgpu::LoadOp::Load,
+diff --git a/lib/gfx/tex_copy_conv.cpp b/lib/gfx/tex_copy_conv.cpp
+index 44fdb11..4367349 100644
+--- a/lib/gfx/tex_copy_conv.cpp
++++ b/lib/gfx/tex_copy_conv.cpp
+@@ -1,4 +1,5 @@
+ #include "tex_copy_conv.hpp"
++#include "resource_cache.hpp"
+ 
+ #include "resources.hpp"
+ 
+@@ -713,7 +714,7 @@ wgpu::TextureView resolve_depth_ms(const wgpu::CommandEncoder& cmd, const wgpu::
+       .entryCount = bindGroupEntries.size(),
+       .entries = bindGroupEntries.data(),
+   };
+-  const auto bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++  const auto bindGroup = create_bind_group(bindGroupDescriptor);
+   const wgpu::RenderPassDepthStencilAttachment depthAttachment{
+       .view = g_resolvedDepthView,
+       .depthLoadOp = wgpu::LoadOp::Clear,
+@@ -760,7 +761,7 @@ static void execute(const wgpu::CommandEncoder& cmd, const ConvRequest& req, con
+         .entryCount = bindGroupEntries.size(),
+         .entries = bindGroupEntries.data(),
+     };
+-    bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++    bindGroup = create_bind_group(bindGroupDescriptor);
+   } else {
+     const auto& sampler = req.sampleFilter == SampleFilter::Linear ? g_linearSampler : g_nearestSampler;
+     const std::array bindGroupEntries{
+@@ -784,7 +785,7 @@ static void execute(const wgpu::CommandEncoder& cmd, const ConvRequest& req, con
+         .entryCount = bindGroupEntries.size(),
+         .entries = bindGroupEntries.data(),
+     };
+-    bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++    bindGroup = create_bind_group(bindGroupDescriptor);
+   }
+ 
+   // A copy into part of the texture (rows of an earlier copy) keeps the rest of it.
+@@ -846,7 +847,7 @@ void snapshot_depth(const wgpu::CommandEncoder& cmd, const wgpu::TextureView& sr
+       .entryCount = bindGroupEntries.size(),
+       .entries = bindGroupEntries.data(),
+   };
+-  const auto bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++  const auto bindGroup = create_bind_group(bindGroupDescriptor);
+ 
+   const std::array colorAttachments{
+       wgpu::RenderPassColorAttachment{
+diff --git a/lib/gfx/tex_palette_conv.cpp b/lib/gfx/tex_palette_conv.cpp
+index 392dcc8..4ade3e3 100644
+--- a/lib/gfx/tex_palette_conv.cpp
++++ b/lib/gfx/tex_palette_conv.cpp
+@@ -1,4 +1,5 @@
+ #include "tex_palette_conv.hpp"
++#include "resource_cache.hpp"
+ 
+ #include "../internal.hpp"
+ #include "../webgpu/gpu.hpp"
+@@ -236,7 +237,7 @@ void run(const wgpu::CommandEncoder& cmd, const ConvRequest& req) {
+       .entryCount = bindGroupEntries.size(),
+       .entries = bindGroupEntries.data(),
+   };
+-  const auto bindGroup = g_device.CreateBindGroup(&bindGroupDescriptor);
++  const auto bindGroup = create_bind_group(bindGroupDescriptor);
+ 
+   const std::array colorAttachments{
+       wgpu::RenderPassColorAttachment{

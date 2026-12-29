@@ -2,6 +2,7 @@
 #pragma once
 #include <cstdarg>
 #include <cstdio>
+#include <initializer_list>
 #include <string>
 #include <type_traits>
 #include <vector>
@@ -92,6 +93,9 @@ u8* vmPeek(u32 a, bool store);
 // --- guest functions ------------------------------------------------------------------
 GuestFn lookupFn(u32 addr);
 GuestFn lookupOrig(u32 addr);  // translated body of a hooked function
+// A game function called by the port, on the game thread (character_swap.cpp): r3 on, those past the eighth on the stack. The
+// registers a call may change are changed
+void callGame(Ctx& c, GuestFn fn, std::initializer_list<u32> args);
 void tableInit();
 void interpret(Ctx& c, u32 addr);  // interp.cpp: code with no recompiled function
 void interpretFunction(Ctx& c, u32 addr);  // interp.cpp: a function, quietly (code_patch.cpp, codes)
