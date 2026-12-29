@@ -12,8 +12,8 @@ R2_AI u32 toS32(double v) {
     if (v > -2147483649.0 && v < 2147483648.0) [[likely]] return u32(s32(v));
     return v > 0 ? 0x7FFFFFFFu : 0x80000000u;
 }
-// (the compiler's own sequence for unsigned ones: the upper half is brought down first)
-R2_AI u32 toU32(double v) { return v < 2147483648.0 ? toS32(v) : toS32(v - 2147483648.0) ^ 0x80000000u; }
+// The console's __cvt_fp2unsigned, which the game's compiler calls for this
+R2_AI u32 toU32(double v) { return v < 0.0 ? 0u : v < 4294967296.0 ? u32(u64(v)) : 0xFFFFFFFFu; }
 
 R2_AI u32 fshl32(u32 a, u32 b, u32 n) { return n & 31 ? a << (n & 31) | b >> (32 - (n & 31)) : a; }
 R2_AI u32 fshr32(u32 a, u32 b, u32 n) { return n & 31 ? a << (32 - (n & 31)) | b >> (n & 31) : b; }

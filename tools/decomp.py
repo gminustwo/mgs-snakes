@@ -364,6 +364,7 @@ class Fn:
     def __init__(self, unit, f):
         self.u, self.m, self.f, self.out = unit, unit.m, f, []
         self.var, self.typ, self.direct = {}, {}, set()
+        self.negated = {}       # values made by turning another one around: name -> what that one is
         self.frame, self.area, self.calls, self.slots = 0, 0, False, 0
         self.careful = unit.careful
         self.needs = set()      # functions of the unit called natively
@@ -671,7 +672,12 @@ class Fn:
         elif base == 'memset':
             self.out.append(f'setMem(m, {v[0]}, {v[1]}, {v[2]});')
         elif base in ('fmuladd', 'fma'):
-            self.set(dst, t, f'__builtin_fma{"f" if t == "float" else ""}({v[0]}, {v[1]}, {v[2]})')
+            fma = f'__builtin_fma{"f" if t == "float" else ""}'
+            was = next((i for i in (0, 1) if args[i][1] in self.negated), None) if base == 'fmuladd' else None
+            if was is None:
+                self.set(dst, t, f'{fma}({v[0]}, {v[1]}, {v[2]})')
+            else:       # c - a * b is one instruction on the console, -(a * b - c): minus zero where the two are the same
+                self.set(dst, t, f'-{fma}({self.negated[args[was][1]]}, {v[1 - was]}, -{v[2]})')
         elif base in ('fabs', 'copysign'):
             self.set(dst, t, f'__builtin_{base}{"f" if t == "float" else ""}({", ".join(v)})')
         elif base in ('umin', 'umax'):
@@ -918,6 +924,8 @@ class Fn:
             return self.cast(dst, op, rest)
         if op in ('fneg', 'freeze'):
             t, v = self.typed(re.sub(r'^(?:(?:nnan|ninf|nsz|contract|fast)\s+)+', '', rest))
+            if op == 'fneg' and t in ('float', 'double'):
+                self.negated[dst] = self.val(v, t)
             return self.set(dst, t, f'-{self.val(v, t)}' if op == 'fneg' else self.val(v, t))
         if op in ('add', 'sub', 'mul', 'and', 'or', 'xor', 'shl', 'lshr', 'ashr', 'udiv', 'sdiv', 'urem', 'srem', 'fadd', 'fsub', 'fmul', 'fdiv', 'frem'):
             return self.binary(dst, op, rest)
@@ -1336,21 +1344,44 @@ def main():
     units = sorted(os.path.relpath(os.path.join(d, f), os.path.join(root, 'src')).replace('\\', '/')
                    for d, _, fs in os.walk(os.path.join(root, 'src')) for f in fs if f.endswith('.c'))
 
+    def read(path):
+        if not os.path.exists(path):
+            return ''
+        with open(path, encoding='utf-8') as f:
+            return f.read()
+
+    sums, version = {}, subprocess.run([a.clang, '--version'], capture_output=True, text=True).stdout
+
+    def key(cmd, deps):
+        """What a unit was compiled from: the compiler, its arguments and every file it read (the list clang writes)."""
+        files = re.sub(r'\\\s*\n', ' ', read(deps)).partition(': ')[2]
+        h = hashlib.sha256((version + ' '.join(cmd)).encode())
+        for x in re.findall(r'(?:\\ |\S)+', files):
+            x = x.replace('\\ ', ' ')
+            if x not in sums:
+                sums[x] = hashlib.sha256(read(x).encode()).hexdigest()
+            h.update(sums[x].encode())
+        return h.hexdigest()
+
     def compile_unit(u):
         src, conf = os.path.join(root, 'src', u), {}
         if os.path.exists(src[:-2] + '.json'):
             with open(src[:-2] + '.json', encoding='utf-8') as f:
                 conf = json.load(f)
         ll = os.path.join(out, u[:-2].replace('/', '__') + '.ll')
-        p = subprocess.run([a.clang, *flags, '-I', os.path.join(root, 'include'), conf.get('opt', '-O2'), *conf.get('flags', []),
-                            '-w', '-S', '-emit-llvm', src, '-o', ll], capture_output=True, text=True)
-        if p.returncode:
-            if a.loose:
-                print(f'{u}: does not compile: ' + p.stderr.partition('error: ')[2].partition('\n')[0])
-                return ''
-            raise SystemExit(p.stderr)
-        with open(ll, encoding='utf-8') as f:
-            return f.read()
+        cmd = [a.clang, *flags, '-I', os.path.join(root, 'include'), conf.get('opt', '-O2'), *conf.get('flags', []),
+               '-w', '-S', '-emit-llvm', '-MD', '-MF', ll + '.d', src, '-o', ll]
+        old = read(ll + '.key')
+        if not old or old != key(cmd, ll + '.d') or not os.path.exists(ll):
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            if p.returncode:
+                if a.loose:
+                    print(f'{u}: does not compile: ' + p.stderr.partition('error: ')[2].partition('\n')[0])
+                    return ''
+                raise SystemExit(p.stderr)
+            with open(ll + '.key', 'w') as f:
+                f.write(key(cmd, ll + '.d'))
+        return read(ll)
 
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         texts = list(ex.map(compile_unit, units))

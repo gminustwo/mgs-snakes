@@ -162,6 +162,10 @@ def main():
         plain = {(u, f'{r[0]:08X}'): r[3] for u, fs in runs2.items() for f in fs for r in f.result()}
     suspects = [w for w in wrong if w[0] == 'WRONG' and plain.get((w[3], w[1])) != 'WRONG']
     print(sum(w[0] == 'WRONG' for w in wrong) - len(suspects), 'fail in the same way in the decompilation\'s own build;', len(suspects), 'looked at again')
+    # clang makes the port from the same source, so what its build of the source does otherwise is in the port as well
+    for w in sorted(wrong):
+        if w[0] == 'WRONG' and w not in suspects:
+            print('CLANG', *w[1:])
     real = 0
     with cf.ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as ex:
         looks = [(w, ex.submit(both_ways, root, scratch, w[3], todo[w[3]], w[2], int(w[1], 16), 6 * a.runs, 8 * a.seconds)) for w in sorted(suspects)]
