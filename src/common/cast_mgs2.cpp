@@ -137,6 +137,7 @@ namespace {
 
 // Strips as the machine drew them (a point can say that no triangle ends at it) into strips whose front is where the
 // normals point
+}  // namespace
 void addStrips(Mesh& m, const std::vector<bool>& ends, size_t from) {
     auto facing = [&](uint16_t a, uint16_t b, uint16_t c) {
         const Vertex &x = m.verts[a], &y = m.verts[b], &z = m.verts[c];
@@ -163,6 +164,7 @@ void addStrips(Mesh& m, const std::vector<bool>& ends, size_t from) {
     }
 }
 
+namespace {
 struct Pictures {
     std::vector<Ps2Textures> sets;
     std::map<std::pair<uint32_t, uint32_t>, int> made;
@@ -214,12 +216,14 @@ struct Pictures {
     }
 };
 
+}  // namespace
 Mesh::Alpha alphaOf(const Picture& p) {
     size_t clear = 0;
     for (size_t i = 3; i < p.rgba.size(); i += 4) clear += p.rgba[i] < 128;
     return clear * 200 > p.rgba.size() / 4 ? Mesh::kCutout : Mesh::kOpaque;
 }
 
+namespace {
 bool readKms(const Bytes& file, bool wide, Pictures& pics, Body& body, bool whole, int fixed, std::string& err) {
     Le in{file};
     const uint32_t bones = in.u32(4), parts = in.u32(8);

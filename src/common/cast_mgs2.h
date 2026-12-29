@@ -32,4 +32,8 @@ private:
     Bytes video_, palettes_;  // the machine's video memory as the archive fills it
 };
 
+// Strips as the machine drew them (ends: whether a triangle ends at the point) into the mesh's own; whether a picture has holes
+void addStrips(Mesh& m, const std::vector<bool>& ends, size_t from);
+Mesh::Alpha alphaOf(const Picture& p);
+
 }  // namespace cast

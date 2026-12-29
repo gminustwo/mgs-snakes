@@ -105,6 +105,7 @@ struct Files {
     std::vector<u8> tri, tri2, model;
     std::vector<std::pair<u32, std::vector<u8>>> parts;  // (id, file): hair and the like, their collision models
     std::string where;  // for the log
+    size_t drawBytes = 0;
 };
 
 // One stage.dat group's file of `id`, and the texture archive its model header names, from `img`.
@@ -276,7 +277,7 @@ const Files* filesFor(const Source& src, const std::string& name) {
     std::string err;
     if (guest) {
         cast::GameFiles g;
-        if (chars::guestFiles(src.who, g, f->where, err)) f->triId = g.triId, f->tri = std::move(g.tri), f->model = std::move(g.model);
+        if (chars::guestFiles(src.who, g, f->where, err)) f->triId = g.triId, f->tri = std::move(g.tri), f->model = std::move(g.model), f->drawBytes = g.drawBytes;
     }
     if (guest ? f->model.empty() : !readCharacter(src, *f, err)) {
         logf("game", "play as %s: not possible (%s); Snake as he is", name.c_str(), err.c_str());
@@ -292,7 +293,7 @@ const Files* filesFor(const Source& src, const std::string& name) {
         return nullptr;
     }
     if (guest)
-        logf("game", "play as %s: model %08X (%zu KB) and textures (%zu KB) made from %s", name.c_str(), src.model, f->model.size() >> 10,
+        logf("game", "play as %s: model %08X (%zu KB, %zu KB to draw it) and textures (%zu KB) made from %s", name.c_str(), src.model, f->model.size() >> 10, f->drawBytes >> 10,
              f->tri.size() >> 10, f->where.c_str());
     else
         logf("game", "play as %s: model %08X (%zu KB), %zu files of hair, gear and the like, and textures %08X (%zu KB) from stage.dat's group %s, %s",

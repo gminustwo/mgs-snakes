@@ -8,6 +8,7 @@
 #include <cstring>
 #include <map>
 #include <set>
+#include <tuple>
 
 namespace cast {
 
@@ -100,6 +101,75 @@ std::vector<uint16_t> turned(std::vector<uint16_t> s) {
     if (s.size() & 1) std::reverse(s.begin(), s.end());
     else if (!s.empty()) s.insert(s.begin(), s[0]);
     return s;
+}
+
+// Triangles (points round the front, as the console goes) into strips as long as they get, of at most ten sets of weights
+// each: the chip has ten matrices at a time. Where a strip can only go on over its other edge, a point stands twice.
+std::vector<std::vector<uint16_t>> makeStrips(const std::vector<std::array<uint16_t, 3>>& triangles, const std::vector<int>& sets) {
+    std::map<std::pair<uint16_t, uint16_t>, std::vector<uint32_t>> edges;
+    for (uint32_t i = 0; i < triangles.size(); i++)
+        for (int k = 0; k < 3; k++) edges[{triangles[i][k], triangles[i][(k + 1) % 3]}].push_back(i);
+    std::vector<uint32_t> usedBy(triangles.size(), 0);  // ~0: drawn; else the last try that went over it
+    uint32_t tries = 0;
+    auto free = [&](uint16_t a, uint16_t b, uint16_t& third) -> int {
+        const auto it = edges.find({a, b});
+        if (it == edges.end()) return -1;
+        for (uint32_t i : it->second)
+            if (usedBy[i] != ~0u && usedBy[i] != tries) {
+                for (int k = 0; k < 3; k++)
+                    if (triangles[i][k] == a && triangles[i][(k + 1) % 3] == b) third = triangles[i][(k + 2) % 3];
+                return int(i);
+            }
+        return -1;
+    };
+    auto neighbors = [&](uint32_t i) {
+        int n = 0;
+        uint16_t t;
+        for (int k = 0; k < 3; k++) n += free(triangles[i][(k + 1) % 3], triangles[i][k], t) >= 0;
+        return n;
+    };
+    std::vector<std::vector<uint16_t>> out;
+    size_t left = triangles.size();
+    while (left) {
+        // where to begin: a triangle with the fewest neighbors left
+        tries++;
+        int from = -1, fewest = 4;
+        for (uint32_t i = 0; i < triangles.size() && fewest > 0; i++)
+            if (usedBy[i] != ~0u)
+                if (const int n = neighbors(i); n < fewest) fewest = n, from = int(i);
+        std::vector<uint16_t> best;
+        std::vector<uint32_t> bestDrawn;
+        for (int k = 0; k < 3; k++) {
+            tries++;
+            const auto& t = triangles[from];
+            std::vector<uint16_t> s{t[k], t[(k + 1) % 3], t[(k + 2) % 3]};
+            std::vector<uint32_t> drawn{uint32_t(from)};
+            std::set<int> chip{sets[t[0]], sets[t[1]], sets[t[2]]};
+            usedBy[from] = tries;
+            auto go = [&](uint16_t a, uint16_t b, size_t place) {  // the triangle after a, b, drawn as the place-th of the strip
+                uint16_t c = 0;
+                const int i = place & 1 ? free(b, a, c) : free(a, b, c);
+                if (i < 0 || (chip.size() >= 10 && !chip.count(sets[c]))) return false;
+                usedBy[i] = tries, drawn.push_back(uint32_t(i)), chip.insert(sets[c]), s.push_back(c);
+                return true;
+            };
+            while (s.size() < 4000) {
+                const size_t n = s.size();
+                if (go(s[n - 2], s[n - 1], n - 2)) continue;
+                const uint16_t a = s[n - 3], c = s[n - 1];
+                s.insert(s.end() - 1, a);
+                if (!go(a, c, n - 1)) {
+                    s.erase(s.end() - 2);
+                    break;
+                }
+            }
+            if (drawn.size() > bestDrawn.size() || (drawn.size() == bestDrawn.size() && s.size() < best.size())) best = std::move(s), bestDrawn = std::move(drawn);
+        }
+        for (uint32_t i : bestDrawn) usedBy[i] = ~0u;
+        left -= bestDrawn.size();
+        out.push_back(std::move(best));
+    }
+    return out;
 }
 
 // ---- GameCube pictures ----
@@ -363,8 +433,18 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
         std::vector<uint16_t> pos, nrm, uv;  // (uv: into the mesh's own list)
         std::vector<int16_t> set, which;     // the weights it uses, and which of them each point has
     };
+    struct Point {
+        std::array<int16_t, 3> pos;
+        std::array<int8_t, 3> nrm;
+        std::array<int16_t, 2> uv;
+        std::array<uint8_t, 8> weight;
+        bool operator<(const Point& o) const { return std::tie(pos, nrm, uv, weight) < std::tie(o.pos, o.nrm, o.uv, o.weight); }
+    };
     struct OutMesh {
         uint32_t flags = 0, picture = 0;
+        std::vector<Point> all;
+        std::map<Point, uint16_t> known;
+        std::vector<std::array<uint16_t, 3>> triangles;  // (as the console draws them)
         std::vector<uint16_t> coords;
         std::vector<Strip> strips;
         uint32_t points = 0;
@@ -373,75 +453,84 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
     std::array<std::array<float, 6>, kBones> box;
     for (auto& b : box) b = {1e9f, 1e9f, 1e9f, -1e9f, -1e9f, -1e9f};
     float reach = 0;
-    // (a part's meshes: those that blend last, after the ones that cover)
+    // (what has holes is drawn after all that covers, so in the last part: where it is clear it still hides what comes later,
+    // the cloth under a badge)
     for (int pass = 0; pass < 3; pass++)
         for (const Mesh& m : body.meshes) {
             if (int(m.alpha) != pass || m.bone < 0 || m.bone >= kBones || m.picture < 0) continue;
+            const int home = pass ? kBones - 1 : m.bone;
             const uint32_t flags = m.alpha == Mesh::kOpaque ? 0x1F8 : 0x21F8;
             OutMesh* o = nullptr;
-            for (auto& x : parts[m.bone])
+            for (auto& x : parts[home])
                 if (x.flags == flags && x.picture == uint32_t(m.picture)) o = &x;
-            if (!o) parts[m.bone].push_back({flags, uint32_t(m.picture)}), o = &parts[m.bone].back();
-            std::map<uint16_t, uint16_t> own;  // texture coordinates in the mesh's list
-            for (size_t i = 0; i < o->coords.size(); i++) own.emplace(o->coords[i], uint16_t(i));
-            auto add = [&](const std::vector<uint16_t>& strip, bool back) -> bool {
-                Strip s;
-                auto flush = [&] {
-                    if (s.pos.size() >= 3) o->points += uint32_t(s.pos.size()), o->strips.push_back(s);
-                    s = Strip();
-                };
-                const std::vector<uint16_t> order = back ? strip : turned(strip);
-                auto put = [&](uint16_t v) -> bool {
-                    const Vertex& x = m.verts[v];
-                    std::array<int16_t, 3> p;
-                    std::array<int8_t, 3> n;
-                    for (int k = 0; k < 3; k++) {
-                        const float at = std::clamp(x.pos[k], -32000.f, 32000.f);
-                        p[k] = int16_t(std::lround(at)), n[k] = int8_t(std::lround(std::clamp(x.nrm[k] * (back ? -64.f : 64.f), -127.f, 127.f)));
-                        box[m.bone][k] = std::min(box[m.bone][k], at), box[m.bone][k + 3] = std::max(box[m.bone][k + 3], at);
-                        reach = std::max(reach, std::fabs(at));
-                    }
-                    const std::array<int16_t, 2> t = {int16_t(std::lround(std::clamp(x.uv[0], -7.9f, 7.9f) * 4096)), int16_t(std::lround(std::clamp(x.uv[1], -7.9f, 7.9f) * 4096))};
-                    const std::array<uint8_t, 8> w = rounded(x, step);
-                    const int ip = pool(positions, p, [&] { for (int16_t c : p) pp.u16(uint16_t(c)); });
-                    const int in_ = pool(normals, n, [&] { for (int8_t c : n) pn.u8(uint8_t(c)); });
-                    const int it = pool(coords, t, [&] { for (int16_t c : t) pt.u16(uint16_t(c)); });
-                    const int iw = pool(weights, w, [&] { for (uint8_t c : w) pw.u8(c); });
-                    if (ip < 0 || in_ < 0 || it < 0 || iw < 0) return false;
-                    if (!own.count(uint16_t(it))) own.emplace(uint16_t(it), uint16_t(o->coords.size())), o->coords.push_back(uint16_t(it));
-                    size_t slot = 0;
-                    while (slot < s.set.size() && s.set[slot] != iw) slot++;
-                    if (slot == s.set.size()) s.set.push_back(int16_t(iw));
-                    s.pos.push_back(uint16_t(ip)), s.nrm.push_back(uint16_t(in_)), s.uv.push_back(own[uint16_t(it)]), s.which.push_back(int16_t(slot));
-                    return true;
-                };
-                auto fits = [&](uint16_t v) {  // the chip has ten matrices at a time
-                    const auto it = weights.find(rounded(m.verts[v], step));
-                    if (it != weights.end())
-                        for (int16_t q : s.set)
-                            if (q == int16_t(it->second)) return true;
-                    return s.set.size() < 10;
-                };
-                for (size_t i = 0; i < order.size(); i++) {
-                    if (!fits(order[i]) || s.pos.size() >= 4000) {
-                        // go on in a new strip from the last two points (one of them twice when the turn would be wrong)
-                        const bool odd = s.pos.size() & 1;
-                        flush();
-                        if (i >= 2) {
-                            if (odd && !put(order[i - 2])) return false;
-                            if (!put(order[i - 2]) || !put(order[i - 1])) return false;
+            if (!o) parts[home].push_back({flags, uint32_t(m.picture)}), o = &parts[home].back();
+            for (const auto& strip : m.strips)
+                for (size_t i = 2; i < strip.size(); i++)
+                    for (int back = 0; back <= int(m.twoSided); back++) {
+                        std::array<uint16_t, 3> t{};
+                        for (int c = 0; c < 3; c++) {
+                            const Vertex& x = m.verts[strip[i - 2 + c]];
+                            Point q;
+                            for (int k = 0; k < 3; k++) {
+                                const float at = std::clamp(x.pos[k], -32000.f, 32000.f);
+                                q.pos[k] = int16_t(std::lround(at)), q.nrm[k] = int8_t(std::lround(std::clamp(x.nrm[k] * (back ? -64.f : 64.f), -127.f, 127.f)));
+                                box[home][k] = std::min(box[home][k], at), box[home][k + 3] = std::max(box[home][k + 3], at);
+                                reach = std::max(reach, std::fabs(at));
+                            }
+                            for (int k = 0; k < 2; k++) q.uv[k] = int16_t(std::lround(std::clamp(x.uv[k], -7.9f, 7.9f) * 4096));
+                            q.weight = rounded(x, step);
+                            const auto [it, isNew] = o->known.emplace(q, uint16_t(o->all.size()));
+                            if (isNew) o->all.push_back(q);
+                            if (o->all.size() > 0xFFF0) return (err = "the body has too many points"), false;
+                            t[c] = it->second;
                         }
+                        const auto &pa = o->all[t[0]].pos, &pb = o->all[t[1]].pos, &pc = o->all[t[2]].pos;
+                        if (pa == pb || pb == pc || pa == pc) continue;
+                        // (the console's front is the side the points go round clockwise, a body's here the other one)
+                        if ((i & 1) == uint32_t(back)) std::swap(t[1], t[2]);
+                        o->triangles.push_back(t);
                     }
-                    if (!put(order[i])) return false;
-                }
-                flush();
-                return true;
-            };
-            for (const auto& s : m.strips) {
-                if (s.size() < 3) continue;
-                if (!add(s, false) || (m.twoSided && !add(s, true))) return (err = "the body has too many points"), false;
-            }
         }
+    // The game writes what a body draws into a buffer of 0x32C00 bytes and does not look whether it fits: counted here as
+    // it does it (its ten matrices on the chip, the one not used for longest making room)
+    size_t lists = 0;
+    for (auto& part : parts) {
+        std::vector<int> chip;
+        for (OutMesh& o : part) {
+            std::map<uint16_t, uint16_t> own;  // texture coordinates in the mesh's list
+            std::vector<int> sets(o.all.size());
+            for (size_t i = 0; i < o.all.size(); i++)
+                if ((sets[i] = pool(weights, o.all[i].weight, [&] { for (uint8_t c : o.all[i].weight) pw.u8(c); })) < 0) return (err = "the body has too many points"), false;
+            for (const auto& strip : makeStrips(o.triangles, sets)) {
+                Strip s;
+                for (uint16_t v : strip) {
+                    const Point& x = o.all[v];
+                    const int ip = pool(positions, x.pos, [&] { for (int16_t c : x.pos) pp.u16(uint16_t(c)); });
+                    const int in_ = pool(normals, x.nrm, [&] { for (int8_t c : x.nrm) pn.u8(uint8_t(c)); });
+                    const int it = pool(coords, x.uv, [&] { for (int16_t c : x.uv) pt.u16(uint16_t(c)); });
+                    if (ip < 0 || in_ < 0 || it < 0) return (err = "the body has too many points"), false;
+                    if (!own.count(uint16_t(it))) own.emplace(uint16_t(it), uint16_t(o.coords.size())), o.coords.push_back(uint16_t(it));
+                    const size_t slot = size_t(std::find(s.set.begin(), s.set.end(), int16_t(sets[v])) - s.set.begin());
+                    if (slot == s.set.size()) s.set.push_back(int16_t(sets[v]));
+                    s.pos.push_back(uint16_t(ip)), s.nrm.push_back(uint16_t(in_)), s.uv.push_back(own[uint16_t(it)]), s.which.push_back(int16_t(slot));
+                }
+                for (int16_t q : s.set) {
+                    const auto at = std::find(chip.begin(), chip.end(), int(q));
+                    if (at == chip.end()) lists += 15;
+                    if (at != chip.end()) chip.erase(at);
+                    else if (chip.size() >= 10) chip.erase(chip.begin());
+                    chip.push_back(q);
+                }
+                lists += 3 + 10 * s.pos.size();
+                o.points += uint32_t(s.pos.size()), o.strips.push_back(std::move(s));
+            }
+            lists += 0x100;
+            o.all.clear(), o.known.clear(), o.triangles.clear();
+        }
+        lists += 0xA0;
+    }
+    out.drawBytes = lists;
+    if (lists > 0x32000) return (err = "the body is too big for the game (" + std::to_string(lists >> 10) + " KB to draw it, 200 is the most)"), false;
 
     // ---- the model file ----
     const float half = std::max(1261.f, reach * 1.25f);

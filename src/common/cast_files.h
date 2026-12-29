@@ -18,9 +18,14 @@ enum class Game { kNone, kMgs2, kMgs3 };
 class Files {
 public:
     virtual ~Files() = default;
-    // kinds: 'k' bodies, 'e' hair and coats, 't' textures (the Master Collection's own folders, the disc's kinds 0x0A, 0x04, 0x13)
+    // kinds: 'k' bodies, 'e' hair and coats, 't' textures (the Master Collection's own folders, the disc's kinds 0x0A, 0x04, 0x13);
+    // Metal Gear Solid 3's: 'm' models, 't' textures (0x0D, 0x03)
     virtual bool read(char kind, uint32_t hash, Bytes& out) = 0;
     virtual bool has(char kind, uint32_t hash) = 0;
+    // Metal Gear Solid 3 has files of one number that differ from stage to stage: from here on that stage's are read first
+    // ("": any stage's). textureSets: the numbers of all of that stage's
+    virtual void lookIn(const std::string&) {}
+    virtual std::vector<uint32_t> textureSets() { return {}; }
     virtual Game game() const = 0;
     virtual bool wide() const { return false; }  // the PC release's files: 64-bit offsets
     virtual std::string where() const = 0;       // for the log and the menu
@@ -43,6 +48,8 @@ public:
     bool read(char kind, uint32_t hash, Bytes& out) override;
     bool has(char kind, uint32_t hash) override;
     bool readId(uint32_t id, Bytes& out);  // (kind number << 24 | hash)
+    void lookIn(const std::string& stage) override;
+    std::vector<uint32_t> textureSets() override;
     Game game() const override { return game_; }
     std::string where() const override { return where_; }
     bool open(const std::string& path, std::string& err);
@@ -60,6 +67,7 @@ private:
     std::vector<Stage> stages_;
     std::map<uint32_t, std::pair<int, int>> index_;  // id: the first stage and page that has it
     std::pair<int, int> lastPage_{-1, -1};
+    int first_ = -1;  // lookIn's stage
     Bytes last_;
     Game game_ = Game::kNone;
     std::string where_;

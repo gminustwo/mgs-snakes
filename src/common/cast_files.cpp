@@ -186,14 +186,23 @@ bool StageArchive::unpack(const Stage& s, const StagePage& p, Bytes& out) {
 }
 
 bool StageArchive::readId(uint32_t id, Bytes& out) {
-    const auto it = index_.find(id);
-    if (it == index_.end()) return false;
-    const Stage& s = stages_[it->second.first];
-    const StagePage& p = s.pages[it->second.second];
-    if (lastPage_ != it->second) {
+    std::pair<int, int> at{-1, -1};
+    if (first_ >= 0)
+        for (size_t i = 0; i < stages_[first_].pages.size() && at.first < 0; i++)
+            if (stages_[first_].pages[i].packedSize)
+                for (const auto& f : stages_[first_].pages[i].files)
+                    if (f.first == id) at = {first_, int(i)};
+    if (at.first < 0) {
+        const auto it = index_.find(id);
+        if (it == index_.end()) return false;
+        at = it->second;
+    }
+    const Stage& s = stages_[at.first];
+    const StagePage& p = s.pages[at.second];
+    if (lastPage_ != at) {
         lastPage_ = {-1, -1};
         if (!unpack(s, p, last_)) return false;
-        lastPage_ = it->second;
+        lastPage_ = at;
     }
     for (size_t i = 0; i < p.files.size(); i++)
         if (p.files[i].first == id) {
@@ -210,11 +219,29 @@ bool StageArchive::readId(uint32_t id, Bytes& out) {
     return false;
 }
 
+void StageArchive::lookIn(const std::string& stage) {
+    first_ = -1;
+    for (size_t i = 0; i < stages_.size() && !stage.empty(); i++)
+        if (stages_[i].name == stage) first_ = int(i);
+}
+
+std::vector<uint32_t> StageArchive::textureSets() {
+    std::vector<uint32_t> r;
+    if (first_ >= 0)
+        for (const StagePage& p : stages_[first_].pages)
+            for (const auto& f : p.files)
+                if (f.first >> 24 == (game_ == Game::kMgs3 ? 0x03u : 0x13u)) r.push_back(f.first & 0xFFFFFF);
+    return r;
+}
+
 namespace {
-uint32_t idOf(char kind, uint32_t hash) { return (kind == 'k' ? 0x0A000000u : kind == 'e' ? 0x04000000u : 0x13000000u) | hash; }
+uint32_t idOf(Game g, char kind, uint32_t hash) {
+    if (g == Game::kMgs3) return (kind == 'm' ? 0x0D000000u : 0x03000000u) | hash;
+    return (kind == 'k' ? 0x0A000000u : kind == 'e' ? 0x04000000u : 0x13000000u) | hash;
+}
 }  // namespace
-bool StageArchive::read(char kind, uint32_t hash, Bytes& out) { return readId(idOf(kind, hash), out); }
-bool StageArchive::has(char kind, uint32_t hash) { return index_.count(idOf(kind, hash)) != 0; }
+bool StageArchive::read(char kind, uint32_t hash, Bytes& out) { return readId(idOf(game_, kind, hash), out); }
+bool StageArchive::has(char kind, uint32_t hash) { return index_.count(idOf(game_, kind, hash)) != 0; }
 
 std::unique_ptr<Files> openDisc(const std::string& path, std::string& err) {
     auto a = std::make_unique<StageArchive>();

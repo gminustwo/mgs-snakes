@@ -6,12 +6,15 @@
 // of the PlayStation 2 game or the Master Collection's folder, each time (some hundredths of a second a character).
 #include "characters.h"
 
+#include "../common/cast_mgs3.h"
+
 #include <aurora/imgui.h>
 
 #include <algorithm>
 #include <atomic>
 #include <condition_variable>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -175,7 +178,7 @@ bool readGuest(int who, cast::Body& out, std::string& where, std::string& err) {
         if (w.name) parts.push_back(w);
     std::lock_guard lk(s_reading);
     where = files->where();
-    return cast::readMgs2(*files, parts, out, err);
+    return ch.from == kMgs3 ? cast::readMgs3(*files, parts, out, err) : cast::readMgs2(*files, parts, out, err);
 }
 }  // namespace
 
@@ -246,7 +249,10 @@ bool available(int who) {
     if (s_has[who] < 0) {
         std::unique_lock reading(s_reading, std::try_to_lock);
         if (!reading) return true;
-        s_has[who] = files->has(ch.wear[0].kind, cast::nameHash(ch.wear[0].name));
+        // (Metal Gear Solid 3's are named by stage and number: "s004a_0:13CEC9")
+        const char* name = ch.wear[0].name;
+        const char* number = strchr(name, ':');
+        s_has[who] = files->has(ch.wear[0].kind, number ? uint32_t(strtoul(number + 1, nullptr, 16)) : cast::nameHash(name));
     }
     return s_has[who] != 0;
 }

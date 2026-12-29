@@ -103,7 +103,10 @@ void draw(const Body& body, const View& view, std::vector<uint32_t>& pixels) {
                             const float l = wa * a.light + wb * b.light + wc * c.light, r = (wa * a.rim + wb * b.rim + wc * c.rim) * 70;
                             const float add[3] = {r * 0.55f, r, r * 0.75f};
                             uint32_t q = 0xFF000000u;
-                            for (int k = 0; k < 3; k++) q |= uint32_t(std::clamp(t[k] * l + add[k], 0.f, 255.f)) << (8 * k);
+                            for (int k = 0; k < 3; k++) {
+                                const float v = t[k] * l + add[k];  // (faces stay below white: the brightest quarter pressed together)
+                                q |= uint32_t(std::clamp(v < 150 ? v : 150 + 95 * (1 - std::exp((150 - v) / 130)), 0.f, 255.f)) << (8 * k);
+                            }
                             depth[at] = z, color[at] = q;
                         }
                     }

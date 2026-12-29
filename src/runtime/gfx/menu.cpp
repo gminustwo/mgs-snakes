@@ -3175,6 +3175,8 @@ bool discBrowserShown() { return s_browsing && s_browseMode == BrowseMode::Disc;
 std::string s_castError;    // why the last file chosen is not one
 int s_castShown = -1;       // the character in the picture
 bool s_castToPlayed = true; // the page just opened: on the character played as
+int s_castRow = 0;          // the row it chose for that
+int s_castSettled = 0;      // frames since both games were looked for
 float s_castYaw = 0.5f;     // how far the picture is turned
 
 bool castChoose(cast::Game g, const std::string& path) {
@@ -3239,9 +3241,9 @@ void pageCharacters(settings::Settings& s) {
             const bool played = std::clamp(s.playAs, 0, chars::kCount - 1) == i;
             if (!own && !state.found && !played) continue;
             const bool there = chars::available(i);
-            if (played && s_castToPlayed) s_rowSel[Characters] = s_row, s_scrollToSel = i > 0, s_castToPlayed = false;
+            if (played && s_castToPlayed && s_rowSel[Characters] == s_castRow) s_rowSel[Characters] = s_castRow = s_row, s_scrollToSel = i > 0;
             if (s_row == s_rowSel[Characters]) s_castShown = i;
-            const std::string help = !there ? (own || state.found ? "Not in this copy of the game (the Master Collection has more of them)."
+            const std::string help = !there ? (own || state.found ? "Not in this copy of the game" + std::string(from.game == cast::Game::kMgs2 && !state.collection ? " (the Master Collection has more of them)." : ".")
                                                                   : "Your copy of that game is not found: Snake is played as himself.")
                                      : i ? "Play as this character, with Snake's own moves and weapons. Cutscenes keep Snake." + later
                                          : "Snake as he is." + later;
@@ -3255,7 +3257,11 @@ void pageCharacters(settings::Settings& s) {
         }
         ImGui::PopID();
     }
-    s_castToPlayed = false;
+    // (the other games' rows come once their copies are found, a moment after the page opens)
+    // (and a frame more: the list scrolls as far as it was long in the frame before)
+    if (chars::gameState(cast::Game::kMgs2).looking || chars::gameState(cast::Game::kMgs3).looking) s_castSettled = 0;
+    else if (++s_castSettled > 2) s_castToPlayed = false;
+    if (s_rowSel[Characters] != s_castRow) s_castToPlayed = false;  // (the player moved on)
     ImGui::Dummy(ImVec2(0, 8.f * s_ui));
     ImGui::PushStyleColor(ImGuiCol_Text, vec(kDim));
     ImGui::TextWrapped("Nothing of the other games comes with Twin Snakes Recomp: their characters are read from your own copies.");
@@ -4116,7 +4122,7 @@ void switchSection(int i) {
     if (i == s_section) return;
     browseClose();
     s_section = i;
-    s_castToPlayed = i == Characters;
+    s_castToPlayed = i == Characters, s_castRow = s_rowSel[Characters], s_castSettled = 0;
     s_scrollToSel = true;
     s_confirmQuit = false;
     s_confirmReset = false;

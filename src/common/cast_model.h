@@ -62,6 +62,7 @@ bool addGameFiles(const Bytes& model, const Bytes& tri, const std::vector<int>& 
 struct GameFiles {
     uint32_t modelId = 0, triId = 0;
     Bytes model, tri;
+    size_t drawBytes = 0;  // what the game's own lists for drawing it come to, about
 };
 uint32_t modelIdOf(const std::string& name);  // the modelId a body of that name gets
 bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, std::string& err);

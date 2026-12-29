@@ -115,7 +115,7 @@ class ManifestTests(unittest.TestCase):
         self.assertIn("mods::dataDirGiven()", (src / "hw/hw.cpp").read_text(encoding="utf-8"))
         m = manifest()
         self.assertEqual(m["config"][0]["file"], [{"path": "{data}/settings.ini"}])
-        sub = {"saves": "/saves", "logs": "/logs", "data": "", "textures": "/textures", "mods": "/mods"}
+        sub = {"saves": "/saves", "logs": "/logs", "data": "", "textures": "/textures", "mods": "/mods", "characters": "/characters"}
         self.assertEqual(m["folders"], {k: [{"path": "{data}" + s}] for k, s in sub.items()})
         self.assertEqual(m["saves"], ["{data}/saves"])
         for a in m["actions"]:

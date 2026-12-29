@@ -341,7 +341,7 @@ set(R2_RUNTIME_SOURCES
     src/common/disc_merge.cpp
     src/common/cast_model.cpp
     src/common/cast_files.cpp
-    src/common/cast_mgs2.cpp
+    src/common/cast_mgs2.cpp src/common/cast_mgs3.cpp
     src/common/cast_draw.cpp
     src/runtime/hw/musyx_dsp.cpp
     src/runtime/hw/ax_dsp.cpp
