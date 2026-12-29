@@ -7,6 +7,7 @@
 // needed there.
 #include <dolphin/pad.h>
 
+#include "coop.h"
 #include "code_patch.h"
 #include "runtime.h"
 #include "achievements.h"
@@ -818,6 +819,7 @@ void hle_PADClampCircle(Ctx& c) {
     static const GuestFn orig = lookupOrig(gameSym("PADClampCircle"));
     if (!orig) fatal("hle_PADClampCircle: PADClampCircle is not hooked at its symbols.txt address");
     applyFirstPersonTurn();  // (raw mouse look, above: at the start of the frame)
+    coop::frame(c);          // (online co-op: what the partner's game sent)
     fps::frameStart();       // (strafing while aiming: turned toward the push before the game moves him)
     const u32 status = c.r[3];
     orig(c);

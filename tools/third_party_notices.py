@@ -59,6 +59,23 @@ if (build / "nvngx_dlss.dll").is_file():
                  "This software uses NVIDIA DLSS. (c) NVIDIA Corporation. NVIDIA, the NVIDIA logo, GeForce RTX and DLSS\n"
                  "are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.\n"
                  f"nvngx_dlss.dll is NVIDIA's and distributed under its license:\n\n{t}")
+# Online co-op's libraries (tools/build_netdeps.*), if this build has them
+cache = build / "CMakeCache.txt"
+net = None
+if cache.is_file():
+    for line in cache.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("R2_NETDEPS:"):
+            net = pathlib.Path(line.split("=", 1)[1])
+if net and (net / "include" / "rtc" / "rtc.hpp").is_file():
+    for name, f, where in (
+        ("libdatachannel 0.24.9 (MPL-2.0)", "libdatachannel-LICENSE.txt", "github.com/paullouisageneau/libdatachannel, tag v0.24.9"),
+        ("libjuice (MPL-2.0)", "libjuice-LICENSE.txt", "github.com/paullouisageneau/libjuice, commit 9924b454"),
+        ("usrsctp", "usrsctp-LICENSE.md", "github.com/paullouisageneau/usrsctp, commit 6a768c46"),
+        ("plog", "plog-LICENSE.txt", "github.com/SergiusTheBest/plog, commit 94899e0b"),
+        ("Mbed TLS 3.6.8 (Apache-2.0)", "mbedtls-LICENSE.txt", "github.com/Mbed-TLS/mbedtls, release 3.6.8"),
+    ):
+        t = (net / "licenses" / f).read_text(encoding="utf-8", errors="replace").strip()
+        parts.append(f"{'=' * 78}\n{name}\nSource: {where}; built and changed as in Twin Snakes Recomp's tools/build_netdeps.*\n{'=' * 78}\n{t}")
 # (open() rather than write_text(newline=...), which needs Python 3.10: macOS's own python3 is 3.9)
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     f.write("\n\n".join(parts) + "\n")

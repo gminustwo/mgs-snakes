@@ -29,6 +29,7 @@
 //
 // His weapon: his body is out of the view, and so, with it, the weapon on his hand. While it is up the mode does what
 // the game's own first-person view does: his first-person arms in the view, the weapon's first-person model on them.
+#include "coop.h"
 #include "runtime.h"
 #include "settings.h"
 #include "table.h"
@@ -578,6 +579,7 @@ void hle_ObjectPose(Ctx& c) {
     if (!orig) fatal("hle_ObjectPose: ObjectPose is not hooked at its symbols.txt address");
     using namespace fps;
     const u32 pose = c.r[3], obj = c.r[4];
+    coop::beforePose(pose, obj);  // (online co-op: a guard that the partner's game moves)
     // R2_LISTS_LOG=1: what the game's lists for drawing a swapped body come to (cast_model.cpp counts it beforehand)
     static const bool listsLog = getenv("R2_LISTS_LOG") != nullptr;
     if (listsLog && isMem1(obj) && isMem1(obj + 0x144) && isMem1(rd32(obj + 0x48)) && rd32(rd32(obj + 0x48) + 0x10) >> 24 == 1) {
@@ -592,6 +594,7 @@ void hle_ObjectPose(Ctx& c) {
     constexpr u32 kBones = 21;
     if (!rots || !isMem1(rots) || !isMem1(rots + kBones * 16)) {
         orig(c);
+        coop::afterPose(pose, obj);  // (Snake as he stands now, for the partner's game)
         return;
     }
     u32 saved[kBones * 4];
@@ -636,6 +639,7 @@ void hle_ObjectPose(Ctx& c) {
         }
     }
     orig(c);
+    coop::afterPose(pose, obj);
     for (u32 i = 0; i < kBones * 4; i++) wr32(rots + i * 4, saved[i]);
 }
 

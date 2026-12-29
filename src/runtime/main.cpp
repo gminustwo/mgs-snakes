@@ -57,6 +57,7 @@ static long gettid() {  // (macOS has no gettid: the thread's system-wide id)
 #include <string>
 #include <vector>
 
+#include "coop_net.h"
 #include "gfx/gx_bridge.h"
 #include "hw/gx_fifo.h"
 #include "mods.h"
@@ -187,6 +188,7 @@ void fatal(const char* fmt, ...) {
 // threads may hold locks, which can leave a dead, unclosable window behind.
 void quit(int code) {
     fflush(stdout);
+    rt::coopnet::close();  // (tells the partner)
     rt::cpuspeed::restore(false);  // (SteamOS: the CPU governor found at start)
     if (code == 0) rt::gfx::msaaCheckCleanExit();  // (issue #14: no freeze at the game's first pictures)
     if (logw::active()) logw::finish(code);  // the last line ("exit <code> after h:mm:ss"), all of it in the file

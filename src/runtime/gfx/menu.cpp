@@ -15,6 +15,8 @@
 // selected row, a radar grid with a slow sweep behind the panel, Bahnschrift (Windows'
 // DIN-style face) for type. The palette's names stayed from Red Two (kGold is the primary
 // green, kAmber the selection cyan, kHolo the secondary green) so its drawing code carries over.
+#include "../coop.h"
+#include "../coop_net.h"
 #include "gx_bridge.h"
 #include "dlss.h"
 #include "hdr_layer.h"
@@ -253,10 +255,10 @@ bool padTest() {
 // GAME first (the user, 2026-11-26): start / reset, the discs, updates, Buy Me a Coffee (in the
 // launcher), quit - the top of DISPLAY
 // before - and the gameplay settings (the GAMEPLAY tab before). DISPLAY keeps the screen and
-// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, MODS 7
+// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, CO-OP 7, MODS 8
 // (with R2_MENU=1, or the launcher's first page with R2_LAUNCHER=1).
-enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Mods, SectionCount };
-const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "MODS"};
+enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Coop, Mods, SectionCount };
+const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "CO-OP", "MODS"};
 int s_section = 0;
 int s_rowSel[SectionCount] = {};    // each page's selected row
 int s_rowCount[SectionCount] = {};  // the rows each page had when it was last drawn
@@ -3428,6 +3430,72 @@ void modsPoll() {
     s_dolphinStale = true;  // (now up to date)
 }
 
+// Online co-op (coop.cpp): a game opened for a partner, or a partner's joined by its code or from the list
+std::string s_coopCode;
+bool s_coopLeave = false;
+void pageCoop(settings::Settings& s) {
+    heading("ONLINE CO-OP FOR TWO");
+    {
+        const std::string warn = "HIGHLY EXPERIMENTAL";
+        infoRow("State", warn, "Two Snakes on Shadow Moses: each of you plays your own game, and you see each other, fight the same guards "
+                               "and go through the story together. Highly experimental: expect things that go wrong, and save often.", kAlert);
+    }
+    if (!coopnet::available()) {
+        infoRow("Co-op", "NOT IN THIS BUILD", "This build was made without the libraries that co-op connects with.", kDim);
+        return;
+    }
+    if (coopnet::active()) {
+        infoRow(coopnet::hosting() ? "Your game" : "Partner's game", coopnet::status(), "How it stands with the connection.");
+        if (const std::string code = coopnet::code(); !code.empty()) {
+            if (buttonRow("Code", code.c_str(), "Your partner joins with this code (CO-OP > Partner's code). Press to copy it.", kGold)) {
+                ImGui::SetClipboardText(code.c_str());
+                toast("CODE COPIED");
+            }
+        }
+        if (confirmRow("Leave", "LEAVE CO-OP", "PRESS AGAIN: LEAVE", s_coopLeave, "Ends co-op: you play on by yourself from where you are.")) coop::leave();
+        infoRow("Meanwhile", coopnet::linked() ? "PLAY" : s_launcher ? "START THE GAME" : "PLAY ON",
+                "One who joins is taken to the host's last checkpoint. Doors, elevators and scenes take both of you along. If one of you falls, that player gets "
+                "up again beside the other after ten seconds; if both fall, it is over. No save states meanwhile, and the menu does not stop the game.", kDim);
+        return;
+    }
+    if (coopnet::failed()) infoRow("Last time", coopnet::status(), "Why co-op ended.", kAlert);
+    std::string name = s.coopName;
+    if (textRow("Your name", name, false, "The name your partner sees (up to 16 letters).")) {
+        std::string clean;
+        for (const char c : name)
+            if (u8(c) >= 0x20 && u8(c) < 0x7F && clean.size() < 16) clean += c;
+        s.coopName = clean.empty() ? "Snake" : clean;
+        s_changed = true;
+    }
+    if (toggleRow("Direct connection", s.coopDirect,
+                  "Off: everything goes through a relay, and neither of you learns the other's internet address. On: straight from one computer to the "
+                  "other where that works, which is faster; each of you could then see the other's address."))
+        s_changed = true;
+    heading("HOST");
+    if (toggleRow("In the list of open games", s.coopListed, "On: anyone can find and join your game below. Off: only who has its code.")) s_changed = true;
+    if (buttonRow("Your game", "HOST", "Opens your game for a partner and shows its code. Then play: load a save or start a new game.")) {
+        if (!coop::host()) toast("CO-OP CANNOT BE STARTED");
+    }
+    heading("JOIN");
+    if (textRow("Partner's code", s_coopCode, false, "The six characters that the host sees on this page.")) {
+        const std::string code = coopnet::cleanCode(s_coopCode);
+        if (code.empty()) toast("THAT IS NOT A CODE: SIX LETTERS AND DIGITS");
+        else if (coop::join(code)) s_coopCode.clear();
+        else toast("CO-OP CANNOT BE STARTED");
+    }
+    const auto rooms = coopnet::rooms();
+    if (rooms.empty()) infoRow("Open games", "NONE JUST NOW", "Games in the list, by players who are waiting for a partner.", kDim);
+    for (const auto& r : rooms) {
+        ImGui::PushID(r.code.c_str());
+        const bool full = r.players >= r.max;
+        const std::string help = !r.same ? "This game runs another version of the port, or another release of the game (USA, Europe, Japan): both need the same."
+                                 : (r.about.empty() ? std::string() : r.about + ". ") + (full ? "Two are playing already." : "Join this game.");
+        if (buttonRow(r.name.empty() ? "Snake" : r.name.c_str(), !r.same ? "OTHER VERSION" : full ? "FULL" : "JOIN", help.c_str(), r.same && !full ? kText : kDim) && r.same && !full)
+            if (!coop::join(r.code)) toast("CO-OP CANNOT BE STARTED");
+        ImGui::PopID();
+    }
+}
+
 void pageMods(settings::Settings& s) {
     dolphinScanPoll();
     modsPoll();
@@ -4323,6 +4391,7 @@ bool drawMenu(settings::Settings& s, float t) {
         case Cheats: pageCheats(s); break;
         case Achievements: pageAchievements(s); break;
         case Characters: pageCharacters(s); break;
+        case Coop: pageCoop(s); break;
         case Mods: pageMods(s); break;
         }
         ImGui::Dummy(ImVec2(0, 8.f * s_ui));
@@ -4873,6 +4942,34 @@ static void applyDisplayAspect() {
     AuroraSetDisplayAspect(a);
 }
 
+// Online co-op (coop.cpp): the partner's name over his head, what goes on at the top, and the seconds until one who fell
+// gets up again
+void coopOverlay(ImDrawList* fg, float ui, ImVec2 size) {
+    const coop::Overlay o = coop::overlay();
+    auto label = [&](const std::string& text, ImVec2 mid, float px, ImU32 col) {
+        const float tw = textWidth(s_font, px, text.c_str(), 2.f * ui);
+        const ImVec2 at(mid.x - tw * 0.5f, mid.y - px * 0.5f);
+        fg->AddRectFilled(ImVec2(at.x - 8.f * ui, at.y - 4.f * ui), ImVec2(at.x + tw + 8.f * ui, at.y + px + 4.f * ui), IM_COL32(2, 10, 6, 150), 4.f * ui);
+        drawText(fg, s_font, px, at, col, text.c_str(), 2.f * ui);
+    };
+    if (!o.name.empty()) {
+        // (the picture: the window, or the part of it that the aspect ratio leaves)
+        const float want = displayAspect();
+        float w = size.x, h = size.y;
+        if (want > 0.f) w = std::min(size.x, size.y * want), h = std::min(size.y, size.x / want);
+        const ImVec2 at((size.x - w) * 0.5f + o.x * w, (size.y - h) * 0.5f + o.y * h);
+        char text[48];
+        snprintf(text, sizeof text, "%s %.0f m", o.name.c_str(), o.distance);
+        label(text, at, 20.f * ui, kAmber);
+    }
+    if (o.down > 0.f) {
+        char text[64];
+        snprintf(text, sizeof text, "YOU ARE DOWN  %.0f", std::ceil(o.down));
+        label(text, ImVec2(size.x * 0.5f, size.y * 0.42f), 34.f * ui, kAlert);
+    }
+    if (!o.line.empty()) label(o.line, ImVec2(size.x * 0.5f, 24.f * ui), 20.f * ui, kText);
+}
+
 // ubershaders (Aurora patch 0021): R2_UBER=0/1/2 (off, hybrid, every draw: testing) overrides
 int uberShaderMode() {
     static const char* uberEnv = getenv("R2_UBER");
@@ -5066,6 +5163,7 @@ void menuDraw() {
         drawText(fg, s_font, px, at, kGold, buf, 2.f * ui);
     }
     const float popupTop = speedrunOverlays(fg, s, ui, io.DisplaySize);
+    if (!s_open && !s_launcher) coopOverlay(fg, ui, io.DisplaySize);
     // First-person mode (fps_mode.cpp): a small dot where Snake looks, in the screen's middle
     if (fps::active() && !s_open) {
         const ImVec2 c(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f);

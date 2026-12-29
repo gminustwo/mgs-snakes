@@ -27,6 +27,7 @@
 #include <thread>
 #include <vector>
 
+#include "coop.h"
 #include "gyro.h"
 #include "hw/gx_fifo.h"
 #include "hotkeys.h"
@@ -2004,6 +2005,8 @@ void poll() {
     // keyboard's look keys) turns it, and the game gets none of it (LookModel: a modern shooter's turn). While the
     // shooter controls aim (L2: the game's own first-person view) the right stick turns that view the same way, a
     // little slower, and the left stick is left out (the game would look with it; Snake stands still there).
+    // Online co-op (coop.cpp): down, Snake does nothing
+    if (coop::fallen() && st[0].err == PAD_ERR_NONE) st[0] = PADStatus{};
     static u16 fpsButtonsWas = 0;
     auto cNorm = [](int v) {
         const float m = float(std::max(0, std::abs(v) - kStickDead)) / float(kSubMax);

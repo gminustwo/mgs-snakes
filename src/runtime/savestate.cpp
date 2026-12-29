@@ -22,6 +22,7 @@
 #include <filesystem>
 #include <thread>
 
+#include "coop.h"
 #include "runtime.h"
 #include "achievements.h"
 #include "code_patch.h"
@@ -327,6 +328,10 @@ void dropSuspend() {
 
 void request(Op op, int slot) {
     if (slot < 1 || slot > kSuspendSlot) return;
+    if (coop::session()) {  // (the partner's game would not go back with this one)
+        if (slot != kSuspendSlot) gfx::toast("NO SAVE STATES IN CO-OP");
+        return;
+    }
     s_op = op;
     s_slot = slot;
     g_pending = true;
@@ -377,6 +382,7 @@ void service(Ctx&) {
         audio::flush();
         hleAfterLoad();
         codepatch::stateLoaded();
+        coop::stateLoaded();
         ra::afterLoad();
         g_irqPending = 1;
         logf("state", "slot %d loaded", s_doneSlot);

@@ -114,3 +114,21 @@ hle     LoadFile
 hle     SnakeGear
 hle     StripScript
 hle     BandanaItem
+
+# Online co-op: the partner's body, guards that the partner's game moves, hits, traps and changes of the stage (src/runtime/coop.cpp)
+hle     CoopActorUpdate
+hle     CoopActorEnd
+hle     TrapRun
+hle     TargetHurt
+hle     StageChange
+hle     SnakeUpdate
+hle     GuardUpdate
+hle     GuardEnd
+hle     StormUpdate
+hle     StormEnd
+hle     ActorTableFind
+hle     MessageSend
+hle     NoiseMake
+hle     SoundPlayAt
+hle     GuardSays
+hle     NewBullet
