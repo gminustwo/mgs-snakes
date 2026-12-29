@@ -129,7 +129,7 @@ def main():
     ap.add_argument('--clang', default='C:/msys64/ucrt64/bin/clang++.exe' if os.name == 'nt' else 'clang++')
     a = ap.parse_args()
     root, scratch = os.path.abspath(a.decomp).replace('\\', '/'), os.path.abspath(a.scratch)
-    os.environ['RS2_OBJ'] = os.path.join(scratch, 'obj')
+    os.environ['MGS_OBJ'] = os.path.join(scratch, 'obj')
     os.environ['PATH'] = os.path.dirname(a.clang) + os.pathsep + os.environ['PATH']
     if not a.no_build:
         build(root, scratch, a.clang)

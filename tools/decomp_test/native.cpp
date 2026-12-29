@@ -5,7 +5,7 @@
 #include <unordered_map>
 
 namespace {
-constexpr u32 BACK = 0x7F03FF80;    // where the game's functions return to when our code called them (a stop address)
+constexpr u32 BACK = 0x7EC3FF80;    // where the game's functions return to when our code called them (a stop address)
 void* g_main;
 void* g_fiber;
 rt::GuestFn g_fn;

@@ -17,8 +17,8 @@ struct Ctx {  // the engine's own
 };
 using GuestFn = void (*)(Ctx&);
 extern u8* g_base;
-constexpr bool g_trace = false;
-inline void traceEnter(Ctx&, u32) {}
+constexpr u8 g_fnFlags[0x8000] = {};
+inline bool fnEntry(Ctx&, u32, u32) { return false; }
 
 u32 tLd(u32 a, int n);
 void tSt(u32 a, u32 v, int n);
