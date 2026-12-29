@@ -126,6 +126,13 @@
 # The staff roll (stage "ending"): its object (made in 7F0F9538) holds the text's next character at +0x598,
 # the lines' position at +0x5A0, its own clock at +0x5CC (frames) / +0x5D0 (retraces); 7F0F8C24 reads the markup
 7F0F21A0 StaffRollUpdate         # USA 7F0F9204: code 7F0F9204+0 -> 7F0F21A0+0 (order-diff, aligned 1.00)
+# The script's load command 7F0193E8 with the option d (the discs that have the stage: bits) when the disc in the drive is not
+# one of them: the load (r3) put off, and the stage "disk1" / "disk2" (r4 1 / 2) loaded, which asks for the disc and then loads it
+7F011AD0 StageLoadAskDisk        # USA 7F019338: code 7F019338+0 -> 7F011AD0+0 (unique, same)
+7F011878 StageLoadStart          # USA 7F0190E0: code 7F0190E0+0 -> 7F011878+0 (order-diff, aligned 0.93)
+7F3461B8 NewDiskChange           # USA 7F237E8C: code 7F237E8C+0 -> 7F3461B8+0 (unique, same)
+7F01084C DataFilePlace           # USA 7F0180B4: code 7F0180B4+0 -> 7F01084C+0 (unique, same)
+80556C78 StageNow                # USA 80556CA8: data exact (15 of 15 votes)
 7F00A978 StageNameSet            # USA 7F0121F0: code 7F0121F0+0 -> 7F00A978+0 (order-diff, aligned 0.95)
 # zlib 1.1.3, built into the game module (its version and error strings are in the data): the stage files' packing.
 # inflate 7F2F2210, inflateInit_ 7F2F21E4, inflateReset 7F2F1FEC, inflateEnd 7F2F2064; z_stream is 44 bytes (no allocator

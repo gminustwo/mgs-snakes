@@ -1467,26 +1467,11 @@ void pageGame(settings::Settings& s) {
     }
     if (buttonRow("Game discs", discRowText().c_str(),
                   s_launcher ? "Your Twin Snakes disc images, disc 1 and disc 2: where they are, or choose others. They "
-                               "can be in different folders."
-                             : "Your Twin Snakes disc images, disc 1 and disc 2: where they are, or choose others (disc 1 "
-                               "from the next start, disc 2 at once).",
+                               "can be in different folders. The game uses both at once and never asks for a disc."
+                             : "Your Twin Snakes disc images, disc 1 and disc 2: where they are, or choose others, from the "
+                               "next start. The game uses both at once and never asks for a disc.",
                   discReady() && discSecondFound() ? kText : kAmber))
         discPageOpen();
-    {
-        const bool found = discSecondFound();
-        const bool sel = rowBegin("Disc at start",
-                                  found ? "The disc the game starts from, from the next start. A save made on the other "
-                                          "disc still loads: the game asks for that disc and it goes in by itself."
-                                        : "The disc the game starts from, from the next start. Disc 2 has not been found "
-                                          "(GAME > Game discs): until it is, the game starts from disc 1.");
-        const int cur = s.startDisc == 2 ? 1 : 0;
-        const char* text = cur == 0 ? "DISC 1" : found ? "DISC 2" : "DISC 2 (NOT FOUND)";
-        const int next = choiceStep(cur, 2, selector("startdisc", text, cur > 0, cur < 1, sel), sel);
-        if (next != cur) {
-            s.startDisc = next + 1;
-            s_changed = true;
-        }
-    }
     {
         const bool sel = rowBegin("Language",
                                   "The language of the game's text and subtitles: menus, codec calls, cutscenes. The game "
@@ -2842,8 +2827,8 @@ void browseChoose(settings::Settings& s) {
 }
 
 // --- the game discs (DISPLAY: the launcher's first page) -----------------------------------
-// The game starts from disc 1 and asks for disc 2 near the middle of the story, and the port
-// changes to disc 2 by itself then (hw.cpp diWantDisc). Disc 1: --disc, else the one chosen here
+// With both the game has them as one disc and never changes discs (boot.cpp discInsertBoth). With
+// disc 1 alone it asks for disc 2 near the middle of the story. Disc 1: --disc, else the one chosen here
 // before (setting disc_path), else one found next to the program or in the user folder (main.cpp).
 // Disc 2: the one chosen here (setting disc2_path), else the image next to disc 1, else one in
 // those folders (discFindSecondFor). The two can be in different folders.
@@ -3097,7 +3082,7 @@ void discCard(int slot) {
         line1 = second.what;
         line2 = second.path;
     } else {
-        line1 = "Needed near the middle of the story. It can be in another folder than disc 1.";
+        line1 = "Needed from the middle of the story on. It can be in another folder than disc 1.";
         line2 = second.note;
     }
     if (line2.rfind("fd:", 0) == 0) line2 = "Picked in Android's file picker";  // (a document's descriptor: no path)
@@ -3168,9 +3153,9 @@ void pageDisc() {
     const std::string about =
         "Twin Snakes Recomp plays from your own disc images of Metal Gear Solid: The Twin Snakes for the GameCube (" +
         regionList() +
-        "; revision 0): .iso, .gcm, .rvz, .wia or .gcz files, as Dolphin uses them. The game starts from disc 1 and asks "
-        "for disc 2 near the middle of the story; Twin Snakes Recomp changes to it by itself. The two can be in different "
-        "folders, but must be of the same release. Choose them once; Twin Snakes Recomp remembers where they are.";
+        "; revision 0): .iso, .gcm, .rvz, .wia or .gcz files, as Dolphin uses them. The game uses both at once: no disc "
+        "is ever changed. (With disc 1 alone it stops near the middle of the story, until disc 2 is chosen here.) The two can "
+        "be in different folders, but must be of the same release. Choose them once; Twin Snakes Recomp remembers where they are.";
     ImGui::TextWrapped("%s", about.c_str());
     ImGui::PopStyleColor();
 }

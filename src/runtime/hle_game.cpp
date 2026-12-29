@@ -21,6 +21,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iterator>
+#include <set>
 
 namespace rt {
 
@@ -1002,6 +1003,81 @@ void hle_DVDChangeDiskAsync(Ctx& c) {
     const u32 id = c.r[4];
     if (id) diWantDisc(int(rd8(id + 6)));  // (before the request: its first command stops the motor)
     orig(c);
+}
+
+// --- both discs as one -------------------------------------------------------------------------
+// With both discs' images found the drive holds all of the game's data as one disc
+// (src/common/disc_merge.h), and the game never has to change discs. Its scripts still say which
+// disc a stage is on: when that is not the number of the one in the drive, the load command puts
+// the load off (StageLoadAskDisk: r3 the load, r4 1 / 2) and goes to the stage "disk1" / "disk2",
+// which asks for the disc and then goes on with the load. Here the load starts at once.
+namespace {
+// the game's hash of a name (NameHash)
+u32 nameHash(const std::string& s) {
+    u32 h = 0;
+    for (const char c : s) h = ((h << 5 | h >> 19) + u8(c)) & 0xFFFFFF;
+    return h ? h : 1;
+}
+constexpr u32 kStage = 0xE0, kStagesBefore = 0xE8, kStageBefore = 0xF8;  // status record: hashes; the last four
+}  // namespace
+
+void hle_StageLoadAskDisk(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("StageLoadAskDisk")), start = lookupFn(gameSym("StageLoadStart"));
+    if (!orig) fatal("hle_StageLoadAskDisk: StageLoadAskDisk is not hooked at its symbols.txt address");
+    const u32 disc = c.r[4], rec = gameSym("StageSlotA");
+    if (!discBoth() || !start || !rec) {
+        orig(c);
+        return;
+    }
+    const u32 before = rec + recOff(kStagesBefore), running = rd32(rec + recOff(kStage));
+    u32 was[4];
+    for (u32 i = 0; i < 4; i++) was[i] = rd32(before + 4 * i);
+    start(c);
+    // The stages before this one, as they are after a change of discs: "disk1" / "disk2" came last.
+    // (Not when the game was stopped and refused the load.)
+    if (rd32(before) == running && rd32(before + 4) == was[0] && rd32(before + 8) == was[1] && rd32(before + 12) == was[2]) {
+        const u32 disk = nameHash("disk" + std::to_string(disc));
+        wr32(before + 12, was[1]);
+        wr32(before + 8, was[0]);
+        wr32(before + 4, running);
+        wr32(before, disk);
+        wr32(rec + recOff(kStageBefore), disk);
+        logf("disc", "stage %s is on disc %u: loaded without a change of discs", stageName("StageSlotA").c_str(), disc);
+    }
+}
+
+// NewDiskChange: the screen that asks for a disc and then calls a function of the script. The title makes
+// it for every save it loads. It compares the disc wanted with the ID in low memory, where the number
+// 0xFF fits any (DVDCompareDiskID): then it shows nothing and calls the function at once.
+void hle_NewDiskChange(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("NewDiskChange"));
+    if (!orig) fatal("hle_NewDiskChange: NewDiskChange is not hooked at its symbols.txt address");
+    constexpr u32 kDiscNumber = 0x80000006;
+    const u8 was = u8(rd8(kDiscNumber));
+    if (discBoth()) wr8(kDiscNumber, 0xFF);
+    orig(c);
+    wr8(kDiscNumber, was);
+}
+
+// DataFilePlace(file r3, sector r4) -> a place on the disc. The cutscenes' file, demo.dat (5), is another
+// one on each disc, the same only at its beginning; as one disc holds both, disc 2's comes after disc 1's.
+// A stage only disc 2 has means disc 2's; the stages on both discs use the common beginning only.
+void hle_DataFilePlace(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("DataFilePlace"));
+    if (!orig) fatal("hle_DataFilePlace: DataFilePlace is not hooked at its symbols.txt address");
+    const bool demo = c.r[3] == 5;
+    const u32 sector = c.r[4] & 0xFFFFFF;
+    orig(c);
+    if (!demo || !discBoth() || s32(c.r[3]) < 0) return;
+    static const u32 stageNow = gameSym("StageNow");
+    static const std::set<u32> second = [] {
+        std::set<u32> s;
+        for (const std::string& n : discSecondStages()) s.insert(nameHash(n));
+        return s;
+    }();
+    const bool of2 = stageNow && second.count(rd32(stageNow));
+    if (of2) c.r[3] += discDemoShift();
+    logf("disc", "cutscene at sector %u of disc %d's demo.dat", sector, of2 ? 2 : 1);
 }
 
 // --- the crawl view's dark ring -----------------------------------------------------------------

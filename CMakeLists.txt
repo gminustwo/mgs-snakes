@@ -338,6 +338,7 @@ set(R2_RUNTIME_SOURCES
     src/runtime/hle_musyx.cpp
     src/runtime/region.cpp
     src/common/disc_image.cpp
+    src/common/disc_merge.cpp
     src/runtime/hw/musyx_dsp.cpp
     src/runtime/hw/ax_dsp.cpp
     src/runtime/log_writer.cpp

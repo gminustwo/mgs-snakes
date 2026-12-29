@@ -78,7 +78,7 @@ Your own disc images
   .iso, .gcm, .rvz, .wia or .gcz (Dolphin's formats), wherever they are: start mgs_snakes.exe and choose
   them on the launcher's disc page (type or paste a path, the file dialog, or the built-in
   browser). Twin Snakes Recomp remembers them, and disc 2 next to disc 1 is found by itself. The
-  change of discs happens by itself too. Discs next to mgs_snakes.exe are found by themselves;
+  game uses both at once: no disc is ever changed. Discs next to mgs_snakes.exe are found by themselves;
   --disc "<path>" overrides disc 1 for one start (--disc2 "<path>" disc 2).
 
 RecompLauncher

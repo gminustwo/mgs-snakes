@@ -123,6 +123,14 @@
 # The staff roll (stage "ending"): its object (made in 7F0F9538) holds the text's next character at +0x598,
 # the lines' position at +0x5A0, its own clock at +0x5CC (frames) / +0x5D0 (retraces); 7F0F8C24 reads the markup
 7F0F9204 StaffRollUpdate         # (the roll's object r3, every frame): new lines from the text; ends itself when the text is out and no line is left
+# The script's load command 7F0193E8 with the option d (the discs that have the stage: bits) when the disc in the drive is not
+# one of them: the load (r3) put off, and the stage "disk1" / "disk2" (r4 1 / 2) loaded, which asks for the disc and then loads it
+7F019338 StageLoadAskDisk        # (load r3, disc r4)
+7F0190E0 StageLoadStart          # (load r3): the stage it names becomes the next one, the one before goes into the record (+0xE8 four of them, +0xF8)
+7F237E8C NewDiskChange           # (options of the script: d the disc, p a function): the screen that asks for a disc ("changedisk"), then calls p;
+                                 # made by the stages "disk1" / "disk2" and by the title, for a save; with the right disc in it only calls p
+7F0180B4 DataFilePlace           # (file r3: 0 stage, 1 codec, 2 face, 3 movie, 4 vox, 5 demo.dat, sector r4) -> its place on the disc
+80556CA8 StageNow                # (bss) the hash of the running stage's name, set before its script runs
 7F0121F0 StageNameSet            # (r4 name): the next stage's name into its record (+0x30), from 7F0190E0 (the script's load command)
 # zlib 1.1.3, built into the game module (its version and error strings are in the data): the stage files' packing.
 # inflate 7F2F2210, inflateInit_ 7F2F21E4, inflateReset 7F2F1FEC, inflateEnd 7F2F2064; z_stream is 44 bytes (no allocator

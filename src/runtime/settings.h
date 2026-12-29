@@ -196,9 +196,6 @@ struct Settings {
     // reads the mind of a player on port 1 (the game's own hint: move it to port 2). Not saved: every
     // start is on port 1.
     int controllerPort = 1;
-    // The disc the game starts from (main.cpp): 1, or 2 when its image is found (else disc 1). Either
-    // way the game asks for the other disc when it needs it and the port puts it in by itself.
-    int startDisc = 1;
     // The keyboard and mouse: each action's own inputs (KbmId; names as SDL calls the keys, "Mouse
     // Left/Right/Middle/X1/X2"; "" the layout's), and aiming with the right mouse button (left click
     // fires, punches without it; issue #33)

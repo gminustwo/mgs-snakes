@@ -44,15 +44,6 @@
   ],
   "settings": [
     {
-      "id": "start_disc", "label": "Disc at start", "group": "Game",
-      "help": "The disc the game starts from. A save made on the other disc still loads: the game asks for that disc and it goes in by itself.",
-      "choices": [
-        { "label": "Disc 1", "set": { "start_disc": "1" } },
-        { "label": "Disc 2", "set": { "start_disc": "2" } }
-      ],
-      "defaults": { "start_disc": "1" }
-    },
-    {
       "id": "language", "label": "Language", "group": "Game",
       "help": "The language of the game's text and subtitles, from the next start. The voices are English. As on the disc: the release's own (USA and Europe English, Japan Japanese).",
       "choices": [

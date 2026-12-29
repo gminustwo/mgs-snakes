@@ -205,9 +205,10 @@ bool readCharacter(const Source& src, Files& out, std::string& err) {
     DriveImage drive;
     std::string e1;
     if (readFromImage(drive, src, out, e1)) {
-        out.where = "disc " + std::to_string(discNumber() + 1);
+        out.where = discBoth() ? "both discs" : "disc " + std::to_string(discNumber() + 1);
         return true;
     }
+    if (discBoth()) return (err = e1), false;
     const int other = 1 - discNumber();
     const std::string path = discPath(other);
     if (!path.empty()) {

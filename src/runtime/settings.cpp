@@ -124,7 +124,7 @@ void set(const std::string& key, const std::string& value) {
     else if (key == "no_letterbox") s.noLetterbox = value == "2" || value == "fill" ? 2 : parseBool(value) ? 1 : 0;
     else if (key == "crawl_shade") s.crawlShade = parseBool(value);
     else if (key == "controller_port") s.controllerPort = std::clamp(n, 1, 4);  // (R2_SET; never written)
-    else if (key == "start_disc") s.startDisc = n == 2 ? 2 : 1;
+    else if (key == "start_disc") {}  // (retired: with both discs the game has them as one)
     else if (key == "language") {
         for (int i = 0; i < kLanguageCount; i++)
             if (value == kLanguageNames[i]) s.language = i;
@@ -330,12 +330,12 @@ std::string summary() {
     char b[4096];
     snprintf(b, sizeof b,
              "disc_path=%s disc2_path=%s launcher=%d check_updates=%d discord_presence=%d fullscreen=%d resolution=%s msaa=%d dlss=%s anisotropy=%d aspect=%s fps=%d ubershaders=%d precompile_shaders=%d full_cpu_speed=%d hud_edges=%d tile_menus=%d game_dither=%d crt_gamma=%d hdr=%d hdr_peak=%d hdr_paper=%d "
-             "show_fps=%d show_game_time=%s show_input=%s skip_credits=%d skip_mission_log=%d fps_mode=%d fps_controls=%s shoulder_distance=%d fps_body=%d vsync=%s pause_in_menu=%d confine_mouse=%d volume=%d background_audio=%d speakers=%s no_letterbox=%d crawl_shade=%d start_disc=%d language=%s play_as=%s controller_port=%d mantis_card=%s mantis_saves=%s skip_logos=%d fast_disc=%d invincible=%d pass_torture=%d "
+             "show_fps=%d show_game_time=%s show_input=%s skip_credits=%d skip_mission_log=%d fps_mode=%d fps_controls=%s shoulder_distance=%d fps_body=%d vsync=%s pause_in_menu=%d confine_mouse=%d volume=%d background_audio=%d speakers=%s no_letterbox=%d crawl_shade=%d language=%s play_as=%s controller_port=%d mantis_card=%s mantis_saves=%s skip_logos=%d fast_disc=%d invincible=%d pass_torture=%d "
              "infinite_ammo=%d infinite_o2=%d infinite_grip=%d no_reload=%d stealth_suit=%d bandana=%d custom_textures=%d prefetch_textures=%d "
              "textures_folder=%s button_layout=%s keyboard_layout=%s lower_weapon=%s mouse_speed=%d mouse_raw=%d aim_mouse=%d kbm_own=%d pad_own=%d trigger_quick=%d button_prompts=%s stick_deadzone=%d stick_sensitivity=%d stick_curve=%s cstick_deadzone=%d cstick_sensitivity=%d invert_y=%d diagonal_run=%d rumble_strength=%d gyro=%s gyro_button=%s gyro_speed=%d/%d gyro_invert_y=%d touch_controls=%d touch_size=%d touch_opacity=%d touch_layout=%s state_slot=%d achievements=%d ra_account=%s ra_notifications=%d ra_encore=%d",
              s.discPath.empty() ? "-" : s.discPath.c_str(), s.disc2Path.empty() ? "-" : s.disc2Path.c_str(), s.launcher, s.checkUpdates, s.discordPresence, s.fullscreen, resolutionName(s.resolution), s.msaa, kDlssKeys[std::clamp(s.dlss, 0, kDlssModes - 1)], s.anisotropy, aspectName(s.aspect), s.fps, s.ubershaders, s.precompileShaders, s.fullCpuSpeed, s.hudEdges,
              s.tileMenus, s.gameDither, s.crtGamma, s.hdr, s.hdrPeak, s.hdrPaper, s.showFps, kOverlayPlaceNames[std::clamp(s.gameTime, 0, kOverlayPlaceCount - 1)],
-             kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)], s.skipCredits, s.skipMissionLog, s.fpsMode, s.fpsShooter ? "shooter" : "game", s.shoulderDistance, s.fpsBody, s.vsync < 0 ? "auto" : s.vsync ? "on" : "off", s.pauseInMenu, s.confineMouse, s.volume, s.backgroundAudio, speakersName(s.speakers), s.noLetterbox, s.crawlShade, s.startDisc,
+             kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)], s.skipCredits, s.skipMissionLog, s.fpsMode, s.fpsShooter ? "shooter" : "game", s.shoulderDistance, s.fpsBody, s.vsync < 0 ? "auto" : s.vsync ? "on" : "off", s.pauseInMenu, s.confineMouse, s.volume, s.backgroundAudio, speakersName(s.speakers), s.noLetterbox, s.crawlShade,
              kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)], chars::kList[std::clamp(s.playAs, 0, chars::kCount - 1)].key, s.controllerPort,
              kMantisCardNames[std::clamp(s.mantisCard, -1, kMantisCardCount - 2) + 1], kMantisSavesNames[std::clamp(s.mantisSaves, -1, 1) + 1], s.skipLogos,
              s.fastDisc, s.invincible, s.passTorture, s.infiniteAmmo, s.infiniteO2, s.infiniteGrip, s.noReload, s.stealthSuit, s.bandana,
@@ -464,7 +464,6 @@ bool save() {
     fprintf(f, "# ask GitHub for a newer release at start (the menu offers to install it)\n");
     fprintf(f, "check_updates=%d\n", s.checkUpdates);
     fprintf(f, "# the disc the game starts from: 1 or 2 (2 when its image is found)\n");
-    fprintf(f, "start_disc=%d\n", s.startDisc);
     fprintf(f, "# the game's text and subtitles: game (the disc's own), english, french, german, italian, spanish or japanese\n");
     fprintf(f, "language=%s\n", kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)]);
     fprintf(f, "# play as another character, with Snake's moves (from the next area): snake");
