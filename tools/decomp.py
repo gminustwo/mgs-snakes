@@ -1300,7 +1300,8 @@ def main():
     from cxx import FLAGS, FLAGS_C
     # Every function of the game stays one, so that a mod's change of it reaches all its callers; the compiler of the port expands
     # the small ones behind a test of the function's flag.
-    flags = [x for x in FLAGS + FLAGS_C if x != '-finline-hint-functions'] + ['-fno-inline']
+    # Every variable keeps its size and its writes: an on/off static would become one byte, one that is only written would go.
+    flags = [x for x in FLAGS + FLAGS_C if x != '-finline-hint-functions'] + ['-fno-inline', '-fkeep-persistent-storage-variables']
 
     # 1. compile
     out = os.path.join(a.gen, 'decomp_ir')
