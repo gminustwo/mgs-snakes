@@ -571,7 +571,7 @@ class Fn:
                 if a is None:
                     x = self.u.symbol(n) + x
                 else:       # (traced, or changed by a mod: the way everybody else calls it)
-                    self.u.cold.add(n)
+                    self.u.cold.add(a)
                     x = f'(g_fnFlags[{self.u.ctl.index[a]}] ? {self.u.symbol(n)}_cold{x} : {self.u.symbol(n)}{x})'
                 self.out.append(f'c.lr = {self.after(a):#x}u;')
                 if dst and ret != 'void':
@@ -668,7 +668,8 @@ class Fn:
         elif base == 'bswap':
             self.set(dst, t, f'__builtin_bswap{width(t)}({v[0]})')
         elif base == 'bitreverse':
-            self.set(dst, t, f'__builtin_bitreverse{width(t)}({v[0]})')
+            w = max(8, 1 << (width(t) - 1).bit_length())
+            self.set(dst, t, f'__builtin_bitreverse{w}({v[0]}) >> {w - width(t)}' if w != width(t) else f'__builtin_bitreverse{w}({v[0]})')
         elif n.startswith('uadd.sat'):
             self.set(dst, t, f'{ctype(t)}(__builtin_elementwise_add_sat({ctype(t)}({v[0]}), {ctype(t)}({v[1]})))')
         elif n.startswith('usub.sat'):
@@ -1501,7 +1502,7 @@ def main():
         rows = [res[n] for n in res if n in used]
         if not rows:
             continue
-        cold = [res[n][3].cold() for n in res if n in used and n in us[u].cold]
+        cold = [res[n][3].cold() for n in res if n in used and us[u].at(n) in us[u].cold]
         text = f'// ---- {u}\n' + ''.join(x + ';\n' for x in [r[0] for r in rows] + [c[0] for c in cold]) + ''.join(
             r[1] + (r[2] or '') + '\n' for r in rows) + ''.join(c[1] + '\n' for c in cold)
         count += sum(r[4] is not None for r in rows)

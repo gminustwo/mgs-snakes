@@ -1079,6 +1079,10 @@ int main(int argc, char** argv) {
     diagStart();  // stall reports and perf lines in the log (profiler.cpp)
     s_t0Tb = tbNow();
     if (!memInit()) fatal("could not reserve the guest address space");
+#ifdef R2_DECOMP
+    if (g_decompDataSize > kDecompDataSize) fatal("the decompilation's constants do not fit");
+    memcpy(g_base + kDecompData, g_decompData, g_decompDataSize);
+#endif
     // The disc: --disc, else the one chosen in the launcher before (setting disc_path), else the
     // usual places (findDisc: next to the program, the user folder, ...). None, or one that is not
     // Twin Snakes (USA, revision 0): the launcher (gfx::init) asks for it before anything boots.
@@ -1131,6 +1135,10 @@ int main(int argc, char** argv) {
         selectRegion(r);
         debugRegionChosen();
         logf("disc", "release: %s (%s)", regionName(id), id);
+#ifdef R2_DECOMP
+        if (!memcmp(id, "GGSEA4", 6)) logf("session", "game code: %u functions from the decompilation, the rest recompiled", g_decompFunctions);
+        else logf("session", "game code: recompiled (the decompilation is of the USA release)");
+#endif
         if (settings::palTiming()) {
             viSetRate(settings::appliedFps(settings::get().fps));
             logf("vi", "the European release counts 50 frames a second: it runs at 50 Hz, as on a PAL console");

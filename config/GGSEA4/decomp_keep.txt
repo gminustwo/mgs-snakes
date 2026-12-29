@@ -1,0 +1,3 @@
+# Functions that stay recompiled when the game is built from its decompilation (tools/decomp.py), or that a hook looks into.
+# Any address in the function  # why                          it stays recompiled
+# Any address in the function  r<n>=<parameter>  # why        it doesn't, but a hook reads this register: the parameter, from 0
