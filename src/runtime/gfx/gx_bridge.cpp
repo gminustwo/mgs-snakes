@@ -2051,8 +2051,9 @@ void onCommand(const u8* p, u32 len) {
             bool hiddenPicture = false;
             if (completes) {
                 const u32 flips = viFlipCount();
-                hiddenPicture = dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
-                                s_hiddenRun < 120 && s_frameDraws < 40000;
+                hiddenPicture = pictureNotShown(dest) ||  // (the game's own word)
+                                (dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
+                                 s_hiddenRun < 120 && s_frameDraws < 40000);
                 s_lastPictureDest = dest;
                 s_lastPictureFlips = flips;
                 if (hiddenPicture) {

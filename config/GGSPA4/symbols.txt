@@ -244,3 +244,4 @@
 7F3DC22C SnakeShootAct           # USA 7F2AB418: code 7F2AB418+0 -> 7F3DC22C+0 (unique, same)
 7F3BB550 SnakeToNextLocker       # USA 7F28A754: code 7F28A754+0 -> 7F3BB550+0 (unique, same)
 805B05F8 LockersPtr              # USA 80580638: data exact (84 of 84 votes)
+8020B918 RenderSystem            # USA 8020BD48: data exact (229 of 229 votes)

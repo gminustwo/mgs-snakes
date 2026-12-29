@@ -242,3 +242,4 @@
 7F2AB418 SnakeShootAct           # what his arms do (+0xA58): he aims and shoots (its step +0xA78, the frame of the last shot +0xA84)
 7F28A754 SnakeToNextLocker       # ... goes on to the locker beside it
 80580638 LockersPtr              # (bss) the stage's lockers (count u16 +0x20, Locker[] of 0x470 bytes +0x24)
+8020BD48 RenderSystem            # (bss) the renderer's frames: +0x58 four of 0x18 bytes (end in the FIFO, shown or not, ..., +0x14 the buffer), +0x16F8 the one the GP is on
