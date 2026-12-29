@@ -1,0 +1,12 @@
+7F41E78C Begin
+7F41E854 Vp3SetFilter
+7F41E860 GetPicture
+7F41E8DC DecodeFrom
+7F41E924 End
+7F41E978 Open
+7F41E9BC Close
+7F41E9E8 CopyPlane
+7F41ED34 Decode
+7F41EE1C ClampInit
+7F4968E8 gVp3Codec              # its name in the game: VP31 Decoder
+805B1448 sClamp

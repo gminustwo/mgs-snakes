@@ -1,0 +1,15 @@
+7F3F752C DropsUpdate
+7F3F7568 DropsEnd
+7F3F75B4 DropsRun
+7F3F75D8 DropsAdd               # message 0
+7F3F75FC DropsClear             # message 1
+7F3F7640 DropsPlaced            # empty
+7F3F7644 DropsReset
+7F3F76D8 DropStart
+7F3F7784 DropsFrame
+7F3F7DE0 Random
+7F3F7E04 Random01
+7F3F7E4C DropsInit
+7F3F8020 DropsMessage
+7F3F80B0 NewGlowDrops           # guess at what they are. A scene makes it (Game/SceneThingsTie.c)
+7F494920 sSetup

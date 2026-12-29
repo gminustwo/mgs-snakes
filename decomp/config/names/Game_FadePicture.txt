@@ -1,0 +1,17 @@
+7F3F168C FadePictureUpdate
+7F3F16C8 FadePictureEnd
+7F3F16EC FadePictureRun
+7F3F1714 FadePictureComes       # message 0
+7F3F1740 FadePictureGoes        # message 1
+7F3F176C FadePictureSet
+7F3F1804 FadePictureShow
+7F3F1834 ComesBegin             # phase 1 (sPhases)
+7F3F1864 ComesFrame
+7F3F1914 StaysBegin             # phase 2
+7F3F1938 StaysFrame
+7F3F1964 GoesBegin              # phase 3
+7F3F1998 GoesFrame
+7F3F1A58 FadePictureInit
+7F3F1C14 FadePictureMessage
+7F3F1C98 NewFadePicture         # SceneEffects.c makes it for a scene
+7F494838 sPhases

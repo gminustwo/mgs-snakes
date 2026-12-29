@@ -1,0 +1,14 @@
+7F17781C BladeTrailReadMessages
+7F1778F4 BladeTrailUpdate       # set by NewBladeTrail
+7F177E30 BladeTrailEnd          # the same
+7F177E5C BladeTrailMakePrim
+7F17810C NewBladeTrail          # called by an actor for scripts, 7F1AE878. That the edges are blades is a guess by their size
+7F47C7A0 sEdge1
+7F47C7C0 sEdge2
+7F47C7E0 sEdge3
+7F47C800 sEdge4
+7F47C820 sEdge5
+7F47C840 sEdge6
+7F47C860 sEdges
+7F47C878 sTextures
+7F47C890 sColors

@@ -1,0 +1,7 @@
+7F00AA34 CrossingIsCrossed
+7F00ABF8 CrossingMessages
+7F00ACBC CrossingUpdate
+7F00AD88 CrossingEnd
+7F00AD8C CrossingMakePlane
+7F00AE90 CrossingInit
+7F00AFE8 NewCrossing          # (name, map), from a script

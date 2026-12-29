@@ -1,0 +1,8 @@
+7F185C48 BloodSplashPlace
+7F185CA0 BloodSplashSpray
+7F1861D4 BloodSplashUpdate    # set by fn_7F187128
+7F186598 BloodSplashEnd
+7F1865E8 BloodSplashMakeJet   # its picture is "chi01_alp"
+7F186938 BloodSplashMakeSpray # its picture is "chi03_alp"
+7F186E84 NearestVertex
+7F186F90 BloodSplashInit

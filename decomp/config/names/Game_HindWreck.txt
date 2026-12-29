@@ -1,0 +1,11 @@
+7F4311BC WreckStart
+7F43126C WreckUpdate
+7F431690 WreckEnd
+7F4316D4 WreckInit
+7F431968 NewHindWreck           # (name, map), from a script
+7F4319F8 HindWreckStart         # called when the Hind falls in the second fight's last scene (Game/HindBossFly.c)
+805B1950 sWreck
+805B1954 sBlast4
+805B1994 sBlast3
+805B19D4 sBlast2
+805B1A14 sBlast1

@@ -1,0 +1,18 @@
+80005A18 SetVertexFormats
+80005CA4 ReadButtons
+80005D68 BeginPicture
+80005F28 EndPicture
+80005F64 DrawTexture
+80006040 AskAndFadeIn           # asks for progressive pictures when the cable is in and B is held
+800064A0 GameBoot
+800065BC fn_800065BC
+8000660C ForgetRange
+80006644 fn_80006644
+80006668 SqrtAbs
+801E8018 GameLanguage
+801E801C sIsColdStart           # not started again by the console's reset
+80066660 lbl_80066660
+80005F00 GXSetTexCoordGen
+8000601C GXEnd
+80006020 GXTexCoord2u16
+80006030 GXPosition2s16

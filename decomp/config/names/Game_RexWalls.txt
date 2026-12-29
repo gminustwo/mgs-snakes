@@ -1,0 +1,10 @@
+7F0A1C24 fn_7F0A1C24
+7F0A1CAC Swap
+7F0A1D60 RexFloorMove
+7F0A2064 RexWallMove
+7F0A22A4 BoxesMake
+7F0A2390 BoxesCopy
+80559450 sDangerBefore
+7F475FA0 sFloors
+7F477B40 sWalls
+7F477C60 sDangerPlace

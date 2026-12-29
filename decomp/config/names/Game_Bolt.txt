@@ -1,0 +1,8 @@
+7F44E9C8 PairSineAndCosine
+7F44EAAC SideOf
+7F44EB3C PairRandomOnBall
+7F44EBD4 BoltUpdate
+7F44ED70 BoltEnd
+7F44ED9C BoltInit
+7F44F470 NewBolt
+7F46DE70 kPairSine

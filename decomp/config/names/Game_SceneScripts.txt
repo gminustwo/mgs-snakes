@@ -1,0 +1,7 @@
+7F2332B4 SceneScriptsRead           # Game/ScenePlayer.c calls it at the start
+7F233330 SceneScriptsUpdate
+7F233334 SceneScriptsEnd
+7F233338 SceneScriptsMessage
+7F2333C8 NewSceneScripts
+8057F880 sSceneScriptCount
+8057F884 sSceneScripts

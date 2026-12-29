@@ -1,0 +1,72 @@
+7F3B7394 DrawReset
+7F3B73DC VBlankCount            # given to the video part, counts
+7F3B740C DrawInit               # called at the game's start; the loaders, the two actors of every frame
+7F3B7548 ScreenSetOffset
+7F3B759C TexturesReset
+7F3B75BC FrameFlip
+7F3B7788 FrameStart             # update of the actor on list 0
+7F3B7828 DebugCameraSwitch
+7F3B7868 ChannelTurnCamera      # MatrixToMtx of its view, to 8059BACC
+7F3B7894 DrawReflections        # ChannelsDraw calls it
+7F3B7A38 DrawCamera
+7F3B7A44 FrameDraw              # update of the actor on list 11
+7F3B7B50 GXSetTexCoordGen       # the library's inline function
+7F3B7B78 BallsInit
+7F3B7D8C BallsDraw
+7F3B8038 BallLight
+7F3B8284 BallViewport
+7F3B8340 BallSettings
+7F3B86C8 BallDrawStrips         # 32 strips of 33 pairs, normals of a ball
+7F3B88D4 GXEnd                  # the library's empty inline function: called after the vertices
+7F3B88D8 GXNormal3f32
+7F3B88EC GXPosition3f32         # Sdk/GXVert.h
+7F3B8900 DrawForgetTextures
+7F3B8930 DrawForgetTextures2
+7F3B8960 ModelSharpenCommand
+7F3B89D8 ModelSharpenTexture    # its .tpl image's filters = 0
+7F3B8ACC ObjectSharpenTexture
+7F3B8BA4 DrawLoadTextures
+7F3B8D44 BallTexture
+7F3B8D58 DrawGetTexture
+7F3B8DD8 LightAmbientCommand    # these four: in tables of script commands; the lights' names are guesses
+7F3B8E38 LightShadeCommand
+7F3B8E98 LightMainCommand
+7F3B8FD4 IntsToVec4
+7F3B9028 IntsToFloat
+7F3B9058 IntToFloat
+7F3B9068 LightBallCommand
+7F3B9168 DrawBegin
+7F3B9308 DrawBeginSkin
+7F3B94BC DrawSetBlend
+7F3B9714 ModelTexturesCommand
+7F3B97D4 DrawStages
+7F3B9BC8 DrawSetCull
+7F3B9C1C ReflectionLoad
+7F3B9D84 ReflectionsFree
+7F3B9DF0 ReflectionsPrepare
+7F3B9EAC ReflectionsReady
+7F3B9EBC BallLoadTexture
+7F3B9F44 BallListMake
+7F3B9FAC ReflectionsForget
+7F3B9FE4 BallDrawPlain
+7F4932E4 sDebugCamera
+7F493310 sPictures
+7F49333C sIsFirstFrame
+7F493360 sLoaded
+8059B6A0 gVBlanks
+8059BA64 gReflectionsReady
+8059BA68 gFrameWait
+8059BA7C gBallList
+8059BA88 gFrameSkips            # 1, 2: why the next frame isn't drawn
+8059BA8C gBallLight
+8059BACC gCamera
+8059BAFC gFrameEndActor
+8059BB1C gFrameStartActor
+8059BB3C gBallListSize
+8059BB40 gReflectionImages
+8059BCE0 gReflectionTextures
+8059BDE0 gBallTextures
+8059BEE0 gDummyTpl
+8059BEF8 gDrawThisFrame
+8059F248 gDrawBuffer
+8059BA5C gVBlankTotal           # VBlankCount counts it up and nobody sets it back, unlike gVBlanks

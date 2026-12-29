@@ -1,0 +1,14 @@
+7F1AFF60 CamcorderDrawTimes
+7F1B0180 CamcorderFollowZoom
+7F1B0248 CamcorderDrawClock
+7F1B02F0 CamcorderBlink
+7F1B0324 CamcorderShowZoom
+7F1B036C CamcorderFindPictures
+7F1B0568 CamcorderRun
+7F1B05F0 CamcorderBegin
+7F1B0698 CamcorderUpdate
+7F1B06C4 CamcorderEnd
+7F1B06F0 CamcorderInit
+7F1B0810 CamcorderMessage
+7F1B08E0 NewCamcorder
+7F47E4F8 sHeight

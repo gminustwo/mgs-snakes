@@ -1,0 +1,15 @@
+7F42763C WaveUnpack             # the album's photos; what 7F42757C made
+7F427730 WordsClear
+7F42775C AllocWords             # rounded up to words; flag 1: cleared
+7F4277E4 NewQuantizer
+7F42788C RowTransform           # the wavelet 9/7: smooth half first, then the differences
+7F427A58 RowTransformBack
+7F427DB4 PlaneTransform
+7F4282C0 PlaneTransformBack     # and its pixels
+7F4286F8 WaveTransformPlane
+7F428734 WaveTransform
+7F4287E0 WaveRound
+7F4288A0 PointsToFloats
+7F4289C8 BandsToFloats
+7F428AD8 WaveBandsToFloats
+805B1758 sRow

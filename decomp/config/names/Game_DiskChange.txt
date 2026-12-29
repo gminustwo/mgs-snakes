@@ -1,0 +1,6 @@
+7F23783C DiskChangeUpdate
+7F237B60 DiskChangeEnd
+7F237BD0 DiskChangeInit         # the layout "changedisk"
+7F237DC8 DiskChangeOptions
+7F237E8C NewDiskChange          # in the stage's table of actors, name 74B8F
+7F464AF0 kTexts

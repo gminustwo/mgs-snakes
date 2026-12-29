@@ -1,0 +1,21 @@
+7F3F81A4 JetUpdate
+7F3F81E0 JetEnd
+7F3F8238 JetRun
+7F3F827C JetBegin               # message 0
+7F3F82A4 JetHide                # message 1
+7F3F82F4 JetSetLook             # message 2: size, r, g, b, a
+7F3F834C JetBurst               # message 3
+7F3F8360 JetPlaced              # empty
+7F3F8364 JetShow                # begin of phase 1
+7F3F83B8 JetFrame               # frames of phase 1: one puff
+7F3F8540 Random01
+7F3F8588 Random
+7F3F85AC JetBurstFrame
+7F3F89FC JetReset
+7F3F8AD4 JetAdd
+7F3F8BC4 JetDraw
+7F3F9124 JetInit
+7F3F92DC JetMessage
+7F3F93A4 NewExhaustJet          # guess at what it is. A scene makes it (Game/SceneThingsTurned.c)
+7F494930 sPhases
+7F494940 sKinds                 # {texture, blend}

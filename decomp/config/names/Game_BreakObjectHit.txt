@@ -1,0 +1,10 @@
+7F330C04 BreakThingFollows
+7F330C74 BreakThingRests
+7F330C7C BreakThingsMove
+7F330D1C BreakThingHit          # what the targets call
+7F3312EC AbsF
+7F33130C Random01
+7F331354 RandomBothWays
+7F3313AC Random
+7F3313D0 BreakThingsPush
+7F331534 VecBetween               # a copy of the header's

@@ -1,0 +1,4 @@
+7F118358 HungModelUpdate
+7F1183C8 HungModelEnd
+7F1183EC HungModelInit
+7F11849C NewHungModel           # e.g. "sougan" (binoculars) on Snake's part 10

@@ -1,0 +1,3 @@
+80007204 BootPadsRead
+800072AC BootPadsReset
+801E9388 sLast

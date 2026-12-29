@@ -1,0 +1,5 @@
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F2B1268 BoxLookOut            # looks out of the cardboard box
+7F2B222C BoxPullOverAct
+7F2B1820 BoxSitAct
+7F2B1A90 BoxWalkAct

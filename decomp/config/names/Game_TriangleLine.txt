@@ -1,0 +1,4 @@
+7F33B544 fn_7F33B544              # whether a line goes through a triangle
+7F33B6AC SideOf
+7F33B6F8 fn_7F33B6F8              # the same with corners as in a model
+7F33B760 VecFromShorts

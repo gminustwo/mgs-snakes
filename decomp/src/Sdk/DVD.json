@@ -1,0 +1,24 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "differs": {
+  "DVDGotError": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDSeekedAgain": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDGotErrorAgain": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDStoppedToRetry": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDAudioSetFirst": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDStoppedWrongDisc": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDHeaderRead": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDAudioSet": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDDiscIDRead": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDCoverClosed": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDStateReady": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDCommandDone": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDGetDriveStatus": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDPrepareForReset": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "DVDChangeDiskAsync": "the empty text for OSPanic: the runs know texts of ours only if there is something in them. With the game's address in its place nothing differs"
+ }
+}

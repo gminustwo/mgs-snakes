@@ -1,0 +1,10 @@
+7F277D68 TimeBombUse             # ItemWindowUse, item 27; ticks down as the count of the item
+7F277E24 TimeBombUpdate
+7F278628 TimeBombEnd
+7F27866C TimeBombInit
+7F27878C NewTimeBomb
+7F4846F0 sThrow
+7F484700 sStrengthZ
+7F484704 sStrengthY
+7F484708 sBombAt
+805803C8 sTimeBomb

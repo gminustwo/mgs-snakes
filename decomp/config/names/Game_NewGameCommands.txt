@@ -1,0 +1,2 @@
+7F2DAA48 ScriptLanguageCommand  # in the script's table as E0A23E; 7F314178 calls it, too
+7F2DAA78 NewGameCommand         # CC5A91

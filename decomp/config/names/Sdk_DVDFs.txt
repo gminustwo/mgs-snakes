@@ -1,0 +1,17 @@
+800272EC DVDFsInit               # from Red Two (Sdk/DVDFs)
+80027324 DVDConvertPathToEntrynum   # as in Red Two; its own message says ConvertEntrynumToPath
+80027618 DVDFastOpen             # opens by the number of the entry
+8002768C DVDOpen
+80027754 DVDClose
+80027778 DVDEntryToPath
+800278D8 DVDGetCurrentDir
+8002799C DVDReadAsyncPrio        # from its message
+80027A5C DVDFileReadDone
+80027A8C DVDReadPrio             # from its message, "DVDRead()", and the priority
+80027BA4 DVDWaitedReadDone       # our name
+8027E128 sBoot
+8027E12C sEntries
+8027E130 sEntryNames
+8027E134 sEntryCount
+8027E138 sCurrentDir
+8027E13C gDvdLongNames

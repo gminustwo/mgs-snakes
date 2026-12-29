@@ -1,0 +1,7 @@
+7F1DA8D0 RipplesUpdate          # set by NewRipples
+7F1DAD70 RippleAdd              # guess: a square on the water that grows and fades
+7F1DAED0 RipplesEnd             # set by NewRipples
+7F1DAF1C RipplesMakePrim
+7F1DB1DC RipplesInit
+7F1DB298 NewRipples             # guess
+8057EF68 sRipples

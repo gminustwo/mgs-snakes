@@ -1,0 +1,27 @@
+7F0F551C TowerGuardHear
+7F0F5528 TowerGuardNotice
+7F0F5608 TowerGuardLook
+7F0F5864 TowerGuardAct
+7F0F58B8 TowerGuardMark
+7F0F591C TowerGuardReset
+7F0F5A3C TowerGuardHoldAim
+7F0F5A4C TowerGuardIsReady
+7F0F5A8C TowerGuardStands
+7F0F5B88 TowerGuardWalk
+7F0F5DE8 TowerGuardAims
+7F0F5F68 TowerGuardShoots
+7F0F6090 TowerGuardSprays        # turns while he shoots
+7F0F6220 TowerGuardKicks
+7F0F62F0 TowerGuardReturn
+7F0F64CC TowerGuardRunActs
+7F0F6560 TowerGuardFire
+7F0F66C0 TowerGuardAttack        # by the motion: which part of his body hits
+7F0F687C TowerGuardSetMotion
+7F47A3A8 sKicks
+7F47A3AC sMuzzle
+7F47A3BC sBarrel
+7F47A3CC sStepTime
+7F47A3D0 sKickPush
+7F47A3E0 sKickSize
+7F47A3F0 gTowerNowhere
+7F47A400 gTowerLookLength       # 4000

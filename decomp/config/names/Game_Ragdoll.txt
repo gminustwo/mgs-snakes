@@ -1,0 +1,18 @@
+7F2D0744 ChainReach
+7F2D0AF0 RagdollPoseObject
+7F2D0BF8 ShadowPose             # as fn_7F1103C8 in Motion.c
+7F2D0DFC Distance
+7F2D0E44 PartPlace
+7F2D0E74 MoveIfFar
+7F2D0F14 FloorHeight
+7F2D0FC4 JointInit
+7F2D11C4 GoalInit
+7F2D12CC ChainFromPose
+7F2D13F8 ChainSolve
+7F2D147C ChainToPose
+7F2D14F8 GoalMove
+7F2D1B6C RagdollRestart
+7F2D1C9C RagdollTell
+7F2D2B18 ChainCopy
+7F2D2B68 GoalCopy
+7F2D2C8C GoalShake

@@ -1,0 +1,6 @@
+7F41DE38 Vp3DecodeBlocks
+7F41DF34 ReadModes
+7F41E14C ReadVectors
+7F41E610 ReadVectorPart
+7F41E738 ReadPlainVectorPart
+7F4967D8 sModes

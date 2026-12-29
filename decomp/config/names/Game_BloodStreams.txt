@@ -1,0 +1,5 @@
+7F20A638 BloodStreamsSetPrim
+7F20A7C8 BloodStreamsMove       # (self, points, sprites, speeds)
+7F20A85C BloodStreamsUpdate
+7F20AB7C BloodStreamsEnd
+7F20ABCC BloodStreamsInit       # nothing when bit 8 of the state's flags is set (7F20AD2C)

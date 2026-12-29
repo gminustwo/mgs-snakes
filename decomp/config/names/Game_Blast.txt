@@ -1,0 +1,8 @@
+7F1EBE08 BlastUpdate            # set by NewBlast
+7F1EBF84 Random                 # Engine/Math.h
+7F1EBFA8 BlastEnd               # set by NewBlast
+7F1EBFEC BlastInit
+7F1EC2C0 Random01               # Engine/Math.h
+7F1EC308 NewBlast               # called by 7F23A0B8 with an object's place, right behind the big explosion's 7F239F8C
+7F1EC3DC NewBlastTimed          # called by 7F3843AC
+8057F000 sCount

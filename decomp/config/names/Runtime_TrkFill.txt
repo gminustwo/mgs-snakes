@@ -1,0 +1,1 @@
+80009CAC TrkFillBytes           # from Red Two (Sdk/Mem, the inside of memset); only fn_80003100 calls it

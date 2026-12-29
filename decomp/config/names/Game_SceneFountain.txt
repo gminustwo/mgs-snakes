@@ -1,0 +1,7 @@
+7F3F52D0 FountainUpdate
+7F3F530C FountainEnd            # empty
+7F3F5310 FountainRun            # returns 1
+7F3F5318 FountainStart          # message 0
+7F3F53C0 FountainInit
+7F3F53F0 FountainMessage
+7F3F5488 NewSceneFountain       # calls NewSparkFountain on message 0. Made in Game/SceneThingsMore.c

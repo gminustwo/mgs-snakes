@@ -1,0 +1,15 @@
+7F3CA528 ResidentClear
+7F3CA574 ResidentMark
+7F3CA588 ResidentBack
+7F3CA5D4 ResidentAlloc
+7F3CA604 ResidentAllocAligned
+7F3CA640 ResidentLoad
+7F3CA6A4 ResidentShare
+805AC8F0 sSharedUsers2
+805AC8F4 sSharedSize2
+805AC8F8 sShared2
+805AC8FC sSharedUsers1
+805AC900 sSharedSize1
+805AC904 sShared1
+805AC908 sMarked
+805AC90C sFirst

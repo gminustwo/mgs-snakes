@@ -1,0 +1,6 @@
+7F039A54 OcelotGunEnd
+7F039A98 OcelotGunObey
+7F039D6C OcelotGunUpdate
+7F039DC4 OcelotGunInit
+7F039EEC NewOcelotGun           # (who holds it, his hand's matrix, a word with orders, model): the only caller is Ocelot's file (7F03FA14)
+80557718 gOcelotGun

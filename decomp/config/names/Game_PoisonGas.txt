@@ -1,0 +1,34 @@
+7F39B1E8 AlarmMakesGas
+7F39B214 FadeByte                # also called by fn_7F433B40
+7F39B264 RippleCopyPoints        # the net: twins of Game/ScreenRipple.c
+7F39B3BC PoisonGasUpdate
+7F39B93C RippleMove
+7F39BB90 RippleStand
+7F39BD70 RippleChange
+7F39BFF8 Random01
+7F39C040 Random
+7F39C064 RippleAsk
+7F39C104 RippleRun
+7F39C1F4 RippleWait
+7F39C274 RippleGrow
+7F39C398 PoisonGasEnd
+7F39C454 GasKilledSnake
+7F39C4A0 SnakeDiesOfGas
+7F39C72C PoisonGasShowNow        # script command 0x37378E: sets kGasColorNow
+7F39C744 PoisonGasShow           # script command 0x898B3C: o: kGasShows
+7F39C7A4 PoisonGasKills          # script command 0x08F12A: o: kGasKills
+7F39C7F4 PoisonGasTurn           # script command 0x1DDE36: o: 1: on, 0: off, 2: neither
+7F39C89C PoisonGasDraw
+7F39C908 RippleDraw
+7F39CB28 SnakeHurtCommand        # script command 0x6A8762: a: so much life less
+7F39CBD4 RippleMakeList
+7F39CCE4 GXEnd
+7F39CCE8 GXTexCoord1x16
+7F39CCF4 GXColor1x16
+7F39CD00 GXPosition1x16
+7F39CD0C RippleInitPoints
+7F39D100 ClampBetween
+7F39D120 RippleInit
+7F39D22C PoisonGasInit
+7F39D554 NewPoisonGas            # script command 0xC1413C: o, s: air, h, p: life, m: the mask, t: time, r, g, b, a: color, e: function, n: no sound
+80585DB8 sGasFlags

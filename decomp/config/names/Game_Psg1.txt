@@ -1,0 +1,12 @@
+7F252870 Psg1Kick
+7F252988 Psg1Update
+7F252D28 SituationFlagsClear
+7F252D3C ObjectUseTextures
+7F252D70 MapSetCurrent
+7F252D7C Psg1End
+7F252DF4 Psg1Init
+7F252F14 SituationFlagsSet
+7F252F28 Psg1New
+7F253034 NewPsg1                 # the weapons' table at 7F485128, number 4 (gWeaponNames)
+7F253060 NewPsg1Tranquilizer     # the same, 19: PSG1-T
+7F483150 sMuzzle                 # starts as 0, 600, 0; every shot sets it to 0

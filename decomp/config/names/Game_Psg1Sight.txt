@@ -1,0 +1,15 @@
+7F25308C Psg1SightMessage
+7F2530E4 Psg1SightReadMessages
+7F253178 SituationFlagsSet
+7F25318C SituationFlagsClear
+7F2531A0 Psg1SightFindPictures
+7F253250 Psg1SightMove
+7F253608 Psg1SightHide
+7F253678 Psg1SightUpdate
+7F25372C SituationFlagsGet
+7F25373C Psg1SightRun
+7F253774 Psg1SightOpen
+7F253854 Psg1SightEnd
+7F253880 Psg1SightInit
+7F253918 Psg1SightSceneMessage   # while a cutscene runs (lbl_805732DC)
+7F2539E8 NewPsg1Sight            # the PSG1's actor makes it; its pictures are "sight" and "psgbg"

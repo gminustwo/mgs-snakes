@@ -1,0 +1,5 @@
+7F1F25C0 ScreenFadeUpdate
+7F1F29E4 ScreenFadeEnd
+7F1F2A18 ScreenFadeMakeSquare
+7F1F2C48 ScreenFadeMakeScatter
+7F1F2F78 ScreenFadeInit

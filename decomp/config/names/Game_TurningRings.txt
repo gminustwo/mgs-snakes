@@ -1,0 +1,11 @@
+7F3DE7DC TurningRingsDraw
+7F3DEE68 TurningRingsAdd
+7F3DF440 TurningRingsUpdate
+7F3DF4AC TurningRingsEnd
+7F3DF50C RingsLink
+7F3DF534 TurningRingsMakePrim
+7F3DF830 TurningRingsInit
+7F3DF974 TurningRingsMessage
+7F3DFB18 NewTurningRings        # guess: a cutscene's (7F1AED84); flat pictures that begin around a place and spread, like GrowingRings
+7F493AB0 sAlphas
+7F493B04 sDarkness

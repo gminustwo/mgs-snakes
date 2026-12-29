@@ -1,0 +1,8 @@
+7F2EF46C MarkCutOff
+7F2EF9C4 WallMarksPlace
+7F2EFC34 WallMarksUpdate
+7F2EFF84 WallMarksEnd
+7F2EFFB8 WallMarksMakePrim
+7F2F0038 WallMarksMessage
+7F2F0084 WallMarksInit
+7F2F0170 NewWallMarks           # (wall)

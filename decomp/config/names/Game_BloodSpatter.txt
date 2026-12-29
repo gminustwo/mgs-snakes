@@ -1,0 +1,7 @@
+7F40C2F4 BloodSpatterUpdate
+7F40C470 BloodSpatterEnd
+7F40C4A4 BloodSpatterPlace
+7F40C9A4 BloodSpatterInit
+7F40CC0C BloodSpatterMakeVertices
+7F40CD90 BloodSpatterMakePrim
+7F40CE1C NewBloodSpatter        # fn_7F40FE88 makes it; that it is blood is a guess from the color that is taken away

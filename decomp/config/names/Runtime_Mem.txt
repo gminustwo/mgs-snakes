@@ -1,0 +1,3 @@
+800050B4 memset
+800050E4 Fill                   # what memset does, without its result; from Red Two (Sdk/Mem)
+8000519C memcpy

@@ -1,0 +1,32 @@
+7F3AE53C ChannelNoPass          # the last of each channel's passes
+7F3AE540 ChannelSetScreen       # (channel, x, y, width, height)
+7F3AE558 ChannelInit
+7F3AE588 DrawListInit
+7F3AE5C4 DrawListNew            # one of the eight free lists after the shared three, for DrawHookInit
+7F3AE63C ChannelSetMirrored     # flag 2: its passes cull the other side
+7F3AE664 ChannelsInit
+7F3AE8D8 ChannelsReset
+7F3AE924 ChannelsDraw           # "Draw Channels CPU", " time %6d    chanl %d - %d"
+7F3AEACC DrawListAdd
+7F3AEB10 DrawListRemove
+7F3AEB74 DrawListFind
+7F3AEBC0 ObjectShow             # on the first shared list, what the object passes draw
+7F3AEBF0 ObjectHide
+7F3AEC20 ObjectIsShown
+7F3AEC50 ShadowShow             # the third list: what 7F3B5480 makes shadow pictures of
+7F3AEC84 ShadowHide
+7F3AECB8 PrimShow               # the second list, by PrimNew
+7F3AECEC PrimHide
+7F3AED20 DrawListAddTo
+7F3AED40 DrawListRemoveFrom
+7F3AED74 ChannelsSetSwapped
+8058A89C gChannelsSwapped
+8058A8A0 gDrawItemsUsed
+8058A8AC gDrawItems             # the memory of all lists
+805990AC gDrawLists
+8059915C gChannels
+8059F260 gShownGroups
+800235E0 OSInitStopwatch        # stores the name, clears the times
+8002360C OSStartStopwatch
+80023648 OSStopStopwatch
+80023714 OSCheckStopwatch       # returns the time so far, 64 bits

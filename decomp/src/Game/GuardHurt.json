@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "fn_7F0EFA40": "only the debug console's text, which nobody reads back: its \"weapontype [%lx]\" is given a 64-bit number, which lies in r5 and r6, and prints what r4 held, in the game too. Another leftover is another number of letters",
+  "fn_7F0F1118": "only the debug console's text, which nobody reads back: its \"touch def weapon type [%lx]\" is given a 64-bit number, which lies in r5 and r6, and prints what r4 held, in the game too. Another leftover is another number of letters"
+ }
+}

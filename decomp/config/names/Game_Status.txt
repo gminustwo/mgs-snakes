@@ -1,0 +1,6 @@
+7F012018 SnakeStatus           # (bits of the first word, bits of the second) -> which are set
+7F012050 GameStatus
+80580B10 gSnakeStatus2
+80580B18 gSnakeStatus
+80556CB0 gGameStatus
+80556CB4 gGameStatus2

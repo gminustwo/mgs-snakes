@@ -1,0 +1,7 @@
+7F1AA8D4 MonitorCameraView
+7F1AA8F8 MonitorCameraCorners
+7F1AA99C MonitorCameraUpdate
+7F1AA9A0 MonitorCameraEnd
+7F1AA9DC MonitorCameraMessage
+7F1AAABC MonitorCameraInit
+7F1AAC5C NewMonitorCamera      # made by SceneMonitorCamera

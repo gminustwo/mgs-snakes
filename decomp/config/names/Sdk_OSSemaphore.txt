@@ -1,0 +1,4 @@
+800234B0 OSInitSemaphore
+80023508 OSWaitSemaphore
+80023578 OSSignalSemaphore
+800235D8 OSGetSemaphoreCount

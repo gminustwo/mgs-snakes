@@ -1,0 +1,13 @@
+8000C6A0 TrkAmcEnableInterrupts    # all by their places in gTrkDriver (TrkChooseCable)
+8000C6C4 TrkAmcPoll
+8000C734 TrkAmcAfterRun
+8000C758 TrkAmcBeforeRun
+8000C77C TrkAmcWrite
+8000C83C TrkAmcRead
+8000C928 TrkAmcClose
+8000C930 TrkAmcOpen
+8000C954 TrkAmcShutdown
+8000C95C TrkAmcInit
+801EB360 sBytes
+801EBB60 sRing
+8027DF88 sOpen

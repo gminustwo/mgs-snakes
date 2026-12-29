@@ -1,0 +1,3 @@
+80024EB0 InitUser               # called by __start before main
+80024ED0 RunConstructors        # walks the linker's list, empty here
+80024F24 ExitProcess            # as in Red Two (Sdk/Exit)

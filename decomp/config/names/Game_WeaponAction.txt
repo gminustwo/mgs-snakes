@@ -1,0 +1,3 @@
+7F25CB2C WeaponActionInit
+7F25CD14 WeaponActionUpdate
+7F483DD0 gWeaponKinds

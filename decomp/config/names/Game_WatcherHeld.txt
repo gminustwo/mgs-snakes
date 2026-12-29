@@ -1,0 +1,6 @@
+7F158C08 AbsF
+7F47BF20 sBehind   # Vec4, a meter behind; the mark where he was hit
+7F47BF30 sHeldAt   # Vec4, where a held soldier is, seen from who holds him
+7F47BF40 sTakenPlaces   # places around a man who is taken
+7F47BF80 sDraggedPlaces   # and around one who is dragged
+7F47BFC0 sAhead

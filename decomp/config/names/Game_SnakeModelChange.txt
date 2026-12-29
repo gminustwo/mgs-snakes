@@ -1,0 +1,6 @@
+7F44C638 ChangeModels
+7F44C774 SnakeModelChangeUpdate
+7F44C924 SnakeModelChangeEnd      # empty
+7F44C928 SnakeModelChangeRead
+7F44C9B4 SnakeModelChangeInit
+7F44C9D8 NewSnakeModelChange      # in the script's table of actors (7F46E744)

@@ -1,0 +1,6 @@
+7F1B0990 ScenePanelPlace
+7F1B0B4C ScenePanelUpdate
+7F1B0B70 ScenePanelEnd
+7F1B0B94 ScenePanelInit
+7F1B0CE0 ScenePanelMessage
+7F1B0D44 NewScenePanel

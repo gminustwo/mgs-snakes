@@ -1,0 +1,9 @@
+7F230464 ScreenGlowDraw
+7F23077C ScreenGlowUpdate
+7F230920 PowerMix
+7F230930 ColorMix
+7F2309F4 ScreenGlowEnd
+7F230A40 ScreenGlowStart
+7F230A80 ScreenGlowMessage
+7F230C0C ScreenGlowInit
+8057F868 sGlow

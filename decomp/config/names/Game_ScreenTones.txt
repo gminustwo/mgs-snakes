@@ -1,0 +1,14 @@
+7F2CEAC0 ScreenTonesUpdate      # empty
+7F2CEAC4 ScreenTonesEnd
+7F2CEB48 ScreenTonesLineUpdate
+7F2CEC64 ScreenTonesLineEnd
+7F2CECF0 ScreenTonesDraw        # called while the channels are drawn
+7F2CEF58 GXEnd
+7F2CEF5C GXTexCoord2u16
+7F2CEF6C GXPosition2s16
+7F2CEF7C ColorTo565
+7F2CEFDC ScreenTonesInit        # the palettes
+7F2CF31C ScreenTonesSceneMessage        # while a cutscene runs (lbl_805732DC)
+80580E68 sTones
+7F486258 sLineY
+7F48625C sHeatColors

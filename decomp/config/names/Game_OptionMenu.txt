@@ -1,0 +1,2 @@
+7F468370 kBits                  # OptionMenu.c
+7F468394 kMoves                 # movements of the options' layout

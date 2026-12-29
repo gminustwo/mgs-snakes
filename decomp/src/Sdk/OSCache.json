@@ -1,0 +1,11 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "DCEnable": "clang's side reaches a special register through a function of PPCArch, the game's compiler with an instruction",
+  "ICFlashInvalidate": "clang's side reaches a special register through a function of PPCArch, the game's compiler with an instruction",
+  "ICEnable": "clang's side reaches a special register through a function of PPCArch, the game's compiler with an instruction",
+  "LCSetUp": "a stand-in: sets the special registers through functions of PPCArch, but does not lock the cache's lines or map 0xE0000000, for which C has no words",
+  "LCDisable": "a stand-in: reaches the special register through functions of PPCArch, and writes the lines back (dcbf) where the game drops them (dcbi)",
+  "LCQueueWait": "clang's side reaches a special register through a function of PPCArch, the game's compiler with an instruction"
+ }
+}

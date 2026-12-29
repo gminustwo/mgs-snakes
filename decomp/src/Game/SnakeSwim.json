@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "fn_7F2BCDFC": "only w differs: CameraPlaceEye takes it from AnglesToVec's direction, whose w nobody sets, and it goes on into goal.w, from there into the camera's mEye.w and the last line searched for walls (WallsBetween.c, sLine). PartPush sets its own to 1, ViewMove sets the shown camera's mEye.w anew (the roll), nobody reads the others (the same in Game/CameraBlend). Without these words the runs agree",
+  "fn_7F2BED80": "only w differs: CameraPlaceEye takes it from AnglesToVec's direction, whose w nobody sets, and it goes on into goal.w, from there into the camera's mEye.w and the last line searched for walls (WallsBetween.c, sLine). PartPush sets its own to 1, ViewMove sets the shown camera's mEye.w anew (the roll), nobody reads the others (the same in Game/CameraBlend). Without these words the runs agree: here by fn_7F2BCDFC, which it calls"
+ }
+}

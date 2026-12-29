@@ -1,0 +1,4 @@
+7F1F32D0 WhiteFlashUpdate
+7F1F3378 WhiteFlashEnd
+7F1F3390 WhiteFlashInit
+7F1F33B4 NewWhiteFlash          # an explosion's (7F1F8680)

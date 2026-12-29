@@ -1,0 +1,15 @@
+7F400224 GlowTailUpdate
+7F400260 GlowTailEnd
+7F400280 GlowTailRun
+7F4002BC GlowTailShow            # message 0
+7F40030C GlowTailHide            # message 1
+7F400364 GlowTailMove
+7F4003EC GlowTailMake
+7F400544 GlowTailFree
+7F400590 GlowTailBegin           # phase 1 (sPhases)
+7F400594 GlowTailFrame
+7F400C14 GlowTailInit
+7F400D18 GlowTailMessage
+7F400DA4 NewGlowTail             # fn_7F1BBA94 makes it for a cutscene
+7F494AA8 sPhases
+7F494AB8 sSmoke

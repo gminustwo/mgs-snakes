@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "MapDoorSet": "a value that is read first and not needed on this way through (mIsKept, while the doors are not held): clang leaves the read out, which shows only with a made-up pointer to nowhere. In every other run both do the same, and without clang's optimizer all runs agree",
+  "MapDoorSetIfAny": "as in MapDoorSet, which it calls"
+ }
+}

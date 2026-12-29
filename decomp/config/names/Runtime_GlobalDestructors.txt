@@ -1,0 +1,2 @@
+8000DBA4 RunGlobalDestructors
+8027DF98 gDestructors

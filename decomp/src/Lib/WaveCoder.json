@@ -1,0 +1,15 @@
+{
+ "mwcc": ["-O4,p", "-use_lmw_stmw", "on", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"],
+ "args": {
+  "TakeBitOff": {"2": [0, 64], "3": [0, 64], "4": [0, 64], "6": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]},
+  "NewBands": {"5": [0, 3]},
+  "PutCorner": {"3": [0, 32], "4": [0, 32], "5": [0, 64]},
+  "GetCorner": {"3": [0, 32], "4": [0, 32], "5": [0, 64]},
+  "PutPass": {"3": [0, 32], "4": [1, 32], "5": [0, 64], "7": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]},
+  "GetPass": {"3": [0, 32], "4": [1, 32], "5": [0, 64], "7": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]}
+ },
+ "differs": {
+  "GetPlanes": "the made-up GetRun gives 32 and more, and a 1 moved that far is 0 in the game and still begins the loop with clang; a file has the highest bit of a 16-bit number there, 15 at most",
+  "BandMeasure": "for a made-up width below 1 and a height of millions the game counts through the empty rows until the test stops it, clang leaves them out; no picture has such sizes"
+ }
+}

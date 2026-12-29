@@ -1,0 +1,2 @@
+7F3AF6A0 CrcByte
+7F3AF6CC Crc            # (data, size), polynomial 0xA001 without turning the bits round

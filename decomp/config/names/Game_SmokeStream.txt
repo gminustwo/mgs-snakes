@@ -1,0 +1,6 @@
+7F17C068 SinFolded
+7F17C100 SmokeStreamUpdate
+7F17C90C SmokeStreamEnd
+7F17C948 SmokeStreamMakePrim
+7F17CB60 SmokeStreamInit
+7F17CC88 NewSmokeStream         # (place, size); its picture is "bombgas6_alp"

@@ -1,0 +1,36 @@
+7F3A623C MerylGet
+7F3A624C MerylTargetsOn
+7F3A628C MerylTargetsOff
+7F3A62CC MerylHitsOn
+7F3A6330 MerylTargetsTouchOnly
+7F3A6394 MerylTouchOn
+7F3A63D8 MerylHitsOff
+7F3A643C MerylTouchOff
+7F3A6480 MerylNoteSnake
+7F3A64DC MerylMessages         # "another route" in Japanese (EUC)
+7F3A65E4 MerylShake
+7F3A66A4 MerylUpdate
+7F3A6844 MerylInitTargets
+7F3A6960 MerylInitLifeBar      # "Meryl"
+7F3A6A38 MerylInitShake
+7F3A6A78 MerylInitMotion
+7F3A6AD8 MerylInitBody
+7F3A6E10 MerylFree
+7F3A6E68 MerylEnd
+7F3A6EE0 MerylReadPatrol
+7F3A704C ReadIntsToEnd         # -1 ends them too
+7F3A70A4 MerylReadVoices       # options v, t
+7F3A7120 MerylReadZones
+7F3A71B8 MerylReadScripts      # options m, e, a
+7F3A72A0 MerylInitRadar
+7F3A7320 MerylReadRoutes       # option r
+7F3A7374 MerylInitWay
+7F3A741C MerylReadLife         # option l
+7F3A748C MerylReadStamina      # option f
+7F3A74E0 MerylReadB            # option b
+7F3A7528 MerylReadGuarded      # option n
+7F3A7580 MerylReadA            # option a, a second time
+7F3A75C8 MerylInitThinking
+7F3A768C MerylPlace
+7F3A774C MerylInit
+7F3A7A90 NewMeryl              # the script's command 0x199217

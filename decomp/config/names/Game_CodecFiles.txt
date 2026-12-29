@@ -1,0 +1,11 @@
+7F18C1AC CodecFilesForget
+7F18C1C4 CodecPlaceSplit
+7F18C1DC CodecFilesRead
+7F18C29C CodecFilesStatus
+7F18C2BC CodecFilesLoad
+7F18C38C CodecFilesFree
+7F18C488 CodecFileFind
+7F18C518 CodecFileFindE
+80573058 sFiles
+8057305C sMemory
+80573060 sMemoryFrom

@@ -1,0 +1,9 @@
+7F40E23C SprayDotsUpdate
+7F40E58C SprayDotsEnd
+7F40E5C0 SprayDotsInit
+7F40E8D8 RandomBothWays         # Engine/Math.h
+7F40E930 Random                 # Engine/Math.h
+7F40E954 Random01               # Engine/Math.h
+7F40E99C SprayDotsMakeSprites
+7F40EB90 SprayDotsMake
+7F40EC58 NewSprayDots           # SpraySourceUpdate (Game/SpraySource.c) makes it

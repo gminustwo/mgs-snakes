@@ -1,0 +1,14 @@
+7F00B098 BeamInit
+7F00B150 BeamUpdate
+7F00B1DC BeamEnd
+7F00B218 BeamMessage
+7F00B31C BeamMake
+7F00B3E4 BeamMakeLine
+7F00B544 BeamPlace
+7F00B6AC BeamLook
+7F00B7CC BeamDraw
+7F00BD14 BeamMove
+7F00BE30 BeamIsTouched
+7F00C058 BeamMakeBox
+7F00C1A0 BeamIsCrossed
+7F00C504 NewBeam              # (name, map), from a script; the picture 0x67A570

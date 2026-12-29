@@ -1,0 +1,4 @@
+7F1B91D4 TextureScrollUpdate
+7F1B9208 TextureScrollEnd
+7F1B9234 TextureScrollInit
+7F1B9300 TextureScrollMessage

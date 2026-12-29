@@ -1,0 +1,12 @@
+7F257910 ClaymoreHits
+7F257988 ClaymoreMakeTarget
+7F257C5C SplinterSetPicture
+7F257DAC SplinterFade
+7F257F04 SplintersMove
+7F25850C ClaymoreSplintersUpdate
+7F258534 ClaymoreSplintersEnd
+7F258588 SplintersMake
+7F258AD0 ClaymoreSplintersInit
+7F4832D0 sBehind
+7F4832E0 sFloorBounce
+7F4832F0 sWallBounce

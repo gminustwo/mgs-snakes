@@ -1,0 +1,1 @@
+7F2F0258 adler32                # zlib 1.1.3; the port calls it ZAdler32

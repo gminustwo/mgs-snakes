@@ -1,0 +1,1 @@
+7F08E3B4 HindBossSpeakToo       # HindBossSpeak, and not while mIsSilent

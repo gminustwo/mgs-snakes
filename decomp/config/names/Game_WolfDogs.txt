@@ -1,0 +1,4 @@
+7F43DE4C DogHit                  # the function of mTargets
+7F43E330 DogPartHit              # of mHeadTargets and mParts
+7F43EEBC DogHasBitten            # of mAttacks
+7F440390 DogBeginMotion

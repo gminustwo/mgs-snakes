@@ -1,0 +1,14 @@
+7F416D44 SpikeFlashUpdate
+7F416E30 SpikeFlashEnd
+7F416E64 SpikeFlashInit
+7F4172B0 Random01
+7F4172F8 Random
+7F41731C SpikeFlashMakeVertices
+7F417590 SpikeFlashMakePrim
+7F417620 NewSpikeFlash          # actor of five frames: 28 sheets that make seven spikes
+7F4176E8 SceneSpikesUpdate
+7F4176F4 SceneSpikesEnd
+7F417700 SceneSpikesSetUp
+7F417768 SceneSpikesInit
+7F41778C SceneSpikesMessage
+7F417908 NewSceneSpikes         # actor of a cutscene: message 0 makes a SpikeFlash

@@ -1,0 +1,23 @@
+7F197564 UnpackAll
+7F19760C UnpackMore
+7F19765C ScenePlayerUnpack
+7F19777C ScenePlayerNext
+7F1977D0 ScenePlayerUpdate
+7F197ACC ScenePlayerWait
+7F197AD0 ScenePlayerTake        # in sKind: the stream has blocks of kind 2
+7F197B74 ScenePlayerAddKind
+7F197BA0 ScenePlayerRemoveKind
+7F197BC8 ScenePlayerEnd
+7F197CE0 ScenePlayerInit
+7F197E38 NewScenePlayer
+7F197F2C SceneStart             # from a script: 7F1981B0 is in the table of actors
+7F1980EC SceneStream
+7F198150 SceneStreamAlone
+7F1986F0 SceneNamesClear
+7F198754 SceneNamesRead
+7F19953C SceneRead
+7F1998C4 SceneListClear
+7F47D140 sKind
+805732D8 sPlayer
+805732F0 gSceneNameCount
+80573478 gSceneNamesFrom

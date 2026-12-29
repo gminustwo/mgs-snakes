@@ -1,0 +1,8 @@
+7F1DDCFC ScreenTintDraw
+7F1DDD78 ScreenTintUpdate
+7F1DDEC8 ScreenTintEnd
+7F1DDF14 ScreenTintInit
+7F1DDFE0 ScreenTintSet              # (actor, red, green, blue, alpha, frames)
+7F1DE0A0 ScreenTintBegin
+7F1DE0C4 NewScreenTint              # a script's command: 0x25D14B in gAllActors
+8057EF80 sTint

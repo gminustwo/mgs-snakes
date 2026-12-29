@@ -1,0 +1,5 @@
+7F2399B4 BlastAttackUpdate
+7F2399D4 BlastAttackHit
+7F239BD0 NewBlastAttack
+7F239C6C BlastAttackInit
+7F239CF8 BlastAttackMakeTargets

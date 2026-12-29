@@ -1,0 +1,6 @@
+7F3795A8 PlaceOfZone
+7F379680 FarFlags
+7F37987C ZoneFaces
+7F3798F4 IsInZone
+7F3799B4 HasDoor
+7F37A7E8 PlaceAway

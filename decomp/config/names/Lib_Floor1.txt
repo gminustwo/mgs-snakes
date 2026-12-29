@@ -1,0 +1,13 @@
+8005827C floor1_inverse2        # Tremor 2003-03-30 (Xiph), floor1.c
+8005838C floor1_inverse1
+8005861C render_line
+80058700 MULT31_SHIFT15
+8005870C render_point
+80058744 floor1_look
+80058938 icomp
+80058950 floor1_unpack
+80058BA4 ilog
+80058BC4 floor1_free_look
+80058C10 floor1_free_info
+800638D8 FLOOR_fromdB_LOOKUP
+801E7ED8 floor1_exportbundle

@@ -1,0 +1,3 @@
+80011628 LibraryUnlock # empty: every function that uses a file calls it last
+8001162C LibraryLock # empty: the same, first
+80011630 LibraryFreeLocks # empty, called once by exit

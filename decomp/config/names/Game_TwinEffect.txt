@@ -1,0 +1,8 @@
+7F3E0E54 TwinEffectUpdate
+7F3E0E58 TwinEffectEnd
+7F3E0EA0 TwinEffectInit
+7F3E0F7C TwinEffectMessage
+7F3E11F0 NewTwinEffect          # a cutscene's (7F1B20C4): NewLightRays and NewSpriteFountain at one place
+7F493BB8 sPuffSpeed
+7F493BBC sPuffAlphas
+7F493C10 sPuffSpeeds

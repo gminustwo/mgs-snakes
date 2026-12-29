@@ -1,0 +1,23 @@
+7F05147C StompRoom            # how far it can go before a wall
+7F05155C StompTremble
+7F0516A0 StompSway
+7F0517C0 StompGoTo
+7F051878 StompRiseTo
+7F0518FC StompFace
+7F05194C StompPlace           # where in the ring it belongs
+7F051A38 StompAim
+7F051B84 StompRise            # these three: a state each
+7F051E28 StompTurn
+7F052070 StompReturn
+7F052290 StompUpdate
+7F052358 StompEnd
+7F05241C StompInit
+7F0524F8 NewMantisStomp
+80558DA8 gMantisStomp
+80558DAC sBack
+80558DB0 sMiddle
+7F471650 sMinX
+7F471654 sMaxX
+7F471658 sMinZ
+7F47165C sMaxZ
+7F471660 sIsFar

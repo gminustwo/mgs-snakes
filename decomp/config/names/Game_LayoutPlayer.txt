@@ -1,0 +1,10 @@
+7F2E5184 ShapeShowState
+7F2E51BC ShapeFindState
+7F2E5200 TrackNext
+7F2E536C TrackStep
+7F2E55B0 LayoutPlayerUpdate
+7F2E5680 LayoutPlayerEnd
+7F2E5700 LayoutPlayerInit       # both arguments behind the first are unused
+7F2E5750 StagePlayerInit        # the same code again
+7F2E5820 NewLayoutPlayer        # in a table of what scripts can make
+80581280 sPlayer

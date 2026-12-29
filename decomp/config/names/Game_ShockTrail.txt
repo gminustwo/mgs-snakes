@@ -1,0 +1,9 @@
+7F44DA98 PairSineAndCosine
+7F44DB7C TurnX
+7F44DC2C ShockTrailUpdate
+7F44DD68 ShockTrailEnd
+7F44DD6C ShockTrailMessage
+7F44DFB8 ShockTrailInit
+7F44E0D0 NewShockTrail          # a cutscene makes it (Game/SceneThingsTurned.c)
+7F46DDA0 kPairSine
+7F46DDCC kParts

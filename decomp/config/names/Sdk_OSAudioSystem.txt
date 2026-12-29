@@ -1,0 +1,3 @@
+8001D778 OSInitAudioSystem       # from Red Two (Sdk/OSAudioSystem)
+8001D934 OSStopAudioSystem
+801DFAA8 sHello

@@ -1,0 +1,16 @@
+7F34B310 MagazineStep
+7F34B3C4 MatrixMoveBy             # a copy of the header's
+7F34B404 MatrixTurnXY             # a copy of the header's
+7F34B4E8 MantisMagazinesInitTarget
+7F34B590 MagazineAttack           # hurts Snake when he is near
+7F34B6A0 PhaseNone
+7F34B6A8 PhaseShake
+7F34B7FC PhaseShoot
+7F34B8AC PhaseTurn
+7F34B9A0 MantisMagazinesUpdate
+7F34BB5C MantisMagazinesEnd       # puts them back
+7F34BC28 MantisMagazinesInit
+7F34BD10 NewMantisMagazines       # Mantis's; the magazines of 80581600
+7F491AF8 sHurts
+7F491AFC sMiddle
+7F491B0C sSize

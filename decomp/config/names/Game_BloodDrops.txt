@@ -1,0 +1,4 @@
+7F1E51D8 BloodDropsUpdate       # set by fn_7F1E579C
+7F1E542C BloodDropsEnd          # the same
+7F1E5460 BloodDropsMakePrim
+7F1E5568 BloodDropsInit

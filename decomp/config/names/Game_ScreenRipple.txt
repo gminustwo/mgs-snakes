@@ -1,0 +1,16 @@
+7F1C167C RippleInitPoints
+7F1C1A7C RippleMove
+7F1C1CA8 ClampBetween
+7F1C1CC8 RippleCopyPoints
+7F1C1E20 RippleMakeList
+7F1C1F30 GXEnd
+7F1C1F34 GXTexCoord1x16
+7F1C1F40 GXColor1x16
+7F1C1F4C GXPosition1x16
+7F1C1F58 ScreenRippleUpdate
+7F1C1F9C ScreenRippleEnd
+7F1C1FE4 ScreenRippleDraw
+7F1C2218 ScreenRippleMessage
+7F1C226C ScreenRippleInit
+7F1C2314 NewScreenRipple
+7F1C23CC ScreenRippleStart     # in gAllActors

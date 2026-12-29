@@ -1,0 +1,38 @@
+80025030 PSMTXIdentity
+8002505C PSMTXCopy
+80025090 PSMTXConcat
+800251AC PSMTXInverse
+8002548C PSMTXTrans
+8002550C PSMTXScale
+80025630 C_MTXLookAt                # (matrix, eye, up, target)
+8002591C PSMTXMultVec
+80025970 C_MTXOrtho                 # (matrix, top, bottom, left, right, near, far)
+8002603C PSVECNormalize
+80026098 PSVECMag
+800252A4 PSMTXInvXpose
+80025FD8 PSVECAdd                   # three floats, like the two after it
+80025FFC PSVECSubtract
+80026020 PSVECScale
+800261B4 PSVEC4Add                  # the same three for four floats; these names are ours
+800261D8 PSVEC4Subtract
+800261FC PSVEC4Scale
+8002515C PSMTXTranspose
+8002536C PSMTXRotRad                # (matrix, axis, angle)
+800257BC C_MTXLightFrustum          # one on the stack
+80026138 PSVECSquareDistance     # x, y, z
+800253DC PSMTXRotTrig
+800254C0 PSMTXTransApply
+80025534 PSMTXScaleApply
+8002558C PSMTXQuat
+80025850 C_MTXLightPerspective
+8027DE30 sZeroOne
+80025A08 PSMTX44Identity
+80025A3C PSMTX44Copy
+80025A80 PSMTX44Concat
+80025B84 MTX44Transpose
+80025BE8 MTX44Inverse
+80026080 PSVECSquareMag
+800260DC PSVECDotProduct
+800260FC PSVECCrossProduct
+80026160 PSVECDistance
+80026218 C_QUATMtx

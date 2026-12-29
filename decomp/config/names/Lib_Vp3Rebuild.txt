@@ -1,0 +1,18 @@
+7F423688 UseLimits
+7F4236D4 Vp3CopyBlock
+7F423790 Vp3Rebuild
+7F423FBC PutWholeBlock         # in a picture of its own
+7F424080 PutBlock
+7F424370 CopyCoded
+7F424458 CopyOthers
+7F424540 MakeBorders
+7F4245E4 MakeBorderRows
+7F4246E8 MakeBorderColumns
+7F4247D4 Vp3ClearCoded
+7F424910 Vp3FilterAcross
+7F424BBC Vp3FilterDown
+7F424EC0 Vp3MakeLimits
+7F425134 FilterOld             # version 0: the last row only of the last plane
+7F42598C FilterPicture
+7F496ED8 kLimitsByStep
+7F496FD8 kLimits

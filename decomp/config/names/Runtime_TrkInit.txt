@@ -1,0 +1,4 @@
+800075EC TrkGreet               # from Red Two (Sdk/TrkInit), as the others
+80007614 TrkTerminate
+80007638 TrkInit
+801E93E8 gTrkBigEndian

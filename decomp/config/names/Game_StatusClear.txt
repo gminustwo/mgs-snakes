@@ -1,0 +1,1 @@
+7F042E08 SnakeStatusClear      # (u64, u64): the bits go from gSnakeStatus and gSnakeStatus2

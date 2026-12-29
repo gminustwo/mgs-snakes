@@ -1,0 +1,24 @@
+7F2DAD00 DoorSetZones
+7F2DAE98 DoorSend               # (to, count, word1, word2)
+7F2DAED4 DoorTell               # (self, what, much): to the names of option A
+7F2DAF44 DoorTakeMessages       # (self, messages, count, what): how many users came or went
+7F2DB16C WallSetFlags           # (wall, flags)
+7F2DB17C DoorSoundRefused
+7F2DB1AC IsSnake                # (name)
+7F2DB1DC MessageWord            # (message, word, other): other if there are not so many
+7F2DB204 HasMessage             # (messages, count, what)
+7F2DB238 MessageValue           # (messages, count, what): its second word
+7F2DB26C DoorRunScript          # (self, value)
+7F2DB2B4 DoorIsShut
+7F2DB3AC DoorIsOpen
+7F2DB494 CornerAdd              # (to, a, b)
+7F2DB4D0 SlidingDoorUpdate
+7F2DBE80 SlidingDoorEnd
+7F2DBF90 SlidingDoorInit        # (self, name, map): from the script's options
+7F2DCC74 RoundTo5
+7F2DCC98 NewSlidingDoor         # in the script's table as 42D7C8
+7F2DCD48 DoorAlarmUpdate
+7F2DCE58 WallUse
+7F2DCE6C WallOff
+7F2DCE80 DoorAlarmEnd
+7F2DCEB8 NewDoorAlarm           # (door, ground, other, corners)

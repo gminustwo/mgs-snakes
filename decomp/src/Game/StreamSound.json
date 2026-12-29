@@ -1,0 +1,9 @@
+{
+ "args": {
+  "StreamSoundFree": {"1": [0, 1]},
+  "StreamSoundLeave": {"1": [0, 1]}
+ },
+ "differs": {
+  "StreamSoundEnd": "only for a sound that is not 0 or 1: the game shifts 1 out of the word, clang's instruction turns it round; NewStreamSound has put 0 or 1 there"
+ }
+}

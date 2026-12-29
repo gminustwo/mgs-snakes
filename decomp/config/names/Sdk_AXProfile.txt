@@ -1,0 +1,5 @@
+80034EF4 AXGetProfile
+8027E398 sProfiles
+8027E39C sProfileCount
+8027E3A0 sIndex
+8027E3A4 sOn

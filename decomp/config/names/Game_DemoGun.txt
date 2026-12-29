@@ -1,0 +1,33 @@
+7F33CD00 GunSmoke                   # the only one of sSmokeFuncs
+7F33CD7C GunAim
+7F33CE08 GunAimTwin
+7F33CE90 GunFireTwin                # sFire[25]; calls TwinGunShot's
+7F33CF74 GunFire1                   # the numbers: the first place in sFire
+7F33D080 GunFire2
+7F33D18C GunFire5
+7F33D2A8 GunFire4
+7F33D3B4 GunFire7
+7F33D4C0 GunFire9
+7F33D5D4 GunFire23
+7F33D6E8 GunFire20
+7F33D7FC GunFire22
+7F33D910 GunFire12
+7F33DA24 GunFire24
+7F33DB38 GunFire13                  # NewStingerMissile
+7F33DC00 GunFire15
+7F33DC04 GunFire14                  # NewLaunchedRocket
+7F33DCE4 GunFire19
+7F33DDC4 GunFire11
+7F33DED0 GunFire17
+7F33DFDC GunFire18
+7F33E0E8 GunFire6
+7F33E234 GunFireNothing
+7F33E238 GunMessage
+7F33E384 GunUpdate
+7F33E388 GunEnd
+7F33E3AC NewDemoGun                 # called by the cutscenes' table (fn_7F1AE824)
+7F490C10 sFire
+7F490C78 sMuzzles
+7F490E18 sSmokes
+7F490FB8 sSmokeFuncs
+80581630 sBarrel

@@ -1,0 +1,10 @@
+7F4682A8 kTitleTexts                 # NewGameMenu.c and OptionMenu.c
+7F4682C4 kRadarUp               # movements of the title's layout
+7F4682D0 kRadarDown
+7F4682DC kAlarmSwitch
+7F4682E4 kLevelUp
+7F4682F4 kLevelUpSecret
+7F468308 kLevelDown
+7F468318 kLevelDownSecret
+7F46832C kOpen
+7F46833C kOpenSecret

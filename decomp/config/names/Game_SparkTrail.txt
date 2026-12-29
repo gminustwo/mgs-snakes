@@ -1,0 +1,6 @@
+7F209E70 SparkTrailUpdate
+7F20A354 SparkTrailEnd
+7F20A388 SparkTrailSetPrim
+7F20A4C4 SparkTrailInit
+7F20A584 NewSparkTrail          # (matrix, frames): behind something that is thrown or shot (7F384818)
+7F47F670 sBehind                # where the sparks start, seen from the owner

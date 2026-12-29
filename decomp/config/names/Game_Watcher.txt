@@ -1,0 +1,3 @@
+7F12E2C0 WatcherReadMessages   # goes through mControl->mMessages, called by fn_7F12E500 only
+7F12E85C WatcherKeep           # writes a WatcherRecord of him when the level ends (fn_7F12EAC0)
+7F12E9C8 WatcherKeepAsleep     # the same with state 5 and only while mSleepTime is 300 or more

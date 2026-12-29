@@ -1,0 +1,14 @@
+7F269F38 CaseTake               # an unused one, or the oldest
+7F26A04C CaseNew
+7F26A114 CaseSound
+7F26A1F4 CasesLookAtBoxes       # CasesInit gives it to MarkAdd
+7F26A234 CasesUpdate            # set by CasesCommand
+7F26ACD0 CaseScale
+7F26AE68 CasesEnd               # set by CasesCommand
+7F26AEE0 CasesSetColor
+7F26AF1C CasesInit              # models "scm_emb", "fms_emb", "rub_shell_amo"
+7F26B214 CasesCommand           # in the script commands' table at 7F46F264
+7F483C38 sScales
+7F483D28 sModels
+7F483D38 sScalesKind13
+80580230 sCases

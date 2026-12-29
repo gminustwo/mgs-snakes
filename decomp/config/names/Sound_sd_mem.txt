@@ -1,0 +1,20 @@
+80055AB0 SoundHeapInit         # first and last block of the heap (0x60120 bytes for the streams)
+80055BCC TakeBlock             # makes a block used and leaves the rest of it free
+80055C98 FindFree              # the smallest free block that is large enough
+80055CEC SoundAlloc            # (size, __FILE__, __LINE__, owner)
+80055D58 SoundAllocClear       # (count, size, __FILE__, __LINE__, owner), cleared
+80055DB0 SoundRealloc          # (block, size, __FILE__, __LINE__, owner)
+80055E80 SoundFree             # (block, __FILE__, __LINE__), joins it with the free ones next to it
+80055F34 ScratchInit
+80055F8C ScratchEnd
+80055FE0 ScratchIsOpen         # its address as a number
+80055FF0 ScratchAlloc          # what the decoder uses in place of alloca
+8005604C ScratchRelease
+8005608C SoundFreeOwned        # every block of one owner
+8027B900 sFirst
+8027B904 sLast
+8027B908 sScratch
+8027B90C sScratchSize
+8027B910 sScratchAt
+8027B914 sScratchMost
+8001DAAC DCFlushRangeNoSync    # dcbf as DCFlushRange, without the sync

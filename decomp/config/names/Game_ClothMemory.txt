@@ -1,0 +1,4 @@
+7F2FF88C ClothFreeMemory
+7F2FFA10 ClothDeletePrim
+80581390 sPrims
+805813AC sMemory

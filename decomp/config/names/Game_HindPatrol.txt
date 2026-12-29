@@ -1,0 +1,36 @@
+7F074CD4 ShortStep
+7F074D1C FloatStep
+7F074D64 HindTurnRotors          # adds the two speeds to two bones' angles
+7F074D90 HindSoundLater
+7F074DDC HindNothing
+7F074DE0 HindDoShooting          # two bits of the point's command
+7F074EC4 HindHas                 # tests flags
+7F074ED8 HindBeginPatrol
+7F074FC4 HindClear               # clears flags
+7F074FD4 HindSet                 # sets flags
+7F074FE4 HindNextPatrol
+7F07501C HindFly                 # sets the step to the point
+7F075274 HindLean
+7F07537C HindSway
+7F075454 HindStop                # switch over three states
+7F07598C HindNextPoint
+7F075A34 HindFaceSnake
+7F075AC0 HindHide
+7F075B20 HindMessages
+7F075C94 HindChooseTarget
+7F0761B0 HindGunAim              # turns two bones to a target, starts bullets
+7F0767C4 HindShoot
+7F076868 HindGoOn
+7F0768CC HindIsAtEnd             # compares the point's number and the patrol's count
+7F0768F0 HindAct
+7F076A74 HindBoneAngles          # * PI * 2 / 4096
+7F076B50 HindPatrolUpdate        # NewHindPatrol sets it
+7F076C6C HindPatrolEnd
+7F076CE8 HindReadPatrol          # from the map's file
+7F076D38 HindReadPatrols
+7F076E6C HindReady               # returns 0
+7F076E74 HindReadStops
+7F076EE8 HindPatrolInit
+7F0772A4 NewHindPatrol           # ActorNew
+7F475108 sUnread
+7F47510C sGunPlace

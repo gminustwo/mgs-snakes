@@ -1,0 +1,9 @@
+7F1A9398 PictureWobbleMove
+7F1A95F0 PictureWobbleDraw       # a copy of the picture in strips, moved to the side
+7F1A9884 GXEnd
+7F1A9888 GXTexCoord2s16
+7F1A9898 GXPosition2s16
+7F1A98A8 PictureWobbleUpdate
+7F1A98C8 PictureWobbleEnd
+7F1A9908 PictureWobbleInit
+7F1A9988 PictureWobbleMessage

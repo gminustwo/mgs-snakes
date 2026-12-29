@@ -1,0 +1,4 @@
+800219A4 OSInitMutex
+800219DC OSLockMutex
+80021AB8 OSUnlockMutex
+80021B80 OSUnlockAllMutex

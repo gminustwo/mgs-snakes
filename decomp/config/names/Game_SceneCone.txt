@@ -1,0 +1,6 @@
+7F3E78BC SceneConeUpdate          # empty
+7F3E78C0 SceneConeEnd
+7F3E78EC SceneConeInit
+7F3E794C SceneConeMessage
+7F3E7C1C NewSceneCone             # called by the scenes' fn_7F1B2B9C
+7F493F30 sFade

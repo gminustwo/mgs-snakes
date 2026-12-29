@@ -1,0 +1,9 @@
+7F1EC4B4 LightShaftFindLights
+7F1EC580 BoxHolds               # Sdk/MTX.h
+7F1EC61C LightShaftUpdate       # set by NewLightShaft
+7F1EC9AC PrimUseTexture         # Engine/Prim.h
+7F1EC9E0 LightShaftEnd          # set by NewLightShaft
+7F1ECA14 LightShaftMakePrim
+7F1ECAE8 LightShaftInit
+7F1ECBF4 NewLightShaft          # called by 7F272FF0 with the matrix of a part of an object that was hidden till then (a guess: a hole)
+8057F008 sPoints

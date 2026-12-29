@@ -1,0 +1,5 @@
+80009490 TrkPlaceInFile         # what TrkHandleSupport does for kTrkPlaceFile
+800095A0 TrkClose
+80009688 TrkOpen
+800097A4 TrkAsk                 # from Red Two (Sdk/TrkFiles), and TrkAccessFile
+80009984 TrkAccessFile

@@ -1,0 +1,4 @@
+8002D41C SPInitSoundTable         # as the user of the file (Sound/sd_sound) guessed them
+8002D5BC SPGetSoundEntry
+8002D5E4 SPPrepareSound
+8002DC28 SPPrepareEnd

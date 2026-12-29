@@ -1,0 +1,16 @@
+7F381794 TimeCounterIsHidden
+7F381804 TimeCount
+7F381878 TimeCounterMakePictures
+7F381A18 TimeCounterPause
+7F381A28 TimeCounterUpdate
+7F381C90 TimeCounterEnd
+7F381CC8 TimeCounterInit
+7F381DC8 NewTimeCounter          # in gAllActors (7F46F32C)
+7F381E70 TimeCounterCommand      # these five: script commands (a guess, from the tables at 7F46E9xx to 7F46F1xx)
+7F381E80 TimeShownCommand
+7F381E90 TimeCounterSetCommand   # guess: sFlags |=
+7F381ED0 TimeCounterClearCommand
+7F381F10 TimeCounterEndCommand
+80581720 sFlags
+80581724 sTimeShown
+80581728 sTime

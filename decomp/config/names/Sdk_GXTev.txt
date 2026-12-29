@@ -1,0 +1,9 @@
+800459EC GXSetTevColorS10       # as in Red Two, these four
+80045A68 GXSetTevKColor
+80045B38 GXSetTevKAlphaSel
+80045CA0 GXSetZTexture
+801E6C60 sFirstColors
+801E6C74 sLaterColors
+801E6C88 sFirstAlphas
+801E6C9C sLaterAlphas
+801E6CB0 sColorSource

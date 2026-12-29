@@ -1,0 +1,5 @@
+7F433694 OneUpUpdate
+7F4338C0 OneUpEnd
+7F4338EC OneUpMakeSprite
+7F4339B8 OneUpInit
+7F433A90 NewOneUp               # what comes up when Snake shoots the figure that gives him life; "1UP" is a guess, the texture is 0x140BF5

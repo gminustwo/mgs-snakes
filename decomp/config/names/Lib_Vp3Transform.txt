@@ -1,0 +1,10 @@
+7F42211C Vp3Transform1         # called through mTransform
+7F4221C8 Scale                 # value * table, from the zigzag order into place
+7F4227D4 Vp3TransformAll
+7F422BB4 Scale11
+7F422D14 Vp3Transform10
+7F42300C Scale7
+7F42310C Vp3Transform7
+7F42339C Scale4
+7F423454 Vp3Transform4
+7F496D58 kVp3Zigzag

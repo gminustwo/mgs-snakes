@@ -1,0 +1,5 @@
+7F43C4CC LoneGunUpdate
+7F43C5E8 LoneGunEnd
+7F43C60C LoneGunInit
+7F43C71C MapSetCurrent  # the file's copy of Engine/Actor.h's
+7F497590 sLoneMuzzle

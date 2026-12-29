@@ -1,0 +1,3 @@
+7F350A28 MotionsCount           # how many motions a file has and how many frames they have together
+7F350AB0 MotionPosesInit
+7F350E4C MotionPosesEnd

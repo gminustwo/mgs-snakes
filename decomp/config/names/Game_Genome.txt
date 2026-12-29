@@ -1,0 +1,14 @@
+7F09E630 GenomeShow
+7F09E684 GenomeUpdate
+7F09E784 GenomeInitMark
+7F09E820 GenomeInitDoing
+7F09E864 GenomeInitName
+7F09E8A4 GenomeEnd
+7F09E8FC GenomeInitPoints
+7F09EA04 GenomeInit
+7F09EE2C NewGenome              # a script's command of the stage that holds the squad
+7F475E70 sKeepsAway             # guess, by the number of the guard; goes to x1ba8_
+7F475E90 sNoTurn
+7F0E9B3C GuardSetFunc
+7F0E9B4C GuardSetFuncStop
+7F0EAB94 GuardActsRun

@@ -1,0 +1,10 @@
+7F41C0A0 PoolCheck              # the marks at each block, BAADF00D and 0A1BEEF0, are what it looks at
+7F41C0E0 PoolMost
+7F41C0EC PoolAlloc
+7F41C190 PoolInit
+7F41C204 PoolFree
+7F41C348 MovieMemoryInit
+7F41C3C4 MovieAlloc
+7F41C458 MovieFree
+805B0E78 sPools
+805B0EA8 sPoolCount

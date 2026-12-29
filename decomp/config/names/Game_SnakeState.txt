@@ -1,0 +1,35 @@
+7F28FEF8 SnakeSound            # at the place, or without one while the player looks through his eyes
+7F28FFBC ThreeIntsToFloats
+7F290004 SnakeSharedSet        # the status that others read too (gSnakeStatus)
+7F29002C SnakeSharedClear
+7F290054 SnakeSharedHas
+7F29007C SnakeOwnSet           # mStatus, his files' own
+7F2900A0 SnakeOwnClear
+7F2900CC SnakeOwnSet2          # mStatus2
+7F2900F0 SnakeOwnClear2
+7F29011C SnakeOwnHas
+7F29013C SnakeOwnHas2
+7F290164 SnakeSetMotion        # layer 0, if it is another one
+7F290308 SnakeSetHighMotion    # layer 1; -1: none
+7F290430 SnakeChangeHighMotion # only if it is another one
+7F29045C SnakeSetHighMotionAt  # from a frame or a part of its length on
+7F290618 SnakeSetMotionAt      # from that part of its length on
+7F290780 SnakeSetLayer
+7F290808 SnakeArmsMotion       # the first person's arms
+7F29083C SnakeArmsMotionFrom
+7F290864 SnakeArmsMotionAt
+7F290920 SnakeBeginAct         # mAct
+7F290A84 SnakeBeginUpperAct    # mUpperAct, NULL: none
+7F290B28 SnakeBeginActNamed
+7F290B64 SnakeNameAct
+7F290B98 SnakeActIsNamed
+7F290BD8 SnakeStopTurning
+7F290C04 SnakeCornerReset
+7F290C80 SnakeFindPlace        # mControl.mPlace, by where he stands
+7F290CE4 SnakePartHeight
+7F290CF8 SnakePartMatrix
+7F290D0C MessageWordOr
+7F290D34 SnakeWeaponFlags      # of the weapon in his hands
+7F290D50 SnakeItemFlags
+7F290D6C SnakeFrame            # of the motion on layer 0
+7F290D9C SnakeHighFrame        # layer 1

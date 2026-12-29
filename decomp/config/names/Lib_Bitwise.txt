@@ -1,0 +1,9 @@
+80060DE4 oggpack_read
+80061090 _halt_one
+800610C8 _span_one
+8006112C oggpack_adv
+80061184 oggpack_look
+800613E4 oggpack_readinit
+80061458 _span
+80061504 _adv_halt
+801E7F70 mask

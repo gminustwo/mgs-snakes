@@ -1,0 +1,8 @@
+{"flags": ["-fno-inline-functions"],
+ "args": {"HeapFree": {"1": [0, 5]}, "HeapShrink": {"1": [0, 5]}, "HeapAlloc": {"1": [0, 5]}, "HeapFreeLater": {"1": [0, 5]}},
+ "logged": {
+  "GV_AllocMemory": "the runs answer the game's calls to HeapAlloc themselves, ours only when all calls are logged",
+  "GV_FreeMemory": "the runs answer the game's calls to HeapFree themselves, ours only when all calls are logged",
+  "HeapShrink": "as GV_FreeMemory: HeapFree",
+  "MemoryShrink": "as GV_FreeMemory: HeapFree",
+  "HeapsFreeNow": "as GV_FreeMemory: HeapFree"}}

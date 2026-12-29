@@ -1,0 +1,32 @@
+7F34456C Complain                 # a copy of the header's
+7F3445E8 PutElevatorCorners     # the floor's four, 0.2 m larger than the platform
+7F344798 PutElevatorFindSnake
+7F344844 PutElevatorLookForSnake
+7F3448BC PutElevatorIsFree      # no target of Snake's aim is in the box
+7F344958 PutElevatorSound
+7F344AA4 PutElevatorButtonBlue
+7F344AF8 PutElevatorButtonUp
+7F344B4C PutElevatorButtonDown
+7F344B9C PutElevatorOpen
+7F344C28 PutElevatorShut
+7F344D1C PutElevatorPlace
+7F344E58 PutElevatorLeaveBottom
+7F344EDC PutElevatorLeaveTop
+7F344F60 PutElevatorStop
+7F344FB0 PutElevatorMove
+7F34500C PutElevatorMoveWalls
+7F3450C4 PutElevatorMoveDoor
+7F3452CC PutElevatorUpdate
+7F34561C PutElevatorMoveThings
+7F345704 PutElevatorReadMessages
+7F3459A0 PutElevatorEnd
+7F345A70 PutElevatorInitWalls
+7F345EC8 PutElevatorInitZoneDoor
+7F345F8C PutElevatorDoorDone    # the door's and the fence's callback
+7F346070 PutElevatorInit        # its messages say NewPutElevator
+7F346574 PutElevatorRead        # the script's options
+7F346934 NewPutElevator         # in a table of things that a script makes
+7F491628 sBottom
+7F491668 sTop
+7F4916DC sTurned
+80581638 sElevator

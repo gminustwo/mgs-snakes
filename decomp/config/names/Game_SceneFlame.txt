@@ -1,0 +1,9 @@
+7F45AEF4 SceneFlameSet
+7F45B11C SceneFlamePicture
+7F45B1E0 SceneFlameUpdate
+7F45B8F8 SceneFlameEnd
+7F45B930 SceneFlameMessage       # 0: shown, 1: hidden, 2: size, color and speed, 3: on, 4: it ends, 0x8000: a matrix
+7F45BC50 SceneFlameInit
+7F45C1DC NewSceneFlame           # fn_7F1BE74C makes it for a cutscene
+805B1F88 sIsReady
+805B1F8C sCorners

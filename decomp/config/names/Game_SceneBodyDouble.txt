@@ -1,0 +1,7 @@
+7F41B8BC SceneBodyDoubleUpdate    # copies the matrices of the other body's parts
+7F41B9FC FadeValue
+7F41BA5C SceneBodyDoubleEnd
+7F41BA9C SceneBodyDoubleInit
+7F41BBB8 SceneBodyDoubleFade
+7F41BBE0 SceneBodyDoubleMessage
+7F41BD00 NewSceneBodyDouble       # ActorNew with these functions; made from the cutscenes' table by fn_7F1BE818

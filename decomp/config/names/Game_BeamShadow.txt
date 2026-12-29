@@ -1,0 +1,10 @@
+7F205810 BeamShadowPlace        # (self, alpha, which prim, which source, how far the shadow goes on)
+7F2059F4 BeamShadowFindSources
+7F205B58 BeamShadowUpdate
+7F205E7C BeamShadowEnd
+7F205ECC BeamShadowMakePrim
+7F206070 BeamShadowInit         # texture 0x837EA4
+7F47F560 sStrips
+7F47F5A0 sBehind
+7F47F5B0 sReach
+7F47F5C0 sBack

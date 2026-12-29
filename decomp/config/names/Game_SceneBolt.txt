@@ -1,0 +1,10 @@
+7F44F968 VecSize
+7F44F9A8 SceneBoltStop
+7F44FA48 SceneBoltUpdate
+7F44FC44 SceneBoltEnd
+7F44FC64 SceneBoltMessage
+7F44FED8 SceneBoltInit
+7F44FFE8 NewSceneBolt           # a cutscene makes it (Game/SceneThingsHair.c)
+7F46DF1C kBoltShape
+7F46DF34 kFlashShape
+7F46DF40 kSparkShape

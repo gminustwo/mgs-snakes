@@ -1,0 +1,4 @@
+7F2F1238 inflate_codes_new      # zlib 1.1.3
+7F2F1260 inflate_codes
+7F2F1B94 inflate_codes_free
+80581340 sCodes

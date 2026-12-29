@@ -1,0 +1,12 @@
+7F2FDC6C PartFromRoot                   # adds up the ways to the parents, each turned by the pose
+7F2FDDFC PartFromParent
+7F2FDF10 LegTurns                       # the cosine rule for thigh and shin, then the candidates are tried
+7F2FE3C8 FeetPlace                      # parts 13 to 15 and 17 to 19, the ground under each
+7F2FF760 AbsF2
+7F2FF780 AbsF
+7F2FF7A0 FeetOnGroundA                  # called by Snake's frame only
+7F2FF7C4 FeetOnGroundB
+7F467B90 kSoles
+7F467BA0 kAnkles
+7F467BB0 kSlacks
+7F467BC0 kToes

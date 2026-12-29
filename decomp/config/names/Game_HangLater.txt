@@ -1,0 +1,5 @@
+7F2F44A4 HangLaterAlloc
+7F2F4524 HangLaterReset         # fills what it remembers with where the part is now
+7F2F4694 HangLaterFree
+7F2F46C0 HangLaterMove
+7F2F4B90 HangLaterMoveFree      # the same without the limit up and down

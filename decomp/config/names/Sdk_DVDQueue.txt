@@ -1,0 +1,6 @@
+8002A40C DVDQueueClear           # from Red Two (Sdk/DVDQueue)
+8002A444 DVDQueuePush
+8002A4AC DVDQueuePop
+8002A54C DVDQueueHasAny
+8002A5A4 DVDQueueRemove
+801EF3B8 sQueues

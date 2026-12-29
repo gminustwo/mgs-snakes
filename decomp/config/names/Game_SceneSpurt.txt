@@ -1,0 +1,11 @@
+7F45C284 SceneSpurtUpdate
+7F45C570 Random01
+7F45C5B8 Random
+7F45C5DC PrimUseTexture
+7F45C610 ObjectUseTextures
+7F45C644 SceneSpurtEnd
+7F45C690 SceneSpurtMakeTrail
+7F45C778 SceneSpurtInit
+7F45C98C NewSceneSpurt
+7F497FE0 sMuzzle
+805B2090 sTrail

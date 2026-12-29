@@ -1,0 +1,8 @@
+7F1E14C0 BloodPoolPlace
+7F1E160C BloodPoolMove
+7F1E1704 BloodPoolUpdate        # set by the three that make one
+7F1E1AB0 BloodPoolEnd           # the same
+7F1E1AE4 BloodPoolMakePrim
+7F1E1BF0 FloorAngles            # Game/BloodFall.c and Game/BloodJet.c have the same
+7F1E1C3C BloodPoolInit
+7F1E2090 NewBloodPoolAtSnake    # in a table at 7F46EF34

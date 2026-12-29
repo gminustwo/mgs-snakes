@@ -1,0 +1,1 @@
+7F234510 fn_7F234510               # the order of drawing for one of four kinds

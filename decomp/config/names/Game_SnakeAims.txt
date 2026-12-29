@@ -1,0 +1,8 @@
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F2B0128 Random01
+7F2B0170 Random
+7F2AFA94 SnakeAimRifleAct      # with the PSG1
+7F2B0C28 fn_7F2B0C28
+7F2B0194 SnakeRifleDown
+7F2B02F0 SnakeAimStingerAct
+7F2B0460 SnakeThrowAct

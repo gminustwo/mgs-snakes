@@ -1,0 +1,4 @@
+7F1D26D4 DustPuffUpdate         # set by fn_7F1D2D04
+7F1D29D0 DustPuffEnd            # the same
+7F1D2A04 DustPuffFill
+7F1D2C30 DustPuffInit           # its picture is "chi01_msk"

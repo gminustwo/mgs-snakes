@@ -1,0 +1,22 @@
+7F096BA4 JeepDriverUpdate
+7F096D24 JeepDriverInit
+7F096FB8 JeepDriverEnd
+7F09701C NewJeepDriver           # made by Snake's jeep
+7F0970C4 DriverObey
+7F097100 DriverNext
+7F0971B0 DriverIdle
+7F0971F8 DriverLook
+7F097318 DriverBrake
+7F097388 DriverBraked
+7F0973F0 DriverGo
+7F097460 DriverTurn
+7F0974D0 DriverTurned
+7F097538 DriverTurnBack
+7F0975A8 DriverStartle
+7F097618 DriverRun
+7F09768C DriverSet
+7F0976A4 DriverMotion
+7F475A88 sSeatMeryl
+7F475A98 sSeatOtacon
+7F475AA8 sGlasses
+80559078 gJeepChase

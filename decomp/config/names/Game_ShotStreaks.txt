@@ -1,0 +1,6 @@
+7F2D30D8 StreakCorners
+7F2D3290 ShotStreaksUpdate
+7F2D347C ShotStreaksEnd
+7F2D34A0 ShotStreaksInit
+7F2D3748 NewShotStreaks      # made by each shot of TwinGunShot, where the gun is
+7F4862B8 sStreakPictures

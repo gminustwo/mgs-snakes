@@ -1,0 +1,9 @@
+{"types": {"Conversion": {"mPrecision": [0, 13]}},
+ "compiler": "2.6", "mwcc": ["-O4,p", "-inline", "auto,deferred", "-bool", "off", "-str", "reuse,pool,readonly", "-use_lmw_stmw", "on"],
+ "flags": ["-fno-inline-functions", "-fwrapv", "-fno-builtin", "-fno-delete-null-pointer-checks"],
+ "differs": {
+  "sprintf": "the game's compiler sets the two unused bytes of a va_list with its counts, clang leaves them; nobody reads them",
+  "fprintf": "as in sprintf: the unused bytes of the va_list",
+  "FormatLong": "it changes mPrecision in its own copy of the conversion, clang only in a register; nobody reads the copy afterwards",
+  "FormatLongLong": "as in FormatLong; and clang works out a digit from the quotient, without the second call (__mod2u)",
+  "FormatDouble": "as in FormatLong, with mPrecision and, for %g, mKind"}}

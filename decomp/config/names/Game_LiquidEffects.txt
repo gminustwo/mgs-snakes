@@ -1,0 +1,8 @@
+7F0D6104 LiquidEffectAdd      # (liquid, number of the table)
+7F0D6150 LiquidEffectRemove
+7F0D6190 LiquidEffectsRun
+7F0D61EC LiquidSpits          # guess: one sound, a place at the head
+7F0D6250 LiquidNoEffect
+7F0D6254 LiquidSteps          # sounds at the frames of his walking motions
+7F4791C8 sEffects
+7F4791D4 sMouth               # guess

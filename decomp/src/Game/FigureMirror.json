@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "MirrorImageFollow": "a pointer is read before it is known whether it is needed: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. Its one caller has compared mFrom with the figure's object just before and uses mObject right after"
+ }
+}

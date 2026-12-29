@@ -1,0 +1,15 @@
+7F01C030 MapDoorsJoin
+7F01C084 MapDoorSet
+7F01C108 MapDoorsJoinAgain
+7F01C128 MapDoorUpdate
+7F01C188 MapDoorEnd
+7F01C198 MapDoorInit
+7F01C278 NewMapDoor            # in the list of actors that scripts make
+7F01C30C NewMapDoorBetween
+7F01C3D0 MapDoorSetIfAny
+7F01C400 MapDoorSetMaps
+7F01C474 MapDoorsHold
+7F01C4B8 MapDoorsRelease
+7F01C4FC MapDoorsClear
+80556C48 gMapDoors
+80556C4C gMapDoorsFlags

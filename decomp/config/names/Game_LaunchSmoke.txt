@@ -1,0 +1,5 @@
+7F25BA20 LaunchSmokeUpdate
+7F25BD48 LaunchSmokeEnd
+7F25BD7C LaunchSmokeMakePrim
+7F25C048 LaunchSmokeInit
+7F25C18C NewLaunchSmoke       # made by a Stinger's missile (Game/StingerMissile.c)

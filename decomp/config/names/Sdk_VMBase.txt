@@ -1,0 +1,47 @@
+80049060 VMBaseInit              # the names in this file are ours, but for those the port had
+8004912C VMMapPage
+80049198 VMUnmapPage
+80049204 VMPageIsMapped
+8004922C VMPageWasUsed           # the bits 0x100 and 0x80 are the processor's own
+80049254 VMPageWasWritten
+8004927C VMSetPageUsed
+800492CC VMForgetPage            # tlbie
+800492DC VMPageMemory
+80049308 VMPageInFrame
+80049318 VMSetPageInFrame
+80049328 VMFrameIsLocked         # such a frame is never chosen by 80048A5C
+80049334 VMLockFrame
+8004935C VMSetPager
+80049364 VMInitTable
+800493A0 VMInitLocks
+800493D0 VMInitFrames
+80049400 VMClearTable
+8004953C VMClearLocks
+80049614 VMClearFrames
+8004968C VMForEachWritten
+8004970C VMEntryOf
+80049724 VMPageOfEntry
+80049740 VMForgetAllPages
+80049798 VMUseTable
+800497EC VMSetSdr1
+80049804 VMSetSdr1Real           # the rest of it, while addresses are not translated
+8004982C VMSetSdr1End
+80049834 VMInstallVectors
+800499B0 VMDsiVector
+80049A88 VMDsiSave               # saves what the vector left, then goes to VMDsiHandler
+80049AF4 VMDsiHandler
+80049B58 VMIsiVector
+80049C30 VMIsiSave
+8027E480 sTable
+8027E484 sPageIn
+8027E488 sLocked
+8027E48C sPager
+8027E490 sInitialized
+8027E494 sOldSegment
+8027E498 sOldTable
+80049A9C VMDsiFirst
+80049AA0 VMDsiBack
+80049AA4 VMDsiGoOn
+80049C44 VMIsiFirst
+80049C48 VMIsiBack
+80049C4C VMIsiGoOn

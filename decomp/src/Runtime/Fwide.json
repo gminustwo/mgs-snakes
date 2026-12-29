@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-O4,p", "-inline", "auto"],
+  "differs": {"fwide": "for the orientation 3, which nothing ever sets, the result is never set: it is what the register held"}
+}

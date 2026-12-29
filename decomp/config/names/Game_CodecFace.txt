@@ -1,0 +1,26 @@
+7F19D204 SinFolded
+7F19D29C CodecFaceRun
+7F19D62C CodecFaceTakeRequest   # does what 7F19D5AC noted
+7F19D6F0 FaceStateListen        # guess: 7F1A1610 gives how the voice's mouth stands
+7F19D748 CodecFaceSpeak
+7F19D884 CodecFacePlaceBack
+7F19DA20 floorf                 # the compiler's math.h, over 80017EFC
+80017EFC floor
+7F19DA44 CodecFaceMoveBar
+7F19DBA4 CodecFacePlaceFrame
+7F19E1F8 CodecFacePlace
+7F19E56C CodecFaceMakeNoise
+7F19E5E8 FaceMovieStep
+7F19E73C CodecFaceShow
+7F19ED30 CodecFaceKeepBefore    # the picture that goes is mBefore from now on
+7F19ED70 CodecFaceOpen
+7F19F358 CodecFaceUpdate        # an ActorFunc
+7F19F390 CodecFaceEnd           # an ActorFunc
+7F19F628 CodecFaceInit
+805746A8 sLineY
+805746AC sLineAt
+805746B0 gCodecSemaphores
+805746C8 sRequests
+805746E8 sGroups
+805746F0 sCodecGroups
+805746F8 sFlags

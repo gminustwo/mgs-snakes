@@ -1,0 +1,27 @@
+7F04D560 MantisCardUpdate
+7F04D664 MantisCardEnd
+7F04D6E8 MantisTalkInit
+7F04D764 MantisReadTexts
+7F04D81C MantisReadScripts
+7F04D884 MantisMakeBody
+7F04D91C MantisCardInit
+7F04DB80 NewMantisCard         # (name, map), from a script: in the table at 7F46EE84; model 0xC139F3, motions 0x87CFB9
+7F04DC10 MantisSkip
+7F04DC7C MantisSay             # (self, line)
+7F04DD24 MantisMove
+7F04DE64 MantisReadPlay
+7F04E04C CardGames
+7F04E08C MantisReadCard
+7F04E5F8 MantisCardEnds
+7F04E628 MantisCardOver
+7F04E66C MantisTalk
+7F04E6E8 MantisSetFlags
+7F04E6F8 MantisPlay
+7F04E74C MantisMotionEnded
+7F04E760 MantisClearFlags
+7F04E770 MantisHasFlags
+7F04E784 MantisSetFunc
+7F04E7A4 MantisNothing         # empty
+7F45D4EC sVoices
+7F4711B0 sMotions
+7F4713A0 sLineScripts

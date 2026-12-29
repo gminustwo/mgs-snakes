@@ -1,0 +1,11 @@
+7F4505F0 PairSineAndCosine
+7F4506D4 VecSize
+7F450714 VecCosine
+7F450778 PairRandomOnBall
+7F450810 WispUpdate
+7F450D7C WispEnd
+7F450DA8 WispMessage
+7F450EE4 WispInit
+7F451228 NewWisp                # Game/Wisps.c makes them
+7F46DF7C kPairSine
+7F46DFB0 kShapes

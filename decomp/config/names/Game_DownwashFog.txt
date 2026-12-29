@@ -1,0 +1,12 @@
+7F3CEFA4 FogPuffWait
+7F3CF060 FogPuffStart
+7F3CF10C FogPuffGrow
+7F3CF180 FogPuffAge
+7F3CF1B0 FogPuffPlace
+7F3CF258 DownwashFogFade
+7F3CF338 DownwashFogUpdate
+7F3CF710 DownwashFogEnd
+7F3CF744 DownwashFogSetUp
+7F3CF9C0 DownwashFogInit        # texture "fog02_msk"
+7F3CFA44 DownwashFogMessage
+7F3CFB3C NewDownwashFog         # (blend otherwise?, place, alpha)

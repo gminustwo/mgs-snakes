@@ -1,0 +1,12 @@
+80061538 vorbis_synthesis_read
+80061570 vorbis_synthesis_pcmout
+800615F0 vorbis_synthesis_blockin
+80061B50 vorbis_dsp_clear
+80061CD4 vorbis_synthesis_init
+80061D0C vorbis_synthesis_restart
+80061D8C _vds_init
+80061FC8 vorbis_block_clear
+80062024 _vorbis_block_ripcord
+800620F0 _vorbis_block_alloc
+800621B8 vorbis_block_init
+80062208 ilog

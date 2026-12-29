@@ -1,0 +1,89 @@
+7F3B69EC ModelTextureSet
+7F3AB6A0 ObjectDropLists
+7F49323C kIdentity
+7F493380 gDefaultLight
+8058A864 gDrawTpl
+7F3A7D98 SortedAdd              # an object's transparent parts into the first of three rounds of buckets
+7F3A7E74 SortedSort             # the other two rounds
+7F3A7F10 PrimDrawObject         # a prim with an object (+0x140)
+7F3A8434 PiecesForgetUp
+7F3A8494 PiecesForgetDown
+7F3A84F4 SortedDrawRange
+7F3A8AC0 SortedDraw
+7F3A8CD4 ObjectPassSorted       # in the table of passes, after PrimsSort
+7F3A8E8C ObjectMakeLists
+7F3A96A4 ObjectDrawLists        # calls GXCallDisplayList for each part
+7F3A9D3C ObjectDraw
+7F3A9FEC ChannelSetPlanes
+7F3AA158 ObjectPassPlain
+7F3AA1D0 ObjectPassSkin
+7F3AA25C ObjectPass2
+7F3AA2D4 ObjectPass4And8
+7F3AAA6C PartBuildList          # GXBegin, the strips
+7F3AAFD0 MatrixSlotsForget
+7F3AB04C MatrixSlotFor
+7F3AB184 MatrixLoad
+7F3AB280 MatrixLoadNumber
+7F3AB2F8 PassStateInit
+7F3AB314 ObjectDrawInit
+7F3AB424 SkinForget
+7F3AB4C4 OtherForget
+7F3AB564 PrimForget
+7F3AB600 StageForget
+7F3AB6FC SeenRead
+7F3AB790 ListsAdd
+7F3AB7B8 ListsSize
+7F3AB7C8 ListsCount
+7F3AB7D8 ListsReset
+7F3AB7F8 PartListsAlloc
+7F3AB840 DisplayListAlloc
+7F3AB884 DisplayListFree
+7F3AB8BC PartListsFree
+7F3AB9BC ObjectBuildLists
+7F3ABCFC ShadowSettings
+7F3ABF74 ObjectMakeSkin
+7F3AC010 ObjectFreeSkin
+7F3AC0BC ObjectBones
+7F3AC188 ObjectSkin
+7F3AC398 SkinSetNormals
+7F3AC438 ObjectFlushSkin
+7F3AC4B0 ObjectSetSkin
+7F3AC52C BumpSetScale
+7F3AC5AC ObjectSetColor
+7F3AC6F4 SortedPartDraw
+7F3ACC78 ObjectDrawWhole
+7F3ACFF8 PartListFind
+7F3AD038 SortedViewSet
+7F3AD0A4 SortedViewForget
+7F3AD0B4 SortedObjectSet
+7F3AD2A0 SortedPartDrawFaint
+7F3AD454 SortedObjectForget
+7F3AD46C SortedOwner
+7F3AD534 ObjectSkinAgain
+7F3AD61C ObjectScrollTexture
+7F3AD6D0 ChannelSeesPoint
+7F3AD780 ObjectMakeBox
+7F3AAF90 GXEnd                  # the library's empty inline function
+7F492FE4 sGogglesLight
+80585DF0 sListCount
+80585DF4 sListsSize
+80585DF8 sOldList
+80585E04 gStageModelCount
+80585E08 sPrimModelCount
+80585E10 sSkinKey
+80589E18 sSlots
+80589E74 sSortedSerial
+80589E78 sSortedIsSet
+80589E7C sSortedViewIsSet
+80589E80 sPrimModels
+80589E84 sPrimModelOwners
+80589E88 gStageModels
+80589F48 gStageModelOwners
+8058A608 sSkinModelOwners
+8058A80C sPlanes
+8058A868 sHalf
+7F3AAF94 GXTexCoord1x16         # this file's copies of the library's inline functions
+7F3AAFA0 GXColor1x16
+7F3AAFAC GXNormal1x16
+7F3AAFB8 GXPosition1x16
+7F3AAFC4 GXMatrixIndex1x8

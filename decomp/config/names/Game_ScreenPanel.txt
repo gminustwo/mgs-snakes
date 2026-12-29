@@ -1,0 +1,9 @@
+7F1BDA8C ScreenPanelPlace
+7F1BDCDC ScreenPanelColor
+7F1BDD70 ScreenPanelScroll
+7F1BDE30 ScreenPanelUpdate
+7F1BDF50 ScreenPanelEnd
+7F1BDF90 ScreenPanelVertices
+7F1BE070 ScreenPanelInit
+7F1BE354 ScreenPanelMessage
+7F1BE3B8 NewScreenPanel

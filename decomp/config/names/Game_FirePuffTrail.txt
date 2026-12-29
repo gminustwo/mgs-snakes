@@ -1,0 +1,6 @@
+7F412CA8 FirePuffTrailUpdate
+7F412ED0 FirePuffTrailEnd
+7F412EDC FirePuffTrailSetCloud
+7F413000 FirePuffTrailInit
+7F4130FC FirePuffTrailMessage
+7F413350 NewFirePuffTrail        # clouds of orange puffs, texture 0xF7C767

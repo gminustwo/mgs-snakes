@@ -1,0 +1,12 @@
+8001D318 CellInsert              # from Red Two (Sdk/OSAlloc): the same code
+8001D3C4 OSAllocFromHeap
+8001D4C0 OSFreeToHeap
+8001D53C OSSetCurrentHeap
+8001D54C OSInitAlloc
+8001D5BC OSCreateHeap
+8001D628 OSDumpHeap              # it prints its name
+8027E040 sHeaps
+8027E044 sHeapCount
+8027E048 sArenaStart
+8027E04C sArenaEnd
+8027DE00 gOSCurrentHeap

@@ -1,0 +1,17 @@
+7F3F555C RingsUpdate
+7F3F5598 RingsEnd
+7F3F55F8 RingsRun
+7F3F5634 RingsStart             # message 0
+7F3F56A8 RingsStop              # message 1
+7F3F5718 RingsPlace             # message 0x8000
+7F3F5764 RingsMake
+7F3F5990 RingsBegin             # phase 1 (sPhases)
+7F3F59E8 RingsFrame
+7F3F5D64 RingsReset
+7F3F5DFC RingAdd
+7F3F5E68 RingsMove
+7F3F672C RingsClear
+7F3F674C RingsInit
+7F3F6808 RingsMessage
+7F3F689C NewSceneRings          # guess at what it looks like. Made in Game/SceneThingsMonitor.c
+7F494910 sPhases

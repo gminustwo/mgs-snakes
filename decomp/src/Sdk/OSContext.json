@@ -1,0 +1,15 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OSLoadFpuRegisters": "assembly in the game; C can't set the float registers: the stand-in does nothing",
+  "OSSaveFpuRegisters": "assembly in the game; C can't reach the float registers: the stand-in only notes in mState that they are saved",
+  "OSSaveFpuContext": "goes on into OSSaveFpuRegisters, whose stand-in only notes in mState that the registers are saved",
+  "OSSaveContext": "assembly in the game; C can't reach the registers: the stand-in saves none, and it returns 0 once, never 1 a second time",
+  "OSLoadContext": "assembly in the game; the stand-in only clears a bit of mState and comes back, which the game's never does: its callers must return behind it",
+  "OSGetStackPointer": "assembly in the game, without a frame of its own; ours gives its own frame, whose back chain is what the game gives",
+  "OSCallOnStack": "assembly in the game; C can't change the stack: the stand-in only calls the function",
+  "OSSwitchFpuContext": "assembly in the game; the stand-in keeps gFpuContext and mState, but loads no registers and doesn't go back to where the exception came from",
+  "OSSetCurrentContext": "clang's side reaches a special register through a function of PPCArch, the game's compiler with an instruction",
+  "OSDumpContext": "the game's compiler put OSClearContext and OSGetCurrentContext into it, and makes a u32 of the second float of a line first; that only computes"
+ }
+}

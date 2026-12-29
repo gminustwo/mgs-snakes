@@ -1,0 +1,6 @@
+7F26CAC8 BlastPuffsMove
+7F26D614 BlastPuffsUpdate
+7F26D63C BlastPuffsEnd
+7F26D688 BlastPuffsMakePrim
+7F26DB04 BlastPuffsInit
+7F483DB0 sBounce

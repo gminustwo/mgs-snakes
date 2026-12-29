@@ -1,0 +1,2 @@
+8005E9BC vorbis_packet_blocksize
+8005EA58 vorbis_synthesis

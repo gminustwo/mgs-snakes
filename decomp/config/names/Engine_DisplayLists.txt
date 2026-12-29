@@ -1,0 +1,13 @@
+7F2EA218 DrawSetScale               # the color as it is or twice as bright
+7F2EA2DC DisplayListsClearRecord
+7F2EA52C DisplayListsOpenRecord
+7F2EA5D8 DisplayListsNextRecord
+7F2EA614 DisplayListsCloseRecord
+7F2EA864 GXFastCallDisplayList      # a guess: the library has one of that name that does this
+7F2EABFC GXEnd
+7F2EAC00 GXTexCoord2s16
+7F2EAC10 GXPosition2s16
+7F2EB110 GXSetTexCoordGen
+805812B0 sOpen
+805812B4 gIdentityMatrix
+805812E4 sProjection

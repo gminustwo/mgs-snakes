@@ -1,0 +1,4 @@
+7F3D21B0 SparkSourceUpdate
+7F3D2408 SparkSourceEnd
+7F3D240C SparkSourceMessage
+7F3D2508 NewSparkSource         # (matrix, speed, count, life, color, life of the smoke, its color)

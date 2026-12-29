@@ -1,0 +1,13 @@
+7F3BE2D4 TracksRelocateOld      # files whose first word is 0x6710FC
+7F3BE33C TracksRelocate
+7F3BE3F8 LightsRelocate
+7F3BE4B8 PartsRelocate
+7F3BE6B4 ModelLoad              # the loader of kind 'k' (GameInit)
+7F3BE700 MotionPlacesLoad       # 'c'; the name is a guess
+7F3BE74C LightsLoad             # 'l'
+7F3BE780 LoadE                  # 'e'
+7F3BE7B4 ModelPackLoad          # 'z': several models, each put on the list of resources
+7F3BE860 ModelLevelRelocate
+7F3BEAB0 ModelLevelRelocateAgain
+7F3BEBA4 ModelRelocateAgain
+7F3BEBE8 ModelRelocate

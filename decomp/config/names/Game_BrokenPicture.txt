@@ -1,0 +1,9 @@
+7F21DBA8 BrokenPictureMakeLists
+7F21DEA0 GXEnd
+7F21DEA4 GXTexCoord2s16
+7F21DEB4 GXPosition2s16
+7F21DEC4 BrokenPictureUpdate
+7F21DEC8 BrokenPictureEnd
+7F21DF2C BrokenPictureDraw
+7F21E090 BrokenPictureInit
+8057F6E8 sPicture

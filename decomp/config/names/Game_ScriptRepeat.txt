@@ -1,0 +1,4 @@
+7F2C5E0C ScriptRepeatIsStopped
+7F2C5E70 ScriptRepeatUpdate
+7F2C5F08 ScriptRepeatEnd
+7F2C5F54 NewScriptRepeat        # script command 0x6736B8; p, e: what is done every frame, R, X: at the end, t: for how long

@@ -1,0 +1,2 @@
+800119E0 fflush # writes the buffer out, with no file all of them
+80011B18 fclose # flushes, closes, frees the buffer

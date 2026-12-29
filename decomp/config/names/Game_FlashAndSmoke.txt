@@ -1,0 +1,6 @@
+7F40F9D8 FlashAndSmokeUpdate
+7F40F9F0 FlashAndSmokeEnd
+7F40F9FC FlashAndSmokeInit
+7F40FAB0 FlashAndSmokeBegin
+7F40FAD4 FlashAndSmokeMessage
+7F40FD4C NewFlashAndSmoke       # fn_7F1AF134 (Game/SceneEffects.c) makes it

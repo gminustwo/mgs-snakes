@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "fn_7F2B4FCC": "clang reads the camera's yaw only where it is needed, after the test of the pad's direction; the game reads it before. That shows only when ViewCamera returns NULL (no gCameraWork), and then the game just reads low memory and doesn't use it"
+ }
+}

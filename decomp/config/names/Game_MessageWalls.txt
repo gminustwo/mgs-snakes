@@ -1,0 +1,8 @@
+7F27B020 IntsCopy               # (to, from, count)
+7F27B040 WallTurnAbout          # (wall, angles, about)
+7F27B10C FloorTurnAbout         # (floor, angles, about)
+7F27B2C8 MessageWallUpdate      # does what the messages to its name say
+7F27B528 MessageWallEnd
+7F27B564 MessageWallInit        # (self, name, map, isFloor)
+7F27B774 NewMessageWall         # (name, map): in the script's table as C04E2F
+7F27B800 NewMessageFloor        # (name, map): 32905C

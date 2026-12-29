@@ -1,0 +1,9 @@
+# The debugger's text console
+8001A074 AskAdapter              # its answer to 0x20011300
+8001A200 UARTFindAdapter         # not for the IDs of other known devices
+8001A3BC InitializeUART          # as in Red Two (Sdk/UART)
+8001A42C WriteUARTN
+8027DFD0 sChannel
+8027DFD4 sDevice
+8027DFD8 sReady
+8027DFDC sAdapter

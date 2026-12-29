@@ -1,0 +1,17 @@
+7F0734AC HindSubtract            # two vectors
+7F0734E0 HindTurnRotors          # adds the two speeds to two bones' angles
+7F07350C HindEveryFourth         # compares, but does nothing
+7F073530 HindFace                # puts the nose at mPlace, turned to Snake
+7F073648 HindShootAt             # calls HindGunAim every other frame
+7F073764 HindDrift
+7F0737C4 HindSway                # three sines
+7F0738D0 HindWatch               # compares distance and Snake's place with limits
+7F0739BC HindAct                 # switch over ten states
+7F0746FC HindNothing
+7F074700 HindMessages
+7F07478C HindAttackUpdate        # NewHindAttack sets it
+7F0748AC HindAttackEnd
+7F074924 HindReady               # returns 0
+7F07492C HindAttackInit
+7F074C40 NewHindAttack           # ActorNew
+7F4750D0 sGunPlace

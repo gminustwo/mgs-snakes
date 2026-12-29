@@ -1,0 +1,38 @@
+7F02095C TextRead               # (code, at): 0x1F goes before a byte above 0x7F, two bytes from 0x80 on
+7F0209A8 FontSet                # (which, font): 2 from ScriptFont, 3 from the subtitles
+7F0209D0 FontWideGlyph
+7F020A98 TextPlain
+7F020AA0 FontInit               # the font's file
+7F020B6C FontGlyph
+7F020B90 FontCorrect            # copies six pictures into the font: V, W, comma, 0x83, 0xE9, 0xF8
+7F020C54 FontGlyphBits
+7F020C6C FontTwoPixels
+7F020CA8 TextDrawDot
+7F020CFC TextDrawWide
+7F020EBC TextDrawNarrow
+7F021170 FontGlyphTop
+7F021178 FontGlyphWidth
+7F021180 TextRubyStart
+7F021190 TextRubySetEnd
+7F021198 TextDrawHalf
+7F021324 TextHalfPixel
+7F0213B4 FontHasPixel
+7F0213F8 TextRubyWidth
+7F02147C TextCodeWidth
+7F0214C0 TextDrawRuby
+7F021620 TextPictureSetNew
+7F021628 TextPictureInit
+7F021754 TextPaletteSet
+7F02182C TextDrawCode
+7F021894 TextRuby
+7F0218D4 TextLayout
+7F021FFC TextInit
+7F022038 TextSetPlace
+7F022044 TextSetColor
+7F022054 TextSetNumber
+7F470250 sWideFonts
+7F470264 sDashWidth
+7F4703D4 sHalfTones
+80556D18 gTextNumber
+80556D1C gFontMargin
+80556D28 gFontWide

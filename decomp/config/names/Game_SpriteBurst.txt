@@ -1,0 +1,6 @@
+7F3582B8 SpriteBurstUpdate
+7F3587E0 SpriteBurstEnd
+7F358914 SpriteBurstMakePrim
+7F358AA8 SpriteBurstInit
+7F3594C8 RandomBelow                # with a copy of the state
+7F359560 NewSpriteBurst             # called at 7F35C6F0

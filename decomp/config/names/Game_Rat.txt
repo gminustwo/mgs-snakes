@@ -1,0 +1,14 @@
+7F20F080 RatStart
+7F20F1F0 RatComesBack
+7F20F220 RatTurn
+7F20F490 RatFindAngles
+7F20F518 RatRun
+7F20F72C RatArrive
+7F20F910 RatRest
+7F20F9F4 RatLies
+7F20FACC RatAct
+7F20FB48 RatUpdate
+7F210020 RatEnd
+7F210068 RatRead
+7F2102BC RatInit
+7F210480 NewRat                 # from gAllActors; its motions are the hash of "rat"

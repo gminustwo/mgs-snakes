@@ -1,0 +1,7 @@
+7F1E3490 FloorAngles
+7F1E34DC SpotPlace
+7F1E35D4 BloodJetUpdate         # set by fn_7F1E44B4
+7F1E3DF0 BloodJetEnd            # the same
+7F1E3E3C BloodJetMakeDrops
+7F1E3FDC BloodJetMakeSpots
+7F1E4164 BloodJetInit

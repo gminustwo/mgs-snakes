@@ -1,0 +1,20 @@
+7F31441C CardStoryPicture       # the row of the small pictures for a part of the story
+7F314E00 CardTextSetSlot        # "<A or B>" in a text becomes the slot's letter
+7F315724 CardDrawBox            # as PhotoDrawBox, a little higher
+7F3161E4 CardAnswer             # as PhotoAnswer
+7F316614 CardCallScript         # the option 'p' names the function
+7F316668 CardTellOwner          # only when the codec opened it
+7F31768C CardShowSlots
+7F317D98 LoadMenuUpdate         # the port's name; the states, as PhotoRun
+7F318B64 CardLayoutEvent        # as PhotoLayoutEvent
+7F318C38 CardMessages           # an empty loop
+7F318C7C CardScreenUpdate
+7F318DFC CardScreenEnd
+7F319248 CardReadOptions
+7F319468 CardScreenInit
+7F468A4C kRowPictures
+7F468C30 kRowChosen
+7F468C58 kSlotMarked
+7F468C68 kLevelTextures         # by the second letter of a save's name: V, E, N, H, X
+7F468C7C kRowDown
+7F468CA0 kRowUp

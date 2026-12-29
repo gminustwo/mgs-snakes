@@ -1,0 +1,21 @@
+7F054CA0 BallScale
+7F054D34 BallAim
+7F054F1C BallAngles
+7F05512C BallGrow             # these three in the table sBallFuncs, by mState
+7F055238 BallSparkTo
+7F0553B4 RandomBothWays
+7F05540C Random
+7F055430 BallSpark
+7F05561C BallFly
+7F055B40 BallBurst
+7F055D74 BallUpdate
+7F055E1C BallEnd
+7F055E78 BallMakeTarget
+7F055F34 BallSetName
+7F055F44 BallInit
+7F0560B4 NewMantisBall        # (where it grows, its yaw)
+7F05613C BallHit
+7F45D6D8 sBallSparkEnds
+7F471670 sBallFuncs
+7F47167C sBallSize
+80558E00 sSpark

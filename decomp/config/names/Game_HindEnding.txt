@@ -1,0 +1,11 @@
+7F42CDBC EndingBegin
+7F42CE40 EndingUpdate
+7F42D638 EndingEnd
+7F42D6C8 EndingInit
+7F42DA98 NewHindEnding          # (name, map), from a script
+7F42DB28 HindEndingStart        # it blows up: called at 7F089C24, when the missile arrives
+805B1828 sHindEnding
+805B182C sBlast4
+805B186C sBlast3
+805B18AC sBlast2
+805B18EC sBlast1

@@ -1,0 +1,12 @@
+7F42DB54 HopperDepth          # how far its lowest corner is below 750, as it is turned now
+7F42DBF0 HopperHit            # what the target calls
+7F42DD68 HopperUpdate
+7F42DFCC HopperEnd
+7F42E010 HopperMakeTarget
+7F42E16C HopperInit
+7F42E3F4 Random01
+7F42E43C Random
+7F42E460 IntsToVec4
+7F42E4B4 IntsToFloat
+7F42E4E4 IntToFloat
+7F42E4F4 NewHopper            # (name, map), from a script

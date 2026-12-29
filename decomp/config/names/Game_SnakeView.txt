@@ -1,0 +1,53 @@
+7F290DF8 MotionPassed
+7F291148 EyeSwitchUpdate
+7F291CF8 PadPush
+7F292CC4 AbsF
+7F291DD8 PoseSound
+7F292198 FindWall
+7F292CE4 StickShift
+7F292F50 CornerShift
+7F293DB8 YawAlong
+7F293FF4 ThirdEyeUpdate
+7F294A4C BoneHeights
+7F294AA8 BoneBox
+7F294C20 SnakeSizeTarget
+7F290DCC SnakeFramePassed
+7F290E40 SnakeHighFramePassed
+7F290E70 SnakeMotionPart       # 0 to 1: how much of the motion is over
+7F290E88 SnakePartPlace
+7F290EBC SnakeIsHidden         # in his view
+7F290ED8 SnakeSetMotionFile    # with its sounds and vibrations
+7F2910CC SnakeOrderAdd
+7F2910F0 SnakeTriggerAdd
+7F29110C SnakeTriggerRemove
+7F2911D0 NewEyeSwitch
+7F291288 EyeSwitchWait
+7F2912D4 EyeSwitchGo
+7F291350 SnakeEyesOn           # the first person
+7F291490 SnakeEyesOff
+7F29158C SnakeForcedEyesOn     # status bit 2: the first person that begins by itself, in a duct
+7F291650 SnakeForcedEyesOff
+7F2916FC SnakeLeanReset
+7F291760 SnakeSetUnhurt        # for so many frames
+7F2917E0 SnakeEndUnhurt
+7F291828 SnakeSendMessage
+7F291858 SnakeTellScript       # what the script gave for the start, the time and the end of an act
+7F291A18 SnakeForgetScript
+7F291A4C SnakeFindGround       # what is below and above him
+7F291AD0 SnakeLetGo            # whom he holds
+7F291B24 SnakeBonesReach       # how far they are in front of him and behind him
+7F291CD0 SnakeReach            # with all bones
+7F291F7C SnakeSetPose          # 0: stands, 1: squats, 2: lies
+7F2920A0 SnakeSetWeaponMotions
+7F29210C SnakePushStrength     # 0 to 2
+7F2923FC SnakeNearestTarget    # how far it is
+7F29248C SnakeFindWall
+7F2934DC CornerHasView         # the map has a camera's place for that side
+7F293574 CornerViewMove
+7F2937A8 CornerViewBack
+7F293DE4 SnakeYawAlong         # the wall he leans on
+7F293E24 SnakeTiltInTurn
+7F294FB4 SnakeMoveTarget
+7F29507C SnakePoseMotion       # how he stays in a pose
+7F29554C SnakeFindWallAhead
+7F29591C SnakeHasRoomAbove

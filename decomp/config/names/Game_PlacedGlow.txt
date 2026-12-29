@@ -1,0 +1,13 @@
+7F403720 PlacedGlowUpdate
+7F40375C PlacedGlowEnd
+7F403798 PlacedGlowRun
+7F4037C0 PlacedGlowShow          # message 0
+7F40381C PlacedGlowHide          # message 1
+7F403860 PlacedGlowPlace
+7F403888 PlacedGlowMakePrim
+7F4039AC PlacedGlowBegin         # phase 1 (sPhases)
+7F4039E8 PlacedGlowFrame
+7F403AA8 PlacedGlowInit
+7F403B64 PlacedGlowMessage
+7F403BF8 NewPlacedGlow           # fn_7F1C1228 makes it for a cutscene
+7F494AE8 sPhases

@@ -1,0 +1,4 @@
+7F1B8DE0 SceneHairUpdate
+7F1B8E0C SceneHairEnd
+7F1B8E38 SceneHairInit
+7F1B8FB8 NewSceneHair

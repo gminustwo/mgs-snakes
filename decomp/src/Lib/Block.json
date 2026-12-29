@@ -1,0 +1,20 @@
+{
+ "compiler": "2.5",
+ "mwcc": [
+  "-O4,s",
+  "-use_lmw_stmw",
+  "on",
+  "-pool",
+  "off",
+  "-inline",
+  "off,deferred",
+  "-sdata",
+  "0",
+  "-sdata2",
+  "0"
+ ],
+ "differs": {
+  "vorbis_dsp_clear": "the game reads each mode's mapping and its type before it looks whether there is a backend state; clang reads them only if there is one. _vds_init makes both together, so the game never has modes without it",
+  "vorbis_synthesis_blockin": "the game reads vi->codec_setup before the early return that does not use it, clang behind it: only a made-up state has no vi"
+ }
+}

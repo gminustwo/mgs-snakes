@@ -1,0 +1,14 @@
+7F350F20 LimbSnowMessages
+7F351020 LimbSnowMove
+7F351424 RandomBothWays
+7F35147C Random
+7F3514A0 Random01
+7F3514E8 PrimUseTexture
+7F35151C LimbSnowUpdate
+7F351910 LimbSnowEnd
+7F3519E0 LimbSnowFill
+7F351C0C LimbSnowInit
+7F352010 NewLimbSnow            # what Rappel's SHAKE_SNOW_OFF makes: flakes around Snake's hands, elbows, knees and feet
+7F35215C NewLimbSnowScript      # in gAllActors: a script makes it
+7F352350 NewLimbSnowOn
+7F491BF0 sLimbs

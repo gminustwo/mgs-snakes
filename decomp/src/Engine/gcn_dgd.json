@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "ObjectSharpenTexture": "a pointer is read before the function finds that it has nothing to do: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. Its one caller, SceneModelFlags, has read the same object's model just before"
+ }
+}

@@ -1,0 +1,14 @@
+80023F70 OSCreateThread
+800243F8 OSResumeThread
+80024680 OSSuspendThread
+800234B0 OSInitSemaphore
+80023508 OSWaitSemaphore
+80023578 OSSignalSemaphore
+800214C8 OSInitMessageQueue
+80021528 OSSendMessage
+800215F0 OSReceiveMessage
+8001DA20 DCInvalidateRange
+8001DA4C DCFlushRange
+800206CC OSSetInterruptHandler
+800206E8 OSGetInterruptHandler
+8001CB7C OSGetDIConfig

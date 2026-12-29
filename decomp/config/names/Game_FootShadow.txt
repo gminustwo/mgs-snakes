@@ -1,0 +1,8 @@
+7F347B90 Complain                 # a copy of the header's
+7F347BE4 FloorMatrix
+7F347D4C FootShadowFall         # a spot away from the light
+7F347F84 FootShadowPlace        # the two spots right below the feet
+7F3480E4 FootShadowUpdate
+7F348314 FootShadowEnd
+7F348354 FootShadowInit         # its messages call the file's constructor NewShadow
+7F3484E4 NewShadow              # by its own messages

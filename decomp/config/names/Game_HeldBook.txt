@@ -1,0 +1,9 @@
+7F272044 HeldBookPlace
+7F272228 ObjectUseTextures      # Engine/Object.h
+7F27225C HeldBookSlope
+7F272344 HeldBookUpdate         # set by NewHeldBook
+7F272674 HeldBookEnd            # set by NewHeldBook
+7F2726E0 HeldBookInit
+7F2728EC NewHeldBook            # the weapons' table at 7F485128, number 21 (gWeaponNames: BOOK)
+7F483E68 sInHand
+7F483E78 sTurnInHand

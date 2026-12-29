@@ -1,0 +1,24 @@
+{
+ "types": {
+  "SceneBlur": {
+   "mLayers": [
+    -1,
+    10
+   ]
+  }
+ },
+ "args": {
+  "SceneBlurFarInit": {
+   "2": [
+    0,
+    3
+   ]
+  },
+  "NewSceneBlurFar": {
+   "2": [
+    0,
+    3
+   ]
+  }
+ }
+}

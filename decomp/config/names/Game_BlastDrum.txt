@@ -1,0 +1,10 @@
+7F497448 gDrumVibration         # for NewPadVibration; FuelTanks uses it too
+7F431A24 DrumAim                # makes it a target of Snake's aim
+7F431A80 DrumBlowUp             # begins the explosion
+7F431B04 DrumHit                # what the target calls
+7F431C74 DrumUpdate
+7F4324E4 DrumEnd
+7F43259C DrumMakeTarget
+7F432700 DrumInit
+7F4329B0 NewBlastDrum           # (name, map), from a script
+805B1A58 sFire

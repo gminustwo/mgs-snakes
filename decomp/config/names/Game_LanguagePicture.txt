@@ -1,0 +1,6 @@
+7F0F800C LanguagePictureInit
+7F0F81B4 LanguagePictureShow
+7F0F81D0 LanguagePictureHide
+7F0F81EC LanguagePictureUpdate
+7F0F82B8 LanguagePictureEnd
+7F0F82F0 NewLanguagePicture     # in the table of actors

@@ -1,0 +1,8 @@
+7F0FB994 MarksClear
+7F0FB9AC MarkRemove
+7F0FBA64 MarkAdd
+7F0FBAE0 MarkBoxAt
+80561D78 sMarkCount
+80561D7C sBoxCount                      # MarksClear is the only one that writes it
+80561D80 sBoxes
+80561E80 sMarks

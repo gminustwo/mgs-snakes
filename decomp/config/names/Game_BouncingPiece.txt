@@ -1,0 +1,8 @@
+7F1F7DCC BouncingPieceUpdate
+7F1F819C AbsF
+7F1F81BC Random01
+7F1F8204 Random
+7F1F8228 ObjectUseTextures
+7F1F825C BouncingPieceEnd
+7F1F829C BouncingPieceInit
+7F1F83C4 NewBouncingPiece         # ActorNew with these functions

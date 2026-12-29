@@ -1,0 +1,25 @@
+# The serial bus. The public names as in Red Two (Sdk/EXI); static ones are ours.
+80018698 UpdateInterruptMask
+8001878C EXIImm
+80018A88 EXIDma
+80018B74 EXISync
+80018E08 EXISetExiCallback
+80018E84 IsThere                 # like Red Two's EXIProbe; the new one also wants the device's answer
+80018FF8 EXIProbe
+80019078 EXIProbeEx
+8001912C EXIAttach
+80019238 EXIDetach
+800192F4 EXISelect
+80019420 EXIDeselect
+80019530 DeviceInterrupt
+800195F8 TransferInterrupt
+80019810 CardInterrupt
+800198E0 EXIInit
+80019AB4 EXILock
+80019BA8 EXIUnlock
+80019C84 EXIGetState
+80019C9C AskNow
+80019CC4 EXIGetID
+801EE1A0 sExi
+8027DDE0 sVersion
+8027DFC8 sSerialPort1Id

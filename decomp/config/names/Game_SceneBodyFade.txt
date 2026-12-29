@@ -1,0 +1,6 @@
+7F1B3AE0 SceneBodyFadeUpdate
+7F1B3C10 SceneBodyFadeEnd
+7F1B3C24 SceneBodyFadeBegin
+7F1B3C48 SceneBodyFadeMessage
+7F1B3D0C SceneBodyFadeInit
+7F1B3D70 NewSceneBodyFade         # ActorNew with these functions

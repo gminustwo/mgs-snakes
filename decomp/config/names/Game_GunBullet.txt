@@ -1,0 +1,10 @@
+7F276094 GunBulletHits           # Game/Bullet.c's functions once more
+7F27616C GunBulletHitEffect2
+7F276234 GunBulletHitEffect
+7F2763E4 GunBulletUpdate
+7F276870 GunBulletEnd
+7F2768D8 GunBulletAim
+7F276CA0 GunBulletMakeTarget
+7F276E48 GunBulletMakeLine
+7F277094 GunBulletMakeModel
+7F2770FC GunBulletInit

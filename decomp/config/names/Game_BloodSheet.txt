@@ -1,0 +1,6 @@
+7F40B658 BloodSheetUpdate
+7F40BD08 BloodSheetEnd
+7F40BD3C BloodSheetInit
+7F40BF48 BloodSheetMakeVertices
+7F40C148 BloodSheetMake
+7F40C22C NewBloodSheet          # its pictures are only known by the hashes 0x8D27D6, 0x9D27D6: "spray" is a guess

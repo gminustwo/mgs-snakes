@@ -1,0 +1,21 @@
+7F05276C ThrowNothing         # these up to ThrowFall: what a thing does in one state, 1: it is over
+7F052774 ThrowTremble
+7F0528F4 ThrowRise
+7F052A14 ThrowReturn
+7F052B4C ThrowFall
+7F052E30 Random
+7F052E54 RandomBothWays
+7F052EAC ThrowUpdate
+7F0530F8 ThrowEnd
+7F053208 ThrowInit
+7F053354 NewMantisThrow       # (group 1 to 5, kind)
+80558DC8 gMantisThrow1
+80558DCC gThrow1Done
+80558DD0 gMantisThrow2
+80558DD4 gThrow2Done
+80558DD8 gMantisThrow3
+80558DDC gThrow3Done
+80558DE0 sThrow4On
+80558DE4 gThrow4Done
+80558DE8 sThrow5On
+80558DEC gThrow5Done

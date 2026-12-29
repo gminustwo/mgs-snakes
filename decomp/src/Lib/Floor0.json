@@ -1,0 +1,4 @@
+{"compiler": "2.5", "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-pool", "off", "-inline", "off,deferred", "-sdata", "0", "-sdata2", "0"], "flags": ["-fwrapv"],
+ "args": {"vorbis_lsp_to_curve": {"6": [2, 30]}},
+ "differs": {
+             "vorbis_lsp_to_curve": "made-up cosines beyond 1.0 (16384) lead behind the end of MLOOP_1, where the game has MLOOP_2; with MLOOP_2 put there the runs agree"}}

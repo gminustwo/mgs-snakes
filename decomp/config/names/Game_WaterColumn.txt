@@ -1,0 +1,11 @@
+7F1CECCC WaterColumnHit         # the function of its four targets
+7F1CEF24 WaterColumnShape
+7F1CF2BC WaterColumnUpdate      # set by NewWaterColumn
+7F1CF748 WaterColumnEnd         # the same
+7F1CF7F0 WaterColumnFill
+7F1CFA68 WaterColumnInit
+7F1CFF2C NewWaterColumn         # it stands on the height that fn_7F0224C0 gives
+80575D6C gWaterColumnUsed
+80575DAC gWaterColumnPlaces
+8057EEB0 sSin                   # of 32 angles
+8057EE30 sCos

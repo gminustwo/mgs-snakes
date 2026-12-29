@@ -1,0 +1,7 @@
+7F3032A0 FadedPictureCall
+7F3032F4 FadedPictureStep
+7F303410 FadedPictureUpdate
+7F303478 FadedPictureEnd
+7F30347C FadedPictureRead       # a script's options: p: function, t: three times, b: set and texture, d: no cutting short
+7F303538 FadedPictureInit
+7F303618 FadedPictureScript     # in the table of what scripts can make

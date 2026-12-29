@@ -1,0 +1,14 @@
+7F372250 GullFlockMove
+7F372290 GullFlockDrop
+7F3725A0 GullFlockAttack
+7F3727E4 GullFlockSound
+7F372B14 GullFlockFrames
+7F372B5C GullFlockUpdate
+7F372BE0 GullFlockEnd
+7F372C54 GullFlockMakeGulls
+7F3738FC GullFlockInit
+7F373C48 NewGullFlock           # in gAllActors
+7F4922D4 sAttackSize
+7F4922E4 sPeckSize
+7F366D20 RandomNextBothWays        # the copy of Engine/Math.h's in GullCommands.c: all the gull units are one file of the original
+7F363854 RandomNext                # likewise

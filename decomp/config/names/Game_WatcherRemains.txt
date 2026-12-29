@@ -1,0 +1,3 @@
+7F132EFC RemainsBodyUpdate     # set by fn_7F133180, as the next one
+7F132F74 RemainsBodyEnd
+7F132FBC RemainsBodyInit       # called by fn_7F133180 only

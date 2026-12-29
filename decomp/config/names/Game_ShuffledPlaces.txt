@@ -1,0 +1,5 @@
+7F213090 ShuffledPlacesUpdate   # set by NewShuffledPlaces
+7F213094 ShuffledPlacesEnd      # the same
+7F213098 CallWithPlace
+7F2130EC ShuffledPlacesInit
+7F21350C NewShuffledPlaces      # (name, map), from a script (hash 6769C3)

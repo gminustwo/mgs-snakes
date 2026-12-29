@@ -1,0 +1,5 @@
+7F1AA520 GasLeakUpdate
+7F1AA5E0 GasLeakEnd
+7F1AA5E4 GasLeakInit
+7F1AA5F8 GasLeakMessage
+7F1AA7A8 NewGasLeak             # made by 7F1AEE1C from a list of things in a cutscene; that it is gas: it makes a cloud of "bombgas"

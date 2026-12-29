@@ -1,0 +1,7 @@
+7F2C8AC4 ViewMirrorUpdate
+7F2C9064 ViewMirrorEnd
+7F2C9074 ViewMirrorInit         # script: p: a point of the plane, a: its axis, or n: the way it faces, e: on, s, c
+7F2C92C8 NewViewMirror          # script command 0x16947B
+7F2C9758 GXEnd
+7F2C975C GXTexCoord2s16
+7F2C976C GXPosition3s16

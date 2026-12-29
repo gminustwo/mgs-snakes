@@ -1,0 +1,6 @@
+7F3D0F3C SparkStreaksUpdate
+7F3D10D8 SparkStreaksEnd
+7F3D110C SparkStreaksMakeVertices
+7F3D1210 SparkStreaksStart
+7F3D1578 SparkStreaksInit       # texture "col128_add"
+7F3D1644 NewSparkStreaks        # (count, matrix, spread, color, life, fall, speed)

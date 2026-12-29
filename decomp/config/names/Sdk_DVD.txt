@@ -1,0 +1,79 @@
+8002768C DVDOpen
+80027754 DVDClose
+8002A1B8 DVDGetCurrentDiskID        # returns 0x80000000
+8002A79C DVDCompareDiskID           # game, company, number, version
+80027BC8 UnknownCommand             # does nothing; our name. Without a note: from Red Two (Sdk/DVD)
+80027BCC DVDInit
+80027C98 DVDStateReadFileTable
+80027D2C DVDFileTableRead
+80027DB8 DVDFailed
+80027E64 DVDTimedOut
+80027E98 DVDStateGetError
+80027EC0 DVDErrorKind
+80027F74 DVDGotError
+80028208 DVDSeekedAgain
+80028270 DVDGotErrorAgain
+80028308 DVDStateRetry
+80028330 DVDStoppedToRetry
+80028488 DVDStateCheckDisc
+80028568 DVDStateSetAudio
+8002859C DVDStateSetAudioFirst      # the same before the new disk's header is read; our name
+800285D0 DVDAudioSetFirst           # our name
+80028644 DVDStateReadHeader
+8002867C DVDStoppedWrongDisc
+80028790 DVDHeaderRead
+80028874 DVDAudioSet
+80028970 DVDResetDone
+800289B4 DVDStateCoverClosed
+80028A80 DVDStateReadDiscID
+80028AB0 DVDDiscIDRead
+80028B20 DVDStateWaitForCover
+80028B48 DVDCoverClosed
+80028C2C DVDStateReady
+80028E5C DVDStateBusy
+8002917C DVDCommandDone
+800297B4 DVDReadAbsAsyncPrio
+80029890 DVDLoaderReadAsync         # command 4; our name
+80029960 DVDReadDiskID              # command 5
+80029A34 DVDCancelStreamAsync       # command 7
+80029AF0 DVDChangeDiskAsync         # from its message
+80029C00 DVDInquiryAsync            # command 14
+80029CD0 DVDReset
+80029D14 DVDGetCommandBlockStatus
+80029D60 DVDGetDriveStatus
+80029E0C DVDSetAutoInvalidation
+80029E1C DVDResume
+80029E6C DVDCancelAsync
+8002A0E8 DVDCancel
+8002A194 DVDCanceled
+8002A1C0 DVDCheckDisk
+8002A2B8 DVDPrepareForReset         # our name
+8002A3D4 DVDIsOwnAlarm              # our name
+801EF320 sHeader
+801EF340 sID
+801EF360 sNoBlock
+801EF390 sResetAlarm
+801E1070 sMoreQuestions
+8027DE48 sVersion
+8027DE4C sInvalidates
+8027DE50 sOtherCommand
+8027DE5C sMoreReads
+8027E140 gDvdWaiting
+8027E148 sBlock
+8027E14C sDiscID
+8027E150 sBoot
+8027E154 sPaused
+8027E158 sHasPaused
+8027E15C sStreamEnds
+8027E160 sFatal
+8027E164 sCommand
+8027E168 sCanceling
+8027E16C sCancelDone
+8027E170 sResume
+8027E174 sCancelError
+8027E178 sLastError
+8027E17C sRetries
+8027E180 sNeedsReset
+8027E184 sFromBootRom
+8027E188 sInited
+8027E18C sLastState

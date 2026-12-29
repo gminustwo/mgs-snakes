@@ -1,0 +1,7 @@
+7F1FB3C4 ShieldBreakUpdate       # set by NewShieldBreak
+7F1FB780 AbsF
+7F1FB7A0 Random
+7F1FB7C4 Random01
+7F1FB80C ShieldBreakEnd
+7F1FB844 ShieldBreakInit         # 64 instances of the model 0x2887EF where the shield is
+7F1FBD20 NewShieldBreak          # called by ShieldMarksClear

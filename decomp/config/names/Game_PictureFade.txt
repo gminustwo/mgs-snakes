@@ -1,0 +1,8 @@
+7F1A6FD8 PictureFadeDraw
+7F1A7170 PictureFadeUpdate
+7F1A7384 ColorFromNumber
+7F1A73A4 PictureFadeEnd
+7F1A740C PictureFadeInit
+7F1A7588 NewPictureTrail         # called for an event of a cutscene (7F1AE700)
+7F1A769C PictureFadeIsOn
+805757F0 sIsOn

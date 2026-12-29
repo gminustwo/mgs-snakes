@@ -1,0 +1,4 @@
+8000B7D0 TrkSaveSpecial         # from Red Two (Sdk/TrkRegisters), as TrkRestoreSpecial
+8000B988 TrkRestoreSpecial
+801EAE68 gTrkRegisters
+801DE8E8 gTrkRestore

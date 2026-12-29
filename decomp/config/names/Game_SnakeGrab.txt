@@ -1,0 +1,7 @@
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F2A8018 GrabBend               # bends him down to the feet of the one he holds
+7F2A78FC GrabLyingHits
+7F2A7BF8 GrabStandingHits
+7F2A812C GrabLyingAct
+7F2A8B30 GrabStandingAct
+7F2A770C SnakeSetBlow

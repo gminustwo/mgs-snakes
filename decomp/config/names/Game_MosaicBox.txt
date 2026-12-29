@@ -1,0 +1,9 @@
+7F2D8DAC MosaicBoxEnd
+7F2D8DEC MosaicBoxInit          # (self, name, map): from the script's options
+7F2D923C MosaicBoxInitAt        # (self, name, map, at, offset, size)
+7F2D9394 MosaicBoxUpdate
+7F2D9468 MosaicBoxMessage       # 0x8000: a matrix
+7F2D94CC NewMosaicBox           # in the script's table as 518989
+7F2D9664 MosaicBoxDraw
+7F2D9F94 GXEnd                  # the library's empty inline function
+7F2D9FDC MosaicBoxLook          # (self): which corners the camera can see

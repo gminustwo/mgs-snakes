@@ -1,0 +1,16 @@
+80031C94 ARQServeLow      # from Red Two (Sdk/ARQ): the same code
+80031D94 NoCallback
+80031D98 ARQInterrupt
+80031E64 ARQInit
+80031ED4 ARQPostRequest
+8027E2A8 sHigh
+8027E2AC sHighLast
+8027E2B0 sLow
+8027E2B4 sLowLast
+8027E2B8 sHighRuns
+8027E2BC sLowRuns
+8027E2C0 sHighCallback
+8027E2C4 sLowCallback
+8027E2C8 sChunk
+8027E2CC sInitialized
+8027DEC8 sVersion

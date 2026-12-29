@@ -1,0 +1,10 @@
+{
+  "mwcc": ["-O4,p", "-inline", "auto"],
+  "differs": {
+    "AISetDSPSampleRate": "the game's compiler puts AIGetStreamPlayState into it, clang calls it: the registers and memory get the same",
+    "AISetStreamSampleRate": "the game's compiler puts AIGetStreamPlayState into it, clang calls it: the registers and memory get the same",
+    "AIInit": "the game's compiler puts AISetStreamVolRight and AISetStreamVolLeft into it, clang calls them: the registers and memory get the same",
+    "AIDmaInterrupt": "AICallOnStack notes the old stack in sOldStack, clang's version of it doesn't",
+    "AICallOnStack": "C can't change the stack: clang's version only calls, and doesn't note the old stack in sOldStack"
+  }
+}

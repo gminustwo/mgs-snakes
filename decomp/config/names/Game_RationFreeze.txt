@@ -1,0 +1,4 @@
+7F19C108 RationFreezeUpdate
+7F19C584 RationFreezeEnd
+7F19C588 RationFreezeInit
+7F19C600 NewRationFreeze

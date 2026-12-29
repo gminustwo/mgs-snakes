@@ -1,0 +1,12 @@
+7F33FB18 Complain                 # a copy of the header's
+7F33FB6C SparkPlaceLight
+7F33FC70 SparkMove
+7F33FE64 SparkUpdate
+7F3400D8 SparkEnd
+7F340130 SparkInit
+7F3405D8 NewFortSpark               # its messages name it
+7F4910B0 sCorners
+7F4910F0 sBounce
+7F491100 sSize
+7F491110 sCounts
+7F49111C sColors

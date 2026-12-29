@@ -1,0 +1,7 @@
+7F2294FC LeakyThingHit          # TargetSetFunc gets it
+7F2297A4 LeakyThingUpdate       # set by NewLeakyThing
+7F229840 LeakyThingEnd
+7F229888 LeakyThingRead         # the options p, r, m, e
+7F229988 LeakyThingInitTarget
+7F229AB4 LeakyThingInit
+7F229BD0 NewLeakyThing          # (name, maps), from a script: in the table at 7F46EE1C. What it is a model of is a guess

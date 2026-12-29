@@ -1,0 +1,5 @@
+7F1D0F2C WadingSplashUpdate      # set by fn_7F1D1614
+7F1D1388 WadingSplashEnd         # the same
+7F1D13CC WadingSplashFill
+7F1D1564 WadingSplashInit
+8057EF38 gWadingSplashes         # no more than five of them

@@ -1,0 +1,11 @@
+805A8F20 sFreeSlot
+805A8F24 sResources
+805A9F24 sLoaders
+7F3C83F4 ResourceFind
+7F3C8470 ResourceId
+7F3C8480 ResourceGet
+7F3C84B4 ResourcePut
+7F3C8524 ResourceSetLoader
+7F3C854C ResourceClearLoaders
+7F3C8574 ResourceClear
+7F3C859C ResourceClearAgain

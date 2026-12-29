@@ -1,0 +1,21 @@
+8003F774 GXDefaultTexRegion      # GXInit sets them for GXLoadTexObj and GXLoadTlut
+8003F870 GXDefaultTlutRegion
+8003F894 GXShutdown              # called before the console resets, until it returns 1
+8003FA24 GXInit
+800401BC GXInitState             # what GXInit did itself in Red Two
+801E6580 sWhite
+801E65A0 sFormats
+801E6670 sProjection
+801E668C sRegions
+801E674C sShutdown
+8020AF40 sFirstFifo
+8020AFC0 sData
+8027DF08 sVersion
+8027E3E0 gGxPi
+8027E3E4 gGxCp
+8027E3E8 gGxPe
+8027E3EC gGxMi
+8027E3F0 sMemoryCount
+8027E3F8 sMemoryTime
+8027E400 sShutdownBegun
+8027E404 sShutdownKnown

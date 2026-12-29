@@ -1,0 +1,9 @@
+7F20BB60 BreathReadMessages
+7F20BC08 BreathMove
+7F20C294 BreathUpdate
+7F20C3B0 BreathEnd
+7F20C3F8 BreathSetPrim
+7F20C60C BreathInit
+7F20C864 NewBreathOf            # (name, number, matrix, offset, flags): for somebody who moves
+7F20C8C0 BreathNumberTake       # as WatcherNumberTake
+7F20C958 BreathNumberFree

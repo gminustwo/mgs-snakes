@@ -1,0 +1,24 @@
+{
+ "args": {
+  "SceneBlurNearInit": {
+   "2": [
+    0,
+    3
+   ]
+  },
+  "NewSceneBlurNear": {
+   "2": [
+    0,
+    3
+   ]
+  }
+ },
+ "types": {
+  "SceneBlur": {
+   "mLayers": [
+    -1,
+    10
+   ]
+  }
+ }
+}

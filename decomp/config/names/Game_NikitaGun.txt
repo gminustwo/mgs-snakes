@@ -1,0 +1,13 @@
+7F253AB8 NikitaGunSound
+7F253B00 NikitaGunMoveOn
+7F253B34 NikitaGunUpdate
+7F253EB8 SituationFlagsSet
+7F253ECC SituationFlagsClear
+7F253EE0 NikitaGunFollowMap
+7F253F38 ObjectUseTextures
+7F253F6C NikitaGunEnd
+7F254030 NikitaGunInit
+7F25415C NikitaGunNew
+7F254264 NewNikitaGun            # the weapons' table at 7F485128, number 6 (gWeaponNames)
+7F2542BC NikitaCommand           # in the script commands' table at 7F46E8B8, name 0x2D67F8
+7F4831B0 sMuzzle

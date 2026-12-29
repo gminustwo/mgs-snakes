@@ -1,0 +1,38 @@
+7F280378 ElevatorSoundScaled
+7F28042C ElevatorSound
+7F280454 ElevatorSend
+7F280494 ElevatorTellLamps
+7F2804D0 ElevatorReadMessages   # 0 come, 1, 4, 6 leave, 2, 5 Snake arrives in it, 3 stand open (guesses)
+7F2807FC WallUse                # clears its flag 8
+7F280810 ElevatorHoldsEnemy
+7F2808DC ElevatorHoldsSnake
+7F280930 ElevatorOpenNow
+7F280A64 ElevatorOpens
+7F280C64 ElevatorShuts
+7F280E40 ElevatorIsOpen
+7F280F10 ElevatorRides
+7F28100C ElevatorUpdate
+7F281088 ElevatorDoorEnd
+7F2810C0 ElevatorEnd
+7F281114 ElevatorDoorInit
+7F28127C ObjectUseTextures
+7F2812B0 ElevatorInit
+7F281650 NewElevator            # in a table of things that a script makes
+7F2816EC PanelLeave
+7F281850 SituationFlagsClear
+7F281864 PanelRead
+7F28196C ScriptTell
+7F2819AC PanelAct
+7F281EB0 SituationFlagsSet
+7F281EC4 PanelHit               # Snake's mHitFunc
+7F281EE4 PanelOrder
+7F28209C ElevatorPanelCommand   # in a table of script commands
+805804A8 sFloor
+805804AC sFlags
+805804B0 sElevator
+805804B4 sCamera
+805804B8 sOrder
+805804C8 sYaw
+805804CC sCameraTarget
+805804DC sCameraEye
+805804EC sFloorNow

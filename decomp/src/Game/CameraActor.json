@@ -1,0 +1,8 @@
+{
+ "differs": {
+  "CameraMove": "as in BlendAround (CameraBlend.json): only the w of mEye and mTarget",
+  "CameraHold": "as in CameraMove, which it reaches by calling the update once",
+  "CameraActorUpdate": "as in CameraMove, which it calls"
+ },
+ "types": {"Camera": {"mView": [0, 1]}}
+}

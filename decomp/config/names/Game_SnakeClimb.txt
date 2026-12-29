@@ -1,0 +1,21 @@
+7F282AD4 ClimbTell
+7F282B28 ClimbTurn
+7F282BB8 ClimbAct
+7F282E90 JumpDownAct
+7F28317C ClimbIsHere
+7F2835C4 JumpIsHere
+7F283830 AbsF
+7F283850 ClimbCanFollow
+7F283888 ClimbAsk
+7F283A8C SnakeClimbCommand      # in a table of script commands
+7F283AE8 SnakeClimbOnCommand    # the same
+7F4848A0 sActNames
+80580528 sIsOn
+8058052C sHeightRange
+80580530 sHeight
+80580534 sYaw
+80580538 sFlags
+8058053C sScript
+80580540 sBox
+80580544 sMotions
+80580558 sTrigger

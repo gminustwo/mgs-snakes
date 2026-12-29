@@ -1,0 +1,21 @@
+7F3596C0 TagNameUnlink
+7F35974C TagNamesMerge
+7F3597B4 TagNamesSort
+7F359844 FromDecimal
+7F35985C TagNamesCountTime
+7F359B4C DaysOfMonth
+7F359BCC TagNameToScreen
+7F359C34 TagNameIsInPicture
+7F359CAC TagNameGlow            # guess: what the button does to them
+7F359DB4 TagNamePlace
+7F359E94 TagNameHasBirthday     # "Happy birthday!!" is printed then
+7F359EF0 TagNameDraw
+7F359FAC TagNameUpdate
+7F35A1CC TagNameFree
+7F35A20C TagNamesUpdate
+7F35A380 TagNamesEnd
+7F35A3CC TagNamesInit
+7F35A5A4 TagNameEnd             # called when a guard, Meryl or a watcher ends
+7F35A5E8 NewTagNames            # in gAllActors; a name is shown when Snake has the dog tag of its number (7F37CE50)
+805816E8 sTagNames
+805816EC sHeld

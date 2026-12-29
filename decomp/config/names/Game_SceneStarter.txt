@@ -1,0 +1,9 @@
+7F3F2704 StarterUpdate
+7F3F2740 StarterEnd             # empty
+7F3F2744 StarterRun             # returns 1
+7F3F274C StarterStart           # message 0
+7F3F27A4 StarterStop            # message 1: empty
+7F3F27A8 StarterPlaced          # empty
+7F3F27AC StarterInit
+7F3F27F4 StarterMessage
+7F3F288C NewSceneStarter        # guess. Called in Game/SceneThingsMore.c

@@ -1,0 +1,5 @@
+7F1A62AC DemoFigureGlowUpdate
+7F1A62B0 DemoFigureGlowEnd
+7F1A62B4 DemoFigureGlowInit
+7F1A62BC DemoFigureGlowMessage
+7F1A6340 NewDemoFigureGlow       # called for an event of a cutscene (7F1AFD24)

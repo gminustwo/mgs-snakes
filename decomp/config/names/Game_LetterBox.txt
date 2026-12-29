@@ -1,0 +1,12 @@
+7F219B64 LetterBoxMessages
+7F219D08 LetterBoxMake
+7F219FE8 GXEnd
+7F21A024 LetterBoxUpdate
+7F21A1B8 LetterBoxEnd
+7F21A228 LetterBoxReadOptions
+7F21A2CC LetterBoxDraw
+7F21A2F8 LetterBoxInit
+8057F6D8 gLetterBox
+7F219FEC GXTexCoord2u16
+7F219FFC GXColor4u8
+7F21A014 GXPosition2s16

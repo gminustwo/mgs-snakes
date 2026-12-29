@@ -1,0 +1,14 @@
+7F341384 BookBodyMiddle         # half the size of the box around both covers, and how far its lowest point is below 0
+7F3414C8 BoxExtend                # a copy of the header's
+7F341580 VectorApplyAgain       # guess: an inline of a header
+7F3415A0 NormalApply              # a copy of the header's
+7F3415FC BookFall
+7F3418E4 MatrixMoveBy             # a copy of the header's
+7F341924 MatrixTurnBy           # guess: an inline of a header
+7F341A64 BookFallOver
+7F341F84 BookTurnPage
+7F342550 BookThrow
+7F341C6C BookPagesMove
+7F342190 BookPlaceCovers
+7F34222C BookBodyMove
+7F3425F4 BookHit                # given to TargetSetFunc

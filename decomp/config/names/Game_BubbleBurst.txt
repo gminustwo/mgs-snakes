@@ -1,0 +1,10 @@
+7F3534D8 BubbleBurstMessages
+7F353558 BubbleBurstUpdate
+7F353A7C Random01
+7F353AC4 Random
+7F353AE8 RandomBothWays
+7F353B40 PrimUseTexture
+7F353B74 BubbleBurstEnd
+7F353BA8 BubbleBurstMakePrim
+7F353E0C BubbleBurstInit
+7F353EE0 NewBubbleBurst         # Snake drowns: Game/SnakeSwimActs.c names it "bubbles when he has drowned"

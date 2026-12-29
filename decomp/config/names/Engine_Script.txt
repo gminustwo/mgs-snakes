@@ -1,0 +1,8 @@
+7F3C6A18 ScriptMore            # returns where the option's next value is, NULL at the end or at the next option
+7F3C6A54 ScriptNextNumber
+7F3C6AE0 ScriptNextString
+7F3C6A78 ScriptNextVector
+7F3C6AAC ScriptNextAngles
+7F3C694C ScriptString
+7F3C6284 ScriptRead            # one value: its kind and itself; returns what follows
+7F3C74D8 ScriptAddCommands     # puts a table of commands on the interpreter's list

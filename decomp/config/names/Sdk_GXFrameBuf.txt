@@ -1,0 +1,14 @@
+80043368 GXSetDispCopyFrame2Field        # from Red Two (Sdk/GXFrameBuf), as the rest
+8004338C GXSetCopyClamp
+800433E4 GXSetDispCopyYScale
+800434B0 GXSetCopyClear
+80043730 GXSetDispCopyGamma
+80043744 GXCopyDisp
+80043A38 GXClearBoundingBox
+801E6928 gGxModeNtsc             # GXInit takes one by the television's format
+801E6964 gGxModeMpal
+801E69A0 gGxModePal
+801E69DC gGxModeEurgb60
+8004310C GXSetDispCopySrc
+80043204 GXSetDispCopyDst
+80043528 GXSetCopyFilter

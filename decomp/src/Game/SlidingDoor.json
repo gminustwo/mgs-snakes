@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "SlidingDoorUpdate": "clang works out isFree only where it is used and so reads gState->x13e_ less often: it shows only with a made-up gState at NULL"
+ }
+}

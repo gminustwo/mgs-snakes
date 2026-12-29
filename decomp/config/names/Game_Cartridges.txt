@@ -1,0 +1,4 @@
+7F483DC0 sBreech                # fn_7F26E954's smoke comes from here
+7F26F0D0 RandomBothWays
+7F26E078 Random
+7F26E09C Random01

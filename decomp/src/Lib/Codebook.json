@@ -1,0 +1,2 @@
+{"compiler": "2.5", "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-pool", "off", "-inline", "off,deferred", "-sdata", "0", "-sdata2", "0"],
+ "differs": {"vorbis_book_decodevs_add": "made-up sizes give loops so long that the game's code runs into the limit of instructions"}}

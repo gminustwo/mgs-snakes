@@ -1,0 +1,6 @@
+7F452AEC WispsUpdate
+7F452AF0 WispsEnd
+7F452B48 WispsMessage
+7F452BB8 WispsInit
+7F452C64 NewWisps               # a cutscene makes it (Game/SceneThingsC.c)
+7F452D48 NewWispsCommand        # in gAllActors (7F46EEC4), under 0xA55EFB

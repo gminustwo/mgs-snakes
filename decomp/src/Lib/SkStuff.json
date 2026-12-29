@@ -1,0 +1,1 @@
+{"compiler": "2.5", "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-pool", "off", "-inline", "off,deferred", "-sdata", "0", "-sdata2", "0"], "flags": ["-fno-finite-loops"]}

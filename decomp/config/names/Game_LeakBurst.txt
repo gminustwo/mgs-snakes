@@ -1,0 +1,5 @@
+7F22C570 LeakBurstMove
+7F22C5FC LeakBurstUpdate        # set by fn_7F22CC28
+7F22C6D4 LeakBurstEnd
+7F22C700 LeakBurstMake
+7F22CB3C LeakBurstInit

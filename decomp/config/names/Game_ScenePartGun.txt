@@ -1,0 +1,5 @@
+7F1A3F20 ScenePartGunUpdate
+7F1A3F24 ScenePartGunEnd
+7F1A3F28 ScenePartGunInit
+7F1A3F30 ScenePartGunMessage
+7F1A3F80 NewScenePartGun

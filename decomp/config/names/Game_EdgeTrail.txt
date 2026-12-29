@@ -1,0 +1,10 @@
+7F40580C EdgeCurveClear
+7F405854 EdgeTrailRestart
+7F405A1C EdgeTrailMove
+7F405FA0 EdgeTrailUpdate         # set by NewEdgeTrail
+7F4060F4 EdgeTrailEnd            # the same
+7F406128 EdgeTrailInit
+7F4063B4 EdgeTrailMakeVertices
+7F4065F8 EdgeTrailMakePrim
+7F406684 EdgeTrailMessage        # set by NewEdgeTrail
+7F4068CC NewEdgeTrail

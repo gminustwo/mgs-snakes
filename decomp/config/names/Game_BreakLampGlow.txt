@@ -1,0 +1,12 @@
+7F246D54 GlowSetAlpha
+7F246D74 GlowPlace
+7F246E38 GlowBreak
+7F247154 GlowFade
+7F247250 GlowEndAct
+7F247274 GlowMessage
+7F2472E8 GlowUpdate
+7F247320 GlowShine
+7F247478 GlowEnd
+7F2474A4 GlowInit
+7F24777C NewBreakLampGlow       # made by the lamp of Game/BreakLamp.c
+7F482CB8 sBroken

@@ -1,0 +1,29 @@
+80023830 NoSwitchCallback
+80023834 OSInitThreads          # from Red Two (Sdk/OSThread), as most of the file
+8002398C OSInitThreadQueue
+8002399C OSGetCurrentThread
+800239A8 OSDisableScheduler
+800239E8 OSEnableScheduler
+80023A28 UnsetRun
+80023A90 OSGetEffectivePriority
+80023ACC SetEffectivePriority
+80023C8C OSRaisePriority        # called by OSLockMutex
+80023CDC SelectThread
+80023F04 OSReschedule
+80023F34 OSYieldThread
+80023F70 OSCreateThread
+80024158 OSExitThread
+8002423C OSCancelThread
+800243F8 OSResumeThread
+80024680 OSSuspendThread
+800247F0 OSSleepThread
+800248DC OSWakeupThread
+800249E0 OSFillStack
+801EE858 sRunQueues
+801EE958 sIdleThread
+801EEC70 sFirstThread
+801EEF88 sIdleContext
+8027DE28 sSwitchCallback
+8027E0C0 sRunBits
+8027E0C4 sRunHint
+8027E0C8 sSchedulerOff

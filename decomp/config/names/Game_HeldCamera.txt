@@ -1,0 +1,12 @@
+7F243AB4 HeldCameraMessage
+7F243C40 HeldCameraBack         # what is on the screen comes back after a picture
+7F243CF8 HeldCameraLook
+7F243DC0 HeldCameraTry          # takes a picture when the button is pressed
+7F243EB0 HeldCameraShow
+7F243F3C HeldCameraUpdate
+7F24408C SituationFlagsSet
+7F2440A0 HeldCameraEnd
+7F244108 HeldCameraBegin
+7F244128 HeldCameraInit
+7F244260 NewHeldCameraOf
+7F244340 NewHeldCamera          # the item 15: in the table of items, 7F485440

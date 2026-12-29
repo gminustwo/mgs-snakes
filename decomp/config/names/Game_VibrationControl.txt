@@ -1,0 +1,12 @@
+7F014030 VibrationFileTable
+7F0140B4 VibrationFileFind
+7F014108 VibrationFileGet             # (name) -> the resource of kind 'v', its offsets made addresses
+7F0141F4 VibrationTableFind           # (name): PadVibration's script command plays what it returns
+7F0142D8 VibrationControlInit
+7F014340 VibrationControlSetMotion
+7F014348 VibrationControlUpdate
+7F01438C VibrationControlStart
+7F014494 VibrationControlStop
+7F0144C0 VibrationControlAddFlags
+7F0144DC VibrationControlClearFlags
+7F0144F8 VibrationStart

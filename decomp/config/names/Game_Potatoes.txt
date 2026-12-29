@@ -1,0 +1,16 @@
+7F334018 PotatoBoxEnd
+7F334120 PotatoBoxUpdate
+7F334260 BreakPotatoInit
+7F33430C NewBreakPotato
+7F334394 PotatoPieceFalls
+7F334544 MatrixMove             # a copy of the header's
+7F334578 MatrixTurnXY             # a copy of the header's
+7F33465C PotatoFollows
+7F3346E8 PotatoRests
+7F3346F0 PotatoBurst
+7F334780 PotatoFalls
+7F334AA4 Random01               # a copy of the header's
+7F334AEC Random                 # a copy of the header's
+7F48E300 gPotatoBounce
+7F48E310 gPotatoSizes
+7F48E330 gPotatoPieceSizes

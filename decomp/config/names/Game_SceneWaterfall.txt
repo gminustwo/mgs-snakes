@@ -1,0 +1,16 @@
+7F35D3F8 WaterfallReadMessages
+7F35D478 WaterfallStartDrop
+7F35D720 WaterfallStartPuff
+7F35D7E8 WaterfallFindSplash
+7F35D828 WaterfallMoveSplashes
+7F35D8EC WaterfallMovePuffs      # it also does the sounds, the wetness of the lens and the pad
+7F35E390 WaterfallUpdate         # set by NewSceneWaterfall
+7F35E698 WaterfallEnd            # the same
+7F35E7A4 WaterfallMakeDrops
+7F35E91C WaterfallMakePuffs
+7F35ECE0 WaterfallInit
+7F35F55C WaterfallMessage        # set by NewSceneWaterfall
+7F35F5F0 NewSceneWaterfall       # called at 7F1B26F8, one of the cutscenes' table; its text for NameHash says "player running water spray"
+7F491E88 sSoundWaits
+7F491E98 sSnakeParts
+7F491EA4 sVibration

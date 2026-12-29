@@ -1,0 +1,5 @@
+7F1B2820 SceneJetUpdate           # empty
+7F1B2824 SceneJetEnd              # empty
+7F1B2828 SceneJetInit             # returns 0
+7F1B2830 SceneJetMessage
+7F1B2934 NewSceneJet              # ActorNew with these functions

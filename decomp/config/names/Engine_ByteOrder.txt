@@ -1,0 +1,7 @@
+7F008260 ByteOrderFix         # (p, size): reverses the bytes if the files' order isn't this machine's
+7F0082B0 ByteOrderFix4
+7F0082D4 ByteOrderSet
+7F0082E8 ByteOrderFixS16      # the script reads its 16-bit numbers with it
+7F00830C ByteOrderFixS32
+7F45CA50 sHere
+7F46F908 sFile

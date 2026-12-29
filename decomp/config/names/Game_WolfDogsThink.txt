@@ -1,0 +1,25 @@
+7F448018 fn_7F448018            # its act 18: caught in the hall (a guess)
+7F4483CC fn_7F4483CC            # act 21
+7F4485A4 fn_7F4485A4            # act 2: goes to Snake's place
+7F448988 fn_7F448988            # act 3: walks its way
+7F448EA8 fn_7F448EA8            # 1: act 4, or the steps 0x2C and 0x2D
+7F448EE0 fn_7F448EE0            # act 4: sleeps (a guess: eyes shut)
+7F4492F8 fn_7F4492F8            # moves 0 and 1
+7F4494D0 fn_7F4494D0            # moves 2
+7F4498A0 fn_7F4498A0            # the camera
+7F44A3CC fn_7F44A3CC            # calls the function of the act
+7F44A57C WolfDogsUpdate         # ActorSetFuncs
+7F44B604 WolfDogsEnd
+7F44B6F4 WolfDogsMakeWalls
+7F44B7E0 WolfDogsReadPlace      # the option 'p'
+7F44B828 WolfDogsReadNumbers    # the option 'r'
+7F44B87C WolfDogsInit
+7F44C554 NewWolfDogs
+7F446B98 TargetClearFlags       # Game/Target.h, this source file's one copy: it stands between the functions of WolfDogsActs.c
+7F497DE4 sFrame                 # gFrames, set by fn_7F4492F8 and read nowhere
+7F497DE8 sBreathOffset
+7F497DF8 sBreathFlags
+7F497DFC sTiredBreathOffset
+7F497E0C sTiredBreathFlags
+7F497E10 sSmallBreathOffset
+7F497E20 sSmallBreathFlags

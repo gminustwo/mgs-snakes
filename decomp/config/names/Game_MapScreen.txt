@@ -1,0 +1,7 @@
+7F245DF8 MapScreenMessage
+7F245EC4 MapScreenStay
+7F245F10 MapScreenUpdate
+7F245F98 MapScreenMove
+7F246110 MapScreenEnd
+7F24613C MapScreenInit
+7F2461F8 NewMapScreen           # its file of pictures: "map_screen"

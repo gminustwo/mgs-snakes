@@ -1,0 +1,11 @@
+7F3F459C FountainUpdate
+7F3F45D8 FountainEnd
+7F3F4620 FountainRun
+7F3F4648 FountainPlaced         # empty
+7F3F464C FountainBegin          # phase 1 (sPhases)
+7F3F4690 FountainFrame
+7F3F5020 FountainInit
+7F3F51E8 NewSparkFountain       # guess at what it looks like. Called by Game/SceneFountain.c
+7F4948E8 sPhases
+7F4948F8 sPuffs
+7F494904 sStreaks

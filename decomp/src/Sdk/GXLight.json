@@ -1,0 +1,10 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "differs": {
+  "GXLoadLightObjImm": "the game stores two numbers at a time into the commands' address, ours one by one: the chip gets the same words in the same order"
+ }
+}

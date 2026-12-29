@@ -1,0 +1,3 @@
+7F37CD7C fn_7F37CD7C
+7F37CDAC fn_7F37CDAC
+7F37CF10 fn_7F37CF10              # a command of the scripts (table 7F46F02C)

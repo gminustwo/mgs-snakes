@@ -1,0 +1,35 @@
+7F3C2A24 SurfacesInit           # the hook, once
+7F3C2A94 SurfaceShow
+7F3C2AD4 SurfaceHide
+7F3C2B14 SurfaceBoxOutside      # 0, 1: partly, 2: all of it
+7F3C2CA0 AbsF
+7F3C2CC0 CubicMake
+7F3C2D74 Vec4Between            # paired singles
+7F3C2DA0 SurfaceDrawShiny       # a guess: the picture's coordinates come from the mirrored direction
+7F3C330C GXEnd                  # empty
+7F3C3310 GXTexCoord2f32
+7F3C3320 GXColor4u8
+7F3C3338 GXPosition3f32
+7F3C334C SurfaceDrawPlain
+7F3C3748 SurfaceDraw
+7F3C3FDC GXSetTexCoordGen
+7F3C4004 SurfaceDrawAll         # what the hook calls
+7F3C424C SurfaceNew             # (flags, quads, points)
+7F3C4348 SurfaceFree
+7F3C4368 SurfaceFindBoxes
+7F3C470C SurfaceSetDetail
+7F46B09C sPowers
+7F46B1AC sSlopes
+7F46B2BC sHermite
+7F493548 sReflectionPlace
+805A1420 sReady
+805A1424 sOffset
+805A1430 sScale
+805A143C sTexMatrix
+805A147C sReflection
+805A14AC sCamera
+805A14DC sToCamera
+805A150C sToEye
+805A153C sWorld
+805A156C sTexMtx
+805A159C sHook

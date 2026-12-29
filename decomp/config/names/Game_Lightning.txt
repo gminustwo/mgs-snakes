@@ -1,0 +1,9 @@
+7F17D84C LightningStrike
+7F17E278 LightningRandom        # (self, count): below count, from the actor's own seed
+7F17E354 LightningMove
+7F17E5D4 DotPlace
+7F17E634 LightningUpdate
+7F17E934 LightningEnd
+7F17E968 LightningMakePrim      # "flare0_msk"
+7F17EAAC LightningInit          # the script's options p, r (place, angles), w, h (size), m, l (heard only that near)
+7F17EDCC NewLightning           # (name, map): in gAllActors as 6736B8

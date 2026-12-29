@@ -1,0 +1,12 @@
+7F35F70C WaterfallReadMessages
+7F35F78C WaterfallStartDrop
+7F35FA80 WaterfallStartPuff
+7F35FC14 WaterfallFindSplash
+7F35FC54 WaterfallMoveSplashes
+7F35FD20 WaterfallMovePuffs
+7F36016C WaterfallSoundUpdate    # also called by ScriptSoundUpdate
+7F36029C WaterfallUpdate         # set by NewWaterfallScript
+7F360750 WaterfallEnd            # the same
+7F360868 WaterfallMakeDrops
+7F3609E0 WaterfallInit
+7F361660 NewWaterfallScript      # a script's command, 52911A in the list at 7F46EB2C

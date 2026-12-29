@@ -1,0 +1,11 @@
+7F019D04 ListHas
+7F019D54 WeaponBarsWeapon      # 7F28F1FC asks this and the next with the weapon and the item in hand (+0x9B0, +0x9C8)
+7F019D84 ItemBarsWeapon
+7F019DB4 WeaponBarsItem        # 7F28F344, the same for an item
+7F019DE4 ItemBarsItem
+7F46FC08 sWeaponsWithWeapon
+7F46FC60 sBoxesAndGoggles
+7F46FC84 sItemsWithWeapon
+7F46FCDC sAimedWeapons
+7F46FCFC sWeaponsWithItem
+7F46FDA0 sItemsWithItem

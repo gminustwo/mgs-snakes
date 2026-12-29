@@ -1,0 +1,42 @@
+7F2EB5B8 RadarTurn
+7F2EB670 RadarDrawWalls
+7F2EB814 GXEnd
+7F2EB818 GXTexCoord2s16
+7F2EB828 GXColor1u32
+7F2EB834 GXPosition3s16
+7F2EB848 RadarDrawMovingWalls
+7F2EB9C0 RadarDrawGrounds
+7F2EBAC0 PictureSetWhole
+7F2EBB2C RadarChoose
+7F2EBC94 RadarAlarm
+7F2EBCE8 RadarPlaceShade
+7F2EBE6C RadarSetPanel
+7F2EBFFC RadarMarkIsKnown           # returns 1; the name is a guess
+7F2EC004 AbsF
+7F2EC024 RadarDrawMarks
+7F2ECB28 GXPosition3f32
+7F2ECB3C RadarColorPanel
+7F2ECD10 RadarUpdatePanel
+7F2ECF8C RadarSetAlarm
+7F2ED0DC RadarMove
+7F2ED420 PictureCutToSize
+7F2ED464 RadarHasMap
+7F2ED490 RadarReadMessages
+7F2ED520 RadarDraw
+7F2ED5A8 RadarUpdate
+7F2ED99C RadarEnd
+7F2ED9F8 RadarInitPictures
+7F2EDE7C RadarInitState
+7F2EDF00 RadarInit
+7F2EE030 NewRadar                   # in the table of actors the script makes (0x33CB5B)
+7F2EE0D8 RadarZoomCommand           # in a table of script commands (0xFEE3C9)
+7F467528 kWallColors
+7F467538 kSightColors
+7F486700 sNoises
+7F48670C sArrow
+7F486724 sPlainColors
+7F48672C sWatcherColors
+7F486734 sSpecialColors
+7F48673C sAlwaysColors
+7F486744 sFriendColors
+80581330 sRadar

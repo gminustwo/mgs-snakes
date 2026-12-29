@@ -1,0 +1,13 @@
+7F29F488 RollHits        # guess: the function of the box that hits others while he rolls; forgets a target with one of two flags
+7F485E58 sHardLanding1   # guess: the first motor's vibration when he rolls down more than 3000
+7F485E5C sHardLanding2   # and the second one's
+7F292CC4 AbsF            # the copy of this file (Snake's)
+7F29F4E0 SnakeRollAct
+7F2A01F0 SnakeSquatAct
+7F2A05C4 SnakeLieDownAct
+7F2A0A18 SnakeLieAct
+7F2A0F94 SnakeCrawlAct
+7F2A1530 SnakeCrawlBackAct
+7F2A1A70 SnakeRiseAct
+7F2A1D40 SnakeToSquatAct
+7F2A1EEC SnakeToSquatBackAct

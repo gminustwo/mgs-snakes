@@ -1,0 +1,16 @@
+7F0FC880 SquareVec
+7F0FC8AC SquareVec3
+7F0FC8D8 ProductsOfVec3
+7F0FC938 PartPush                       # x2/a2 + y2/b2 + z2/c2 < 1 without divisions, a, b, c from the part's box; then scaled to 1
+7F0FCC3C PartsPushSlow
+7F0FCD2C PartsPush
+7F0FCDEC PartsPushOfModel
+7F0FCEA8 PartNumberPush
+7F0FCF10 PartNumberPushOfModel
+80561C80 gVuQuotient
+80561C84 gVuMatrix3
+80561CC4 gVuMatrix2
+80561D04 gVuMatrix
+80561D44 gVuVec3
+80561D54 gVuVec2
+80561D64 gVuVec

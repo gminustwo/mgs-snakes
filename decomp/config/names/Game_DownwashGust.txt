@@ -1,0 +1,13 @@
+7F3D0554 GustPuffWait
+7F3D0610 GustPuffStart
+7F3D0684 GustPuffGrow
+7F3D06F8 GustPuffAge
+7F3D0728 GustPuffPlace
+7F3D0874 DownwashGustUpdate
+7F3D0B0C DownwashGustEnd
+7F3D0B40 DownwashGustSetUp
+7F3D0CCC DownwashGustInit       # texture "fog02_msk"
+7F3D0D48 DownwashGustShow
+7F3D0DD8 DownwashGustHide
+7F3D0DFC DownwashGustMessage
+7F3D0E58 NewDownwashGust        # (place)

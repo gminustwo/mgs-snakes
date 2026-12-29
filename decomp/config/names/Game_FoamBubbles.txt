@@ -1,0 +1,8 @@
+7F40A528 FoamBubblesUpdate
+7F40ABBC FoamBubblesEnd
+7F40ABF0 FoamBubblesInit
+7F40B02C FoamBubblesMakeVertices
+7F40B134 FoamBubblesMakePrim
+7F40B1C4 FoamBubblesMessage
+7F40B354 FoamBubblesSetPicture
+7F40B564 NewFoamBubbles         # 0x19341 is the hash of "awa", foam

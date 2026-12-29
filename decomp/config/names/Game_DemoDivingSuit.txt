@@ -1,0 +1,4 @@
+7F1A6D68 DemoDivingSuitUpdate
+7F1A6D6C DemoDivingSuitEnd
+7F1A6DDC DemoDivingSuitInit
+7F1A6F20 NewDemoDivingSuit       # called for an event of a cutscene (7F1AF9FC)

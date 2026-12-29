@@ -1,0 +1,20 @@
+7F01C9EC ZoneDoorsInit
+7F01CA18 ZoneDoorOnWay
+7F01CB00 ZoneDoorAt
+7F01CB44 ZoneDoorBetween
+7F01CBA0 ZoneDoorSet
+7F01CBE8 ZoneDoorSetFunc
+7F01CBF4 ZoneDoorAdd
+7F01CC74 ZoneDoorRemove
+7F01CD24 ZoneDoorAsk
+7F01CD70 ZoneUserSet           # guards make them with their Control
+7F01CD8C ZoneUserAdd
+7F01CDE0 ZoneUserRemove
+7F01CE58 ZoneUserFind
+7F01CEC0 ZoneUserAt
+7F01CF00 ZoneIsMarked
+7F01CF28 ZoneMarkedOnWay
+7F01D010 ZoneMarkedOnWay2
+7F01D0F8 ZoneUserAtBut
+7F01D16C ZoneClearFlagsCommand
+80556C58 gZoneLists

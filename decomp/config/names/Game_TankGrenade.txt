@@ -1,0 +1,10 @@
+7F02BBB0 LiesOn
+7F02BDB8 TankGrenadeGravity      # sGravity as a whole number
+7F02BDD8 TankGrenadeUpdate       # called through a pointer of the grenade's file
+7F02CA5C TankGrenadeHitMan
+7F02CB80 TrailColor
+7F02CBEC GrenadeTrailNew
+7F02CCF4 GrenadeTrailUpdate
+7F4709A8 sThrowTime
+7F4709AC sGravity
+80557708 gTank

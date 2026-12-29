@@ -1,0 +1,7 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "SystemCallVector": "assembly that ends an exception (rfi), which the test engine doesn't run; clang gets the same register writes in C",
+  "SystemCallVectorEnd": "only marks the end of the code in front of it: the game's has no return and runs on into the next function, nobody calls it"
+ }
+}

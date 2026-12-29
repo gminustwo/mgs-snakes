@@ -1,0 +1,9 @@
+7F3E4310 SpriteFountainDraw     # moves the sprites and writes the prim
+7F3E4884 SpriteFountainMakeNew
+7F3E4EC0 SpriteFountainUpdate
+7F3E4F2C SpriteFountainEnd
+7F3E4F78 SpriteFountainMakeList # links the free ones
+7F3E4FA0 SpriteFountainMakeVertices
+7F3E5074 SpriteFountainInit
+7F3E51BC SpriteFountainMessage
+7F3E5470 NewSpriteFountain      # called by fn_7F3E0EA0

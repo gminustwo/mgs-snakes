@@ -1,0 +1,11 @@
+7F3D3658 ScreenCopySetCorners
+7F3D36C8 ScreenCopyDraw
+7F3D3A4C GXEnd
+7F3D3A50 GXTexCoord2f32
+7F3D3A60 GXNormal3f32
+7F3D3A8C GXPosition3f32
+7F3D3AC8 ScreenCopyUpdate
+7F3D3ACC ScreenCopyEnd
+7F3D3B0C ScreenCopyInit
+7F3D3B94 ScreenCopyMessage
+7F3D3BFC NewScreenCopy          # (matrix)

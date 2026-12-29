@@ -1,0 +1,5 @@
+7F21CBD0 PlacedSpriteUpdate
+7F21CE6C PlacedSpriteEnd
+7F21CE98 PlacedSpriteFill
+7F21CFA0 PlacedSpriteInit
+7F21D188 NewPlacedSprite        # called at 7F3829CC

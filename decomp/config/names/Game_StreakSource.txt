@@ -1,0 +1,5 @@
+7F1AD894 StreakSourceUpdate
+7F1AD898 StreakSourceEnd
+7F1AD89C StreakSourceInit
+7F1AD8A4 StreakSourceMessage
+7F1AD9E8 NewStreakSource     # actor of a cutscene, see its message function

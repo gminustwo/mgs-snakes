@@ -1,0 +1,47 @@
+7F39A290 MusicUpdate        # called every frame: the fades, the commands, what is playing
+7F39A2B8 MusicClear         # clears 83 variables of the driver, one by one
+7F39A93C MusicInit
+80581B2C gSoundTracks       # volume, fade and place of each track; commands 0xF8, 0xFB, 0xFC and 0xFD set them
+805819D4 gSoundSides
+80585B20 gMusicWaiting      # commands for the music, 0: free
+80585B1C gMusicWrite
+80585B18 gMusicRead
+80585980 gSpeechVolumeOn    # commands 0xFF000007 and 8
+7F39858C FadeFrames         # a command to a number of frames, for fn_80051688
+7F3985D8 MusicStep          # takes one command from the list
+7F39909C LastCommand
+7F3990B0 FadeInStep
+7F399164 FadeInStart
+7F39925C MusicVolumes
+7F3996E0 DriverInit
+7F39981C ChannelReset
+7F399840 ChannelsStart
+7F399964 FadeStep           # a command to what is taken away for each frame
+7F3999B8 VoicesClear
+7F399A14 VoicesSwap
+7F399A30 VoiceEnd
+7F399AB8 MusicCommand
+7F399DE0 VoicesFade
+7F39AA4C MusicStatus        # a word of flags and some times
+80581768 sWait
+8058176C sPending
+80581770 sOther
+80581774 sNow
+80581778 sVoices
+805817C4 sDuckStep
+805817C8 sDuck
+805817CC sDuckGoal
+805817D0 sDuckSaved
+80585B14 sQuiet
+80585B6C sDuckLeast
+80585B74 sVolumes
+80585BF4 sFaded
+80585C00 sFadeInWanted
+80585C04 sFades
+80585C84 sFadeSteps
+80585D04 sFadeInStep
+80585D08 sPaused
+80585D10 sState
+80585D14 sPlaying
+80585D74 sStatusCopy
+80585D94 sStatus

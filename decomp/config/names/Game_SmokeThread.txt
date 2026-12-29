@@ -1,0 +1,6 @@
+7F407E94 SmokeThreadUpdate       # set by NewSmokeThread
+7F408614 SmokeThreadEnd          # the same
+7F408648 SmokeThreadInit
+7F4089A4 SmokeThreadMakeVertices
+7F408D48 SmokeThreadMakePrim
+7F408DDC NewSmokeThread          # its picture is the film of smoke that Game/SmokePuffs.c has

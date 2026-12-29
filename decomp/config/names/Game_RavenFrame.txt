@@ -1,0 +1,6 @@
+7F06200C RavenShowLife
+7F06204C RavenShowView         # his field of view on the radar
+7F0620A4 RavenMakeBar          # "RAVEN"
+7F06213C RavenFall
+7F0621D0 RavenStart
+7F0621F0 RavenFrame            # from the actor's update

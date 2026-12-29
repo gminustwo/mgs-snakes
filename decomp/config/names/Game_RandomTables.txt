@@ -1,0 +1,8 @@
+7F1C7530 Vec4sScale
+7F1C75B4 RandomMake01
+7F1C7648 RandomMakeBothWays
+7F1C76EC RandomFill01           # copies from a table of 4096 random numbers, from a random place on
+80575EB0 sHasBothWays
+80575EB4 sHas01
+80575EC0 sRandomBothWays
+80579EC0 sRandom01

@@ -1,0 +1,6 @@
+7F2DA144 DemoSkipSound          # (r5, r6): the stream's sound
+7F2DA184 DemoSkipUpdate
+7F2DA2D8 DemoSkipEnd
+7F2DA2E8 NewDemoSkip            # in the script's table as D9D584
+7F2DA3A4 NewDemoSkipByOne       # 4FBFCC
+80580E88 sDemoSkip

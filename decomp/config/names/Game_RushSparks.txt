@@ -1,0 +1,7 @@
+7F3D1750 RushSparksMove
+7F3D1960 RushSparksUpdate
+7F3D1A50 RushSparksEnd
+7F3D1A84 RushSparksMakeVertices
+7F3D1B58 RushSparksStart
+7F3D1ED4 RushSparksInit         # texture "col128_add"
+7F3D2004 NewRushSparks          # (count, matrix, before, spread, color, life, target, direction, fall, fastest, slowest)

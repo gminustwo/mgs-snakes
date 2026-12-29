@@ -1,0 +1,4 @@
+7F228D8C LineShowerUpdate       # the code of LineBurst.c with other fading
+7F228EC8 LineShowerEnd
+7F228EF4 LineShowerMake
+7F229244 LineShowerInit

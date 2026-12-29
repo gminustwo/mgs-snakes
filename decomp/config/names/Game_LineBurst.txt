@@ -1,0 +1,8 @@
+7F1B4C9C LineBurstUpdate
+7F1B4F30 LineBurstEnd
+7F1B4F5C LineBurstMake
+7F1B5238 Random
+7F1B525C Random01
+7F1B52A4 RandomBothWays
+7F1B52FC LineBurstInit
+7F1B53D8 NewLineBurst             # ActorNew with these functions; the surveillance cameras call it

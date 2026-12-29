@@ -1,0 +1,3 @@
+7F4272F0 WavePictureFromPixels # 16-bit pixels: brightness, color in turn
+7F427558 Smooth3
+7F42757C PhotoPack             # the only caller is PhotoTake

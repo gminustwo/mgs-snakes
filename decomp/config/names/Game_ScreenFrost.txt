@@ -1,0 +1,11 @@
+7F237F34 ScreenFrostDraw
+7F2380BC ScreenFrostEnd
+7F2380FC ScreenFrostUpdate
+7F2382C0 ScreenFrostInit
+7F2383D4 NewScreenFrost         # guess: a picture whose edges grow over the screen in half a minute; the stage's table, name FF6D53
+7F464B10 kPoints
+7F464B98 kTexCoords
+7F238094 GXEnd
+7F238098 GXTexCoord1x8
+7F2380A4 GXColor1x8
+7F2380B0 GXPosition1x8

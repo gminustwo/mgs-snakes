@@ -1,0 +1,10 @@
+7F2DF788 LiftSend
+7F2DF7C4 LiftReadMessages
+7F2DF838 ScriptVecOr             # the same code: 7F2E0420 (CurtainDoor)
+7F2DF8E8 LiftMoveFloor
+7F2DFA6C LiftMakeFloor
+7F2DFC00 ScriptTell
+7F2DFC40 LiftUpdate
+7F2E0078 LiftEnd
+7F2E00B8 LiftInit
+7F2E0320 NewLift                 # in the table of the scripts' functions, 7F46EA8C

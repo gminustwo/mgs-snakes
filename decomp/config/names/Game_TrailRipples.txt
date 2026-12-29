@@ -1,0 +1,10 @@
+7F3524A8 TrailRipplesAdd
+7F352890 RandomBothWays
+7F3528E8 Random
+7F35290C TrailRipplesUpdate
+7F35302C Random01
+7F353074 PrimUseTexture
+7F3530A8 TrailRipplesEnd
+7F3530E8 TrailRipplesMakePrim
+7F3532F0 TrailRipplesInit
+7F3533D8 NewTrailRipples

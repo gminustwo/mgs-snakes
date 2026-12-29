@@ -1,0 +1,7 @@
+7F1CB970 LevelPanelMessages
+7F1CB9F4 LevelPanelUpdate
+7F1CBB28 LevelPanelEnd
+7F1CBB74 LevelPanelMakePrim
+7F1CBD28 LevelPanelInit
+7F1CC320 NewLevelPanel          # in the table of what stage scripts can place, name 0xD6FB3F
+7F47ED90 sQuads

@@ -1,0 +1,3 @@
+7F213578 DogTagEnd
+7F21359C DogTagUpdate
+7F21367C DogTagInit

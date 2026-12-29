@@ -1,0 +1,11 @@
+7F087F4C RexFeet
+7F088270 RexSetMotion
+7F0883F4 RexTurnGoal
+7F088500 RexWalkInit
+7F08852C RexWalkSet
+7F088580 RexStep
+7F089078 RexStepEnd
+7F0890DC RexStepBegin
+7F089158 RexStepNothing        # its entry in the table follows RexStepBegin's
+7F4754B0 sSteps
+7F4754D0 sFollowsFeet

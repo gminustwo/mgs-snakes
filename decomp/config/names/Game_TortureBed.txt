@@ -1,0 +1,6 @@
+7F0A7FF8 BedUpdate
+7F0A8058 BedTakeSnake
+7F0A8094 BedMessages
+7F0A8144 BedEnd               # the same code as TankShellEnd
+7F0A817C BedInit
+7F0A8264 NewTortureBed        # (name, map), from a script: in the table at 7F46E6D4

@@ -1,0 +1,17 @@
+7F334B10 PotatoBoxPutOn
+7F334C90 ShortsToPlace          # a copy of the header's
+7F334CE4 ShortToFloat           # a copy of the header's
+7F334D14 LoadShort              # a copy of the header's
+7F334D1C PotatoBoxPlace
+7F334E30 MatrixMove             # a copy of the header's
+7F334E64 MatrixTurnXYZ          # a copy of the header's
+7F334FA4 PotatoBoxPlaceFlaps
+7F335194 PotatoBoxLies
+7F3353A4 PotatoBoxOpens
+7F335484 PotatoBoxFalls
+7F335764 Random01               # a copy of the header's
+7F3357AC Random                 # a copy of the header's
+7F3357D0 PotatoBoxRocks
+80581610 sFlaps
+7F48E350 gPotatoFlapsBack
+7F48E364 gPotatoFlapsFront

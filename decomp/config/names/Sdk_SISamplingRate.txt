@@ -1,0 +1,5 @@
+8001BEA8 SISetSamplingRate       # the name in its message
+8001BF8C SIRefreshSamplingRate
+801DF470 sRates60
+801DF4A0 sRates50
+8027DFF0 sMilliseconds

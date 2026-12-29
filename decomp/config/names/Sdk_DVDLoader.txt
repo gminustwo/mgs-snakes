@@ -1,0 +1,7 @@
+8002A9C0 DVDLoaderRead           # from Red Two (Sdk/DVDLoader)
+8002AA98 DVDLoadFileTable
+801EF3D8 sHeaderRoom
+801EF418 sBlock
+8027E198 sStep
+8027E19C sHeader
+8027E1A0 sDiskID

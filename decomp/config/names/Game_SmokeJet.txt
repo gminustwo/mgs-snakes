@@ -1,0 +1,8 @@
+7F25ECD4 SmokeJetSlow               # the film of its picture gets slower
+7F25F3FC SmokeJetDarken             # the colors go down by 1 every frame
+7F25FA50 SmokeJetUpdate
+7F25FA78 SmokeJetEnd
+7F25FAD8 SmokeJetMakePuffs
+7F25FE64 SmokeJetInit
+7F25FF04 NewSmokeJet                # texture F7C767; 7F2600FC, 7F260124, 7F26014C call it
+80580228 sJets                      # no more than 17, but for those that are needed

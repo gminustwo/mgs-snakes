@@ -1,0 +1,21 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "expanded": [
+  "SetRun",
+  "UpdatePriority"
+ ],
+ "differs": {
+  "OSExitThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs (with a thread in gCurrentThread, which the runs leave NULL)",
+  "OSCancelThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "OSResumeThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "OSSuspendThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "OSSleepThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs (with a thread in gCurrentThread, which the runs leave NULL)",
+  "OSWakeupThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "SelectThread": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs",
+  "OSFillStack": "only what is built in differs: the game's compiler put small functions of this file into their callers and clang calls them, or the other way round. With the file's own functions run for real in both and only the calls to others logged, nothing differs (with a thread in gCurrentThread, which the runs leave NULL)"
+ }
+}

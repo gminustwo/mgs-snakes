@@ -1,0 +1,79 @@
+7F0CC3E4 LiquidEdgeAt             # 0 to 7, by x and z
+7F0CCB68 LiquidObey               # starts the function that mCommand stands for
+7F0CCDE0 LiquidForgetHit
+7F0CCE1C LiquidFellOff            # mPosition past the walls, then LiquidHang
+7F0CCF5C LiquidIsGrabbed          # bits of mTouch.xc_
+7F0CD014 LiquidWasHitOnGuard
+7F0CD114 LiquidWasHit
+7F0CD184 LiquidStrike
+7F0CD870 LiquidStrikeWide
+7F0CD9EC LiquidTurnToSnake
+7F0CDA90 LiquidStandUp            # LiquidStand of LiquidMoves.c again; static, another name because that one is public
+7F0CDB84 LiquidGo                 # names of the moves: guesses from motions and sounds, the same as in Game_LiquidMoves.txt
+7F0CDCB4 LiquidRaiseGuard
+7F0CDD30 LiquidLowerGuard
+7F0CDDC8 LiquidWalk
+7F0CDE94 LiquidRun
+7F0CDF60 LiquidCircle
+7F0CE038 LiquidGuard
+7F0CE0E4 LiquidCircle2
+7F0CE1BC LiquidGuardStep
+7F0CE294 LiquidWatch
+7F0CE360 LiquidDash
+7F0CE470 LiquidStepsLeft
+7F0CE5C8 LiquidStepsRight
+7F0CE72C LiquidDodgeLeft
+7F0CE8E8 LiquidDodgeRight
+7F0CEAA4 LiquidPunch
+7F0CEBD0 LiquidPunch2
+7F0CECFC LiquidTwoPunches
+7F0CEE84 LiquidKick
+7F0CEF60 LiquidHighKick
+7F0CF060 LiquidThrust
+7F0CF178 LiquidCharge
+7F0CF4AC LiquidSwing
+7F0CF530 LiquidCombo
+7F0CF76C LiquidSlowCombo
+7F0CFA14 LiquidLeftCombo
+7F0CFD64 LiquidRightCombo
+7F0D00B4 LiquidDodge
+7F0D02BC LiquidHurt               # LiquidActor.c starts it, and the two others, after a hit
+7F0D0398 LiquidThrownBack
+7F0D04EC LiquidGuardHit
+7F0D0590 LiquidFall
+7F0D0694 LiquidLie
+7F0D072C LiquidGetUp
+7F0D086C LiquidThrown
+7F0D0974 LiquidHang
+7F0D0D58 LiquidToSnake
+7F0D0EA8 LiquidHeld
+7F0D115C LiquidHitFunc
+7F0D1168 TargetTurnOn
+7F0D1194 LiquidSetWalls
+7F0D11F4 LiquidSet
+7F0D120C LiquidSetBySnake
+7F0D1224 TargetTurnOff
+7F0D1254 LiquidEndSecond
+7F0D126C LiquidPlayMotion         # by sMotions
+7F478CE0 sMotions
+7F478D34 gLiquidShakes1           # for NewPadVibration, also used by LiquidMoves.c
+7F478D40 gLiquidShakes2
+7F478DC8 sMiddle
+7F478DD8 sLeftFist
+7F478DE8 sRightFist
+7F478DF8 sKick
+7F478E08 sLowKick
+7F478E18 sSpinKick
+7F478E28 sGetUpKick
+7F478E38 sStomp
+7F478E48 sStompLow
+7F478E58 sCharge
+7F478E68 sBody
+7F478E78 sSize
+7F478E88 sSizeHard
+7F478E98 sSizeKick
+7F478EA8 sSizeStomp
+7F478EB8 sPush
+7F478EC8 sPushNone
+7F478ED8 sPushUp
+7F478F50 sHeld

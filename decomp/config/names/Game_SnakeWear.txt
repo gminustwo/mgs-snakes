@@ -1,0 +1,9 @@
+7F2C61E0 SnakeWearSceneMessage  # while a cutscene runs (lbl_805732DC)
+7F2C6238 SnakeWearHolster       # "Scm_hol"
+7F2C6460 SnakeWearMask          # "rba_def_mh_mt"
+7F2C671C SnakeWearGasMask       # "gasmask"
+7F2C69D8 SnakeWearSnow          # "sna_def_sno_dcl_a", "_b": decals of snow
+7F2C6CC8 SnakeWearPoseSnow
+7F2C6ED4 SnakeWearUpdate
+7F2C7008 SnakeWearEnd
+7F2C70C8 SnakeWearInit

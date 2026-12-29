@@ -1,0 +1,36 @@
+7F115FE0 SendMusic              # (code, line): the line isn't used
+7F116000 LevelsInit
+7F116030 PlayTune               # (self, tune)
+7F11606C CalmStart
+7F1160EC CalmStop
+7F116148 CalmPlays              # empty
+7F11614C StatusStart            # while bit 1 of gGameStatus is set
+7F1161CC StatusPlays            # empty
+7F1161D0 AlertStart
+7F116250 AlertPlays             # empty
+7F116254 EvasionStart
+7F1162D4 EvasionPlays           # empty
+7F1162D8 CautionStart
+7F116348 CautionStop
+7F1163A4 CautionPlays           # empty
+7F1163A8 NothingPlays           # empty
+7F1163AC CalmSteps
+7F116404 StatusSteps
+7F116454 AlertSteps
+7F1164A4 EvasionSteps
+7F1164F4 CautionSteps
+7F11654C NothingSteps
+7F11657C CalmNext               # to another mode by gState->x13e_
+7F116738 StatusNext
+7F116894 AlertNext
+7F11699C EvasionNext
+7F116AC8 CautionNext
+7F116C80 AlertMusicModes
+7F116D40 AlertMusicMessages
+7F116E1C AlertMusicWanted
+7F116E74 AlertMusicUpdate
+7F116EB8 AlertMusicEnd
+7F116F00 AlertMusicInit
+7F1170F0 NewAlertMusic          # (name, script), in the table of actors, hash 2DFCA0
+80570950 sCleared2              # 32 words, only cleared
+805709D0 sCleared               # 32 words, only cleared

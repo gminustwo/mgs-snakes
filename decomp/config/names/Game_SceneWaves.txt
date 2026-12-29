@@ -1,0 +1,13 @@
+7F3D6488 SceneWavesPlace
+7F3D6670 SceneWavesDraw
+7F3D6CEC SceneWavesTake
+7F3D6D70 SceneWavesUpdate
+7F3D6D90 SceneWavesEnd
+7F3D6DD0 SceneWavesInit
+7F3D6EA8 SceneWavesMessage
+7F3D6F14 NewSceneWaves            # called by 7F1BAF80, a cutscene's thing
+7F3D6C04 GXEnd                    # Sdk/GXVert.h
+7F3D6C08 GXTexCoord2f32
+7F3D6C18 GXNormal3f32
+7F3D6C2C GXColor4u8
+7F3D6C44 GXPosition3f32

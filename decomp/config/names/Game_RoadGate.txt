@@ -1,0 +1,15 @@
+7F0BA6C4 RoadGateBreak
+7F0BA860 RoadGateUpdate
+7F0BAAD8 RoadGateEnd
+7F0BAB34 RoadGateHit
+7F0BABB4 RoadGateMakeTarget
+7F0BACE4 RoadGateInit
+7F4785D0 sThing0
+7F4785D8 sThing1
+7F4785E0 sThing2
+7F4785E8 sThing3
+7F4785F0 sThing4
+7F4785F8 sThing5
+7F478600 sBreaks
+7F478604 sLeft
+7F478614 sRight

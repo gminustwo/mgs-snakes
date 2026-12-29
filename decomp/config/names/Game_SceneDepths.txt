@@ -1,0 +1,7 @@
+7F232E74 SetDepth2
+7F232F30 SetDepth1
+7F232FEC SceneDepthsUpdate
+7F23307C SceneDepthsEnd
+7F23308C SceneDepthsMessage
+7F2331CC NewSceneDepths
+8057F878 sDepths

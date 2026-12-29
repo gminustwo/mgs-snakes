@@ -1,0 +1,11 @@
+7F06B6F0 RexSetupUpdate
+7F06B710 RexSetupEnd
+7F06B730 RexReadOptions
+7F06CD50 RexTouched             # what the targets at two of its parts call
+7F06CD78 RexInitBody
+7F06DE6C RexInitLifeBar         # "MG-REX"
+7F06DEE8 RexInitWalls
+7F06E03C RexInit
+7F06E150 NewRex                 # a command of the script makes it (its table at 7F46EEBC)
+7F471DD0 sMissiles
+7F471DDC sMissiles2

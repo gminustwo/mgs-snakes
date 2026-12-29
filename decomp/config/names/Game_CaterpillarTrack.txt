@@ -1,0 +1,9 @@
+7F3D3CB4 CaterpillarTrackAdd
+7F3D3FDC CaterpillarTrackUpdate
+7F3D4188 CaterpillarTrackEnd
+7F3D41BC CaterpillarTrackSetUp
+7F3D4398 CaterpillarTrackBegin
+7F3D444C CaterpillarTrackClear
+7F3D44AC CaterpillarTrackInit   # texture "caterpillar_orbit00"
+7F3D4530 CaterpillarTrackMessage
+7F3D468C NewCaterpillarTrack    # (matrix, pieces, color, height, fading)

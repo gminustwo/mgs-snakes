@@ -1,0 +1,8 @@
+80021F4C OSRegisterResetFunction
+80021FD0 CallResetFunctions
+80022064 ResetRun               # from Red Two (Sdk/OSReset)
+800220D4 OSDoHotReset
+8002211C OSResetSystem
+800223D4 OSGetResetCode
+8027E090 sFunctions
+8027E098 sNextProgram

@@ -1,0 +1,4 @@
+7F1B8B60 SceneTailUpdate
+7F1B8B8C SceneTailEnd
+7F1B8BB8 SceneTailInit
+7F1B8D28 NewSceneTail

@@ -1,0 +1,5 @@
+7F26BB3C TailSmokeUpdate
+7F26BE90 TailSmokeEnd
+7F26BEC4 TailSmokeMakePrim
+7F26C080 TailSmokeInit
+7F26C10C NewTailSmoke               # follows the matrix it is given: a rocket's tail, a piece that flies off bleeding

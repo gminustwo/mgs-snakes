@@ -1,0 +1,12 @@
+7F33A818 Complain                 # a copy of the header's
+7F33A86C FragilePlace
+7F33A9EC AbsF                     # a copy of the header's
+7F33AA0C FallFragileEnd
+7F33AA54 FallFragileUpdate
+7F33ABB4 FallFragileInit
+7F33ADE0 RandomBothWays           # a copy of the header's
+7F33AE38 Random01                 # a copy of the header's
+7F33AE80 Random                   # a copy of the header's
+7F33AEA4 NewFallFragile         # by its own messages
+7F48E728 sLongCorners
+7F48E768 sShortCorners

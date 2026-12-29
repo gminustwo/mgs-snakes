@@ -1,0 +1,42 @@
+7F2DCFD4 MovieNextBlock
+7F2DD09C MovieBlockDone
+7F2DD0D0 ScreenDrawMesh
+7F2DD208 ScreenDraw
+7F2DD774 ScreenBeginQuads
+7F2DD8C4 ScreenBeginObjects
+7F2DD9E4 ScreensDraw
+7F2DDCC4 MovieStreamIsOver
+7F2DDCE8 MovieGoOn               # commands of the script (table at 7F46E918)
+7F2DDD04 MovieHold
+7F2DDD20 MovieReadMessages
+7F2DDE00 MovieStreamUpdate       # its messages name the file mpegGCN.c
+7F2DE3CC MovieStreamEnd
+7F2DE46C MovieDraw
+7F2DE62C MovieStreamInit
+7F2DE6E8 NewMovieStream          # from the StreamKind at 7F486508
+7F2DE78C MovieStreamWaits
+7F2DE850 MovieIsStopped
+7F2DE964 ScreenAddQuad
+7F2DEA38 MovieFramesLeft
+7F2DEA5C MovieUpdate
+7F2DEC44 MoviePlay
+7F2DECA8 MovieEnd
+7F2DED54 MovieInit
+7F2DEEB4 MovieReadOptions
+7F2DF1A0 NewMovie
+7F2DF258 ObjectFindMesh
+7F2DF33C ScreenAddObject
+7F2DF4D4 MovieStop
+7F486508 sKind
+80580EA0 sUsers
+80580EA4 sMovie
+80580EA8 sStream
+80580EAC sScreens
+80581074 sTextures
+805810D4 sMemory
+805810E0 sCoords
+80581100 sPoints
+7F2DD1E0 GXEnd
+7F2DD1E4 GXTexCoord1x16
+7F2DD1F0 GXPosition1x16
+7F2DD1FC GXMatrixIndex1x8

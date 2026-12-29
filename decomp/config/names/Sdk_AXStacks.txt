@@ -1,0 +1,12 @@
+800320A0 AXGetStackHead
+800320B8 AXCallStopped              # tells the owners of the voices that AXPrintVoices stopped, and frees them
+8003212C AXInitStacks
+800321E0 AXPushFree
+80032200 AXPushStopped
+80032210 PopStopped
+8003222C Unlink
+800322C0 AXFreeVoice
+80032340 AXAcquireVoice             # a free voice, or the oldest one of the lowest priority below
+801EFE20 sHeads
+801EFEA0 sTails
+8027E2D0 sStopped

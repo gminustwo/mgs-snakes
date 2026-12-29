@@ -1,0 +1,8 @@
+7F28F848 TrembleUpdate
+7F28F600 MagazineFill
+7F28F6AC MagazineUse           # one round
+7F28F6C4 ScriptReadPlace       # three numbers
+7F28F770 ScriptOptionPlace
+7F28F7B8 ScriptReadAngles
+7F28F800 ScriptOptionAngles
+7F28F978 NewTremble

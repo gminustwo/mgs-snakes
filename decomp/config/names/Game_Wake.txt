@@ -1,0 +1,11 @@
+7F1D9454 WakeAdd                # guess: two squares on the water, left and right of something that moves
+7F1D999C WakeUpdate             # set by NewWake
+7F1DA17C WakeEnd                # set by NewWake
+7F1DA200 WakeMakePrim
+7F1DA42C WakeInit
+7F1DA4F4 WakeInitScript
+7F1DA66C NewWake                # guess
+7F1DA7F0 NewWakeScript          # from a script's command; in a list at 7F46EF4C
+80575D50 gWakeEverywhere        # set by WaterfallMovePuffs in Game/SceneWaterfall.c
+80575D54 gWakeCount
+8057EF58 gWakePlace             # the same

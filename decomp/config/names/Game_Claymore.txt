@@ -1,0 +1,21 @@
+7F23B644 ClaymoreBlast
+7F23B7C8 MapSetCurrent          # Engine/Actor.h
+7F23B7D4 ClaymoreGetMatrix
+7F23B8A8 ClaymoreRide           # given to RiderAdd
+7F23B988 ClaymoreWatchFunc      # the function of what it watches
+7F23BB4C ClaymoreTargetFunc     # the function of its own box
+7F23BC38 ClaymoreAddBlast
+7F23BD24 ClaymoreCallScript
+7F23BD9C ClaymorePickUp         # shows "CLAYMORE" or "FULL"
+7F23BF44 ClaymoreUpdate         # set by NewClaymore
+7F23C27C ClaymoreEnd            # set by NewClaymore
+7F23C2F8 ClaymoreMakeTargets
+7F23C580 ClaymoreMakeMark
+7F23C614 MarkSetScale           # guess
+7F23C628 ClaymoreInit
+7F23C85C ObjectUseTextures      # Engine/Object.h
+7F23C890 NewClaymore            # its kind is 8, CLAYMORE in gWeaponNames
+7F23C974 StageClaymoreInit
+7F23CC14 NewStageClaymore       # in the table of script commands at 7F46F00C
+8057F948 gClaymoreBlasts
+80580947 gClaymores

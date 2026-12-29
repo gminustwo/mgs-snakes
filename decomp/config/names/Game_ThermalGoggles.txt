@@ -1,0 +1,21 @@
+7F24C00C ThermalMessage
+7F24C064 ThermalReadMessages
+7F24C144 SituationFlagsSet
+7F24C158 SituationFlagsClear
+7F24C16C ThermalFindPictures
+7F24C2D4 ThermalMoveArrow
+7F24C4C4 ThermalMoveCross
+7F24C7E4 ThermalMoveFin1
+7F24C99C ThermalMoveFin4
+7F24CB54 ThermalMoveFin3
+7F24CC80 ThermalMoveFin2
+7F24CD94 ThermalMoveFin5
+7F24CE98 ThermalNumber
+7F24D0BC ThermalClose
+7F24D12C ThermalRun
+7F24D1D8 ThermalOpen
+7F24D2D0 ThermalUpdate
+7F24D37C SituationFlagsGet
+7F24D38C ThermalEnd
+7F24D3B8 ThermalInit
+7F24D480 NewThermalDisplay       # made by 7F244530 for the item 13, THERM.G

@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "TagNamesSort": "clang sorts the first half first, the game the second: the halves are two lists by then that share nothing, so the order cannot be noticed"
+ }
+}

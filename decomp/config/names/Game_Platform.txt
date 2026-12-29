@@ -1,0 +1,7 @@
+7F2E0CF4 PlatformReadMessages
+7F2E0D8C WholeCorner            # four floats to integers
+7F2E0DE8 PlatformBuild          # its walls and its floor, in the first frame
+7F2E10CC PlatformUpdate
+7F2E1140 PlatformEnd
+7F2E1180 PlatformInit           # options m: model, p: place, l: the place a message puts it to, r: rotation
+7F2E1424 NewPlatform            # in a table of what scripts can make

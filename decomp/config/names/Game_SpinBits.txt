@@ -1,0 +1,9 @@
+7F3DC748 SpinBitsMove
+7F3DCC74 SpinBitsAdd
+7F3DD118 SpinBitsUpdate
+7F3DD170 SpinBitsEnd
+7F3DD1BC BitsLink
+7F3DD1E4 SpinBitsMakePrim
+7F3DD2B8 SpinBitsInit
+7F3DD3FC SpinBitsMessage        # 0: starts, with 7 numbers; 0x8000: a matrix
+7F3DD54C NewSpinBits            # called by 7F1AEE90

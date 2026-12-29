@@ -1,0 +1,31 @@
+7F32F4A4 BreakBaseFree
+7F32F518 BreakThingFree
+7F32F588 BreakThingsFree
+7F32F5E0 BreakObjectEnd
+7F32F67C BreakObjectUpdate
+7F32F6F4 BreakObjectInit
+7F32F784 NewBreakObject         # (name, map), from a script; the game's name is NewPutBreakObject, in its messages
+7F32F80C BreakSoundWait
+7F32F82C PartBounds
+7F32F9C8 BoxExtend                # a copy of the header's
+7F32FA80 ShortsToVec
+7F32FAEC AngleSettle
+7F32FB98 BreakBitsStart
+7F32FCD0 MatrixMove
+7F32FD04 MatrixTurnXY             # a copy of the header's
+7F32FEAC BreakBitSettle
+7F32FFAC BreakBitFly
+7F330138 BreakBitsMove
+7F3301D0 BreakPieceFly
+7F330500 AnglesScale
+7F330540 MatrixTurn
+7F3306A0 AnglesAdd
+7F3306D4 BreakPieceSettle
+7F3308C4 BreakThingBroken
+7F33099C BreakThingFalls
+7F48DEE0 sPieceBounce
+7F48DEF0 sBitBounce
+7F48DF00 sBitSize
+7F48DF10 sPieceSize
+80581608 gBreakSoundWait
+8058160C gBreakObjects

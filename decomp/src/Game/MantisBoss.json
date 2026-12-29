@@ -1,0 +1,9 @@
+{
+ "flags": [
+  "-mllvm",
+  "-opt-disable=function-attrs"
+ ],
+ "differs": {
+  "MantisMakeControl": "clang looks for the option 'p' first, the game for 'd': ScriptFind only moves the place the script is read at, and fn_7F0242F4 sets that again whenever one of the two was there"
+ }
+}

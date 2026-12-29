@@ -1,0 +1,21 @@
+7F23CCC4 GrenadeAddThing
+7F23CD14 GrenadeRemoveThing
+7F23CD38 GrenadeAttackFunc      # the function of the line along its way
+7F23CE80 GrenadeTargetFunc      # the function of its own box
+7F23D13C ObjectUseTextures      # Engine/Object.h
+7F23D170 AbsF                   # Engine/Math.h
+7F23D190 GrenadeGoAlong         # guess
+7F23D230 GrenadeMove
+7F23D500 GrenadeRoll
+7F23D6BC GrenadeTouch
+7F23D930 GrenadeStun
+7F23D9F8 GrenadeUpdate          # set by fn_7F23E814
+7F23E31C MapSetCurrent          # Engine/Actor.h
+7F23E328 GrenadeEnd             # set by fn_7F23E814
+7F23E39C GrenadeInitControl
+7F23E4BC GrenadeInitTargets
+7F23E5B8 GrenadeInit
+7F482BA0 sFragMiddle
+7F482BB0 sMagazineMiddle
+7F482BC0 sOtherMiddle
+7F482BD0 sTrailWidth

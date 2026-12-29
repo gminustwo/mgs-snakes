@@ -1,0 +1,12 @@
+7F31BF8C CardReaderIsBusy
+7F31BF94 CardReaderEnd
+7F31BFB4 CardReaderFindOthers   # GAL*, GMS*, GZL*, GED*: other games' codes
+7F31C0A8 CardReaderFindOwn
+7F31C158 CardReaderLook
+7F31C26C CardReaderStep
+7F31C31C CardReaderMessages
+7F31C360 CardReaderUpdate
+7F31C394 CardReaderFree
+7F31C3B4 NewCardReader          # Game/MantisCard.c makes it
+7F489D50 sGames
+7F489D94 sCompany

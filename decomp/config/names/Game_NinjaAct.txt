@@ -1,0 +1,69 @@
+7F0BBAB4 NinjaLook
+7F0BBB8C NinjaFrame
+7F0BBBD8 NinjaTargetFunc          # mTarget.mFunc
+7F0BBFA0 NinjaSetEye
+7F0BBFD4 NinjaAttackFunc          # mAttack.mFunc
+7F0BC004 NinjaRingByDifficulty
+7F0BC0F0 NinjaRingSmall
+7F0BC170 NinjaRingBig
+7F0BC1F0 NinjaBegin               # mAction -> mAct
+7F0BC478 NinjaTakeHit
+7F0BC4C0 NinjaWasHit
+7F0BC4EC NinjaAttack
+7F0BCB8C NinjaSpark
+7F0BCD5C NinjaStand               # the act when there is none
+7F0BCDF4 NinjaIsInGap
+7F0BCE98 NinjaWalk                # while mTurnTo is a direction
+7F0BD104 NinjaJump                # these four: to mGoal
+7F0BD2A0 NinjaJump2
+7F0BD42C NinjaJump3
+7F0BD5B8 NinjaJump4
+7F0BD768 NinjaVanish              # invisible, then at mGoal
+7F0BD98C NinjaVanish2
+7F0BE8C8 NinjaStrike              # with mAttack; the numbers are only the order
+7F0BEB40 NinjaStrike2
+7F0BECA4 NinjaStrike3
+7F0BEE40 NinjaStrike4
+7F0BF09C NinjaStrike5
+7F0BF1D4 NinjaStrike6
+7F0BF428 NinjaStrikeJump
+7F0BF6BC NinjaStrike7
+7F0BF7F4 NinjaSpin
+7F0BF8F8 NinjaHurt
+7F0BFB3C NinjaThrown              # guess: hit by something heavier
+7F0BFC4C NinjaHeld                # guess: after a hit of the kind 4 << 32
+7F0BFD18 NinjaHeldLong
+7F0BFE64 NinjaGuard
+7F0C0060 HeadSpeaks               # guess: by what 7F1A1610 says of a name
+7F0C01C0 NinjaTurnHead
+7F0C028C NinjaMoveEye
+7F0C03B0 NinjaShowSword
+7F0C03E4 NinjaCountSafe
+7F0C0414 NinjaCamouflage
+7F0C0528 NinjaMakeSparks
+7F0C05A8 NinjaDo
+7F0C0860 NinjaSetAct
+7F0C0878 NinjaStopAct2
+7F0C08C4 NinjaPlay2
+7F0C090C NinjaPlay
+7F0C0968 Most
+7F0C0988 Least
+7F0C09A8 NinjaMakeCorners
+7F0C0C18 NinjaSplinters
+7F0C0C70 NinjaTaskSound
+7F0C0CD4 NinjaTaskSteps
+7F0C0DE8 NinjaTaskCorners
+7F0C0E08 NinjaTaskNothing
+7F0C0E60 NinjaTaskSwordGone
+7F0C0ECC NinjaTaskShowSword
+7F0C0F04 NinjaAddTask
+7F0C0F50 NinjaRemoveTask
+7F0C0F90 NinjaRunTasks
+7F478628 sMotions
+7F478714 sSparkColor
+7F478724 sSparkPlace
+7F478734 sSpinTurn
+7F47873C sSplinterPlace
+7F47874C sSplinterTurn
+7F478754 sTasks
+7F47876C sSwordPlace

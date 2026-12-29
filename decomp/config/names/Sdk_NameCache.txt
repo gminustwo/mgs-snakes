@@ -1,0 +1,9 @@
+80047BF8 NameCacheAdd            # our names, all of them
+80047C88 EntryCreate
+80047D30 NameCacheGet
+80047DB4 EntryFree
+80047E24 ListInsert
+80047EB8 NameCopy
+80047ED4 NameCompare
+80047F24 NameLength
+8020BB48 gTplFiles               # TPLGetPalette takes its address like another file's

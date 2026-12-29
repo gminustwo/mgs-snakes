@@ -1,0 +1,5 @@
+7F1DFC90 LimbSplashUpdate       # set by NewLimbSplash
+7F1DFECC LimbSplashEnd          # the same
+7F1DFED0 LimbSplashInit
+7F1DFF4C NewLimbSplash          # guess: calls NewSplash for the parts 5, 6, 9, 10, 14, 16, 18, 20
+7F47EF60 sParents

@@ -1,0 +1,6 @@
+7F2FFA44 StageText                      # the script file's offsets and strings, as TextGet reads them
+7F2FFAE0 StageTextsRead
+7F2FFB6C StageTextsEnd
+7F2FFB7C StageTextsUpdate
+7F2FFB80 NewStageTexts                  # 0xDE1B00 in the table of actors
+80581380 sTexts

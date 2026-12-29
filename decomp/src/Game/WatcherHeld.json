@@ -1,0 +1,7 @@
+{
+ "differs": {
+  "fn_7F158A98": "only the w of the last point the floors were searched below (GroundFind.c, sSearch.mAt.w): fn_7F1588E0 never sets its place's w, fn_7F106A30 copies the whole Vec4, and nothing reads it",
+  "fn_7F15D05C": "only the w of the last point the floors were searched below (GroundFind.c, sSearch.mAt.w): fn_7F1588E0 never sets its place's w, fn_7F106A30 copies the whole Vec4, and nothing reads it",
+  "fn_7F15D470": "only the w of the last point the floors were searched below (GroundFind.c, sSearch.mAt.w): fn_7F1588E0 never sets its place's w, fn_7F106A30 copies the whole Vec4, and nothing reads it"
+ }
+}

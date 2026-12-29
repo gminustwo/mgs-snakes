@@ -1,0 +1,3 @@
+7F2D2EF0 AngleToCircle     # its sine and cosine
+7F2D2F38 MatrixAboutAxis   # the turn about a direction of length 1: Rodrigues' formula
+7F2D307C MatrixAbout       # the same with x, y, z, made as long as 1 first

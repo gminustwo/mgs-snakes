@@ -1,0 +1,8 @@
+7F1F557C FootSplashGround
+7F1F5618 FootSplashStart
+7F1F5AA0 FootSplashMove
+7F1F5C2C FootSplashUpdate
+7F1F5F18 FootSplashEnd
+7F1F5F68 FootSplashMakePrim
+7F1F6110 FootSplashInit
+7F47F0E8 sParts

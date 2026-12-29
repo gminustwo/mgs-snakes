@@ -1,0 +1,6 @@
+7F1D3364 SmokePuffsMove
+7F1D3568 SmokePuffsUpdate
+7F1D363C SmokePuffsEnd
+7F1D3670 SmokePuffsPlace
+7F1D39E4 SmokePuffsInit
+7F1D3B04 NewSmoke

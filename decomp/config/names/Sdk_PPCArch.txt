@@ -1,0 +1,24 @@
+# The processor's special registers, one function each: named after the instruction and the register, as in Red Two (Sdk/PPCArch)
+8001BFB0 PPCMfmsr
+8001BFB8 PPCMtmsr
+8001BFC0 PPCMfhid0
+8001BFC8 PPCMthid0
+8001BFD0 PPCMfl2cr
+8001BFD8 PPCMtl2cr
+8001BFE0 PPCMtdec
+8001BFE8 PPCSync                 # sc; the handler of that exception syncs
+8001BFF0 PPCHalt
+8001C004 PPCMtmmcr0
+8001C00C PPCMtmmcr1
+8001C014 PPCMtpmc1
+8001C01C PPCMtpmc2
+8001C024 PPCMtpmc3
+8001C02C PPCMtpmc4
+8001C034 PPCMffpscr
+8001C054 PPCMtfpscr
+8001C07C PPCMfhid2
+8001C084 PPCMthid2
+8001C08C PPCMfwpar
+8001C098 PPCMtwpar
+8001C0A0 PPCDisableSpeculation
+8001C0C8 PPCSetFpNonIEEEMode

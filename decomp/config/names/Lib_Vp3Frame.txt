@@ -1,0 +1,16 @@
+7F41C478 Vp3Decode              # all names of the decoder are guesses from what the code does
+7F41C500 Vp3ClampInit
+7F41C5E8 Vp3Nothing
+7F41C5EC Vp3SetFunctions
+7F41C710 Vp3Error
+7F41C714 Vp3Alloc
+7F41C734 Vp3FindSpeed
+7F41C73C DoNothing
+7F41C740 ReadPicture
+7F41C794 ReadHead
+7F41C86C Vp3FrameType
+7F41C874 Vp3ReadBits
+7F41C90C Vp3ReadBit
+7F41C980 Vp3HasSize
+7F46D498 kMasks
+805B0EB0 gVp3Clamp

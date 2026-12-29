@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "Hidden4": "the made-up number of neighbors can be 0 or more than the 6 that ZoneNeighborsOf gives at most, and then a zone is picked that was never set; at 0 the game divides by 0 too"
+ }
+}

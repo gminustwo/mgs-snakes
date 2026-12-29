@@ -1,0 +1,15 @@
+7F3EC0CC CurtainFlicker
+7F3EC420 AuroraDraw
+7F3EC984 AuroraMake
+7F3ED2C4 AuroraIsFull
+7F3ED300 AuroraUpdate
+7F3ED388 AuroraEnd
+7F3ED3D4 CurtainsJoin
+7F3ED3FC AuroraFill
+7F3ED5B4 AuroraInit
+7F3ED6D8 AuroraMessage
+7F3ED82C NewAurora              # actor: curtains of light in the sky; its texture is oarora00
+7F4940E8 sSides
+7F494138 sDepths
+7F494188 sAngles
+7F4941D8 sAlphas

@@ -1,0 +1,27 @@
+7F4261E4 CoderFlush            # finishes and begins again behind what it wrote
+7F42623C CoderWriteBytes       # writes the bytes that are settled, keeps low and range
+7F4262E0 CoderReadBytes        # the same for reading
+7F426338 NewRangeCoder         # 0x20 bytes
+7F42637C RangeCoderFree
+7F4263A4 CoderBeginRead
+7F4263CC CoderReadFirst
+7F4263FC CoderLook
+7F426470 CoderTake
+7F4264A4 CoderBytesWritten
+7F4264C0 CoderBytesRead
+7F4264D4 CoderSkip
+7F426514 CoderPutLikelyBit     # with the counts of how often that was right
+7F4265F0 CoderGetLikelyBit
+7F4266D0 CoderPutChance
+7F42671C CoderGetChance
+7F4267B0 CoderPutBit
+7F4267F4 CoderGetBit
+7F42686C CoderPutLength        # a bit for each step, then the rest
+7F426908 CoderGetLength
+7F4269B0 CoderBeginWrite
+7F4269D4 CoderWriteFirst
+7F4269F4 CoderFinish           # as few bytes as it takes, then six zeros
+7F426B80 CoderPut
+805B1748 sStep                 # range / all, from CoderLook to CoderTake
+805B174C gCoderBits               # of the likely bits, halved when over 1000
+805B1750 gCoderZeros             # those that were 0

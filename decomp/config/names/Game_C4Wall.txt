@@ -1,0 +1,13 @@
+7F3485AC C4WallEnd
+7F34860C C4WallThrowGlass         # three triangles of glass splinters
+7F34879C C4WallUpdate             # looks at the state and does nothing
+7F3487A8 C4WallBreak              # the other model, three explosions, the script's function
+7F348BCC C4WallDistance
+7F348C1C fn_7F348C1C              # C4End calls it with the place
+7F348CFC C4WallHit                # what its target calls
+7F348D7C C4WallInit               # reads the options l, s, w, f, p, b, i, D
+7F348F98 C4WallInitTarget
+7F3493B8 NewC4Wall                # in the table of all actors, 3287ED
+80581648 sHitCount
+8058164C sWallCount
+80581650 sHit

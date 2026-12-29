@@ -1,0 +1,11 @@
+8004DF2C Art3DSetSpeedScale
+8004DF38 Art3DSetDistanceScale
+8004DF44 Art3DUpdate
+8020E590 sSpeedScale
+8020E594 sDistanceScale
+801E6FA0 sPan
+801E7108 sSpan
+801E7270 sPanSurround
+801E73D8 sDelayLeft
+801E7540 sDelayRight
+801E76A8 sSource

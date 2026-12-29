@@ -1,0 +1,7 @@
+7F26882C ChamberSmokesFade      # mStep after ChamberSmokesLeave
+7F268BA8 ChamberSmokesLeave     # mStep after ChamberSmokesBegin
+7F268E14 ChamberSmokesBegin     # the first mStep
+7F268E48 ChamberSmokesUpdate    # set by NewChamberSmokes
+7F268E94 ChamberSmokesEnd       # the same
+7F268EC8 ChamberSmokesInit
+7F269300 NewChamberSmokes       # its picture is "smoke_msk"; called next to the functions that throw a case (7F2693D8)

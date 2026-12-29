@@ -1,0 +1,17 @@
+7F244E20 NumberShow
+7F244E90 NumberAppear
+7F244F00 NumberScreenUpdate
+7F244F68 NumberFadeUpdate
+7F244FD4 NumberFadeStep
+7F2450AC NumberScreenBegin
+7F24519C NumberFadesFirst
+7F245220 NumberFadesSecond
+7F2452A4 NumberScreenMove
+7F2455B0 NumberScreenEvent
+7F2457A8 NumberScreenEnd
+7F2457F4 NumberScreenInit
+7F2458D0 NewNumberScreen        # the script's command 0x101DC1 (table at 7F46E70C)
+8057FFC8 sNever
+7F464F80 kPictures
+7F464FAC kColors
+7F464FD4 kColors2

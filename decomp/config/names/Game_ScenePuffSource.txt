@@ -1,0 +1,7 @@
+7F3E9388 ScenePuffSourceUpdate
+7F3E938C ScenePuffSourceEnd
+7F3E93B8 ScenePuffSourceInit
+7F3E9418 ScenePuffSourceMessage
+7F3E9608 NewScenePuffSource          # actor of a cutscene: starts a PuffSource and hands its messages on
+7F493F88 sAlphas
+7F493FDC sSpeeds

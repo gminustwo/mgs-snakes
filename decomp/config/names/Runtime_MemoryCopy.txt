@@ -1,0 +1,4 @@
+800122AC MemoryCopyBackward # the four copies behind memmove, as in Red Two (Sdk/MemoryCopy)
+80012358 MemoryCopyForward
+80012418 MemoryCopyWordsBackward
+800124C0 MemoryCopyWordsForward

@@ -1,0 +1,16 @@
+7F06AC94 RexMissileUpdate
+7F06B270 RexMissileEnd
+7F06B294 RexMissileHit          # what its target calls
+7F06B2A0 RexMissileInit
+7F06B5B0 NewRexMissile          # called by 7F086480, one of Rex's tasks
+7F06B670 AbsF
+7F471D78 sFirstTurn
+7F471D7C sTurnsFrom
+7F471D80 sTurnsUntil
+7F471D84 sTurnMost
+7F471D88 sTurnMore
+7F471D8C sTurnLess
+7F471D90 sSpeed
+7F471D94 sRoom
+7F471DB4 sAhead
+80558E88 sTurnLast

@@ -1,0 +1,10 @@
+7F2F86F4 ResultFindRank         # sets mRank
+7F2F88E8 ResultTell             # calls the script's function
+7F2F8930 ResultRun
+7F2F8B34 ResultUpdate
+7F2F8BCC ResultFill             # called when the layout has begun (a guess)
+7F2F8EBC ResultEnd
+7F2F8EE8 ResultInit
+7F2F9108 NewPlayResult          # 0xEEBCC0 in gAllActors
+7F487D30 kRanks
+7F467AA0 kPrizes                # pictures

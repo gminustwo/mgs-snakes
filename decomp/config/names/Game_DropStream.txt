@@ -1,0 +1,12 @@
+7F183B5C DropStreamPlaceTargets
+7F183D18 DropStreamUpdate       # set by fn_7F18578C, which makes the actor
+7F18510C DropStreamEnd          # the same
+7F185180 DropStreamMakePrims    # their pictures are "drop01_msk" and "light05_msk"
+7F185430 DropStreamInitTargets
+7F1855E8 DropStreamInit
+7F47C9D0 sSnakeSize
+7F47CA00 sPartCounts
+7F47CA10 sParts                 # of Snake's body, for the targets
+7F47CA3C sOffsets
+7F47CAFC sSizes
+7F47CBD4 sPush

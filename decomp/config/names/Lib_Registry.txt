@@ -1,0 +1,3 @@
+801E7F18 _floor_P               # Tremor 2003-03-30 (Xiph), registry.c
+801E7F20 _residue_P
+801E7F2C _mapping_P

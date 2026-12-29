@@ -1,0 +1,20 @@
+7F0B0278 ScriptTell
+7F0B02B8 JeepOrder
+7F0B03B8 JeepLamps
+7F0B0640 JeepSay
+7F0B06F4 GarageJeepUpdate
+7F0B1050 GarageJeepEnd
+7F0B1378 JeepReadVoices
+7F0B13F4 GarageJeepInit
+7F0B17D4 NewGarageJeep           # from the stage's table of actors
+7F0B185C JeepGo
+7F0B19D4 JeepNothing
+7F0B19D8 JeepNothingWith
+7F0B19DC DriverIsThere           # looks for the names of Meryl and Otacon among gControls
+7F0B1A38 Random
+7F4781B8 sGunAt
+80559680 sIsLit
+80559684 sFlickerTime
+80559688 sFlickerOn
+8055968C sFlickers
+80559690 sGunMatrix

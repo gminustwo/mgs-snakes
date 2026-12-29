@@ -1,0 +1,14 @@
+7F056158 SwapNothing          # these up to SwapTrade: what a thing does in one state, 1: it is over
+7F056160 SwapTremble
+7F0562A4 SwapRise
+7F056374 SwapCross
+7F0565A4 SwapBob
+7F0566B4 SwapSettle
+7F0568FC SwapTrade
+7F056A58 SwapUpdate
+7F056BA4 SwapEnd
+7F056C70 SwapInit
+7F056D58 NewMantisSwap
+80558E08 gMantisSwap
+80558E0C gMantisSwaps
+80558E10 sStood

@@ -1,0 +1,11 @@
+7F0F771C FootprintsMessages
+7F0F7784 PrintPlace
+7F0F786C PrintsFade
+7F0F79EC FootprintsUpdate
+7F0F7A5C FootprintsPlace
+7F0F7C10 FootprintsEnd
+7F0F7C44 FootprintsMakePrim
+7F0F7E04 FootprintsInit
+7F0F7F28 NewFootprints          # in the table of actors
+7F47A460 sFoot
+7F47A4A0 sOtherFoot

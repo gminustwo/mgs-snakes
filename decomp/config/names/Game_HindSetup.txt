@@ -1,0 +1,19 @@
+7F077334 AngleNormal             # guess: -2048 up to 2048, as a loop
+7F077370 ScriptReadList          # all values an option has left
+7F0773B8 HindPlaneMake           # from three points
+7F0774C4 HindBossHit            # TargetSetFunc gets it
+7F0776E0 ScriptReadScaled        # one value, times a factor
+7F077758 ScriptReadScaledInt
+7F0777DC ScriptReadScaledShort
+7F077860 ScriptReadFloat
+7F0778C0 ScriptReadInt
+7F077900 ScriptReadShort
+7F077940 NewHindBoss            # in the table of the script's actors; its life bar says HIND
+7F07887C FlameInit
+7F078924 FlameUpdate
+7F078928 FlameEnd
+7F07894C NewFlame                # in the table of the script's actors. A guess: it makes what burns on the tank's hatch (7F182160)
+7F45E060 kZoom
+7F45E078 kHindSize
+7F475170 sAttackSize
+7F475180 sAttackForce

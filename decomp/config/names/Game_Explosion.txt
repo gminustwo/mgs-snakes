@@ -1,0 +1,6 @@
+7F2051C4 ExplosionUpdate
+7F205464 ExplosionEnd
+7F205494 ExplosionInit
+8057EFE0 sCount
+8057EFE4 sPause                 # guess: fn_7F205744 makes none while it is above 0
+8057EFE8 sPauseNumber           # guess

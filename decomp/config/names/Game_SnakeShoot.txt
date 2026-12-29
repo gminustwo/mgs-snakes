@@ -1,0 +1,2 @@
+7F485F38 sRifleFrame  # guess: gFrames when weapon 18 was shot last, -1: not yet
+7F485F3C sRifleWait  # guess: the frames that have to pass until its next shot

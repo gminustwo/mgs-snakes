@@ -1,0 +1,25 @@
+{
+ "mwcc": [
+  "-O4,p"
+ ],
+ "args": {
+  "GXLoadTexObjPreLoaded": {
+   "3": [
+    0,
+    7
+   ]
+  },
+  "GXLoadTexObj": {
+   "2": [
+    0,
+    7
+   ]
+  },
+  "GXInitTexObjLOD": {
+   "2": [
+    0,
+    5
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+80056118 OggBegin              # opens the file; it may have one channel only
+8005618C Silence
+800561D8 OggFill
+800563EC OggLend
+80056438 OggThread
+800567E8 OggThreadStart
+8005686C OggReadBytes          # read_func of ov_callbacks
+800569AC OggCloseBytes         # close_func
+800569D0 OggTellBytes          # tell_func
+800569D8 OggSetPlaying
+800569F4 OggStart
+80056B4C OggEnd
+8027B918 gOggQueue
+8027B938 sMessages
+8027BA58 gOggBytesQueue
+8027BA78 sBytesMessages
+8027BA80 sThread
+8027BD98 sStack
+8027DD98 sIsPlaying

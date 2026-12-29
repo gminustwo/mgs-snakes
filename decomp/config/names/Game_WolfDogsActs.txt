@@ -1,0 +1,10 @@
+# the acts of the actor at 7F44C554 (WolfDogs); its functions keep their numbers until all three units are read together
+7F446B98 TargetClearFlags       # the file's copy
+7F4977A0 sBreathAt1             # 0, 10, 50: where its breath comes from
+7F4977B0 sBreathFlags1
+7F49784C sBreathAt2
+7F49785C sBreathFlags2
+7F4978F8 sBreathAt3
+7F497908 sBreathFlags3
+7F49790C sBreathAt4
+7F49791C sBreathFlags4

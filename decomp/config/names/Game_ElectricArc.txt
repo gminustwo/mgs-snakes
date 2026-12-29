@@ -1,0 +1,9 @@
+7F208BA4 ElectricArcChoose      # where the second and the third strip part from the first
+7F208C18 ElectricArcBend        # (points, from, to): the middle beside the line, then both halves
+7F208E14 ElectricArcShake
+7F208F08 ElectricArcSmooth
+7F208F6C ElectricArcUpdate
+7F209924 ElectricArcEnd
+7F209970 ElectricArcSetPrim
+7F209B7C ElectricArcInit
+80573020 sCount

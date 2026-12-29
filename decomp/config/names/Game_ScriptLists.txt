@@ -1,0 +1,2 @@
+7F0E15F8 ScriptListShorts
+7F0E1648 ScriptListInts            # the same code as ScriptReadInts

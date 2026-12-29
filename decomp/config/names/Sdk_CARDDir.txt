@@ -1,0 +1,3 @@
+8003B7B8 CARDGetDir              # the good copy of the directory; as in Red Two
+8003B7C0 CardDirWritten
+8003B890 CardDirErased

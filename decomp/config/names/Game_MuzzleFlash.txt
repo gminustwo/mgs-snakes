@@ -1,0 +1,6 @@
+7F267148 MuzzleFlashUpdate      # set by NewMuzzleFlash
+7F267190 MuzzleFlashEnd         # the same
+7F2671C4 MuzzleFlashFill
+7F267528 MuzzleFlashInit
+7F2675F8 NewMuzzleFlash         # its picture is "muzzlefrash_01_alp"
+7F465C68 kRow

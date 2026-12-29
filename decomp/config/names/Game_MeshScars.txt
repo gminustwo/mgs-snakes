@@ -1,0 +1,5 @@
+7F2D8298 ScarColorsToBytes      # (from, count): into gScratchpad
+7F2D8320 ScarColorsStore        # (part, to, x, count): from gScratchpad
+7F2D88E8 MeshScarsUpdate
+7F2D8A10 MeshScarsEnd
+7F2D8AF4 MeshScarsInit          # (self, object, name)

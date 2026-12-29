@@ -1,0 +1,3 @@
+800214C8 OSInitMessageQueue
+80021528 OSSendMessage
+800215F0 OSReceiveMessage

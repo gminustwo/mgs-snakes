@@ -1,0 +1,6 @@
+7F1AC070 SparkSprayUpdate
+7F1AC074 SparkSprayEnd
+7F1AC078 SparkSprayInit
+7F1AC080 SparkSprayBurst       # what fn_7F1D4CD8 makes is a guess
+7F1AC0F8 SparkSprayMessage
+7F1AC304 NewSparkSpray         # made by 7F1AEC70 from a list of things in a cutscene

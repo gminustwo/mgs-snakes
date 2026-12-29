@@ -1,0 +1,21 @@
+7F0AE5F0 DriverObey
+7F0AE628 DriverNext
+7F0AE6D8 DriverIdle
+7F0AE720 DriverLook
+7F0AE7F0 DriverBrake
+7F0AE860 DriverBraked
+7F0AE8C8 DriverGo
+7F0AE938 DriverTurn
+7F0AE9A8 DriverTurned
+7F0AEA10 DriverTurnBack
+7F0AEA80 DriverStartle
+7F0AEAF0 DriverRun
+7F0AEB5C DriverSet
+7F0AEB74 DriverMotion
+7F0AEBB4 GarageDriverUpdate
+7F0AED10 GarageDriverInit
+7F0AEF7C GarageDriverEnd
+7F0AEFE0 NewGarageDriver         # made by the jeep of 7F0B17D4
+7F478150 sGlasses
+80559660 sSeat
+80559678 gGarageDriver           # bits, as JeepChase.mDriver

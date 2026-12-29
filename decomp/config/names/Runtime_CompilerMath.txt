@@ -1,0 +1,12 @@
+80062BC0 gUnsignedLimits       # 0, 2^32, 2^31
+8000DC48 _savefpr_14           # the names are the compiler's own; the other entries: Runtime_SaveFpr, Runtime_SaveGpr
+8000DC94 _restfpr_14
+8000DD78 __div2u
+8000DE64 __div2i
+8000DF9C __mod2u
+8000E080 __mod2i
+8000E18C __shl2i
+8000E1B0 __shr2u
+8000E1D4 __shr2i
+8000E1FC __cvt_sll_flt
+8000E2B0 __cvt_dbl_usll

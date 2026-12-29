@@ -1,0 +1,17 @@
+7F346A30 MarkOnFloor
+7F346ED8 MarkCutOff             # keeps a mark's corners within its wall or floor
+7F3471AC MarkOnWall
+7F347418 BulletMarksHit         # a HitEffect2Func
+7F3475B8 BulletMarksEnd
+7F347618 BulletMarksReadMessages    # 0 hides them, 1 shows them
+7F3476F8 BulletMarksClear       # goes to MarkAdd
+7F34779C BulletMarksUpdate
+7F347894 BulletMarksInit
+7F3479CC BulletMarksMakePrim
+7F347AD8 NewBulletMarks         # in a table of things that a script makes
+7F347B58 BulletMarksCommand     # in a table of script commands
+7F491810 sFloorBelow
+7F491850 sFloorAbove
+7F491890 sWallFront
+7F4918D0 sWallBack
+80581640 sMarks

@@ -1,0 +1,4 @@
+7F2F78B8 GearPiecesUpdate       # a message to "soubihin S" hides and shows it
+7F2F7C08 GearPiecesEnd
+7F2F7D14 GearPieceMake
+7F2F7D98 GearPiecesInit

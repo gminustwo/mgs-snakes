@@ -1,0 +1,55 @@
+7F3BA434 LightsReset
+7F3BA5A8 LightSetAmbient        # the last row of the colors, as floats
+7F3BA658 LightGetAmbient
+7F3BA6A8 LightSetShade          # LightShadeCommand
+7F3BA6BC LightGetShade
+7F3BA6DC LightSetMainDirection
+7F3BA778 LightGetMainDirection
+7F3BA798 LightSetMain
+7F3BA800 LightGetMain
+7F3BA84C LightSetBack
+7F3BA860 LightGetBack
+7F3BA880 LightSetBallBack
+7F3BA894 LightGetBallBack
+7F3BA8B4 LightSetBall
+7F3BA8C8 LightGetBall
+7F3BA8E8 LightGetBallDirection
+7F3BA90C LightSetBallDirection
+7F3BA920 LightFilesForget
+7F3BA950 LightFileAdd           # ('l' file, maps): 7F01B2EC calls it with a map's
+7F3BA9C0 LightResourceOn        # clears the flag 0x8000 of all its lights
+7F3BAAC4 LightsNextFrame        # FrameStart calls it
+7F3BAB0C LightAddWhite
+7F3BAC24 BoxAddPoint            # (highest, lowest, point)
+7F3BACD0 LightAddPoint
+7F3BADD8 LightAddSpot
+7F3BAF8C LightsCollect          # the three strongest at a place
+7F3BBE58 LightReach             # 1 at a light, 0 at the end of its range; also the direction
+7F3BBF3C LightsAt
+7F3BBF64 LightsAtStill
+7F3BBF8C LightBrightest
+7F3BC518 ObjectSetLighting
+7F3BC540 LightsPutOut
+7F3BC564 LightsSwitch
+7F3BC8F4 LightSourcesClear
+7F3BC964 LightingUse
+7F3BCB88 LightUsePoint
+7F3BCCB8 LightUseLamp
+7F3BCDD8 LightUseSpot
+7F3BCF78 LightUseLine           # the same as LightUsePoint
+7F3BD0A8 LightUseChannels
+7F3BD19C LightingSpare
+7F3BD1A8 ObjectSetLights
+7F4933C0 gDefaultColors
+7F493400 sBack
+7F493404 sBall
+7F493408 sBallBack
+7F49340C sBallDirection
+7F493418 sShade
+7F49341C sHighest
+7F49342C sLowest
+8059BF28 sLights
+8059C028 sFiles
+8059C128 sNow
+8059C12C sFrames
+8059EE8C sSpare

@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "GunBulletAim": "only mStep.w (STEP_LEFT_W): what TransformDirections leaves on the stack, which it does not when calls are only logged; with the real ones the runs agree",
+  "GunBulletMakeTarget": "only the push's w: GunBulletAim leaves it on the stack and isn't called before it here; the runs of GunBulletInit, which calls both, agree"
+ }
+}

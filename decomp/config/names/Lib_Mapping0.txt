@@ -1,0 +1,8 @@
+8005B1B4 mapping0_inverse       # Tremor 2003-03-30 (Xiph), mapping0.c
+8005B5BC mapping0_unpack
+8005B7EC ilog
+8005B818 mapping0_look
+8005B9CC mapping0_free_look
+8005BAC8 mapping0_free_info
+801E7EF0 mapping0_exportbundle
+8027DDA0 seq

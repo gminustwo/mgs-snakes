@@ -1,0 +1,6 @@
+7F1BB014 ScrollStep
+7F1BB07C ScrollQuadMessages     # 0: hide, 1: show, 2: end
+7F1BB11C ScrollQuadUpdate
+7F1BB228 ScrollQuadEnd
+7F1BB24C ScrollQuadInit
+7F1BB768 NewScrollQuad          # a script's actor: options p, t, s, x

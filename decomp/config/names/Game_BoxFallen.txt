@@ -1,0 +1,7 @@
+7F1EDDD0 BoxFindGround
+7F1EDEC0 BoxEdgeTouches
+7F1EE1E4 BoxOpen
+7F1EE600 BoxFallenUpdate
+7F1EE950 BoxFallenEnd
+7F1EE974 BoxFallenInit
+7F1EEA9C NewBoxFallen           # 7F275210 calls it with the model of the box that Snake wears (the items 16, 22, 23, 26)

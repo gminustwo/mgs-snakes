@@ -1,0 +1,1 @@
+80018468 tan                   # sin and cos beside it, the same frame around TanCore

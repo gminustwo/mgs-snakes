@@ -1,0 +1,6 @@
+7F32BF34 MagazineFree
+7F32BFC8 MagazinePageFree
+7F32C028 PutMagazinesEnd
+7F32C124 PutMagazinesUpdate
+7F32C18C PutMagazinesInit
+7F32C240 NewPutMagazines       # "NewPutMagazineObject" in its messages; listed at 7F46EEB4 with the stage's actors

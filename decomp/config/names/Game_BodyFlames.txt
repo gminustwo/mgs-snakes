@@ -1,0 +1,16 @@
+7F4517AC PairSineAndCosine
+7F451890 PointsDistance
+7F4518E0 PairRandomOnBall
+7F451978 MakeShares
+7F451A74 FindShare
+7F451AEC RandomLimb
+7F451B18 BodyFlamesUpdate
+7F4523F0 PointBetween           # as fn_7F1156C8
+7F452424 BodyFlamesEnd
+7F45246C BodyFlamesMessage
+7F4526E8 BodyFlamesInit
+7F452A04 NewBodyFlames          # a cutscene makes it (Game/SceneThingsC.c)
+7F46E138 kPairSine
+7F46E16C kLimbParts
+7F46E20C kFlames
+805B1AB0 sShares

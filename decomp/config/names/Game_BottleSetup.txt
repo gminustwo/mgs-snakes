@@ -1,0 +1,19 @@
+7F323B78 Complain  # a copy of PutTools.h's
+7F323BCC BottlesMakeSpot
+7F323C38 BottlesMakeSplinters
+7F323E38 AddTo                  # SparkShower.c has a copy
+7F323E6C VecBetween  # a copy of PutTools.h's
+7F323EA0 BottleMakeSlices
+7F32416C Random
+7F324190 BottlesFindModels
+7F324244 BottleUseModel
+7F324438 MatrixMove
+7F32446C MatrixTurnXZY          # Bottles.h
+7F3245AC ObjectUseTextures
+7F3245E0 BottlesReadBarriers
+7F3248BC AbsF
+7F3248DC IntsToVec4
+7F324930 IntsToFloat
+7F324960 IntToFloat
+7F324970 BottlesMake
+7F48A020 sBottleKinds

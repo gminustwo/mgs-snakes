@@ -1,0 +1,18 @@
+7F175F00 GuardRadioBlast        # an attack at its place for the weapons in GuardRadioTakeHits
+7F175FAC GuardRadioTakeHits
+7F176060 GuardRadioPlace
+7F176304 GuardRadioUpdate       # set by fn_7F176630
+7F176390 GuardRadioEnd          # the same
+7F1763EC GuardRadioHit          # given to TargetSetFunc
+7F17646C GuardRadioInit         # called by fn_7F176630 only
+7F47C700 sInOtherHand1
+7F47C710 sInOtherHand2
+7F47C720 sInOtherHandTurn
+7F47C728 sInHand2
+7F47C738 sInHandTurn
+7F47C740 sInHand1
+7F47C750 sOnHip2
+7F47C760 sOnHip2Turn
+7F47C768 sOnHip1
+7F47C778 sOnHip1Turn
+7F47C780 sBlastSize

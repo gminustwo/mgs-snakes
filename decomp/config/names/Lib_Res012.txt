@@ -1,0 +1,13 @@
+8005CEF4 res2_inverse
+8005D0A8 res1_inverse
+8005D120 res0_inverse
+8005D198 _01inverse
+8005D394 res0_look
+8005D5E8 res0_unpack
+8005D780 icount
+8005D7A4 ilog
+8005D7C4 res0_free_look
+8005D8C0 res0_free_info
+801E7F30 residue0_exportbundle
+801E7F44 residue1_exportbundle
+801E7F58 residue2_exportbundle

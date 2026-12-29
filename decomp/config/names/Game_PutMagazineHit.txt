@@ -1,0 +1,6 @@
+7F32DA4C Complain                 # a copy of the header's
+7F32DAA0 MagazineMoveTexture
+7F32DC24 MagazineOpen
+7F32DD48 ObjectUseTextures
+7F32DD7C MagazineHit
+7F32DEC8 Random

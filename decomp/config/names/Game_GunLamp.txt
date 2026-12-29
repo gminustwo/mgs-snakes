@@ -1,0 +1,17 @@
+7F206C00 GunLampHideFromMain
+7F206C44 GunLampHide
+7F206C88 GunLampShow
+7F206D54 GunLampUpdate
+7F207A84 GunLampEnd
+7F207AE4 GunLampMakeSprites
+7F207BA8 GunLampMakeGlare
+7F207C9C GunLampInit            # (self, gun, state, kind, map) textures 0xBBA1ED, 0x36D73B, 0xBA1EC
+8057F530 sBeam
+7F47F5D0 sPlace0
+7F47F5E0 sPlace1
+7F47F5F0 sPlace2
+7F47F600 sPlace3
+7F47F610 sPlace4
+7F47F620 sPlace5
+7F47F630 sPlace6
+7F47F640 sPlace7

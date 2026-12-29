@@ -1,0 +1,8 @@
+7F34C9C4 SpotLampEnd
+7F34CA04 SpotLampReadMessages
+7F34CAAC SpotLampUpdate
+7F34CB50 SpotLampHit
+7F34CD5C SpotLampInit
+7F34D078 SpotLampInitTarget
+7F34D1C8 NewSpotLamp            # in the table of actors that scripts make (7F46F094)
+7F491B20 gSpotLampsShine

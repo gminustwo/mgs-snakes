@@ -1,0 +1,11 @@
+7F3FE8AC BeamTargetUpdate
+7F3FE8E8 BeamTargetEnd
+7F3FE8EC BeamTargetRun
+7F3FE8F4 BeamTargetSet
+7F3FE92C BeamTargetMove
+7F3FE950 BeamTargetInit
+7F3FE97C BeamTargetMessage
+7F3FE9C4 NewBeamTarget          # a cutscene makes it (Game/SceneThingsB.c)
+7F3FEA84 BeamTargetPlace
+7F3FEAB8 BeamTargetMatrix
+805B0C48 gBeamTargets

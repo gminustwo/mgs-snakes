@@ -1,0 +1,5 @@
+7F18D268 CodecVibrationMessage
+7F18D2B4 CodecVibrationUpdate
+7F18D338 CodecVibrationEnd
+7F18D33C CodecVibrationInit
+7F18D388 NewCodecVibration

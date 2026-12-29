@@ -1,0 +1,8 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OSGetTime": "the same read of the time base: clang's assembler writes mftb as mfspr 268, which the test engine doesn't know and answers with 0",
+  "OSGetTick": "the same read of the time base: clang's assembler writes mftb as mfspr 268, which the test engine doesn't know and answers with 0",
+  "OSGetSystemTime": "the same read of the time base: clang's assembler writes mftb as mfspr 268, which the test engine doesn't know and answers with 0"
+ }
+}

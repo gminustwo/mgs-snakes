@@ -1,0 +1,6 @@
+800451A8 GXSetTevIndirect       # (stage, indirect, format, bias, matrix, wraps, add, lod, alpha)
+80045214 GXSetIndTexMtx         # (which, matrix, scale): as in Red Two
+80045734 GXSendIndirectMask     # empty now; in Red Two it kept mMask up to date
+80045738 GXSendMaskStart        # GXInit sets mMask's textures with it
+80045768 GXFinishBefore         # only sends mMask again (register 0xFE); as in Red Two
+8027EA40 gGx                    # GXInit's: everything is set through it

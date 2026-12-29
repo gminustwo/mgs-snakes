@@ -1,0 +1,13 @@
+7F01A220 MotionStreamAdd
+7F01A260 MotionStreamRemove
+7F01A27C MotionStreamTakeKey       # a block 0x1000: poses to go to in some steps, packed
+7F01A668 MotionStreamTakePose      # a block 5: a pose for now
+7F01AAA8 MotionStreamBlend
+7F01ABB8 MotionStreamUpdate
+7F01ACCC MotionStreamEnd
+7F01AD28 NewMotionStream           # made by the stream for its blocks of kind 5
+7F01ADC4 MotionStreamInit
+7F01ADF4 StreamedPoseFind          # (name)
+7F01AE5C StreamedPoseApply         # (name, figure): bones 21 to 52
+7F46FE50 sStreams
+7F46FE58 sKind

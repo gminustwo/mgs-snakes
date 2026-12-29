@@ -1,0 +1,19 @@
+7F024A58 CameraRemember
+7F024A80 CameraForget
+7F024BBC ViewFirstCamera
+7F024C00 ViewChoose
+7F024EE4 ViewMove
+7F0250A0 CameraWorkUpdate      # CameraUpdate in symbols.txt
+7F0256E8 CameraWorkEnd
+7F0256F8 ViewsInit
+7F02583C NewCameraWork
+7F0258DC ScriptViewBlends      # a script's function
+80557618 sCameras
+80557698 sCameraCount
+7F470438 sPadOrigins
+7F470440 sFirstPhase
+7F470448 sSecondPhase
+7F470450 sSecondMost
+7F470454 sPhaseStep
+7F470458 sNoEye
+7F470468 sNoTarget

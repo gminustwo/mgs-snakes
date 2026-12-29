@@ -1,0 +1,6 @@
+7F176E30 SinFolded              # Engine/Math.h
+7F176EC8 SmokeBurstUpdate       # set by NewSmokeBurst
+7F1772C4 SmokeBurstEnd          # the same
+7F1772F8 SmokeBurstMakePrim
+7F1776EC SmokeBurstInit
+7F177774 NewSmokeBurst          # its picture is "bombgas1_alp"

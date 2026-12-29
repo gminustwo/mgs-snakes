@@ -1,0 +1,24 @@
+7F017540 StreamTakeSlot
+7F0175A0 StreamTakeAnySlot
+7F0175F4 StreamFind
+7F01764C StreamLeaveSlot
+7F01769C StreamAddTaker           # asks the kinds of blocks for an actor, else makes one that skips them
+7F01773C StreamMoveTime           # 5 per vertical blank
+7F0177B8 StreamPause
+7F017838 StreamPlayerEnd          # tells the script function: 1 when it was cut
+7F017934 StreamRunOut
+7F01799C StreamUpdate
+7F017AB8 StreamWait
+7F017B38 NewStream
+7F017D3C StreamIsThere
+7F017D5C StreamsInit
+7F017DC4 StreamPlayVoice          # (text's number, unused, flags): from shared/vox.dat
+7F017E28 StreamState
+7F017E5C StreamGo
+7F017E90 StreamStop
+7F017EF0 StreamsStop
+7F017FA4 StreamsCount
+7F017FDC StreamSetCallback
+7F018058 StreamRemoveKind
+80556638 sWork
+7F3C8A38 PoolInit                 # Engine/Pool.c; Game/MoltenPool.c has another one

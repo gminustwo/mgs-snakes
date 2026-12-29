@@ -1,0 +1,7 @@
+7F329F14 CollideBoxMeasure
+7F32A1B8 SweepAgainst
+7F32A85C CollideBoxPlace
+7F32AB04 BoxExtend  # a copy of PutTools.h's
+805814B0 sTurnedAt
+805814C4 sNormal
+7F48A668 sOnes

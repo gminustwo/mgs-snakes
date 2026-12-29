@@ -1,0 +1,39 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto",
+  "-schedule",
+  "off"
+ ],
+ "flags": [
+  "-fno-delete-null-pointer-checks"
+ ],
+ "args": {
+  "DeviceInterrupt": {
+   "1": [
+    9,
+    16
+   ]
+  },
+  "TransferInterrupt": {
+   "1": [
+    9,
+    16
+   ]
+  },
+  "CardInterrupt": {
+   "1": [
+    9,
+    16
+   ]
+  }
+ },
+ "differs": {
+  "EXIProbeEx": "clang calls EXIProbe where the game's compiler expanded it; the same code runs",
+  "EXIAttach": "clang calls EXIProbe where the game's compiler expanded it; the same code runs",
+  "EXIGetID": "clang calls EXIUnlock and EXIDetach where the game's compiler expanded it; the same code runs",
+  "DeviceInterrupt": "clang calls EXIClearInterrupts where the game's compiler expanded it; the same code runs",
+  "TransferInterrupt": "clang calls EXIClearInterrupts where the game's compiler expanded it; the same code runs"
+ }
+}

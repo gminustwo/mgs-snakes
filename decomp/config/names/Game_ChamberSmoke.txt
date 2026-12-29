@@ -1,0 +1,8 @@
+7F267CAC ChamberSmokeGrowSlowly # mStep after ChamberSmokeLeave for kind 1
+7F267ED4 ChamberSmokeGrow       # the same for kind 0
+7F2680FC ChamberSmokeLeave      # mStep after ChamberSmokeBegin
+7F26832C ChamberSmokeBegin      # the first mStep
+7F268358 ChamberSmokeUpdate     # set by NewChamberSmoke
+7F26839C ChamberSmokeEnd        # the same
+7F2683D0 ChamberSmokeInit
+7F268764 NewChamberSmoke        # its picture is "smoke_msk"; called next to the functions that throw a case (7F2693D8)

@@ -1,0 +1,4 @@
+7F242B98 BandanaUpdate
+7F242BBC BandanaTell            # to both strips, by their names: 0, what
+7F242C18 BandanaEnd
+7F242D98 NewBandana             # in the table of items, 7F4855D8

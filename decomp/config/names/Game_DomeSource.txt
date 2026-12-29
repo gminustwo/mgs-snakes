@@ -1,0 +1,10 @@
+7F1CC3C8 DomeSourceUpdate
+7F1CC76C DomeSourceEnd
+7F1CC77C DomePoint
+7F1CC83C DomeSourceInit
+7F1CCA38 DomeSourceMessage
+7F1CCAFC NewDomeSource          # fn_7F1AFF18 in Game/SceneEffects.c starts it
+7F47EDF8 gDomeRandom
+8057E028 gDomesEnd
+8057E02C sSource
+8057E030 gDomePoints

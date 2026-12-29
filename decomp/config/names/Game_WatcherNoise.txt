@@ -1,0 +1,19 @@
+7F1458D0 Obey                  # WatcherActs.mObey; the steps' names say what is seen of them, by fn_7F14693C's switch
+7F1459EC GoThen
+7F145A14 StepGo
+7F145B98 StepToDoor
+7F145C14 StepAtDoor
+7F145C68 StepOpen
+7F145D08 DoorDeadEnd           # counts the neighbors of the zones on both sides of a door
+7F145DB4 NoiseReached          # given to GoThen
+7F145DF4 StepHear
+7F145EE4 StepHearAgain
+7F145F7C StepReport            # speaks by radio
+7F1460C4 StepHearDoor
+7F146200 StepWonder
+7F146324 StepWait
+7F14635C StepGiveUp
+7F1463B4 StepGoggles
+7F146430 StepSearch
+7F14667C HearAnother
+7F14684C HearAnotherLate

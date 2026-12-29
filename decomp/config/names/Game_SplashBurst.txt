@@ -1,0 +1,10 @@
+7F1DB934 SplashBurstUpdate
+7F1DBCCC SplashBurstAdd             # (actor, place, angles, size)
+7F1DBF14 SplashBurstAt              # (place, way) -> 1: made; called by 7F1CECCC
+7F1DC098 SplashBurstEnd
+7F1DC0E8 SplashBurstMakePrim
+7F1DC2B8 SplashBurstInit
+7F1DC338 NewSplashBurst
+7F47EF58 sIsOn
+8057EF70 sBurst
+8057EF74 sNewCount

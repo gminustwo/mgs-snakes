@@ -1,0 +1,6 @@
+7F0976E4 JeepHitsRoad            # looks at nothing, returns 0
+7F09772C JeepRollWheels
+7F0977F8 JeepOnRoad
+7F475AB8 sWidth                  # half of it is added to a height that nobody uses
+805592A8 sWheelSpeed
+80559078 gJeepChase

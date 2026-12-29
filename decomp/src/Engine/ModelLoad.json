@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-fno-optimize-sibling-calls"],
+ "types": {"LightSet": {"mCount": [0, 40]}, "LightResource": {"mSetCount": [0, 1]}}}

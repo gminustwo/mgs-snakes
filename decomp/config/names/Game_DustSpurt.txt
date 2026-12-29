@@ -1,0 +1,8 @@
+7F21BC88 PuffMeets
+7F21BE1C DustSpurtUpdate
+7F21C478 Random01
+7F21C4C0 Random
+7F21C4E4 RandomBothWays
+7F21C53C DustSpurtEnd
+7F21C568 DustSpurtInit
+7F21CAEC NewDustSpurt           # called at 7F2BED80, 7F2C49C8; what it shows is a guess from the numbers

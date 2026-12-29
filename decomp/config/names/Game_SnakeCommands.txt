@@ -1,0 +1,14 @@
+7F2BBC84 ObjectPartsShow        # (object, view, shows): the bit 0x1000 << view of all parts
+7F2BBD28 SnakeStatusSetCommand  # script command 0x27F654
+7F2BBD90 SnakeStatusClearCommand        # script command 0x188338
+7F2BBDF8 SnakeStanceCommand     # script command 0x6CC046
+7F2BBED0 SnakeLimitsCommand     # script command 0xB5C64
+7F2BBFFC SnakeLimitsMoreCommand # script command 0x2B4D1C
+7F2BC120 SnakeDoneCommand       # script command 0xDC96A3
+7F2BC1C0 SnakeForceActEndCommand        # script command 0x3C2F0A (a guess)
+7F2BC254 SnakeVibrationOffCommand       # script command 0x525828
+7F2BC2A8 SituationFlagCommand   # script command 0xFBEB24
+7F2BC2FC SituationFlagsClear
+7F2BC310 SituationFlagsSet
+7F2BBCE0 ObjectShowInView
+7F2BBD04 ObjectHideInView

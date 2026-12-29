@@ -1,0 +1,6 @@
+7F1C68BC fn_7F1C68BC           # the greatest of the distances along x, y and z
+7F1C695C DrawTextAt             # projects a place and prints a text there
+7F1C6D00 AnglesUpAlong          # fn_7F1C6BF4 and a quarter turn back
+7F1C6F48 QuadBounds             # of four points' x and y
+7F1C70BC BoundsClear            # an empty box, for QuadBounds
+7F1C72D0 IsOverEdge             # tests a point against the four sides of a quad

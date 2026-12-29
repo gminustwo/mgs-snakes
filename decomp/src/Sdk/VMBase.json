@@ -1,0 +1,14 @@
+{
+ "compiler": "1.3.2",
+ "skip": {
+  "VMDsiSave": "assembler; config/functions.tsv counts VMDsiHandler (80049AF4), which follows it, as a part of it"
+ },
+ "logged": {
+  "VMUseTable": "it goes on in VMSetSdr1, whose rfi the test engine doesn't run"
+ },
+ "differs": {
+  "VMSetSdr1": "assembly in the game, for registers a program cannot change under the test's feet; clang gets a stand-in",
+  "VMSetSdr1Real": "assembly in the game, for registers a program cannot change under the test's feet; clang gets a stand-in",
+  "VMIsiSave": "assembly in the game, for what an exception leaves; clang gets an empty stand-in"
+ }
+}

@@ -1,0 +1,4 @@
+7F1A6B9C DemoOcelotCoatUpdate
+7F1A6BA0 DemoOcelotCoatEnd
+7F1A6BA4 DemoOcelotCoatInit
+7F1A6CB0 NewDemoOcelotCoat       # called for an event of a cutscene (7F1AF614)

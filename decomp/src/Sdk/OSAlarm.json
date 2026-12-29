@@ -1,0 +1,7 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OnDecrementer": "assembly in the game that saves the registers it was entered with; the stand-in for clang does not",
+  "Expire": "ours returns behind OSLoadContext, from which the game never comes back; the test's made-up OSLoadContext does"
+ }
+}

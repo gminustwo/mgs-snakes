@@ -1,0 +1,24 @@
+7F0AF078 GunThink
+7F0AF5C8 GunFrame
+7F0AF5FC GunNothing
+7F0AF600 GunWasHit
+7F0AF690 GunNext
+7F0AF70C GunFire
+7F0AF83C GunStand
+7F0AF8E8 GunHurt
+7F0AFA00 GunDie
+7F0AFA88 GunDead
+7F0AFAB8 GunRun
+7F0AFB70 GunSet
+7F0AFB88 GunMotion
+7F0AFC04 GarageGunUpdate
+7F0AFF64 GunInitNothing
+7F0AFF68 GarageGunInit
+7F0B0184 GarageGunEnd
+7F0B01C8 NewGarageGun            # made by the jeep in the garage when Snake gets in
+7F478160 sMotions
+7F478170 sMuzzleTurn
+7F478178 sMuzzle
+7F478188 sCase
+7F478198 sGunAt
+7F4781A8 sSnakeAt

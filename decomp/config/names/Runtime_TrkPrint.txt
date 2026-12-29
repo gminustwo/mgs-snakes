@@ -1,0 +1,2 @@
+800082BC TrkInitBoard           # empty; called at this place in Red Two's TrkInit too
+800082C0 TrkPrint

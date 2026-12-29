@@ -1,0 +1,4 @@
+7F1A6468 DemoStrapsUpdate
+7F1A646C DemoStrapsEnd
+7F1A6470 DemoStrapsInit
+7F1A6768 NewDemoStraps          # called for an event of a cutscene (7F1AE4CC)

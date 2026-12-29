@@ -1,0 +1,9 @@
+80039A10 CARDInit           # Nintendo's names; as in Red Two (tools/brief.py), or by what they do
+80039C18 CARDFreeBlocks     # as in Red Two
+80039D68 CARDGetSectorSize  # the field that CARDProbeEx gives as its third result
+8003CA50 CARDProbeEx        # as in Red Two
+8003DBE0 CARDFormat         # CARDFormatAsync and a wait
+8003E0A8 CARDOpen           # looks for the entry with CARDIsNamed
+8003F19C CARDGetStatus      # as in Red Two
+8003F668 CARDRename         # 8003F46C and a wait: looks for both names
+8003F6B0 CARDGetSerialNo    # the four 64-bit words at the card's start xored

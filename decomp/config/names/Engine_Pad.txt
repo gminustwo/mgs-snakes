@@ -1,0 +1,70 @@
+7F3CA79C PadAssign             # (number, port, now)
+7F3CA7B8 PadOfPort
+7F3CA7CC PadsExchange          # 0 puts the numbers back
+7F3CA838 PadActive             # the port whose controller was touched last
+7F3CA848 PadOther
+7F3CA8C4 PadWatchOther
+7F3CA8D8 PadHasMotor           # (port) guess: SIProbe says a standard controller, which has one
+7F3CA914 PadStatusUse          # adds up the buttons, sticks and triggers of a port
+7F3CA9B0 PadRaw
+7F3CAA00 PadsRead              # from the console's controllers to the PlayStation 2 pad's data
+7F3CB198 PadsInit
+7F3CB280 PadsUpdate
+7F3CB4C4 PadsClear
+7F3CB500 MapInit
+7F3CB540 PadMap                # exchanged buttons
+7F3CB608 PadFitPressures       # 0 or 255 where buttons were changed
+7F3CB90C PadFill               # pressed and released from the buttons before
+7F3CB9BC PressuresFromButtons
+7F3CBA18 PadStateRead
+7F3CBB2C PadStateSet
+7F3CBB48 ButtonsDirection
+7F3CBB84 StickDirection
+7F3CBC40 LeftStickButtons
+7F3CBC88 RightStickButtons
+7F3CBCD0 PadSetOrigin
+7F3CBCDC PadGetOrigin
+7F3CBCEC PadVibrate            # (pad, 0 to 7): a bit of a pattern for each frame
+7F3CBE08 PadsStopMotors
+7F3CBE48 PadSetFlags
+7F3CBE68 PadClearFlags
+7F3CBE88 PadOffInPause
+7F3CBEAC PadOnAfterPause
+7F3CBED0 PadOff
+7F3CBEF4 PadOn
+7F3CBF18 PadOffByScript
+7F3CBF3C PadMaskOut
+7F3CBF70 PadMaskOutByScript
+7F3CBFA8 PadPress
+7F3CBFD8 PadOnByScript
+7F3CC048 PadMaskOutMore
+7F3CC064 PadMaskIn
+7F493700 gPads
+7F493860 sButtons
+7F4938A0 sPlacesAtFirst
+7F4938B0 sPressureOfBit
+7F4938C0 sPadOfPort
+7F4938D0 sDirections
+7F4938F0 sVibrationTimes
+7F46B3C0 sVibrations
+7F46B3E0 sVibrationLengths
+805AC910 sSquareFades
+805AC914 sSquareOff
+805AC918 sCircleOff
+805AC91C sTriangleOff
+805AC924 sExchange
+805AC928 sActive
+805AC92C sFirstWasThere
+805AC930 sWatchOther
+805AC934 sMovedButtons
+805AC938 sRecord
+805AC954 sRecordKind
+805AC958 sPlaces
+805AC968 sPressed
+805AC978 gPadMasks
+805AC998 sPorts
+805ACAA8 sRawPads
+805ACBB8 sStatus
+8002E8C8 PADRecalibrate        # by its place before PADInit
+8002E9DC PADInit
+8002EE2C PADControlMotor       # (port, 0 stop, 1 on, 2 stop hard)

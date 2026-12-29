@@ -1,0 +1,7 @@
+8001D72C OSGetArenaHi            # from Red Two (Sdk/OSArena): the same code, and the order of the four
+8001D734 OSGetArenaLo
+8001D73C OSSetArenaHi
+8001D744 OSSetArenaLo
+8001D74C OSAllocFromArenaLo      # takes that many bytes from the start; what the fatal error's screen lives in
+8027E050 sHi
+8027DE08 sLo

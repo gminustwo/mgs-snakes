@@ -1,0 +1,11 @@
+7F18D43C CodecTextMakeDraw
+7F18D4C4 CodecTextDraw
+7F18D58C CodecTextStart
+7F18D5AC CodecTextShow
+7F18D64C CodecTextDrawColored
+7F18D740 CodecTextDrawPart
+7F18D790 CodecTextLine
+7F18D820 CodecTextInit
+7F18D8B8 CodecTextHide
+7F18D8CC CodecTextUnhide
+7F18D8E0 CodecTextFree

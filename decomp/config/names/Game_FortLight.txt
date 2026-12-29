@@ -1,0 +1,22 @@
+7F34A0D4 Complain                 # a copy of the header's
+7F34A128 FortLightPlace
+7F34A2D4 FortLightMakeObject
+7F34A348 FortLightGoOut
+7F34A400 FortLightHit             # what its target calls
+7F34A610 FortLightInitTargets
+7F34A790 FortLightEnd
+7F34A834 FortLightUpdate
+7F34A888 FortLightGlow
+7F34AA30 FortLightMessages        # 2: on, 3: off, 4: ends
+7F34AAF4 FortLightInit
+7F34B018 NewFortLight             # its messages' own name
+7F34B120 FortLightRead            # reads the options f, b, p, a
+7F34B260 NewScriptFortLight       # in the table of all actors, 184FAB
+7F4919A0 sConePoints
+7F4919E0 sSize2
+7F4919F0 sBack
+7F491A00 sFront
+7F491A10 sHaloPoint
+80581678 sFlags
+8058167C sPlace
+8058168C sMatrix

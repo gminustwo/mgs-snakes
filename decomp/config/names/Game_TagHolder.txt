@@ -1,0 +1,6 @@
+7F0F1E74 TagHolderMakeWalls     # four walls between two corners
+7F0F1F6C TagHolderMakeBox
+7F0F2338 TagHolderUpdate
+7F0F23C4 TagHolderEnd
+7F0F2444 TagHolderInit
+7F0F2918 NewTagHolder           # (name, maps), from a script: gAllActors has it under 0x90356F

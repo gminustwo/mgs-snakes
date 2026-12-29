@@ -1,0 +1,19 @@
+7F01E980 ItemTake  # guess
+7F01EA40 AmmoTakeKind  # guess
+7F01EB10 AnyTake  # guess
+7F01EB48 BelongingsUse  # guess
+7F01EBD8 AmmoTake  # guess
+7F01EC04 ItemAdd  # guess
+7F01EC24 AmmoUse  # guess
+7F01ECC8 ItemUse  # guess
+7F01ED0C ItemSet  # guess
+7F01ED58 AmmoCount  # guess
+7F01ED70 ItemCount  # guess
+7F01ED88 AmmoMost  # guess
+7F01EDA0 ItemMost  # guess
+7F01EDB8 BelongingsTakeCommand  # guess: a script command
+7F01EE7C BelongingsReturnCommand  # guess: a script command
+7F46FEF4 gWeaponNames  # guess
+7F46FF4C gWeaponFlags  # guess
+7F4700A0 gItemNames  # guess
+7F47014C gItemFlags  # guess

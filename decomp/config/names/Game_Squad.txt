@@ -1,0 +1,32 @@
+7F0A0274 SquadAdd
+7F0A02D0 SquadRemove
+7F0A02F4 SquadSetLeast
+7F0A0304 SquadTellPlace
+7F0A0344 SquadTableFind
+7F0A03A4 SquadIsAlarmed
+7F0A03C0 SquadGuardDied
+7F0A03E0 SquadRaiseAlarm
+7F0A1924 NewSquad
+805592C8 gSquadCall
+805592CC gSnakeSeenMap          # guesses, from Snake's place, map and point
+805592D0 gSnakeSeenAt
+805592D8 gSnakeSeenPlace
+805592DC gSquad
+80559440 gSquadAlarm
+8055944C gSquadState
+7F0A0458 SquadChooseZone
+7F0A0538 SquadTalk
+7F0A05E8 SquadReplace
+7F0A070C SquadSetAlarm
+7F0A076C SquadRunAlarm
+7F0A0970 SquadSetJamming        # guess: gState->x13e_ is 1 during the alarm
+7F0A0984 SquadRunGuards
+7F0A0A60 SquadFindSnake
+7F0A0B30 SnakeIsOnWay
+7F0A0BAC SnakeIsAtEnd
+7F0A0C04 SnakeIsBeside
+7F0A0CF4 SquadRunState
+7F0A15E0 SquadUpdate
+7F0A1664 SquadEnd
+7F0A16AC SquadReadScripts
+7F0A1750 SquadInit

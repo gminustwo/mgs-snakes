@@ -1,0 +1,4 @@
+7F1DCEAC FloatingTextUpdate
+7F1DCFB8 FloatingTextEnd
+7F1DCFBC FloatingTextInit
+7F1DCFCC NewFloatingText            # (place, text, color); called by 7F23BD9C with "CLAYMORE" and "FULL"

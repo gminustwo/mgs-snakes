@@ -1,0 +1,2 @@
+{"mwcc": ["-O4,p", "-use_lmw_stmw", "on", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"],
+ "types": {"GroundPart": {"mCorners": [3, 4]}, "MovingFloor": {"mCorners": [3, 4]}}}

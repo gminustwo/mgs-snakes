@@ -1,0 +1,10 @@
+8001CBBC OSInitAlarm             # from Red Two (Sdk/OSAlarm)
+8001CC14 OSCreateAlarm           # between its neighbors as in Red Two; everybody calls it before OSSetAlarm
+8001CC24 Insert
+8001CE74 OSSetAlarm
+8001CEDC OSCancelAlarm
+8001CFF8 Expire                  # the first alarm is due
+8001D228 OnDecrementer           # the exception's handler
+8001D278 OnReset                 # its address is the first word of the reset function at 801DF700
+8027E038 sQueue
+801DF700 sReset

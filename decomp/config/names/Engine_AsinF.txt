@@ -1,0 +1,4 @@
+7F17D2FC asinf                  # the compiler's math.h, over 80018500 (80015424 has asin's polynomial and pi / 2)
+7F17D320 powf                   # over 80018560 (80015C54: 1 for a second argument of 0)
+80018500 asin
+80018560 pow

@@ -1,0 +1,9 @@
+7F3DFCFC GrowingRingsDraw
+7F3E0280 GrowingRingsAdd
+7F3E05B4 GrowingRingsUpdate
+7F3E0620 GrowingRingsEnd
+7F3E0680 RingsLink
+7F3E06A8 GrowingRingsMakePrim
+7F3E09A4 GrowingRingsInit
+7F3E0AE8 GrowingRingsMessage
+7F3E0C5C NewGrowingRings        # Game/FootSplash.c makes it where a foot comes down in water

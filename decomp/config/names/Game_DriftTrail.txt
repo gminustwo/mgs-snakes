@@ -1,0 +1,12 @@
+7F3E66CC SinFolded                # its own copy
+7F3E6764 DriftTrailMove
+7F3E6D3C RandomBothWays
+7F3E6D94 Random
+7F3E6DB8 DriftTrailStart
+7F3E70E0 DriftTrailUpdate
+7F3E7164 DriftTrailEnd
+7F3E71B0 DriftTrailLink           # all into the list of the free ones
+7F3E71D8 DriftTrailMakePrim
+7F3E73E4 DriftTrailInit
+7F3E7544 DriftTrailMessage
+7F3E7690 NewDriftTrail            # called by SceneTrailInit

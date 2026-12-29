@@ -1,0 +1,8 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "args": {
+  "GXSetPixelFmt": {
+   "1": [0, 7]
+  }
+ }
+}

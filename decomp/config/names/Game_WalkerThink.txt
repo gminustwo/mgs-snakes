@@ -1,0 +1,19 @@
+7F0E30BC WalkerGoBack
+7F0E30F0 WalkerNextPoint
+7F0E31A0 WalkerIsNear
+7F0E327C WalkerArrives
+7F0E3458 WalkerIsCalledBack        # a guess: always 0
+7F0E3460 WalkerSpeak
+7F0E3524 WalkerCallScript
+7F0E355C WalkerIsTold
+7F0E35D0 WalkerObey
+7F0E37BC WalkerWaits
+7F0E3940 WalkerWalksUp
+7F0E39A0 WalkerWalksBy
+7F0E39EC WalkerStuck               # these three: what they are for is a guess
+7F0E39FC WalkerGivesUp
+7F0E3A64 WalkerOnItsWay
+7F0E3C6C WalkerLost
+7F0E3CB0 WalkerDecide
+7F0E3CF4 WalkerThink
+7F479960 sActions

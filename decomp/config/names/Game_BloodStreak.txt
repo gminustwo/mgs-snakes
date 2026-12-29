@@ -1,0 +1,9 @@
+7F40CF0C BloodStreakUpdate
+7F40D170 BloodStreakEnd
+7F40D1A4 BloodStreakPlace
+7F40D36C Random01               # Engine/Math.h
+7F40D3B4 Random                 # Engine/Math.h
+7F40D3D8 BloodStreakInit
+7F40D660 BloodStreakMakeVertices
+7F40D814 BloodStreakMakePrim
+7F40D8A0 NewBloodStreak         # BloodSourceMessage (Game/BloodSource.c) makes it with the spots of Game/BloodSpatter.c

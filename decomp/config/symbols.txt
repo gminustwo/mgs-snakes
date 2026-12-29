@@ -1,0 +1,282 @@
+8000519C memcpy                  # Metrowerks runtime (__mem.c, in .init): a byte loop, forward or backward by overlap
+80005240 __start                 # the DOL's entry point
+800064A0 GameBoot                # loads the module, sets GameLanguage by the disc's region ('E', 'J', 'P': the console's)
+800070E4 BootStartGame           # (r3 0x7F000000) the call right after the language is set: hle_BootStartGame
+801E8018 GameLanguage            # u8: 1 English, 2 French, 3 German, 4 Italian, 5 Spanish, 7 Japanese (the module reads it)
+8001E2AC OSSetCurrentContext     # sigmatch exact
+8001E308 OSGetCurrentContext     # lis r3,0x8000; lwz r3,0xD4(r3); blr - right after OSSetCurrentContext
+8001E314 OSSaveContext           # stmw r13,52(r3); mfspr gqr1..; 0x80 bytes before OSLoadContext, as in Rebel Strike
+8001E394 OSLoadContext           # sigmatch exact
+8001E46C OSGetStackPointer       # sigmatch exact
+8001E4A4 OSClearContext          # sigmatch exact
+8001E4C8 OSInitContext           # sigmatch exact
+8001E584 OSDumpContext           # sigmatch exact
+80020680 OSDisableInterrupts     # sigmatch exact
+80020694 OSEnableInterrupts      # sigmatch exact
+800206A8 OSRestoreInterrupts     # sigmatch exact
+8001BFF0 PPCHalt                 # sigmatch exact (sync; nop; li r3,0; nop; b .)
+8001E8F8 OSReport                # sigmatch exact
+8001E978 OSPanic                 # sigmatch exact
+8001CAD0 OSDefaultExceptionHandler  # sigmatch exact
+8002799C DVDReadAsyncPrio        # sigmatch exact
+80029AF0 DVDChangeDiskAsync      # (block r3, disc ID r4, callback r5): command 3 (called from the module at 7F2379B0); its assert "DVDChangeDiskAsync(): You can't specify NULL to company name"
+80021874 RealMode                # sigmatch exact (2003 SDK): rfi into the BAT setup with IR/DR off
+80021774 Config24MB              # its twin for 48 MB: 800217F4
+8002148C OSLink                  # called by the module loader 800066F8 with (module, bss)
+800630B0 PadClampRegion          # (data) the SDK's clamp table: triggers 30 / 180, main stick 15 / 72 / 40, C-stick 15 / 59 / 31, circles 56 / 44
+8002DE34 PADClampCircle          # SDK (status r3): each controller's sticks to circles - main 56, C 44, after 15 of dead zone (table 800630B0 +2/+8, +5/+9) - and the triggers; called by the module's pad update 7F3CAA50 and 80005CC8
+8002FF70 AISrcInit               # SDK __AI_SRC_INIT (sigmatch exact, from Red Two's 80041C04): times AISCNT ticks at 32 / 48 kHz with OSGetTime
+800066F8 LoadModule              # (name r3, address r4 = 0x7F008000, limit r5 = 0x7C2000)
+80006814 LoadGameModule          # picks the module by the disc's region, LoadModule, checks its size
+800055E0 VMSetup                 # (0x1A0000 bytes of MEM1 for pages, at the arena's start + 0x580000; 0xA7C000 bytes of VM)
+800497EC VMSetSdr1               # (msr r3 with IR/DR off, SDR1 r4): rfi to its physical self, mtsdr1, rfi back
+80049834 VMInstallVectors        # patches 0x80000300 (DSI) and 0x80000400 (ISI) with branches to the stubs below
+800499B0 VMDsiVector             # DSI stub, run untranslated: DAR in 0x7E000000-0x7FFFFFFF and DSISR "no translation" -> VMDsiHandler
+80049B58 VMIsiVector             # the same for ISI (never taken: recompiled code fetches nothing)
+80049AF4 VMDsiHandler            # (context r3, DAR r4): pager [r13-31028](DAR) in a temporary context, then OSLoadContext(context)
+80032030 AXInit                  # registers the "AX" banner (0x8027DED0 -> 0x801E1B50), AXInitEx(0)
+80033434 AXOutInit               # 3 output buffers of 640 bytes at 0x801F3220, the DSP task (ucode 0x801E36C0), AI DMA
+80033064 AXOutNewFrame           # builds the list (0x8003297C), mails 0xBABE0180 + its address
+8003297C AXBuildCommandList      # (S buffer 0x801F39A0, output buffer): commands 0 7/17 2 3 4 5 19/16 18 14 15
+8003321C AXOutAiCallback         # AI DMA interrupt: a new frame unless the DSP is still busy, the next output buffer
+800332E4 AXOutResumeCallback     # the DSP's "resume" (0xDCD10001): a frame that came while it was busy
+8004BED8 GxFifoThread            # loops: GxFifoWork, OSYieldThread (context 8020C120, from boot)
+8004BEE4 GxFifoThreadLoop        # (code in GxFifoThread) the loop head between passes (hooks.txt idle)
+8004BEF0 GxFifoWork              # polls the FIFOs (GetFifoPtrs 800410FC), state block 0x8020BD48 (+188 state, +5884, +10268)
+800410FC GXGetFifoPtrs           # (fifo r3, &read r4, &write r5): the CPU FIFO from PI, the GP FIFO from CP 0x30-0x3A
+80023F34 OSYieldThread           # OSDisableInterrupts, the scheduler 80023CDC (yield), OSRestoreInterrupts
+80023CDC SelectThread            # __OSReschedule's worker: saves the current context, loads the next ready thread's
+80023E28 OSIdleLoop              # (code in SelectThread) the idle spin on RunQueueBits (hooks.txt idle)
+7F493638 StageSlotTable          # two pointers (module data, ADDR32 relocations): StageSlotA, StageSlotB
+805A18F8 StageSlotA              # a stage record: its area name at +0x30 ("area01a" at the dock)
+805A345C StageSlotB              # the other one (current / next not known yet)
+80556C90 WeaponAmmoPtr           # (bss) -> s16 per weapon: its ammo, -1 not had (the record + 0x2D4)
+80556C94 WeaponAmmoMaxPtr        # (bss) -> s16 per weapon: the most it can hold
+80556C98 ItemCountPtr            # (bss) -> s16 per item: how many (the item box's "%d/%d")
+80556C9C ItemCountMaxPtr         # (bss) -> s16 per item: the most
+8055780C SnakeActorPtr           # (bss) -> Snake's actor: life +0x5B2 (what damage takes), grip time +0x158
+80580936 MagazineSize            # (bss) s16: the rounds a magazine of the weapon in hand holds (15 with the SOCOM)
+8058093A MagazineRounds          # (bss) s16: the rounds left in it
+7F3BF15C ViewSetup               # (view object r3, view matrix r4, zoom f1), every frame: the matrix at +0x40, its inverse (7F1146A0) at +0x80, the projections (MakeProjection, 7F114E64)
+7F3BF4BC SetCameraLookAt         # (view object r3, eye r4 (x, y, z, roll), target r5, zoom f1): a look-at matrix (7F3BF094), the roll, then ViewSetup
+7F0250A0 CameraUpdate            # (the camera actor r3, every frame): for views 0 and 1 the camera chosen (7F024C00), its state worked out, CameraApply
+7F025638 CameraPadOrigin         # (camera r3): with its flag 0x200, the pad origin = its yaw (+0x82) + 2048; 0x400 the one kept for it; else 0
+7F4937B0 GvPads                  # (module data) the GV pad records, 44 bytes a port: +4 buttons (PS2 bits: 0x1000 up ... 0x80 square), +0x10 direction (s16, -1 none: the stick's angle, up 2048, + PadOrigin) (7F3CB280 fills them every frame)
+805AC920 PadOrigin               # (bss) s32, 4096 a turn: added to every stick and D-pad direction in the GV pad records (7F3CBB84, 7F3CBB48): what the stick's up means in the world (MGS1's GV_PadOrigin; set by 7F3CBCD0)
+7F025224 CameraApply             # (view index r3, state r4: eye +0x00, target +0x10, zoom +0x20; camera r5, last state r6, setter r7 = SetCameraLookAt): the view set, the state kept with its angles, the eye and target into the status record +0x4CC
+7F317D98 LoadMenuUpdate          # (the load screen's object r3, every frame): its step at +0x8C (u32: 2 the save list, 5 "Load file?", 6-8 reading, 10 "Read Mission Log?", 0x13-0x15 starting the game), the YES / NO cursor at +0x97 (0 YES, 1 NO); messages through 7F314F54 -> 7F314E00 from a loaded text block
+7F110178 ObjectPose              # (pose r3: +0x34 -> per bone a quaternion x y z w, 16 bytes; drawn object r4): poses a drawn object every frame before it is drawn - its bone records from +0x1BC (0x144 apart: world matrix +0x00, parts' flags +0xC0), from its model (+0x48: bones at +0x04); 7F113430 makes each bone's rotation from its quaternion, 7F114508 its world matrix
+7F28EB2C FirstPersonArmsUpdate   # (Snake's first-person arms' controller r3, every frame: his actor at +0x10, the arms' object slot at +0x30): 7F28E1EC leaves the arms out of view 0 by bit 0 of his actor's +0xAC4, 7F28E4C0 also while the game's first-person camera (+0x1AC, its +0x2C) is off
+7F114BA0 MakeProjection          # (out r3, zoom f1, x scale f2, y scale f3, offsets f4 f5, depth f6 f7, f8 + stack): zoom x projection
+7F3AA360 RenderView              # (view object r3): its 4 matrices (+0x00 .. +0xC0 = projection) to the renderer 0x805ACC24 +0xB80.., GXSetProjection
+800468B8 GXSetProjection         # (mtx r3, type r4: 0 perspective, 1 orthographic): XF 0x1020-0x1026
+8004695C GXSetProjectionv        # the vector form: XF 0x1020-0x1026
+80046C74 GXSendViewport          # XF 0x101A-0x101F, called by GXSetViewport 80046D04
+80025B84 MTX44Transpose          # (src r3, dst r4), paired singles
+8004CB44 XfbToTexture            # (xfb r3, texture r4): the XFB's YUYV to an RGB565 texture on the CPU (YUV->RGB 8004CA28)
+8020BD50 XfbRenderModePtr        # (data) the render mode it reads: fbWidth +4, efbHeight +6, xfbHeight +8
+8020E568 XfbToTextureBlack       # (data) nonzero: it fills the texture black instead
+7F2E43A4 OverlayDraw             # the crawl ring: 2 x 32 black quads, alpha 160 inside, 255 outside, orthographic in GS units
+8055772C FirstPersonFlag         # (bss) u32: 1 in first-person view, 0 otherwise
+8055774C FirstPersonPitch        # (bss) s16, 4096 a turn: stick up makes it negative (looks up); the game keeps it within -800 (up) .. +640 (down)
+80556CB8 HudWindowFlags          # (bss) u32: 0x800 the usual HUD, 0x200 the item window open, 0x100 the weapon window (memory diffs, Tank Hangar)
+7F0A41E4 TortureUpdate           # (object r3, every frame of Ocelot's torture): its life +0x5F2 -> the record's +0x11E
+7F04E08C MantisReadCard          # (actor r3, r4 0 at the first call): his lines on the results, then saves (record +0x15E) > 8 or not
+8055774E FirstPersonYaw          # (bss) s16: stick right lowers it; at most ~38 a frame (200 deg/s), linear in the clamped stick to ~58 of 72; runs free (not kept within a turn)
+80556D20 FontGlyphTable          # (bss) -> the text font's glyph entries, one u32 per character from 32: y offset << 26 | (width - 1) << 20 | bitmap offset (7F020B6C)
+80556D24 FontBitmaps             # (bss) -> the glyph bitmaps: 24 rows x width, 2 bits a pixel, packed (7F020C54; drawn by 7F020EE0..)
+7F0218D4 TextLayout              # (text object r3, string r4): lays a string out into the text object, byte by byte through 7F02095C, reading GameLanguage; item / weapon help from 7F19B814 when the window's selection changes
+7F292570 FirstPersonView         # (view object r3, every frame from 7F2B9354): pitch = 7F3C9D3C(pitch, obj+0xAE0); the yaw copies obj+0x62 (Snake's facing) - or, when 7F29011C(0, 8), 7F3C9D3C(yaw, obj+0xAE2)
+7F2ED5A8 RadarUpdate             # (the radar object r3, every frame in play)
+7F0F9204 StaffRollUpdate         # (the roll's object r3, every frame): new lines from the text; ends itself when the text is out and no line is left
+7F0121F0 StageNameSet            # (r4 name): the next stage's name into its record (+0x30), from 7F0190E0 (the script's load command)
+7F2F1B98 ZInflateFast            # inflate_fast (bl r3, bd r4, tl r5, td r6, the blocks state r7, z r8): the decoding loop
+7F2F0258 ZAdler32                # adler32 (adler r3, buffer r4, length r5)
+7F3C85C4 LoadFile                # (data r3, id r4, mode r5): into the cache (not 't'), then the kind's loader; from the stage loader 7F0FE2D8 (mode: the page's kind) and 7F3CA678 (the resident files again, mode 3)
+7F2FDA38 HairNew                 # (name r3, model r4, kind r5, body r6, offset r7, angles r8, r9 0, r10 0, stack: collision model; f1) -> actor, 0: no model
+7F3C7F68 ActorLink               # (parent r3, child r4): the child ends with its parent; child 0: nothing
+7F3C8210 ActorEnd                # (actor r3): ends it, and its children
+7F2B9BD4 SnakeGear               # (Snake's actor r3: its body at +0x1D0; costume r4): his pouches and holster (7F2F8060, models 6F2A44 862BDD), kept at +0xF88; the last of his body's setup 7F2B9CBC
+7F302CA0 StripScript             # (name r3) -> actor: the stage script's strips of cloth (the table of script actors, 7F46F0D4): Snake's bandana, models 265239 26523A; body +0xF8, object +0x30. 7F303188 makes the same from code
+7F242C3C BandanaItem             # (actor r3) -> -1: failed; the bandana as an item: two strips on *SnakeActorPtr, bits 0x120 of the record's +0x15BE
+7F0586AC WolfGear                # (body r3) -> actor: A9B906, A9B907 x2
+7F05873C WolfParkaGear           # (body r3) -> actor: B12CDD, B130DD x3 (grenades)
+7F07CCC4 MerylGear               # (body r3) -> actor: 595CEA
+7F1310CC ArcticGear              # (parent r3, body r4): B12CDD x2, B130DD; soldier model 26E012
+7F131068 ArmorGear               # (parent r3, body r4): B12CDE x2, B130DE x2; soldier model 914575
+7F130F3C HazmatGear              # (parent r3, body r4): B12CDE x2, 845C91 x2; soldier model 112BEC
+
+# The main program: functions whose code is the same in Red Two
+80003354 TrkVector0200               # as in Red Two (Sdk/TrkVectors)
+80003454 TrkVector0300               # as in Red Two (Sdk/TrkVectors)
+80003554 TrkVector0400               # as in Red Two (Sdk/TrkVectors)
+80003654 TrkVector0500               # as in Red Two (Sdk/TrkVectors)
+80003754 TrkVector0600               # as in Red Two (Sdk/TrkVectors)
+80003854 TrkVector0700               # as in Red Two (Sdk/TrkVectors)
+80003954 TrkVector0800               # as in Red Two (Sdk/TrkVectors)
+80003A54 TrkVector0900               # as in Red Two (Sdk/TrkVectors)
+80003D54 TrkVector0C00               # as in Red Two (Sdk/TrkVectors)
+80003E54 TrkVector0D00               # as in Red Two (Sdk/TrkVectors)
+80003F54 TrkVector0E00               # as in Red Two (Sdk/TrkVectors)
+80004054 TrkVector0F00               # as in Red Two (Sdk/TrkVectors)
+800040A8 TrkVector0F00Far            # as in Red Two (Sdk/TrkVectors)
+80004154 TrkVector1000               # as in Red Two (Sdk/TrkVectors)
+80004254 TrkVector1100               # as in Red Two (Sdk/TrkVectors)
+80004354 TrkVector1200               # as in Red Two (Sdk/TrkVectors)
+80004454 TrkVector1300               # as in Red Two (Sdk/TrkVectors)
+80004554 TrkVector1400               # as in Red Two (Sdk/TrkVectors)
+80004754 TrkVector1600               # as in Red Two (Sdk/TrkVectors)
+80004854 TrkVector1700               # as in Red Two (Sdk/TrkVectors)
+80004D54 TrkVector1C00               # as in Red Two (Sdk/TrkVectors)
+80004E54 TrkVector1D00               # as in Red Two (Sdk/TrkVectors)
+80004F54 TrkVector1E00               # as in Red Two (Sdk/TrkVectors)
+80005054 TrkVector1F00               # as in Red Two (Sdk/TrkVectors)
+80007B34 TrkAppendU8s                # as in Red Two (Sdk/TrkMessages)
+80007DC8 TrkSeek                     # as in Red Two (Sdk/TrkMessages)
+80007E9C TrkGetBuffer                # as in Red Two (Sdk/TrkMessages)
+80009C74 TrkFlushCache               # as in Red Two (Sdk/TrkCache)
+80009D74 TrkCopyMemory               # as in Red Two (Sdk/TrkAccess)
+80009DB0 TrkInterrupt                # as in Red Two (Sdk/TrkAccess)
+80009E78 TrkException                # as in Red Two (Sdk/TrkAccess)
+800189E8 EXIImmEx                    # as in Red Two (Sdk/EXI)
+80018DC0 EXIClearInterrupts          # as in Red Two (Sdk/EXI)
+8001B308 SIEnablePolling             # as in Red Two (Sdk/SI)
+8001B3A4 SIDisablePolling            # as in Red Two (Sdk/SI)
+8001B5A8 SIAlarm                     # as in Red Two (Sdk/SI)
+8001C1F8 OSGetConsoleType            # as in Red Two (Sdk/OSInit)
+8001C75C OSInitExceptions            # as in Red Two (Sdk/OSInit)
+8001C9DC OSDebugIntegrator           # as in Red Two (Sdk/OSInit)
+8001CE74 OSSetAlarm                  # as in Red Two (Sdk/OSAlarm)
+8001CEDC OSCancelAlarm               # as in Red Two (Sdk/OSAlarm)
+8001D3C4 OSAllocFromHeap             # as in Red Two (Sdk/OSAlloc)
+8001D4C0 OSFreeToHeap                # as in Red Two (Sdk/OSAlloc)
+8001D54C OSInitAlloc                 # as in Red Two (Sdk/OSAlloc)
+8001D5BC OSCreateHeap                # as in Red Two (Sdk/OSAlloc)
+8001D934 OSStopAudioSystem           # as in Red Two (Sdk/OSAudioSystem)
+8001DB5C LCSetUp                     # as in Red Two (Sdk/OSCache)
+8001DC28 LCEnable                    # as in Red Two (Sdk/OSCache)
+8001DC60 LCDisable                   # as in Red Two (Sdk/OSCache)
+8001DC88 LCLoadBlocks                # as in Red Two (Sdk/OSCache)
+8001DCAC LCLoadData                  # it calls LCLoadBlocks, and the photos read what it copied (Lib/Wavelet)
+8001DD6C L2GlobalInvalidate          # as in Red Two (Sdk/OSCache)
+8001DF64 OSInitCache                 # as in Red Two (Sdk/OSCache)
+8001E058 OSLoadFpuRegisters          # as in Red Two (Sdk/OSContext)
+8001E17C OSSaveFpuRegisters          # as in Red Two (Sdk/OSContext)
+8001E82C OSSwitchFpuContext          # as in Red Two (Sdk/OSContext)
+8001E8B0 OSInitContexts              # as in Red Two (Sdk/OSContext)
+8001FF64 OSGetFontEncode             # as in Red Two (Sdk/OSFont)
+800206FC OSInitInterrupts            # as in Red Two (Sdk/OSInterrupt)
+80020A48 OSMaskInterrupts            # as in Red Two (Sdk/OSInterrupt)
+80020AD0 OSUnmaskInterrupts          # as in Red Two (Sdk/OSInterrupt)
+80021B80 OSUnlockAllMutex            # as in Red Two (Sdk/OSMutex)
+80021F4C OSRegisterResetFunction     # as in Red Two (Sdk/OSReset)
+800220D4 OSDoHotReset                # as in Red Two (Sdk/OSReset)
+80022908 OSInitSram                  # as in Red Two (Sdk/OSRtc)
+80022AA0 OSLockSramEx                # as in Red Two (Sdk/OSRtc)
+80022FB4 OSGetSoundMode              # as in Red Two (Sdk/OSRtc)
+800237CC OSInitSystemCall            # as in Red Two (Sdk/OSSync)
+80023A90 OSGetEffectivePriority      # as in Red Two (Sdk/OSThread)
+80023F04 OSReschedule                # as in Red Two (Sdk/OSThread)
+80024158 OSExitThread                # as in Red Two (Sdk/OSThread)
+8002423C OSCancelThread              # as in Red Two (Sdk/OSThread)
+800247F0 OSSleepThread               # as in Red Two (Sdk/OSThread)
+800248DC OSWakeupThread              # as in Red Two (Sdk/OSThread)
+80024AAC OSGetSystemTime             # as in Red Two (Sdk/OSTime)
+80024CAC OSTicksToCalendarTime       # as in Red Two (Sdk/OSTime)
+80024F44 DBInit                      # as in Red Two (Sdk/DB)
+80024F6C DBExceptionDestinationAux   # as in Red Two (Sdk/DB)
+80026470 DVDLowInitWA                # as in Red Two (Sdk/DVDLow)
+80026790 DVDAlarmForWA               # as in Red Two (Sdk/DVDLow)
+80026814 DVDAlarmForTimeout          # as in Red Two (Sdk/DVDLow)
+80026884 DVDLowReadNow               # as in Red Two (Sdk/DVDLow)
+80026994 DVDLowSeekTwice             # as in Red Two (Sdk/DVDLow)
+80026A14 DVDLowRead                  # as in Red Two (Sdk/DVDLow)
+80026CAC DVDLowSeek                  # as in Red Two (Sdk/DVDLow)
+80026D40 DVDLowWaitCoverClose        # as in Red Two (Sdk/DVDLow)
+80026D6C DVDLowReadDiskID            # as in Red Two (Sdk/DVDLow)
+80026F28 DVDLowInquiry               # as in Red Two (Sdk/DVDLow)
+80026FC4 DVDLowAudioStream           # as in Red Two (Sdk/DVDLow)
+8002705C DVDLowRequestAudioStatus    # as in Red Two (Sdk/DVDLow)
+800270E8 DVDLowAudioBufferConfig     # as in Red Two (Sdk/DVDLow)
+80027184 DVDLowReset                 # as in Red Two (Sdk/DVDLow)
+800272EC DVDFsInit                   # as in Red Two (Sdk/DVDFs)
+80027778 DVDEntryToPath              # as in Red Two (Sdk/DVDFs)
+800278D8 DVDGetCurrentDir            # as in Red Two (Sdk/DVDFs)
+80027A5C DVDFileReadDone             # as in Red Two (Sdk/DVDFs)
+80027DB8 DVDFailed                   # as in Red Two (Sdk/DVD)
+80027EC0 DVDErrorKind                # as in Red Two (Sdk/DVD)
+80027F74 DVDGotError                 # as in Red Two (Sdk/DVD)
+80028208 DVDSeekedAgain              # as in Red Two (Sdk/DVD)
+80028270 DVDGotErrorAgain            # as in Red Two (Sdk/DVD)
+80028330 DVDStoppedToRetry           # as in Red Two (Sdk/DVD)
+80028568 DVDStateSetAudio            # as in Red Two (Sdk/DVD)
+80028644 DVDStateReadHeader          # as in Red Two (Sdk/DVD)
+8002867C DVDStoppedWrongDisc         # as in Red Two (Sdk/DVD)
+80028874 DVDAudioSet                 # as in Red Two (Sdk/DVD)
+80028970 DVDResetDone                # as in Red Two (Sdk/DVD)
+800289B4 DVDStateCoverClosed         # as in Red Two (Sdk/DVD)
+80028A80 DVDStateReadDiscID          # as in Red Two (Sdk/DVD)
+80028AB0 DVDDiscIDRead               # as in Red Two (Sdk/DVD)
+80028B48 DVDCoverClosed              # as in Red Two (Sdk/DVD)
+8002A194 DVDCanceled                 # as in Red Two (Sdk/DVD)
+8002A40C DVDQueueClear               # as in Red Two (Sdk/DVDQueue)
+8002A444 DVDQueuePush                # as in Red Two (Sdk/DVDQueue)
+8002A4AC DVDQueuePop                 # as in Red Two (Sdk/DVDQueue)
+8002A54C DVDQueueHasAny              # as in Red Two (Sdk/DVDQueue)
+8002A5A4 DVDQueueRemove              # as in Red Two (Sdk/DVDQueue)
+8002A9C0 DVDLoaderRead               # as in Red Two (Sdk/DVDLoader)
+8002AA98 DVDLoadFileTable            # as in Red Two (Sdk/DVDLoader)
+8002EEE4 PADSetSpec                  # as in Red Two (Sdk/PadDriver)
+8002F8CC AIInitDMA                   # as in Red Two (Sdk/AI)
+8002F96C AISetStreamPlayState        # as in Red Two (Sdk/AI)
+8002FA54 AISetDSPSampleRate          # as in Red Two (Sdk/AI)
+8002FB48 AISetStreamSampleRate       # as in Red Two (Sdk/AI)
+8002FC84 AIInit                      # as in Red Two (Sdk/AI)
+8002FDF0 AIStreamInterrupt           # as in Red Two (Sdk/AI)
+8002FF18 AICallOnStack               # as in Red Two (Sdk/AI)
+800303F8 ARInterrupt                 # as in Red Two (Sdk/AR)
+80038318 DSPInterrupt                # as in Red Two (Sdk/DSPTask)
+8003873C DSPSwitchTask               # as in Red Two (Sdk/DSPTask)
+800388DC DSPBootTask                 # as in Red Two (Sdk/DSPTask)
+80038A68 DSPInsertTask               # as in Red Two (Sdk/DSPTask)
+80038B08 DSPRemoveTask               # as in Red Two (Sdk/DSPTask)
+80038CAC CARDExiInterrupt            # as in Red Two (Sdk/CARDBios)
+80038EF0 CARDEnableInterrupt         # as in Red Two (Sdk/CARDBios)
+800390A0 CARDClearStatus             # as in Red Two (Sdk/CARDBios)
+80039E84 CARDReset                   # as in Red Two (Sdk/CARDBios)
+8003B210 CARDReadBlocks              # as in Red Two (Sdk/CARDRdwr)
+8003B350 CARDWriteBlocks             # as in Red Two (Sdk/CARDRdwr)
+8003B558 CARDAllocBlocks             # as in Red Two (Sdk/CARDBlock)
+8003B670 CARDFreeChain               # as in Red Two (Sdk/CARDBlock)
+8003B70C CARDUpdateFat               # as in Red Two (Sdk/CARDBlock)
+8003B958 CARDUpdateDir               # as in Red Two (Sdk/CARDDir)
+8003BA1C CARDCheckSum                # as in Red Two (Sdk/CARDCheck)
+8003C314 CARDVerify                  # as in Red Two (Sdk/CARDCheck)
+8003C3A0 CARDCheckAsync              # as in Red Two (Sdk/CARDCheck)
+8003C930 CARDCheck                   # as in Red Two (Sdk/CARDCheck)
+8003D114 CARDMountAsync              # as in Red Two (Sdk/CARDMount)
+8003D2B4 CARDMount                   # as in Red Two (Sdk/CARDMount)
+8003D2FC CARDDoUnmount               # as in Red Two (Sdk/CARDMount)
+8003D398 CARDUnmount                 # as in Red Two (Sdk/CARDMount)
+8003D588 CARDFormatAsync             # as in Red Two (Sdk/CARDFormat)
+8003DC34 CARDIsNamed                 # as in Red Two (Sdk/CARDOpen)
+8003E1C4 CARDClose                   # as in Red Two (Sdk/CARDOpen)
+8003E220 CARDCreateCallback          # as in Red Two (Sdk/CARDCreate)
+8003E570 CARDCreate                  # as in Red Two (Sdk/CARDCreate)
+8003E5B8 CARDSeek                    # as in Red Two (Sdk/CARDRead)
+8003E770 CARDReadCallback            # as in Red Two (Sdk/CARDRead)
+8003E9E4 CARDRead                    # as in Red Two (Sdk/CARDRead)
+8003EA2C CARDWriteCallback           # as in Red Two (Sdk/CARDWrite)
+8003EB9C CARDEraseCallback           # as in Red Two (Sdk/CARDWrite)
+8003EC4C CARDWriteAsync              # as in Red Two (Sdk/CARDWrite)
+8003ED60 CARDWrite                   # as in Red Two (Sdk/CARDWrite)
+8003EDA8 CARDDeleteCallback          # as in Red Two (Sdk/CARDDelete)
+8003EE4C CARDDeleteAsync             # as in Red Two (Sdk/CARDDelete)
+8003EF5C CARDDelete                  # as in Red Two (Sdk/CARDDelete)
+8003EFA4 CARDFindIcons               # as in Red Two (Sdk/CARDStat)
+8003F2B0 CARDSetStatusAsync          # as in Red Two (Sdk/CARDStat)
+8003F424 CARDSetStatus               # as in Red Two (Sdk/CARDStat)
+80040FD0 GXSaveCpuFifo               # as in Red Two (Sdk/GXFifo)
+8004138C GXCleanGPFifo               # as in Red Two (Sdk/GXFifo)
+800420E8 GXSendVertexFormats         # as in Red Two (Sdk/GXAttr)
+800442D4 GXCountTiles                # as in Red Two (Sdk/GXTexture)

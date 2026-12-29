@@ -1,0 +1,10 @@
+7F340698 LampFlareHide          # all its spots, or those at and beyond the middle of the picture
+7F340700 LampFlareShow
+7F340734 LampFlareSeen          # how much of it is seen, from its four SightWatches
+7F3407D0 LampFlareDraw
+7F340D80 LampFlareUpdate        # given to ActorSetFuncs
+7F340DF4 LampFlareEnd           # given to ActorSetFuncs
+7F340E48 LampFlareInitPrims
+7F341018 LampFlareInit
+7F491198 kTextures
+7F4911D8 kSpots

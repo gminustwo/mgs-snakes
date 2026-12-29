@@ -1,0 +1,5 @@
+7F1C7D74 WaterSprayUpdate
+7F1C7FA8 WaterSprayEnd
+7F1C7FDC WaterSprayMakePrim
+7F1C823C WaterSprayInit
+7F1C82C0 NewWaterSpray          # rises until it is above the water's surface

@@ -1,0 +1,11 @@
+7F355B64 AnglesTo                   # of the way from one point to another, 4096 is a full turn
+7F355C70 GullDropOnGroundLie        # turned as the floor is; how fast it creeps
+7F355D38 GullDropOnGroundMove
+7F355E88 GullDropOnGroundKeep
+7F355EFC GullDropOnGroundSetAlpha
+7F355F24 GullDropOnGroundUpdate
+7F356064 GullDropOnGroundEnd
+7F3560A4 GullDropOnGroundMakePrim
+7F356310 GullDropOnGroundMakeUnder
+7F3565A8 GullDropOnGroundInit
+7F3568AC NewGullDropOnGround        # called at 7F3544D4 when the falling thing reaches the ground

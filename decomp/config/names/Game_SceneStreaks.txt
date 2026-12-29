@@ -1,0 +1,14 @@
+7F3F1D80 StreaksUpdate
+7F3F1DBC StreaksEnd
+7F3F1E04 StreaksRun
+7F3F1E2C StreaksStart           # message 0
+7F3F1EB0 StreaksStop            # message 1, and when its time is over
+7F3F1F0C StreaksPlace           # message 0x8000
+7F3F1F64 StreaksBegin           # phase 1 (sPhases)
+7F3F1F84 StreaksFrame
+7F3F2434 StreaksInit
+7F3F2598 StreaksMessage
+7F3F2630 NewSceneStreaks        # guess at what it looks like. The scenes' table makes it (Game/SceneThingsEffects.c)
+7F494858 sPhases
+7F494868 sGlows
+7F494874 sStreaks

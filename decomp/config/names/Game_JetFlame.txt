@@ -1,0 +1,5 @@
+7F182228 JetFlameIsStopped      # a message whose first word is 0
+7F182294 JetFlameUpdate         # set by fn_7F182B74, which makes the actor
+7F182674 JetFlameEnd            # the same
+7F1826B0 JetFlameMakePrim
+7F182ACC JetFlameInit           # its picture is "flare0_msk"

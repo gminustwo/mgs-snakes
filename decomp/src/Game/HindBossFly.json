@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "HindSoundFrom": "when a camera or the first person looks, the game's own mistake: NoListener sets neither the place nor the yaw, so the side the sound comes from is whatever the stack held, in the game too. There is no right value; the volume doesn't depend on it",
+  "HindBossFly": "as in HindSoundFrom, which it calls: only the side of the sound 0x814, from locals the game never sets"
+ }
+}

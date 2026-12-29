@@ -1,0 +1,46 @@
+7F062494 RavenYawTo
+7F0624EC RavenNothing          # empty, is told 0xDF0 or 0xDB0
+7F0624F0 RavenNothingToEnd     # empty
+7F0624F4 RavenMakeFront        # two places in front of him
+7F0625E4 RavenReadInts
+7F06262C RavenMakeMark
+7F0626A4 RavenMakeCorners
+7F06284C RavenCallScript       # the script's "n", when he is beaten
+7F0628AC RavenUpdate
+7F062BA4 RavenMakeControl
+7F062C60 RavenMake             # reads the script's options
+7F0630AC RavenStopSounds
+7F06312C RavenPackEnd
+7F063150 RavenEnd
+7F063214 RavenPackMoveTarget
+7F06329C RavenMoveTargets
+7F063324 RavenMakeAimTarget
+7F063380 RavenPackMakeTarget
+7F06341C RavenNothingToMove    # empty
+7F063420 RavenReturn1
+7F063428 RavenMakeTargets
+7F0635C8 RavenInitTargets
+7F06362C RavenInit
+7F06365C NewRaven              # (name, map), the script's command 0xBD71BD
+7F063790 RavenSetGun
+7F0637A0 RavenMakeWalls
+7F0638C8 VecBetween
+7F063908 CurvePoint            # a curve of four points (Bezier)
+7F0639CC RavenMoveBelt         # the cartridges hang between his pack and the gun
+7F063F28 RavenSay
+80558E58 gRavenIsBeaten        # 3 once he is gone
+80558E5C gRavenPlace
+7F4719C0 sFrontCorners
+7F4719E0 sPackAngle
+7F4719E4 sPackSize
+7F4719F4 sPackOffset
+7F471A04 sRavenParts
+7F471B64 sBodySize
+7F471B74 sBodyOffset
+7F471B84 sBeltFromPack
+7F471B94 sBeltFromGun
+7F471BA4 sBeltPack
+7F471BB4 sBeltGun
+7F471BC4 sBeltHand
+7F471BD4 sBeltPull
+7F471BD8 sBeltParts

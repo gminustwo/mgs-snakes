@@ -1,0 +1,26 @@
+80049D60 FrameBarsInit           # our names, by what calls them
+80049EF0 FrameBarsSetWait
+80049F10 BarDraw
+8004A024 GXTexCoord2s16
+8004A034 GXColor1u32
+8004A040 GXPosition2s16
+8004A050 BarsDraw
+8004A6A0 GXEnd
+8004A6A4 GXSetTexCoordGen
+8004A6CC FrameBarsDraw
+8004A71C FrameBarsFrameBegin
+8004A75C FrameBarsFrameEnd
+8004A7F4 FrameBarsPlaceBegin
+8004A834 FrameBarsPlaceEnd
+8004A8AC FrameBarsChipStarts
+8004A924 FrameBarsDrawBegin
+8004A950 FrameBarsDrawEnd
+8004AA00 FrameBarsReady
+8004AA40 FrameBarsShown
+8004AAD8 FrameBarsRetraceBegin
+8004AB18 FrameBarsRetraceEnd
+8004AB90 FrameBarsSetDrawColor
+8004ABA0 FrameBarsSetFrameColor
+8004ABB0 FrameBarsSortedBegin
+8004ABF0 FrameBarsSortedEnd
+8020BB58 sBars

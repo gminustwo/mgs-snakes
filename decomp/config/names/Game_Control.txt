@@ -1,0 +1,18 @@
+7F022A1C ControlAdd
+7F022A74 ControlRemove
+7F022AEC ControlFind
+7F022B38 ControlPassMaps       # guess
+7F022C78 WallsInSight          # guess
+7F022DB4 ControlPushAbove      # guess
+7F022F94 ControlsInit
+7F02311C ControlTakeHeight     # guess
+7F023658 ControlTakeMessages
+7F023698 ControlStand
+7F023A84 ControlPush
+7F023BEC ControlStop
+7F023E64 ControlFreeWalls
+7F023F1C ControlPlace
+7F024090 ControlSetPosition
+7F02421C ControlInBoxes        # guess
+7F024294 ControlIsNowhere      # guess
+7F0242D0 ControlAwaitMotion    # guess

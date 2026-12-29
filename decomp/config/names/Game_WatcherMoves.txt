@@ -1,0 +1,7 @@
+7F128DA4 WatcherSay          # a guard's voice, if no other speaks
+7F128E3C WatcherHush         # called when Snake is found (7F228434)
+7F47B034 sBlowSize
+7F47B044 sGlassTurn
+7F47B04C sGlassPlace
+80570AA8 sHushTime
+80570AAC sVoice

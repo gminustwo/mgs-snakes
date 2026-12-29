@@ -1,0 +1,7 @@
+7F3C6168 ScriptReadLength
+7F3C6200 ScriptLength24
+7F3C621C ScriptLength16
+7F3C6230 ScriptReadCount
+7F3C6284 ScriptRead
+7F3C64E0 ScriptRead24
+7F3C64FC ScriptRead16

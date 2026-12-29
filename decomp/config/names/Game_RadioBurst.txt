@@ -1,0 +1,4 @@
+7F23454C RadioBurstUpdate
+7F234638 RadioBurstEnd
+7F23463C RadioBurstInit
+7F2346B4 NewRadioBurst              # Game/GuardRadio.c makes it

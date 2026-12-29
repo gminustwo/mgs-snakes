@@ -1,0 +1,3 @@
+7F28D224 SnakeQueryCommand       # script command 0x7ACFEA (table at 7F46ECA0)
+7F28D71C SnakeLifeCommand        # script command 0x86E21F
+7F28D7F8 SnakeStatus2Command     # script command 0x1842B3

@@ -1,0 +1,9 @@
+7F21A480 SceneWeaponFire
+7F21A514 SceneWeaponUpdate
+7F21A518 SceneWeaponEnd
+7F21A560 SceneWeaponModel
+7F21A618 SceneWeaponSecond
+7F21A6B4 SceneWeaponInit
+7F21A97C SceneWeaponMessage
+7F21AAF8 SceneWeaponMuzzle
+7F481FF0 sMuzzles

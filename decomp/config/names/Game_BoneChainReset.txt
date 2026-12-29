@@ -1,0 +1,2 @@
+7F2FFC6C ScriptModelName                    # the script's option 'n'
+7F2FFCBC BoneChainReset                     # all bones as the model has them, and what holds them there

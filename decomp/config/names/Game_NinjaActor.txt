@@ -1,0 +1,37 @@
+7F0C0FEC ClampPlace            # keeps a place within 250, 100, 250 mm of another
+7F0C10FC NinjaSetFilm          # Ninja.mFilm: how the camera films him
+7F0C111C NinjaFilmStart
+7F0C11E8 NinjaFilmFall
+7F0C13E4 NinjaFilmGoal
+7F0C1498 NinjaFilmFall2
+7F0C16B4 NinjaFilmFall3
+7F0C1898 NinjaFilmNear
+7F0C1974 NinjaFilmSnake
+7F0C1A28 NinjaFilmSnakeSlow
+7F0C1AC8 NinjaFilmFrame
+7F0C1BCC NinjaNothing          # empty
+7F0C1BD0 SnakeIsInZone         # the zone 0x721B33
+7F0C1C20 NinjaHear             # a loud noise, and then a sound
+7F0C1CD8 NinjaBarFrame
+7F0C1D1C NinjaMoveSword
+7F0C1D70 NinjaKeepInside       # below -10 m he is put back into the room
+7F0C1DB0 NinjaUpdate
+7F0C1EC0 NinjaMakeTarget
+7F0C1F70 NinjaMakeBodies       # the control, the body, the sword
+7F0C217C NinjaReadRoutes       # the map's patrols
+7F0C229C NinjaEnd
+7F0C2328 NinjaMakeCamera
+7F0C24C0 NinjaMakeBar          # "NINJA"
+7F0C25A8 NinjaReadTexts        # the script's "v"
+7F0C2660 NinjaReadForces       # by the difficulty, or the script's "y" and "z"
+7F0C27E4 NinjaInit
+7F0C2B48 NewNinja              # (name, map), a command in the table at 7F46E764
+7F478780 sLeastLife
+7F4787A8 sSwordInHand
+7F4787B8 sSize
+7F4787C8 sPush
+7F4787D8 sMiddle
+805618DC sFilmSide
+805618E0 sFilmTime
+805618E4 sNinja
+805618E8 sFilm

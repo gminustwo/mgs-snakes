@@ -1,0 +1,8 @@
+80056BF4 vorbis_book_decodevv_add     # Tremor's codebook.c, from its end to its start; the names are the published ones
+80056D7C decode_packed_entry_number
+80056ED4 vorbis_book_decodev_set
+80057010 vorbis_book_decodev_add
+8005715C vorbis_book_decodevs_add
+80057368 vorbis_book_decode
+800573A8 bitreverse
+80057448 vorbis_staticbook_unpack

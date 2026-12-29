@@ -1,0 +1,5 @@
+7F33F458 Complain                 # a copy of the header's
+7F33F4AC DustUpdate
+7F33F6A4 DustEnd
+7F33F6D0 DustInit
+7F33FA3C NewFortSideDust            # its message names it

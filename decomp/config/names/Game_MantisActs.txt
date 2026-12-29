@@ -1,0 +1,43 @@
+7F048914 MantisDodge           # these up to MantisSceneAlone: what he does, a function a frame; the names are guesses
+7F048D88 MantisFloat
+7F048DB8 MantisWait
+7F048E28 MantisBegin
+7F048F3C MantisGo              # to mGoal
+7F0492A0 MantisCircleAct       # NewMantisCircle
+7F049600 MantisSwapAct       # NewMantisSwap
+7F049798 MantisSwarmAct       # NewMantisSwarm
+7F049934 MantisOrbitAct       # NewMantisOrbit
+7F049C04 MantisStompAct        # NewMantisStomp
+7F049E10 MantisThrowAct        # NewMantisThrow
+7F04A12C MantisMostAct         # several of them, by the difficulty
+7F04A3B0 MantisAllAct
+7F04A560 MantisStrike
+7F04A6CC MantisBlackout        # the screen is black, the controllers are off
+7F04AA04 MantisVanish
+7F04AB98 MantisAppear
+7F04AC2C MantisComeNear
+7F04AD90 MantisDie             # begun when his life is 0
+7F04B128 MantisSceneOver
+7F04B16C MantisSceneLeave
+7F04B210 MantisSceneTalk
+7F04B4F0 MantisSceneMeryl
+7F04B7DC MantisSceneMeryl2
+7F04C50C MantisSceneAlone
+7F04C748 MantisPhase0          # these up to MantisPhase10: by mPhase
+7F04C7F4 MantisPhase1
+7F04C848 MantisPhase2
+7F04C934 MantisPhase3
+7F04C9DC MantisPhase4
+7F04CBF4 MantisPhase5
+7F04CC14 MantisPhase6
+7F04CDE0 MantisPhase7
+7F04CE00 MantisPhase8
+7F04CFA8 MantisPhase9
+7F04CFC8 MantisPhase10
+7F04D038 MantisThink           # every frame
+7F04D2EC MantisIsFree          # as in Game/MantisQuery.c
+7F04D30C MantisSwayBegins
+7F04D374 MantisSways           # moves what MantisQuery returns
+7F04D53C Random
+805577E0 sIsBack
+7F471008 sPatience

@@ -1,0 +1,1 @@
+{"opt": "-O0", "mwcc": ["-O4,p", "-opt", "nopeephole,noschedule", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"]}

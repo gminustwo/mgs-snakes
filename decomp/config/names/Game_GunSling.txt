@@ -1,0 +1,13 @@
+7F11D068 PointThrough
+7F11D0A8 GunSlingLight         # the strips' colors, from their normals
+7F11D214 VecDivide
+7F11D23C GunSlingPlaceRing     # its model: "gbs_kanagu", a metal fitting
+7F11D388 GunSlingPlace
+7F11D700 GunSlingFollow        # hidden with the figure, in the same map
+7F11D80C GunSlingUpdate
+7F11D860 GunSlingEnd
+7F11D8A0 GunSlingMakeVertices
+7F11D97C GunSlingInit          # texture "gbs_ak_sling2"
+7F11DB0C NewGunSling
+7F47AD90 sAboveRing
+80570A60 sMiddle

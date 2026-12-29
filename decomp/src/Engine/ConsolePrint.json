@@ -1,0 +1,3 @@
+{"differs": {
+  "fn_8000D128": "the game's compiler sets the two counts of a va_list and the two unused bytes behind them with one store, clang leaves the bytes as they were; nobody reads them",
+  "fn_8000D214": "as in fn_8000D128: the unused bytes of the va_list"}}

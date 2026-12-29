@@ -1,0 +1,11 @@
+7F3BA130 DrawCallsInit          # a drawing hook, 0x49AAAB, for four stages of all channels
+7F3BA1AC DrawCallNew            # (flags, stages, order): 16 bytes
+7F3BA210 DrawCallNewMiddle      # order 128
+7F3BA234 DrawCallFree
+7F3BA254 DrawCallSet            # its function and what it is given
+7F3BA260 DrawCallShow           # sorted by its order
+7F3BA300 DrawCallHide
+7F3BA340 SurfaceSwapPoints      # +0x68 = 1 - it
+7F3BA350 DrawCallsRun           # the hook's function
+8059BF00 sReady
+8059BF04 sHook

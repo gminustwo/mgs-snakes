@@ -1,0 +1,23 @@
+80042600 GXResetChip             # GXAbortFrame without the last step
+8004276C GXAbortFrame            # from Red Two (Sdk/GXMisc), as most of this file
+800428DC GXSetDrawDone
+80042974 GXWaitDrawDone
+800429C0 GXDrawDone
+80042A64 GXPokeAlphaMode
+80042A78 GXPokeAlphaRead
+80042A98 GXPokeAlphaUpdate
+80042AB0 GXPokeBlendMode
+80042B14 GXPokeColorUpdate
+80042B2C GXPokeDstAlpha
+80042B50 GXPokeDither
+80042B68 GXPokeZMode
+80042B88 GXSetDrawSyncCallback
+80042BCC GXTokenInterrupt        # handler 18
+80042C54 GXSetDrawDoneCallback
+80042C98 GXDrawDoneInterrupt     # handler 19
+80042D18 GXMiscInit
+8027E428 sTokenCallback
+8027E42C sDrawDoneCallback
+8027E430 sDrawDone
+8027E434 sDrawDoneQueue
+80042570 GXFlush                # 32 zeros

@@ -1,0 +1,6 @@
+7F181520 SinFolded
+7F1815B8 SmokeSourceIsStopped   # a message whose first word is 0
+7F181624 SmokeSourceUpdate      # set by fn_7F182160, which makes the actor
+7F181D90 SmokeSourceEnd         # the same
+7F181DCC SmokeSourceMakePrim
+7F182004 SmokeSourceInit        # its picture is "bombgas6_alp"

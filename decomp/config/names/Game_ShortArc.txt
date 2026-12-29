@@ -1,0 +1,5 @@
+7F188CDC ShortArcUpdate       # set by fn_7F1899C8
+7F188FC0 DotPlace
+7F189020 ShortArcEnd
+7F18905C ShortArcMakePrim
+7F1898DC ShortArcInit

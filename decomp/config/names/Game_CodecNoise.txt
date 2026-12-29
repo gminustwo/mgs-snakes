@@ -1,0 +1,8 @@
+7F18CE88 CodecNoiseStart
+7F18CEA4 CodecNoisePlay
+7F18CF10 CodecNoiseUpdate
+7F18CFB4 CodecNoiseEnd
+7F18CFF8 CodecNoiseMessage
+7F18D114 CodecNoiseInit
+7F47CC80 sNoises
+7F47CC88 sNoiseCounts

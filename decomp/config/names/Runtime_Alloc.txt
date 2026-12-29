@@ -1,0 +1,15 @@
+8000E6C8 PoolFree
+8000E720 PoolAlloc
+8000E774 PoolFreeSmall         # 68 bytes and less
+8000E8CC PoolAllocSmall
+8000EB9C PoolFreeLarge
+8000EE30 PoolAllocThere        # only in the heaps there are
+8000EF08 PoolAllocLarge        # makes a new heap when there is no room
+8000EFE4 PoolAddHeap
+8000F098 HeapTake
+8000F27C HeapPrepare
+80062C50 sCellSizes
+801EDE68 sPool
+8027DFB0 sPoolReady
+8000E5DC free
+8000E64C malloc

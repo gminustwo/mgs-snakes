@@ -1,0 +1,6 @@
+7F418F5C FireWallUpdate
+7F418FFC FireWallEnd
+7F419008 FireWallInit
+7F4190B4 FireWallMake
+7F41945C FireWallMessage
+7F4195D8 NewFireWall            # actor of a cutscene: two rows of FireSpouts and a row of SmokeSpouts

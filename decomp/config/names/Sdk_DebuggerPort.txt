@@ -1,0 +1,22 @@
+80047F58 DbgPortIsStub           # all as in Red Two's src/Sdk/DebuggerPort.cpp
+80047F60 DbgPortUnreserve
+80047F64 DbgPortReserve
+80047F68 DbgPortWrite
+800481C8 DbgPortRead
+80048254 DbgPortPoll
+800482F0 DbgPortEnableInterrupts
+80048344 DbgPortInit
+800483BC DbgPortInterrupt
+800483FC DbgPortReceived
+80048438 DbgPortReadStatus       # command 0x4000
+800484E4 DbgPortWriteBuffer
+800485C0 DbgPortReadBuffer
+8004869C DbgPortReadMail         # command 0x6000
+80048748 DbgPortTransfer
+8027DF60 sMessages
+8027E450 sOnMessage
+8027E454 sOnInterrupt
+8027E458 sMail
+8027E45C sWaiting
+8027E460 sPending
+8027E464 sHasMail

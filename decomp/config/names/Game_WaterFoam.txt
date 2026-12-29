@@ -1,0 +1,6 @@
+7F373CF8 WaterFoamMessages
+7F373D78 WaterFoamUpdate
+7F374214 WaterFoamEnd
+7F374268 WaterFoamMakePrim
+7F3743C8 WaterFoamInit
+7F37456C NewWaterFoam              # called by 7F3609E0 with 0xB3E0CE00; sprites that rise to lbl_80556DEC, the water's height. The name is a guess

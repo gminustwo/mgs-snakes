@@ -1,0 +1,4 @@
+7F244AE0 StealthUpdate
+7F244BF8 StealthEnd
+7F244CC0 StealthShadowUpdate
+7F244D1C NewStealthCamouflage   # in the table of items, 7F485398; its glass has the name "rai_stealth_work"

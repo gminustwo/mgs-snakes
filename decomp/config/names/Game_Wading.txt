@@ -1,0 +1,15 @@
+7F1D7784 WaterSoundAt
+7F1D78C0 WaterSplash            # guesses, all of these
+7F1D7988 WaterSplashAtSpeed
+7F1D7AE4 WaterDive
+7F1D7BF4 WaterSurface
+7F1D7D04 WaterSplashLarge
+7F1D7DF4 WaterSplashSized
+7F1D7EF8 WaterSplashSmall
+7F1D7FD8 WadingMessages
+7F1D8090 WadingUpdate           # set by NewWading
+7F1D841C WadingEnd              # the same
+7F1D8420 WadingInit
+7F1D84E4 NewWading              # guess
+8057EF48 sFramesUnder           # only set
+8057EF4C sSoundWait

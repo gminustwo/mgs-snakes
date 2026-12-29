@@ -1,0 +1,4 @@
+{
+ "globals": {"sBankCount": [0, 4], "sStreamLimits": [2134487300, 2134487300]},
+ "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-fp_contract", "on", "-inline", "off", "-str", "readonly", "-sdata", "0", "-sdata2", "0"]
+}

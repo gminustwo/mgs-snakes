@@ -1,0 +1,37 @@
+7F100278 BoxSwitcherUpdate
+7F1002E8 BoxSwitcherEnd
+7F10033C BoxSwitcherInit
+7F1003E8 BoxSwitchLater
+7F100470 JoinedClear
+7F100520 MapFilesClear
+7F100548 MapFilesReset
+7F100598 ShownClear
+7F1005A8 MapFilesStart
+7F1005E4 SetQuantizers
+7F100618 MapFilesInit                       # ResourceSetLoader('h', ...)
+7F100648 BoxSwitchCommand               # options "t", "s"
+7F1006A0 MapJoinCommand                 # options "h", "a"
+7F100700 MapPartCommand                 # the same, takes them apart
+7F100764 MapsJoined
+7F1007E0 PatrolsPlace
+7F100844 RoutesPlace
+7F1008C4 MapFileFind
+7F100904 FileFree
+7F100978 FirstFree
+7F1009A4 FilesForget
+7F1009B4 CrossingMakeBox
+7F100FA0 CrossingsMake
+7F101258 MapsPrepare
+7F1013AC NewMaps
+7F101418 WallSetMore
+7F10144C FloorSetMore
+7F1014CC MapFilePlace
+7F1019D4 MapFileLoad
+7F101A14 MapFileLoadMore
+7F101A44 MapFilesFreeMore
+8056B454 sSwitcher
+8056B484 gCrossings
+8056B488 gCrossingCount
+8056B490 sFiles
+8056B4C8 sFileCount
+7F47A738 gJoinedMaps

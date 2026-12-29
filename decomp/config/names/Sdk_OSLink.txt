@@ -1,0 +1,5 @@
+80020EEC ModuleLinked           # empty, called last with the module
+80020EF0 Relocate               # its message, and the numbers of the ABI's relocations
+800211AC Link
+8002148C OSLink
+800214B0 OSInitModules          # as in Red Two (Sdk/OSModules)

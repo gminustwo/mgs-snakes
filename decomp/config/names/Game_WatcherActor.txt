@@ -1,0 +1,21 @@
+7F154D14 ReadMessages
+7F154F0C WatcherLooks
+7F154F6C WatcherActsOut
+7F154FC0 AfterWay
+7F155074 AfterWay2
+7F155160 AfterAlarm
+7F1551E8 AfterAlarm2
+7F1552D0 AfterSearch
+7F1553AC AfterSearch2
+7F1554DC AfterHurt
+7F1555A8 AfterFifth  # only with mNoticed 0x80000000
+7F155624 WatcherClear  # his orders, before each frame (a guess)
+7F155648 WatcherThinks
+7F15570C CountInBox
+7F155770 WatcherThinks2
+7F155838 WatcherIsHit
+7F15585C WatcherInitParts  # reads the options of his script command
+7F155D94 WatcherFrame
+7F155DF4 WatcherUpdate
+7F155E3C WatcherEnd
+7F155E60 WatcherInit

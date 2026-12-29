@@ -1,0 +1,8 @@
+7F259930 HeldMineUpdate
+7F259DE4 HeldMineEnd
+7F259E50 HeldMineInit
+7F259FC8 HeldMineNew
+7F25A0C4 NewHeldC4            # these two: the weapons' table at 7F485128, numbers 9 and 8 (gWeaponNames)
+7F25A0E8 NewHeldClaymore
+7F483400 sWeapons
+7F483408 sModels

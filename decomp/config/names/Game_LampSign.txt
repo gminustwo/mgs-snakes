@@ -1,0 +1,8 @@
+7F1CB13C LampSignMessages
+7F1CB360 LampSignUpdate
+7F1CB524 LampSignEnd
+7F1CB558 LampSignMakePrim
+7F1CB6B8 LampSignInit
+7F1CB8C0 NewLampSign            # in the table of what stage scripts can place, name 0xABBF8C
+8057E020 sRedSoundAt
+8057E024 sBlueSoundAt

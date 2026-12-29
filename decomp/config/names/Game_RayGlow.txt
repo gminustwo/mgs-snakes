@@ -1,0 +1,14 @@
+7F0E5ADC RayGlowUpdate
+7F0E5B18 RayGlowEnd
+7F0E5B78 RayGlowRun
+7F0E5BA0 RayGlowShow            # message 0, see Game/RexRay.c
+7F0E5C00 RayGlowHide
+7F0E5C90 RayGlowNext
+7F0E5CB4 RayGlowBegin           # phase 1 (sPhases)
+7F0E5D20 RayGlowFrame
+7F0E66D8 RayGlowInit
+7F0E68FC RayGlowMessage
+7F0E6998 NewRayGlow             # RexInitBody makes it, RexRay.c sends it messages
+7F0E6ABC FrameTime              # guess: clamps the length of a frame
+7F479AE8 sPhases
+7F479AF8 sSparks

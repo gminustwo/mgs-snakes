@@ -1,0 +1,3 @@
+800237AC SystemCallVector       # from Red Two (Sdk/OSSync)
+800237C8 SystemCallVectorEnd
+800237CC OSInitSystemCall

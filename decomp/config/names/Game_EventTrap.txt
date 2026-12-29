@@ -1,0 +1,20 @@
+7F0FEE70 HeldUpdate
+7F0FEF38 HeldCopy
+7F0FEFE0 HeldBefore
+7F0FF024 LeftAdd
+7F0FF074 HeldAdd
+7F0FF0A8 TrapFitsTogether
+7F0FF3F8 TrapFits
+7F0FF8F4 TrapRun
+7F0FF9A0 TrapsEvent
+7F0FFCE8 BoxWatchInit
+7F10005C TrapsClear                     # called when a stage begins
+7F100114 TrapsRemoveCommand             # in a list of commands, option "n"
+80562B70 sLeft
+80562BD0 sLeftCount
+80562BD4 sBefore
+80562C34 sBeforeCount
+80562C38 sPlaces
+80563440 sTraps
+8056B440 sTrapCount
+7F47A6A8 gStanceBits

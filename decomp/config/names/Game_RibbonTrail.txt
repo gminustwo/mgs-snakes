@@ -1,0 +1,11 @@
+7F3F945C RibbonUpdate
+7F3F9498 RibbonEnd
+7F3F94D4 RibbonRun
+7F3F94FC RibbonBegin            # message 0
+7F3F9534 RibbonStop             # message 1
+7F3F956C RibbonReset            # begin of phase 1
+7F3F95CC RibbonFrame            # frames of phase 1
+7F3F9B88 RibbonInit
+7F3F9D8C RibbonMessage
+7F3F9E18 NewRibbonTrail         # guess at what it is. A scene makes it (Game/SceneThingsTurned.c)
+7F494950 sPhases

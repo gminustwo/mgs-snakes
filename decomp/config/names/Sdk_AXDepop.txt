@@ -1,0 +1,14 @@
+80033818 AXGetDepop
+80033824 AXPrintDepop               # fades each sum by at most 20 with every sample
+80033C1C AXInitDepop
+80033C48 AXAddDepop
+801F7CC0 sBlock
+8027E360 sLeft
+8027E364 sRight
+8027E368 sSurround
+8027E36C sAuxALeft
+8027E370 sAuxARight
+8027E374 sAuxASurround
+8027E378 sAuxBLeft
+8027E37C sAuxBRight
+8027E380 sAuxBSurround

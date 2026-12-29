@@ -1,0 +1,26 @@
+7F3AF724 ChannelObjectsFreed    # empty
+7F3AF728 ObjectNextSerial
+7F3AF740 ObjectSpreadPlace      # its place to all its levels
+7F3AF7BC ObjectNew              # (model, flags, +0x5E): the model with its levels
+7F3AF860 ObjectInit             # one level; returns the memory behind it
+7F3AFD24 ObjectSimplifyWeights
+7F3B0050 ObjectNewFromParts
+7F3B0104 ObjectInitFromParts
+7F3B052C ObjectSetPart          # (object, model, part, which of the model's): another piece in its place
+7F3B0758 ObjectFreeLevel
+7F3B0820 ObjectFree
+7F3B0938 ObjectAttach           # at the end of the chain +0x4C
+7F3B0954 ObjectDetach
+7F3B09C0 ObjectSetShadow        # only if both models have the same skeleton
+7F3B09F4 ModelMeshFindTextures  # names to pointers
+7F3B0A74 ModelReplaceTextures   # (model's number, list, count)
+7F3B0B4C ObjectReplaceTextures  # by the parts' names
+7F3B0C68 ChannelFindObject      # by its model's number
+7F3B0CB4 ChannelFindObjectNamed
+7F3B0CFC ObjectDropAll
+7F3B0D7C ObjectDropLevel
+7F3B0DEC ChannelDropObjects
+7F3B0E68 ObjectsDropAll
+7F3B0EB0 ObjectSetAlpha
+7F3B0EB8 ObjectCommand          # in a table of script commands, 7F46EF84
+8059A408 gObjectsMade

@@ -1,0 +1,5 @@
+7F1C83A0 WaterBlastMakeDomes
+7F1C85F8 WaterBlastUpdate
+7F1C86EC WaterBlastEnd
+7F1C86F0 WaterBlastInit
+7F1C8738 NewWaterBlast          # starts the domes, the spray and two effects more

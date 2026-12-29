@@ -1,0 +1,17 @@
+800084C0 TrkOnSetOption         # by its text
+80008568 TrkOnStop              # from Red Two (Sdk/TrkHandlers), as the others
+80008610 TrkOnStep
+80008830 TrkOnContinue
+800088E0 TrkOnWriteRegisters
+80008B70 TrkOnReadRegisters
+80008E50 TrkOnWriteMemory
+80009044 TrkOnReadMemory
+80009230 TrkOnRequest5
+80009238 TrkOnRequest4
+80009240 TrkOnOverride          # installs the vectors again
+80009298 TrkOnReset
+800092F0 TrkOnDisconnect
+80009368 TrkOnConnect
+800093CC TrkSetConnected
+800093D8 TrkIsConnected
+801EADB8 sConnected

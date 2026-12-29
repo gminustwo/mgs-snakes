@@ -1,0 +1,7 @@
+7F33EDC8 Complain                 # a copy of the header's
+7F33EE1C ButtonPlace
+7F33EF08 ButtonRead
+7F33F070 ButtonUpdate
+7F33F27C ButtonEnd
+7F33F2A8 ButtonInit
+7F33F398 NewFortElevatorButton      # its message names it

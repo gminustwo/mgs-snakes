@@ -1,0 +1,7 @@
+7F20C9AC LensSnowReadMessages
+7F20CAA0 LensSnowUpdate
+7F20D404 VectorsDot
+7F20D464 LensSnowEnd
+7F20D4C4 LensSnowSetPrim        # always returns 1
+7F20D5B0 LensSnowInit
+7F20D7F0 NewLensSnow            # in the table of actors a script can make (7F46F16C)

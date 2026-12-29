@@ -1,0 +1,6 @@
+{
+ "mwcc": ["-O4,p", "-opt", "nopeephole,noschedule", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"],
+ "differs": {
+  "ReadTree": "clang makes a loop of the second call of itself, which the logged runs miss; with whole trees (Vp3Codes.py) the real runs agree"
+ }
+}

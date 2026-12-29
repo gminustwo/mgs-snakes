@@ -1,0 +1,9 @@
+7F198648 SceneReadView
+7F1986F0 SceneNamesClear
+7F198754 SceneNamesRead
+805732F0 gSceneNameCount
+805732F4 gSceneThingCount
+805732F8 gSceneThingsTo
+80573378 gSceneThingsFrom
+805733F8 gSceneNamesTo
+80573478 gSceneNamesFrom

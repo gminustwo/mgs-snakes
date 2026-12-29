@@ -1,0 +1,4 @@
+7F2DAA9C VoiceCommand           # in the script's table as 7AA13A
+7F2DABCC VoiceGoCommand         # 60D52E
+7F2DABF4 VoicesStopCommand      # 32FB70
+7F2DACA0 CaptionCommand         # 7347E0

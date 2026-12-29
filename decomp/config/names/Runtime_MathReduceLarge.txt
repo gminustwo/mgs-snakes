@@ -1,0 +1,3 @@
+8001699C ReduceLargeAngle
+80062F38 kFirstPieces
+80062F48 kHalfPi               # pi / 2 in doubles of 24 bits each

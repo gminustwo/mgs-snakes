@@ -1,0 +1,9 @@
+7F0A2624 TorturerCameraMove
+7F0A28E4 TorturerCameraStart
+80559458 sIsReady
+8055945C sMessageCount
+80559460 sMessages
+80559464 sTargetGoal
+80559474 sEyeGoal
+80559484 sTarget
+80559494 sEye

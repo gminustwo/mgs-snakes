@@ -1,0 +1,3 @@
+7F1B10AC Vec4FromInts         # the copies of its own (Engine/Math.h)
+7F1B1108 IntsToFloat
+7F1B1138 IntToFloat

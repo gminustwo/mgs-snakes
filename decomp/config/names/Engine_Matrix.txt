@@ -1,0 +1,20 @@
+7F114508 MatrixApply
+7F114574 MatrixApplyDirection
+7F1146A0 MatrixInvert
+7F114738 MatrixTurnX
+7F1147E8 MatrixTurnY
+7F1148AC MatrixTurnZ
+7F114E28 MatrixToMtx          # MTX44Transpose, then PSMTXCopy of the first three rows
+7F114E64 MatrixTurned
+7F114F50 VecNormalize
+80025A08 PSMTX44Identity
+80025A80 PSMTX44Concat
+800260DC PSVECDotProduct
+7F115088 NoTurn                # 0, 0, 0, 1
+7F115440 TurnsCompare          # the product of two quaternions, a number
+7F115740 SineAndCosine         # (to, angle): sinf, cosf
+7F47A918 kNoTurn
+8027DDD8 __float_min           # 0x800000
+8027DDDC __float_max           # 0x7F7FFFFF
+7F115504 Flatten               # (to, vector, axis): the other two numbers
+7F115474 MatrixPlaceCopy       # MatrixPlace (Engine/Math.h) once more, called from other files

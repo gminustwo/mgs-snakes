@@ -1,0 +1,28 @@
+7F3C6BB4 GameStateClear
+7F3C6C00 GameStateNewGame      # called by the script command 7F2DAA78
+7F3C6C98 GameStateSave
+7F3C6CF4 GameStateRestore
+7F3C6D50 GameStateSaveField
+7F3C6D94 GameStateSavedField
+7F3C6DB0 ScriptClearTemps
+7F3C6DE0 VarLoad
+7F3C6EC8 ScriptReadVar
+7F3C6FC8 ScriptReadBig32
+7F3C6FEC VarStore
+7F3C70A4 ScriptWriteVar
+7F3C7174 ScriptReadRef
+7F3C7204 ScriptRefSet
+7F3C72AC ScriptRefGet
+7F3C7364 ScriptSaveVar
+7F3C7410 ScriptSavedVar
+7F3C74A8 GameStateSaved
+7F3C74B8 ScriptVarsSaved
+7F493638 gState                # the same as StageSlotTable in symbols.txt
+7F49363C gStateSaved
+7F493640 gScriptVars
+7F493644 gScriptVarsSaved
+805A16F8 sTemps
+805A18F8 sState
+805A345C sStateSaved
+805A4FC0 sScriptVars
+805A6BC0 sScriptVarsSaved

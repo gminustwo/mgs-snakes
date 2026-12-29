@@ -1,0 +1,8 @@
+7F1DE38C ScreenFlashUpdate
+7F1DE4AC ScreenFlashEnd
+7F1DE4F0 ScreenFlashDraw
+7F1DE584 ScreenFlashInit
+7F1DE620 ScreenFlashSet             # (actor, red, green, blue, alpha, frames)
+7F1DE6C0 ScreenFlashBegin
+7F1DE6E4 NewScreenFlash             # (a color, another one, frames); called by 7F1EBFEC, 7F1F2F78, 7F1F32D0
+8057EF88 sFlash

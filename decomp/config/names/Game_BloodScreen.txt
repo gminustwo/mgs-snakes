@@ -1,0 +1,6 @@
+7F1E22E8 BloodScreenUpdate      # set by NewBloodScreen
+7F1E2714 BloodScreenEnd         # the same
+7F1E2770 BloodScreenMakePrim
+7F1E29B8 BloodScreenInit
+7F1E2D4C NewBloodScreen         # in a table at 7F46EEEC
+8057EFB0 sBloodScreen

@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "WatchCameraUpdate": "clang calls fn_7F37E8A4 before MapsGrounds, the game after it: they only read where the ally is and what the maps are"
+ }
+}

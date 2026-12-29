@@ -1,0 +1,25 @@
+7F223C00 WaterSetBend
+7F223C28 WaterSetParts
+7F223C78 WaterMove
+7F2242EC WaterMixShift
+7F2243B0 WaterMixPlace
+7F2244B8 LensWaterUpdate
+7F22452C LensWaterEnd
+7F2245B0 WaterInitStreaks
+7F2247D0 WaterNoteMeshes
+7F224810 WaterMakeList
+7F224B54 GXEnd
+7F224B58 GXTexCoord1x16
+7F224B64 GXColor1x16
+7F224B70 GXPosition1x16
+7F224B7C LensWaterDraw
+7F224D78 LensWaterInit
+7F224F50 WaterSetFormat
+7F224F98 NewLensWater            # in gAllActors: a script makes it. Guess: water runs off the camera; the file is "scr_waterline01"
+7F482228 sBendSize
+8057F7F8 sMixed
+8057F808 sParts
+8057F818 sSize
+8057F828 sBend
+8057F838 sPart
+8057F848 sSum

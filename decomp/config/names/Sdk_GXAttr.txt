@@ -1,0 +1,8 @@
+800419F4 GXSendVertexParts       # from Red Two (Sdk/GXAttr); commands 0x50 and 0x60, the counts to 0x1008
+80041AB0 GXUpdateVertexSize      # for the empty vertices behind a change
+80041C0C GXSetVtxAttrFmt
+80041E68 GXSetVtxAttrFmtv        # the same for a list
+8027DF10 sColorSizes
+8027DF14 sTexCoordSizes
+8027DF18 sPositionSizes
+80042210 GXInvalidateVtxCache

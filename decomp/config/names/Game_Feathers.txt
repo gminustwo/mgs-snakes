@@ -1,0 +1,13 @@
+7F35695C FeathersAdd                # to the list of them
+7F3569B4 FeathersRemove
+7F356A28 FeathersCount
+7F356A50 FloorBounds                # a copy of QuadBounds (7F1C6F48)
+7F356BC4 FeathersUpdate
+7F357698 RandomBetween              # least to most; the state below 0: rand()
+7F35772C FeathersEnd
+7F35785C FeathersInit               # the model 4BC762 is NameHash("feather")
+7F3580FC RandomPart                 # 0 up to 1; the state below 0: Random01()
+7F3581E4 NewFeathers                # called by SceneJetMessage, 7F3691DC and 7F36975C
+805816E0 sFirst
+805816E4 sLast
+7F491C48 sDown

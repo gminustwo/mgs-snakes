@@ -1,0 +1,9 @@
+7F1DC408 SplashDropsUpdate
+7F1DC7C4 SplashDropsAdd             # (actor, place, way)
+7F1DC9D8 SplashDropAt               # (place, way) -> 1: made; called by 7F1D8830 while the status has 0x10000000
+7F1DCA90 SplashDropsEnd
+7F1DCAE0 SplashDropsMakePrim
+7F1DCD70 SplashDropsInit
+7F1DCDF0 NewSplashDrops
+8057EF78 sDrops
+8057EF7C sNewCount

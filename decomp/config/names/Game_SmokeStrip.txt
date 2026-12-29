@@ -1,0 +1,10 @@
+7F21D270 SmokeStripMove
+7F21D630 Random01
+7F21D678 Random
+7F21D69C AbsF
+7F21D6BC SmokeStripUpdate
+7F21D758 SmokeStripEnd
+7F21D784 SmokeStripMakePrim
+7F21DA00 SmokeStripInit
+7F482180 sUp
+7F482190 sForward

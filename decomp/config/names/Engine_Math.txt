@@ -1,0 +1,5 @@
+7F47A5B8 gRandom
+80018390 sin
+7F008330 sinf                   # Engine/SinF.c
+7F493208 gNoAngles               # 0, 0, 0: read by several files
+7F113B44 acosf                  # the compiler's math.h, over 800184E0

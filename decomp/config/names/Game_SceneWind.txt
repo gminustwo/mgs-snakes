@@ -1,0 +1,7 @@
+7F237400 SceneWindUpdate
+7F2374F4 SceneWindAdd
+7F23750C SceneWindRemove
+7F237554 SceneWindEnd
+7F2375A4 SceneWindMessage
+7F2376D4 NewSceneWind           # one of the scenes' effects (Game/SceneEffects.c); writes the wind, 7F47ED28
+8057F920 sWinds

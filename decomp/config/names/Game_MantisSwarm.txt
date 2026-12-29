@@ -1,0 +1,17 @@
+7F053538 SwarmWayFree
+7F053618 SwarmShareHit
+7F05368C SwarmFall
+7F05393C Random
+7F053960 RandomBothWays
+7F0539B8 SwarmSettle
+7F053B44 SwarmAim             # these three: what a group does in one state, 1: it is over
+7F053E7C SwarmShoot
+7F0540E0 SwarmReturn
+7F0543F4 SwarmUpdate
+7F05495C SwarmEnd
+7F054A30 SwarmInit
+7F054BC4 NewMantisSwarm       # (which: 0 both groups attack; 1, 2: that one was hit and falls)
+80558DF0 sWhich
+80558DF4 gMantisSwarm
+80558DF8 gMantisFell1
+80558DFC gMantisFell2

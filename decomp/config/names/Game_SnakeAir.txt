@@ -1,0 +1,9 @@
+7F27E688 AirReadMessages
+7F27E7D4 SnakeAirUpdate
+7F27EE94 SnakeAirEnd
+7F27EEC4 SnakeAirInit           # (self, name)
+7F27F024 NewSnakeAir            # (name): in the script's table as 7AEA62
+80580490 sSnakeAir
+80580494 sAirButton
+80580498 sAirGain
+8058049C sAirChange

@@ -1,0 +1,14 @@
+8001E058 OSLoadFpuRegisters      # from Red Two (Sdk/OSContext), like all of these
+8001E17C OSSaveFpuRegisters
+8001E2A4 OSSaveFpuContext        # the same with the context first
+8001E2AC OSSetCurrentContext
+8001E308 OSGetCurrentContext
+8001E314 OSSaveContext
+8001E394 OSLoadContext
+8001E46C OSGetStackPointer
+8001E474 OSCallOnStack           # sets r1 to its second argument and calls the first; the fatal error's screen
+8001E4A4 OSClearContext
+8001E4C8 OSInitContext
+8001E584 OSDumpContext
+8001E8B0 OSInitContexts
+8002068C OSDisableInterruptsEnd  # the blr of OSDisableInterrupts

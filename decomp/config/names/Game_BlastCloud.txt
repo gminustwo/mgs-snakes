@@ -1,0 +1,14 @@
+7F3FBB20 BlastCloudUpdate
+7F3FBB5C BlastCloudEnd
+7F3FBBB0 BlastCloudRun
+7F3FBBEC BlastCloudStart
+7F3FBC14 BlastCloudNothing      # empty
+7F3FBC18 BlastCloudBegin        # phase 1 (sPhases)
+7F3FBC6C BlastCloudFrame
+7F3FC944 BlastCloudClear        # all puffs
+7F3FCA3C BlastCloudAddPuff
+7F3FCC28 BlastCloudMovePuffs
+7F3FCE88 BlastCloudInit
+7F3FCFD8 NewBlastCloud          # 7F3F274C makes it, with a size in percent
+7F4949E8 sPhases
+7F4949F8 sClouds                # kind, count, blending of its clouds

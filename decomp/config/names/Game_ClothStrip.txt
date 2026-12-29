@@ -1,0 +1,14 @@
+7F301B04 StripSway
+7F301BC8 RefractionCopy         # the calls of Engine/Refraction.h
+7F301D2C StripUpdate
+7F302030 StripEnd
+7F302098 StripWait
+7F302100 StripMakeObject
+7F302178 StripRead              # a script's options
+7F302984 StripMeasure           # leaves its result in gVuVec3, nobody reads it
+7F302C0C StripInitFromScript
+7F302CA0 StripScript            # in the table of what scripts can make
+7F302D78 StripSet
+7F303018 StripInit
+7F3030E4 StripMessage
+7F303188 NewClothStrip          # Game/Bandana.c makes two

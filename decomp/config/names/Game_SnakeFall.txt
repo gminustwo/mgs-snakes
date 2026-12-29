@@ -1,0 +1,15 @@
+7F2820D8 FallSlipAct
+7F282210 FallAct
+7F2824D0 FallLandAct
+7F282694 FallOrder
+7F2828D4 FallFindKept
+7F282948 FallFindNew
+7F2829CC FallAsk
+7F282A5C SnakeFallCommand   # in a table of script commands
+805804F0 sBeginScript
+805804F4 sEndScript
+805804F8 sFlags
+805804FC sLowest
+80580500 sMotions
+8058050C sTrigger
+80580514 sOrder

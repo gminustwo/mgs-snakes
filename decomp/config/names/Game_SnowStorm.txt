@@ -1,0 +1,14 @@
+7F1FFD80 SnowStormReadMessages
+7F200260 SnowStormUpdate
+7F201E64 Random01               # this file's copies
+7F201EAC AbsF
+7F201ECC Random
+7F201EF0 SnowStormEnd
+7F201F64 SnowStormReadOptions
+7F201FAC SnowStormInit
+7F202EA0 NewSnowStorm           # in a table of the script's commands, 7F46E7CC; the port calls the wind's owner a snow storm
+7F202FAC SnowStormMessage
+7F2030E4 NewSceneSnowStorm
+7F47F1D0 sFall
+7F47F2D4 sNearFall
+7F47F3D4 sSway

@@ -1,0 +1,6 @@
+7F1B4530 SceneSpeedUpdate         # empty
+7F1B4534 SceneSpeedEnd            # sets lbl_7F47E5D0 back to 1
+7F1B4548 SceneSpeedInit           # returns 0
+7F1B4550 SceneSpeedMessage
+7F1B45C0 NewSceneSpeed            # ActorNew with these functions
+7F1B46AC SceneSpeedStart          # calls NewSceneSpeed

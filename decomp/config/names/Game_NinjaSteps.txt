@@ -1,0 +1,92 @@
+7F0C2BF8 NinjaMakeNothing       # empty: returns 0
+7F0C2C00 NinjaSay
+7F0C2C80 NinjaTakeThings        # Snake's item and weapon, for a scene
+7F0C2CB8 NinjaGiveThings
+7F0C2E90 NinjaTalk
+7F0C320C NinjaGoalNextPoint     # these set mGoal and mGoalZone
+7F0C329C NinjaGoalAnyPoint
+7F0C3344 NinjaGoalSnake
+7F0C337C NinjaGoalNextZone
+7F0C33D0 NinjaGoalKept
+7F0C33FC NinjaGoalMiddle
+7F0C3440 NinjaGoalHide
+7F0C3508 NinjaGoalCopy
+7F0C35A4 NinjaGoalFar
+7F0C3670 NinjaGoalFarther       # the one of two that is farther from Snake
+7F0C3734 NinjaGoalBySnake       # a meter from him
+7F0C3938 NinjaGoalAside         # returns the side
+7F0C3C20 NinjaJumpToSide
+7F0C3CA8 NinjaGoalPlace
+7F0C3D9C NinjaGoalToward        # one zone nearer to another; how many are left
+7F0C3E84 NinjaGoalZone4
+7F0C3F18 NinjaFindWay           # the yaw to go to, -1: straight to mGoal
+7F0C4048 NinjaFollowWay
+7F0C40C0 NinjaFollowWay2        # the same again
+7F0C4138 NinjaTurnToGoal        # 1: it is near
+7F0C420C ZonesHaveGap           # guess: he jumps between them
+7F0C4260 RoutePointNumber
+7F0C428C RoutePointFind
+7F0C42C0 NinjaChangeRoute
+7F0C43D0 NinjaPickAttack
+7F0C44C0 NinjaIsHit             # these: 1: he was hit, and the state is another one
+7F0C4610 NinjaIsHit2
+7F0C4798 NinjaIsHit3
+7F0C48EC NinjaIsHit4
+7F0C4A5C NinjaStepScene
+7F0C4C28 NinjaStepScene2
+7F0C4D3C NinjaStepNone          # returns 1
+7F0C4D44 NinjaStepNone2
+7F0C4D4C NinjaStepCopies        # guess: they were made here
+7F0C4ED0 NinjaStepAside
+7F0C4FB8 NinjaStepWalk
+7F0C4FE8 NinjaStepJump
+7F0C5060 NinjaStepJumpAside
+7F0C50F8 NinjaStepVanish
+7F0C5148 NinjaStepVanish2
+7F0C519C NinjaStepAppear        # next to Snake
+7F0C5360 NinjaStepVanishToSnake
+7F0C53D8 NinjaStepVanishScene
+7F0C5490 NinjaStepVanishFar
+7F0C5508 NinjaStepJumpAway
+7F0C558C NinjaStepAwaitEnd
+7F0C5630 NinjaStepStunned
+7F0C5754 NinjaStepRecover       # guess
+7F0C57CC NinjaStepTease
+7F0C5AB0 NinjaStepWait          # returns the time
+7F0C5AC4 NinjaStepHurt
+7F0C5B8C NinjaPointCommand      # what the route's point says
+7F0C5BAC NinjaStepChase
+7F0C5C14 NinjaStepRunAtSnake
+7F0C5C94 NinjaStepGo
+7F0C5CF4 NinjaStepGoStraight
+7F0C5D7C NinjaStepGoToward
+7F0C5E14 NinjaStepHide
+7F0C5E8C NinjaStepHidden
+7F0C5F28 NinjaStepAwaitSnake
+7F0C5F60 NinjaStepPause
+7F0C6008 NinjaStepStand
+7F0C603C NinjaStepWaitNear
+7F0C624C NinjaStepSeesWeapon
+7F0C6300 NinjaStepWaitNear2
+7F0C648C NinjaStepReady
+7F0C6568 NinjaStepStand2
+7F0C659C NinjaStepFace
+7F0C6638 NinjaStepStrike
+7F0C672C NinjaStepStrike2
+7F0C67CC NinjaStepStrike3
+7F0C6854 NinjaStepStrike4
+7F0C68DC NinjaStepStrike5
+7F0C691C NinjaStepStrike6
+7F0C695C NinjaStepStrikeJump
+7F0C69B0 NinjaStepStrike7
+7F0C6A1C NinjaStepSpin
+7F0C6A5C NinjaStepSay
+7F478810 sHidePlaces
+7F478870 sCopyPlaces
+7F4788B0 sFarPlaces
+7F4788F0 sPlaces
+7F478940 sGaps
+7F478948 sLeaps
+7F4789D8 sMiddlePlace
+7F4789E8 sMiddleZone
+805618F0 sAmmoTalk

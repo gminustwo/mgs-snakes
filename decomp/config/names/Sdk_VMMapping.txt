@@ -1,0 +1,13 @@
+80048D2C VMAlloc                 # the message in 80048EB4 names it
+80048E2C VMAramFree              # our names from here on
+80048E54 VMAramOf
+80048E94 VMIsAllocated
+80048EB4 VMNotAllocated
+80048EEC VMMarkStored            # called when a page goes to ARAM
+80048F04 VMIsStored
+80048F18 VMInitAramOfPages
+80048FC0 VMInitAramPages
+8027E470 sPageAt
+8027E474 sAramOf
+8027E478 sUsed
+8027E47C sLast

@@ -1,0 +1,8 @@
+7F0FB8B8 ScratchReset                   # the scratchpad's start and end
+7F0FB8F0 ScratchTake
+7F0FB95C ScratchGiveBack
+80561C30 sTops
+80561C70 sTop
+80561C74 sCount
+80561C78 sUnused                        # only set to 0
+80561C7C sBottom

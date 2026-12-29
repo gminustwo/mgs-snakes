@@ -1,0 +1,9 @@
+7F2BB4E8 WeaponsReset           # sets all that Game/Nikita.c, Game/C4.c, Game/Claymore.c ... count with
+7F2BB6EC ItemsReset
+7F2BBA1C StatusReset            # gSnakeStatus, gSnakeStatus2 = 0
+7F4860E8 sGuns
+7F4860F4 sGunModels
+7F2BB4C4 SnakeItemInUse
+7F2BB758 SnakeStageReset
+7F2BBA44 SnakeKeepStatus       # for the next stage
+7F2BBAA0 SnakeTakeStatus       # from the last stage

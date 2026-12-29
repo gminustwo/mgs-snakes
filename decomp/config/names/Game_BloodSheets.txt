@@ -1,0 +1,5 @@
+7F40A278 BloodSheetsUpdate
+7F40A290 BloodSheetsEnd
+7F40A29C BloodSheetsInit
+7F40A2F8 BloodSheetsMessage
+7F40A450 NewBloodSheets         # one of the scenes' effects (Game/SceneEffects.c)

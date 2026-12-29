@@ -1,0 +1,5 @@
+800235E0 OSInitStopwatch
+8002360C OSStartStopwatch
+80023648 OSStopStopwatch
+80023714 OSCheckStopwatch
+80023784 OSResetStopwatch

@@ -1,0 +1,10 @@
+7F35C6F0 DripUpdate             # set by NewDrip
+7F35C8FC DripEnd                # the same
+7F35C900 DripInit
+7F35C9F4 NewDrip                # called by DripSourceUpdate only
+7F491CC0 sUsual
+7F491D18 sMoved
+7F491D70 sFirstPerson           # guess, by its place in sRanges
+7F491DC8 sThird
+7F491E20 sAimed                 # guess, the same
+7F491E78 sRanges

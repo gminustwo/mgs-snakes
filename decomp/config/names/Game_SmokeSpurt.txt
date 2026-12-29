@@ -1,0 +1,6 @@
+7F1CDEE8 SmokeSpurtUpdate
+7F1CE68C SmokeSpurtEnd
+7F1CE6B8 SmokeSpurtMakePrim
+7F1CE7BC SmokeSpurtInit
+7F1CE9D4 NewSmokeSpurt          # called by 7F2051C4 and 7F34BDA8
+7F1CEA70 NewSmokeSpurtSized     # called by 7F2051C4

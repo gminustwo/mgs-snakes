@@ -1,0 +1,7 @@
+7F1E000C SplashStart
+7F1E02AC SplashMove
+7F1E0440 SplashUpdate           # set by NewSplash
+7F1E04D8 SplashEnd              # the same
+7F1E050C SplashMakePrim
+7F1E06B4 SplashInit
+7F1E07CC NewSplash              # guess

@@ -1,0 +1,17 @@
+7F2CBAC8 WaveTileMakeSurface
+7F2CBCDC WaveTileInit
+7F2CBFDC WaveTileEnd
+7F2CC014 WaveTilePull           # speeds from the heights around; returns the average height
+7F2CC474 AbsF
+7F2CC494 WaveTileMove           # heights by the speeds
+7F2CC5D8 WaveWaterPush          # a dent at a place, shared by the four points around it
+7F2CC938 WaveWaterControl
+7F2CC990 WaveWaterWatch         # message 0
+7F2CCA40 WaveWaterForget        # message 1
+7F2CCA74 WaveWaterCheckWatched
+7F2CCAF0 WaveWaterTextureSize   # works out powers of two and drops them
+7F2CCBBC WaveWaterUpdate
+7F2CD2E4 WaveWaterEnd
+7F2CD360 WaveWaterInit
+7F2CDC68 NewWaveWater           # in gAllActors: a script makes it
+80580E60 sWaveWaters            # how many were made

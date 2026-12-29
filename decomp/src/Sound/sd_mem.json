@@ -1,0 +1,2 @@
+{"mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-fp_contract", "on", "-inline", "off", "-sdata", "0", "-sdata2", "0"],
+ "differs": {"SoundRealloc": "the size in front of the old block is read before the test for NULL; clang reads it after"}}

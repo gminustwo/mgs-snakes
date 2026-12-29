@@ -1,0 +1,1 @@
+{"flags": ["-mllvm", "-opt-disable=function-attrs"]}

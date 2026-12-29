@@ -1,0 +1,9 @@
+7F327830 Complain  # a copy of PutTools.h's
+7F327884 CountTriangles
+7F327940 PieceBeside
+7F3279D0 MakePieces
+7F327CB4 MakeEdges
+7F328244 TriangleSide           # GlassHit.c has a copy
+7F328278 MakeWhole
+7F328420 MakeBroken
+7F3285D4 MakePrims

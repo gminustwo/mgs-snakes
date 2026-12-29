@@ -1,0 +1,18 @@
+7F382C5C ShieldAttackHolder
+7F382CF4 ShieldHide
+7F382D74 ShieldBreakUp
+7F382DE8 ShieldRenew
+7F382F48 ShieldPutAway
+7F382F68 ShieldShowHit
+7F383000 ShieldShake
+7F38310C ShieldSwing
+7F383270 ShieldSwingBack
+7F383310 ShieldWatchSnake
+7F3833E4 GuardShieldUpdate
+7F3837B4 GuardShieldEnd
+7F383808 ShieldBreakLamp
+7F383888 GuardShieldHit          # given to TargetSetFunc
+7F383ABC ShieldLampHit           # given to TargetSetFunc
+7F383BC8 GuardShieldInitTargets
+7F383DE0 GuardShieldInit         # "shl_acr", "shl_lit1"
+7F383FB8 NewGuardShield          # called by 7F3895E4

@@ -1,0 +1,12 @@
+7F4143DC CloudBlastUpdate0
+7F41447C CloudBlastUpdate1
+7F414540 CloudBlastUpdate2
+7F4145E8 CloudBlastUpdate3
+7F414690 CloudBlastSet0
+7F414978 CloudBlastSet1
+7F414D94 CloudBlastSet2
+7F415068 CloudBlastSet3
+7F41533C CloudBlastUpdate
+7F4153A0 CloudBlastEnd
+7F4153B0 CloudBlastInit
+7F41547C NewCloudBlast           # four kinds of explosions, each made of clouds of puffs

@@ -1,0 +1,5 @@
+7F451300 FadingLightUpdate
+7F4514A8 FadingLightEnd
+7F4514AC FadingLightMessage
+7F451678 FadingLightInit
+7F4516CC NewFadingLight         # a cutscene makes it (Game/SceneThingsB.c)

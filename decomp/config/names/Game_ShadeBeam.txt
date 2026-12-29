@@ -1,0 +1,13 @@
+7F3E2418 ShadeBeamDraw          # writes the prim: the alphas grow along the strip
+7F3E27F4 ShadeBeamMakeNew
+7F3E29BC ShadeBeamUpdate
+7F3E2A14 ShadeBeamEnd
+7F3E2A60 ShadeBeamMakeList      # links the free ones
+7F3E2A88 ShadeBeamMakeVertices
+7F3E2BE0 ShadeBeamInit
+7F3E2D00 ShadeBeamMessage
+7F3E2E00 NewShadeBeam           # called by the scenes' table (Game/SceneThingsEffects.c)
+7F493CF8 sFirstAlphas
+7F493D40 sTexture
+7F493D88 sLastAlphas
+7F493DD0 sTimes

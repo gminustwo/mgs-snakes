@@ -1,0 +1,7 @@
+{
+ "differs": {
+  "fn_7F38A4B4": "a field that is read and not used on this way through: clang leaves the read out, which shows only with a made-up pointer to nowhere",
+  "fn_7F38A59C": "a field that is read and not used on this way through: clang leaves the read out, which shows only with a made-up pointer to nowhere",
+  "fn_7F38D2B4": "a field that is read and not used on this way through: clang leaves the read out, which shows only with a made-up pointer to nowhere"
+ }
+}

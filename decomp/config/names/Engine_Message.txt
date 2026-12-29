@@ -1,0 +1,12 @@
+805AA0C0 sFound
+805AA8C0 sReading
+805AA8D0 sQueues
+805ACC24 gScratchpad
+7F3C92EC ActorWake
+7F3C938C ActorsWake
+7F3C9414 MessagesClear
+7F3C9434 MessagesDeliver
+7F3C9494 MessageSend
+7F3C959C MakeRoom
+7F3C95D8 CopyWords
+7F3C9764 IsFor

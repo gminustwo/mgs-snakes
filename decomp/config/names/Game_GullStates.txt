@@ -1,0 +1,78 @@
+7F368F0C GullChooseMove
+7F3690F8 GullBeginMove
+7F369120 GullBeginKind
+7F3691D4 GullSetChooseMove
+7F3691DC GullTakeHits
+7F369708 GullSetMode
+7F369734 GullSetPart
+7F36975C GullTakeHitsLying
+7F369C44 GullRunMove
+7F369CA4 GullNextCurve
+7F369E44 GullStartFlying
+7F36A00C GullSway
+7F36A0F8 GullFollowCurve
+7F36A204 GullSinkToGoal
+7F36A344 GullHoverAtGoal
+7F36A608 GullChase
+7F36A7A0 GullPeck
+7F36A8DC GullStayOverVictim
+7F36AA18 GullStayOverSnake
+7F36AB4C GullFollowBox
+7F36ACAC GullFlockAddFalling
+7F36ACF8 GullFall
+7F36AEF4 GullFindWay
+7F36AF98 PlacesTouch
+7F36B030 GullMakePoints
+7F36B200 GullFlyAbout
+7F36B67C GullFlyToGoal
+7F36B8AC GullIsInAir
+7F36B924 GullFeelHits
+7F36BAB4 GullSit                # the states 0, 19 and 25
+7F36BC5C GullGoesOn
+7F36BCC8 GullWalkAbout          # 1
+7F36BE1C GullFlyRound           # 2
+7F36BEDC GullGlide              # 3
+7F36BF2C GullGoToGoal           # 7
+7F36C044 GullLand               # 8, 18, 21 and 24
+7F36C2B4 GullGoToPerch          # 4
+7F36C420 GullHover              # 5
+7F36C4A8 GullDoNothing          # 6
+7F36C4AC GullGoForVictim        # 9
+7F36C7B0 GullPeckVictim         # 10
+7F36C85C GullStart              # 11
+7F36CA14 GullStartSteeply       # 12
+7F36CAF8 GullGoOverVictim       # 14
+7F36CC68 GullHangOverVictim     # 15
+7F36CCF8 GullHangOverSnake      # 16
+7F36CD9C GullGoToBox            # 17
+7F36CFAC GullGoToWatch          # 20
+7F36D1E0 GullWatch              # 22
+7F36D33C GullGoToPerson         # 23
+7F36D5C8 GullIsStruck           # 34
+7F36D624 GullTurnAway           # 13
+7F36D7DC GullFallDead           # 35
+7F36D8C0 GullFallAsleep         # 29
+7F36D984 GullLieAsleep          # 30
+7F36DA60 GullSitAsleep          # 31
+7F36DB3C GullWake               # 32
+7F36DBB0 GullWait               # 33
+7F36DC44 GullFallDizzy          # 27
+7F36DD08 GullLieDizzy           # 28
+7F36DDE4 GullLieDead            # 36
+7F36DE80 GullRunState
+7F36DFD4 GullRunHurtState
+7F36E054 GullThinkWell
+7F36E09C GullThinkHurt
+7F36E0BC GullThink
+7F36E108 GullSetFirstState
+7F36E1DC GullPrepare
+7F36E298 GullFinish
+7F36E2E0 GullShowPlain
+7F36E3B0 GullMoveOn
+7F4920D4 sLandRise
+7F4920E4 sHoverRise
+7F4920F4 sHoverRise2
+7F492104 sPointOrders
+7F492144 sNoChase               # what the name is of isn't known
+7F492204 sTargetSize
+7F492214 sTargetSizeWide

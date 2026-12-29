@@ -1,0 +1,62 @@
+7F0C6B4C NinjaSceneStands         # guess: a scene before the next phase; 1: over
+7F0C6CA8 NinjaScenePhase3
+7F0C6DB0 NinjaSceneStealth        # guess, the scene of phase 2 in three parts
+7F0C6F00 NinjaSceneStealth2
+7F0C6FE8 NinjaSceneStealth3
+7F0C70FC NinjaScenePhase0
+7F0C7344 NinjaBegin0              # by phase and state, see NinjaThink
+7F0C7388 NinjaBegin1
+7F0C7408 NinjaBegin3
+7F0C7528 NinjaBegin2
+7F0C75F8 NinjaBegin4
+7F0C7768 NinjaBegin6
+7F0C77C8 NinjaHurt0
+7F0C7954 NinjaStunned0
+7F0C7A54 NinjaStunned1
+7F0C7B70 NinjaStunned2
+7F0C7CBC NinjaHurt1
+7F0C7F88 NinjaHurt2
+7F0C8124 NinjaStunned3
+7F0C8250 NinjaHurt3
+7F0C83C4 NinjaHurt4
+7F0C8508 NinjaHurt6
+7F0C8580 NinjaScene3
+7F0C86B4 NinjaScene2
+7F0C87D4 NinjaScene1
+7F0C8890 NinjaScene0
+7F0C8950 NinjaBegin5
+7F0C89EC NinjaWay0
+7F0C8C44 NinjaNextPoint
+7F0C8D28 NinjaWay1
+7F0C8FD8 NinjaWay2
+7F0C916C NinjaGoalNearSnake
+7F0C927C NinjaWay3
+7F0C9398 NinjaWay6
+7F0C942C NinjaChase               # all the chases
+7F0C9504 NinjaChase0
+7F0C9584 NinjaChase1
+7F0C9614 NinjaLongChase1          # state 5
+7F0C9754 NinjaChase2
+7F0C9858 NinjaChaseBack2          # state 3
+7F0C9960 NinjaChase3
+7F0C9A2C NinjaChase4
+7F0C9B68 NinjaChase5
+7F0C9C2C NinjaWait2               # state 4
+7F0C9D40 NinjaAttack              # all the attacks; 1: over
+7F0C9ED0 NinjaAttack1
+7F0C9F70 NinjaAttack2
+7F0C9FF4 NinjaAttack3
+7F0CA068 NinjaAttack4
+7F0CA190 NinjaAttack5
+7F0CA1E8 NinjaClose0              # state 5
+7F0CA368 NinjaAttack6
+7F0CA43C NinjaPhase0
+7F0CA4B0 NinjaPhase1
+7F0CA52C NinjaPhase2
+7F0CA5C4 NinjaPhase3
+7F0CA638 NinjaPhase4
+7F0CA6A4 NinjaPhase5
+7F0CA714 NinjaPhase6
+7F0CA780 NinjaPhase7              # beaten: calls the script
+7F0CA7EC NinjaThink               # his frame; what NinjaFrame calls
+7F478998 sCorners

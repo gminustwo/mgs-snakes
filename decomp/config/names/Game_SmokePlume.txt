@@ -1,0 +1,13 @@
+7F3CCB10 WindGet
+7F3CCC48 PuffStart
+7F3CCD5C PuffSetPicture
+7F3CCE80 PuffPlace
+7F3CCE9C PuffEnd
+7F3CCEB8 SmokePlumeFade
+7F3CCF98 SmokePlumeUpdate
+7F3CD2C8 SmokePlumeWait
+7F3CD2CC SmokePlumeEnd
+7F3CD300 SmokePlumeSetUp
+7F3CD484 SmokePlumeInit
+7F3CD504 SmokePlumeMessage
+7F3CD61C NewSmokePlume

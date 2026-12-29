@@ -1,0 +1,4 @@
+7F2C6014 ScriptOnStatusUpdate
+7F2C60D4 ScriptOnStatusEnd
+7F2C60D8 ScriptOnStatusInit     # script: e: the function when it begins ("enter", a guess), l: when it ends ("leave")
+7F2C6158 NewScriptOnStatus      # script command 0x2706D9

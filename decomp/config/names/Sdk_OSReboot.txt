@@ -1,0 +1,7 @@
+80021BF0 RebootRun              # from Red Two (Sdk/OSReboot)
+80021C00 DiscReady
+80021C0C OSReboot
+801EE7E0 sHeader
+8027E080 sKeptStart
+8027E084 sKeptEnd
+8027E088 sDiscReady

@@ -1,0 +1,18 @@
+7F47C0A8 sOrders             # indexed with a point's command, the result goes into WatcherActs.mOrders
+7F47C128 sGlassTurn          # as in Game/WatcherMoves.c
+7F47C130 sGlassPlace
+7F163F54 StopAndTurn         # slows down, then turns to xf54_
+7F164140 LookFar             # "sougan": binoculars
+7F164414 LookAround          # mAimYaw ahead, to one side, to the other
+7F165310 ObeyPoint           # xc00_ becomes his orders
+7F165398 StayIsOver          # xc02_ is 0
+7F165848 ComeToWay           # until he is in the zone of the first point
+7F165914 GogglesUp           # order 11
+7F165960 PointAfter          # the same number as in fn_7F12D6DC
+7F1659C8 SetGait             # xf4e_
+7F165ABC HasNoCommand        # xc00_ is 0
+7F165AD0 GoToPoint           # step 1
+7F1663B8 TurnAtPoint         # step 6
+7F1665D0 GoToSpot            # step 10: order 15 with mGoTo
+7F166798 StayForTime         # steps 2 and 8: xc02_ counts down
+7F166C50 StayForMotion       # step 7: until xf4c_ is 1

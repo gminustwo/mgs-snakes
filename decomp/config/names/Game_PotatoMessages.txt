@@ -1,0 +1,8 @@
+7F337D5C fn_7F337D5C              # the box and its potatoes, broken from the start
+7F338204 MatrixTurnXY             # a copy of the header's
+7F3381D0 MatrixMove               # a copy of the header's
+7F3382E8 Random                   # a copy of the header's
+7F33830C RandomBothWays           # a copy of the header's
+7F338364 Random01                 # a copy of the header's
+7F3383AC fn_7F3383AC              # what others tell the box
+7F3384B0 PotatoFeetAdd            # two potatoes that go along with parts of a figure

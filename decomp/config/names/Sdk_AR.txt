@@ -1,0 +1,19 @@
+80030154 ARRegisterDMACallback      # from Red Two (Sdk/AR), but ARAlloc, ARClearInterrupt, ARGetInterruptStatus and another ARCheckSize
+80030198 ARGetDMAStatus
+800301D4 ARStartDMA
+800302C4 ARAlloc                    # notes the length, returns where the free part began
+8003032C ARInit
+800303F0 ARGetBaseAddress
+800303F8 ARInterrupt
+80030470 ARClearInterrupt
+80030490 ARGetInterruptStatus
+800304A0 ARCheckSize                # how much is plugged in behind the 16 MB; what it writes over is put back
+8027DEC0 sVersion
+8027E288 sCallback
+8027E28C sSize
+8027E290 sBuiltIn
+8027E294 sPluggedIn
+8027E298 sTop
+8027E29C sFreeBlocks
+8027E2A0 sBlockLengths
+8027E2A4 sInitialized

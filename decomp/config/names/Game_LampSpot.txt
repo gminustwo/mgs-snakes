@@ -1,0 +1,5 @@
+7F3829AC ColorPack
+7F3829CC LampSpotUpdate
+7F382AFC LampSpotEnd
+7F382B00 LampSpotInit
+7F382B9C NewLampSpot             # called by 7F3895E4 with the head's matrix

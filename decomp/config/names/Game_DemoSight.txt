@@ -1,0 +1,14 @@
+7F1A76B0 DemoSightScale
+7F1A7A48 DemoSightNumbers
+7F1A7C98 DemoSightPlace
+7F1A7D50 DemoSightMoveBottom
+7F1A7F70 DemoSightMoveCross
+7F1A8244 DemoSightMoveCross2
+7F1A8518 DemoSightFindPictures
+7F1A86A8 DemoSightRun
+7F1A8724 DemoSightOpen
+7F1A87CC DemoSightUpdate
+7F1A8848 DemoSightEnd
+7F1A8874 DemoSightInit
+7F1A898C DemoSightMessage
+7F1A8A5C NewDemoSight            # called for an event of a cutscene (7F1AFC28)

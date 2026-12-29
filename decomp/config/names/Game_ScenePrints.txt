@@ -1,0 +1,12 @@
+7F3D6FCC ScenePrintsUpdate        # does nothing
+7F3D6FD0 ScenePrintsEnd           # the same
+7F3D6FD4 ScenePrintsMessage
+7F3D70E8 NewScenePrints           # called by 7F1BAEC8, a cutscene's thing
+7F3D71B8 ScenePrintUpdate
+7F3D71CC ScenePrintEnd
+7F3D7200 FloorAngles              # as in GroundPrints.c
+7F3D724C PartYaw                  # as in GroundPrints.c
+7F3D72EC ScenePrintPlace
+7F3D74BC ScenePrintSetUp
+7F3D763C ScenePrintInit
+7F3D7708 NewScenePrint

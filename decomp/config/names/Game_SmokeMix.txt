@@ -1,0 +1,5 @@
+7F40F36C SmokeMixUpdate
+7F40F384 SmokeMixEnd
+7F40F390 SmokeMixInit
+7F40F4A8 SmokeMixMessage
+7F40F92C NewSmokeMix            # fn_7F1AF0CC (Game/SceneEffects.c) makes it

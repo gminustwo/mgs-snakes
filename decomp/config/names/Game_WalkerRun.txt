@@ -1,0 +1,14 @@
+7F0E1698 WalkerStartActing
+7F0E16C0 WalkerLookForSnake
+7F0E1730 WalkerFrame
+7F0E176C WalkerMotion
+7F0E1810 WalkerSet
+7F0E1828 WalkerActs
+7F0E1868 WalkerNothing
+7F0E186C WalkerStand
+7F0E1918 WalkerWalk
+7F0E1A74 MotionForOrders
+7F0E1B4C WalkerAct
+7F0E1C60 WalkerRun
+7F0E3CF4 WalkerThink
+7F479930 sMotions

@@ -1,0 +1,18 @@
+7F250E40 ScopeDisplayFindPictures
+7F2512E8 ScopeDisplayMoveBox
+7F2516F8 ScopeDisplayMoveDots
+7F251BB4 ScopeDisplayDrawNumbers
+7F251E70 AbsF
+7F251E90 ScopeDisplayShowZoom
+7F251EE0 ScopeDisplayDrawAngles
+7F251FA4 ScopeDisplayMoveFrames
+7F252138 ScopeDisplayMoveBars
+7F252324 ScopeDisplayHide
+7F252394 ScopeDisplayRun
+7F25243C ScopeDisplayOpen
+7F2524D4 ScopeDisplayUpdate
+7F252570 SituationFlagsGet
+7F252580 ScopeDisplayEnd
+7F2525AC ScopeDisplayInit
+7F2526C8 ScopeDisplayMessage
+7F252798 NewScopeDisplay         # the item SCOPE's actor makes it (7F2448E0; the table at 7F485398 names 7F244D1C and its neighbors)

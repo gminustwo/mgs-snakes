@@ -1,0 +1,8 @@
+7F00D7B8 PoolHasPoint
+7F00D81C PoolRunScript
+7F00D85C PoolSplash
+7F00DA1C PoolUpdate
+7F00DF2C PoolEnd
+7F00DF30 PoolInit
+7F00DFE4 NewMoltenPool           # script command 0x14546B (table 7F46E72C)
+7F02A538 RandomUnsigned

@@ -1,0 +1,11 @@
+7F1B6F04 MonitorLinesDraw
+7F1B7008 MonitorLinesMessage
+7F1B7088 MonitorLinesUpdate
+7F1B724C MonitorLinesEnd
+7F1B72AC MonitorLinesInit
+7F1B7480 NewMonitorLines
+80575828 sLineY
+7F47E660 sBandY
+7F1B6FE4 GXEnd
+7F1B6FE8 GXTexCoord2u16
+7F1B6FF8 GXPosition2s16

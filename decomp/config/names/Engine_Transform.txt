@@ -1,0 +1,27 @@
+7F3B2EB8 TransformGet
+7F3B2EE8 TransformGet2
+7F3B2F18 TransformGetTurned
+7F3B2F44 TransformSet
+7F3B2F74 TransformVectors
+7F3B2FD0 TransformMake          # (place, angles)
+7F3B3134 TransformMove
+7F3B317C TransformPoint
+7F3B31DC TransformTurn
+7F3B3370 TransformTurnYXZ
+7F3B3504 TransformScale
+7F3B3524 TransformScaleNow
+7F3B35CC TransformToObject
+7F3B35F8 TransformPoints
+7F3B3648 TransformDirections
+7F3B3698 TransformDirection
+7F3B36C4 MirrorMatrix           # (normal, from, to): v - 2 n (n . v) for each row
+7F3B3800 MirrorDirection
+7F3B3890 ChannelsMissPoint
+7F3B3988 TransformSetAgain
+7F3B39B8 ChannelsMissBox        # eight corners through each channel's matrix
+7F3B3B84 ChannelsMissBoxAll
+7F3B3BA8 ChannelMissesObject
+7F3B3C24 ChannelMissesPart
+7F3B3CBC PointToChannel
+7F3B3D00 PointToScreen          # 256 x + 256, 224 -y + 224
+8059B660 gTransform

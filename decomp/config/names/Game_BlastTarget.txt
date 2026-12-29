@@ -1,0 +1,10 @@
+7F0F857C BlastTargetHit
+7F0F86E8 BlastTargetUpdate
+7F0F886C BlastTargetEnd
+7F0F8890 BlastTargetInitTarget
+7F0F89D8 BlastTargetInitMatrix
+7F0F8A5C BlastTargetInit
+7F0F8AE0 NewBlastTarget         # in the table of actors
+7F47A500 sShake1
+7F47A504 sShake2
+7F47A50C sOffset

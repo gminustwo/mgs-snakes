@@ -1,0 +1,5 @@
+{"mwcc": ["-O4,p", "-inline", "auto", "-d", "LONG_WORDS"], "flags": ["-DLONG_WORDS"],
+ "differs": {
+  "CARDFreeBlocks": "clang calls CARDPutControl where the game's compiler expanded it; the same code runs",
+  "CARDGetSectorSize": "clang calls CARDPutControl where the game's compiler expanded it; the same code runs"
+ }}

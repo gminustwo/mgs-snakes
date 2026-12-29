@@ -1,0 +1,3 @@
+7F25A10C PistolShot           # both: called for a weapon in a scene (Game/SceneWeapon.c), with the pistol's or the SOCOM's flash of Game/HeldGun.c
+7F25A218 SocomShot
+7F483418 sMuzzles

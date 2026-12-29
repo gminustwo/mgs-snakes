@@ -1,0 +1,3 @@
+8004EA38 ArtSoundAddPart
+8004EA48 ArtLowPassUpdate
+801E7C98 sFactors

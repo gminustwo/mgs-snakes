@@ -1,0 +1,9 @@
+7F08E4C0 HindHoverSpeakHit
+7F08E59C HindHoverAim
+7F08E68C HindHoverIsHidden
+7F08E710 HindHoverEase
+7F08E7CC HindHoverEasePlace
+7F08E948 HindHoverEaseAngles
+7F08EA84 HindHoverSides          # mMode 0
+7F08EF90 HindHoverAbove          # mMode 1
+7F08F38C HindHoverBeside         # mMode 2

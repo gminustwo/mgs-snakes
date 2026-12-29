@@ -1,0 +1,21 @@
+7F336B4C Complain                 # a copy of the header's
+7F336BA0 PotatoBoxInitSpot
+7F336C04 PotatoBoxInitHoles
+7F336CBC PotatoHolesMake
+7F336E48 PotatoMiddle
+7F336F7C PotatoBoxInitWalls
+7F336FE4 PotatoTargetInit
+7F3370C0 PotatoSetModel
+7F337254 MatrixMove             # a copy of the header's
+7F337288 MatrixTurnXY             # a copy of the header's
+7F33736C ObjectUseTextures      # a copy of the header's
+7F3373A0 Random                 # a copy of the header's
+7F3373C4 PotatoBoxInit
+7F3376A8 MatrixTurnXYZ          # a copy of the header's
+7F3377E8 IntsToVec4             # a copy of the header's
+7F33783C IntsToFloat            # a copy of the header's
+7F33786C IntToFloat             # a copy of the header's
+7F33787C PotatoesPlace
+7F337AF0 RandomBothWays         # a copy of the header's
+7F337B48 PotatoBoxInitFallen
+7F337B8C PotatoesInit

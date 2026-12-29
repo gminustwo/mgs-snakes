@@ -1,0 +1,5 @@
+7F229C80 LeakStainPlace
+7F229F48 LeakStainsUpdate       # set by fn_7F22A570
+7F22A148 LeakStainsEnd
+7F22A174 LeakStainsMake
+7F22A448 LeakStainsInit

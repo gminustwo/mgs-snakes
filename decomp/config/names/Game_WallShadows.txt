@@ -1,0 +1,23 @@
+7F4532AC PairSineAndCosine
+7F453390 VecMax
+7F453404 VecMin
+7F453478 TurnX
+7F453518 PointsDistance
+7F453568 VecCosine
+7F4535CC TurnAbout
+7F453730 RayMeetsPlane
+7F453818 IsShadowSet
+7F453860 MakeShadow
+7F453A98 FindControl
+7F453AFC AddThing
+7F453BE4 MakeThingShadow
+7F454134 HideThing
+7F454170 ShowThing
+7F4541AC FreeShadow
+7F454238 WallShadowsUpdate
+7F454C50 WallShadowsEnd
+7F454CD8 WallShadowsMessage
+7F454F2C WallShadowsInit
+7F455018 NewWallShadows         # a cutscene makes it (Game/SceneStarts.c)
+7F46E2B0 kPairSine
+805B1B08 sSets

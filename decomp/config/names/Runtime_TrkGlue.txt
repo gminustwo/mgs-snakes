@@ -1,0 +1,16 @@
+8000BEB4 TrkEnterWithContext    # from Red Two (Sdk/TrkGlue), as the others
+8000BF3C TrkCableHook           # one blr
+8000BF40 TrkMarkHalt
+8000BF98 TrkReportLine
+8000BFC8 TrkBeforeRun
+8000BFF8 TrkAfterRun
+8000C028 TrkWriteCable
+8000C064 TrkReadCable
+8000C0A0 TrkPollCable
+8000C0D0 TrkEnableCable
+8000C118 TrkOpenCable
+8000C168 TrkChooseCable
+8000C3D4 TrkOnCable
+801DE958 gTrkDriver
+801EB350 sNetwork
+800628F8 sMark

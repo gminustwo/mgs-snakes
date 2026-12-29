@@ -1,0 +1,16 @@
+7F3D9680 HazePuffsAdd
+7F3D97C8 ScreenHazeLook         # the camera's matrices, for this frame
+7F3D98B4 ScreenHazeDraw
+7F3D9E9C GXEnd
+7F3D9EA0 GXTexCoord2f32
+7F3D9EB0 GXNormal3f32
+7F3D9EC4 GXPosition3f32
+7F3D9F58 ScreenHazeUpdate
+7F3DA0A8 ScreenHazeEnd
+7F3DA0F4 ScreenHazeSet
+7F3DA124 ScreenHazeInit
+7F3DA280 ScreenHazeMessage      # 0, 1: its draw call on, off; 0x8000: a matrix
+7F3DA324 NewScreenHaze          # called by 7F1C132C
+7F3DA498 ScreenHazeGet
+7F3DA4A8 ScreenHazePuff
+805B0C40 sScreenHaze

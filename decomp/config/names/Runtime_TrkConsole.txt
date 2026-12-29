@@ -1,0 +1,3 @@
+8000C45C TrkConsoleClose        # in the three files' tables at 801DEA68
+8000C4E0 TrkConsoleWrite
+8000C59C TrkConsoleRead

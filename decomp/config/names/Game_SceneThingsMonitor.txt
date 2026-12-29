@@ -1,0 +1,5 @@
+7F1B5EC8 SceneMonitorCamera     # makes a surveillance camera; in the table of what cutscenes make, 7F46F348
+7F1B5F60 SceneMonitor
+7F1B5F84 SceneMonitorLines
+7F1B5FAC SceneGrayBars
+7F1B5FD4 SceneVtrDisplay

@@ -1,0 +1,17 @@
+7F331568 Complain                 # a copy of the header's
+7F3315BC BreakObjectInitSpot
+7F331620 BreakObjectInitBroken
+7F331664 BreakTargetInit
+7F331828 BreakObjectInitBoxes
+7F331888 BreakBaseMakeBox
+7F3319D0 BreakBaseInit
+7F331D2C MatrixMove
+7F331D60 MatrixTurn
+7F331EC0 IntsToVec4
+7F331F14 IntsToFloat
+7F331F44 IntToFloat
+7F331F54 BreakThingSetModel
+7F33212C ObjectUseTextures
+7F332160 BreakBitsNew
+7F3321D8 BreakBitsInit
+7F3323FC BreakObjectInitThings

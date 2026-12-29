@@ -1,0 +1,16 @@
+7F4109F0 PartInOut
+7F410A30 PuffCloudUpdatePlain
+7F410D0C PuffCloudUpdateColors
+7F411114 PuffCloudUpdateFilm
+7F4115EC PuffCloudUpdateSway
+7F41195C PuffCloudUpdateFilmSway
+7F411EB4 PuffCloudUpdate
+7F411F18 PuffCloudEnd
+7F411F5C PuffCloudInit
+7F4123A8 Random01               # Engine/Math.h
+7F4123F0 Random                 # Engine/Math.h
+7F412414 PuffCloudMakeSprites
+7F4128BC RandomBothWays         # Engine/Math.h
+7F412914 PuffCloudMakePrim
+7F4129E0 PuffCloudMessage
+7F412BBC NewPuffCloud           # Game/CloudBlast.c, DustCloud.c, FireSpout.c and others make clouds of it

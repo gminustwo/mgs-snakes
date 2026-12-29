@@ -1,0 +1,55 @@
+7F0105A4 MusicRemember           # keeps a command 0x1000001..8 in gMusic, 0x1FFFF0A..D clear it
+7F0105F4 MusicPlaying            # returns gMusic; the callers compare it with 0x1000001
+7F010604 SoundShiftDistances     # shifts a list so that its first entry is the distance from the camera
+7F0106A8 SoundInRange            # volume at a place by a list of distances for ahead and behind
+7F010A40 VolumeAt                # volume - (distance - from) / step, not below 0
+7F010A6C SoundWithFalloff        # volume at a place by one of the tables
+7F010E9C SoundWhenAimed          # volume while Snake's stance is 12 or 20
+7F011168 SoundByRanges           # picks one of four SoundRange
+7F011234 SoundUsual              # kind 0, 3, 4
+7F011314 SoundLoud               # kind 1: tables with volumes that stay above 31
+7F0113F4 SoundQuiet              # kind 2
+7F011498 SoundOnlyAimed          # kind 5
+7F011508 SoundLevelAt            # pan and volume for a place and a kind
+7F011604 SoundCommandNow         # 7F011F34 passes it a number from the script
+7F01163C SoundSend               # 7F39735C unless the game's status forbids it
+7F011698 SoundPlay
+7F0116C0 SoundCode               # volume << 18 | sound
+7F0116DC SoundPlayAlways
+7F011710 SoundPanAt              # 32
+7F011718 SoundVolumeAt
+7F011750 SoundLevelByRanges
+7F0117B8 SoundPlayAt             # 441 callers
+7F011814 SoundPlayFrom
+7F011848 SoundStartWith
+7F0118D8 SoundStartAt
+7F011940 SoundPlayScaled
+7F0119E0 SoundCommandAt
+7F011A44 SoundPlayFull
+7F011A74 SoundPlayVolume
+7F011AA8 SoundPlayByRanges
+7F011B0C SoundAdjust             # 0xFBwwppvv
+7F011B44 SoundAdjustAt
+7F011B9C SoundTablesInit         # the nine tables' first contents
+7F011DBC SoundScript             # script command (table 7F46EFFC): s, p, m
+80555F90 gMusic
+80555F94 gFalloffFar
+80556000 gFalloffNear
+8055606C gFalloff
+80580B34 gSnakePosition          # a place whose distance from the camera counts; also given to the mist as something that moves (7F0103F4)
+7F46F968 sFalloff0
+7F46F98C sFalloff1
+7F46F9B0 sFalloff2
+7F46F9D4 sNear0
+7F46F9F8 sNear1
+7F46FA1C sNear2
+7F46FA40 sFar0
+7F46FA64 sFar1
+7F46FA88 sFar2
+7F46FAAC sAimed
+7F46FAD0 sAimed5
+7F46FAF4 sAimed1
+7F026F5C ViewGet                 # (index) -> its eye and target
+7F2BB4A0 SnakeStance             # his actor's +0x9B0
+7F39735C SoundCommand
+7F3970EC SoundStart

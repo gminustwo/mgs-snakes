@@ -1,0 +1,8 @@
+7F1EB67C BlastSmokeUpdate       # set by NewBlastSmoke
+7F1EB8EC Random                 # Engine/Math.h
+7F1EB910 PrimUseTexture         # Engine/Prim.h
+7F1EB944 BlastSmokeEnd          # set by NewBlastSmoke
+7F1EB978 BlastSmokeMakePrim
+7F1EBC04 Random01               # Engine/Math.h
+7F1EBC4C BlastSmokeInit
+7F1EBD58 NewBlastSmoke          # called by three kinds of explosions; blows mist away

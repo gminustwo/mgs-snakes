@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "MessageCommand": "only for made-up scripts with more than the 16 words that the array has room for: the game does not check it either, there the 17th and 18th overwrite the caller's registers and the 20th the return address"
+ }
+}

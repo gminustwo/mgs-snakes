@@ -1,0 +1,29 @@
+7F115D4C GearSetUpdate          # nothing
+7F115D50 GearSetEnd
+7F115D94 GearSetInit            # copies the pieces that the flags name and calls fn_7F2F8060
+7F115F20 NewGearSet             # (owner, body, set, pieces)
+7F47A928 kPlaces0
+7F47A958 kEnds0
+7F47A988 kMorePlace0
+7F47A998 kFixed0
+7F47A9EC kMore0
+7F47AA00 kMorePlaces1
+7F47AA40 kMore1
+7F47AA90 kPlaces2
+7F47AAB0 kEnds2
+7F47AAD0 kAngles2
+7F47AAE0 kMoreAngles2
+7F47AAE8 kMorePlace2
+7F47AAF8 kFixed2
+7F47AB30 kMore2
+7F47AB44 kPlaces3
+7F47AB74 kMorePlace3
+7F47AB84 kEnds3
+7F47ABB4 kFixed3
+7F47AC08 kMore3
+7F47AC1C kPlaces4
+7F47AC2C kMorePlaces4
+7F47AC4C kEnds4
+7F47AC5C kFixed4
+7F47AC78 kMore4
+7F47ACA0 kKinds                 # the five sets

@@ -1,0 +1,7 @@
+7F1D858C DripStart
+7F1D8830 BodyDripsUpdate        # set by NewBodyDrips
+7F1D8F18 BodyDripsEnd           # the same
+7F1D8F54 BodyDripsMakePrim
+7F1D9054 BodyDripsInit
+7F1D93A0 NewBodyDrips           # guess; a script's command
+8057EF50 sSoundWait

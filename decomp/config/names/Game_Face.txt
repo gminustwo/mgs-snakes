@@ -1,0 +1,7 @@
+7F10E9B0 PlaceBetween
+7F10E9F0 FaceReadPose
+7F10EA4C FaceInit                # that these are faces is a guess, see Game/Face.h
+7F10EB84 FaceBegin
+7F10ECCC FaceNext
+7F10EE28 FacePlace
+7F10EF74 FaceBlend

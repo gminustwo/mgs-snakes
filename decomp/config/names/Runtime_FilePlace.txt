@@ -1,0 +1,3 @@
+80011CD4 fseek
+80011D40 FileSeek # the start, here or the end by its third argument
+80011F7C ftell

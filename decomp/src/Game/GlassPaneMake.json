@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "CountTriangles": "only for a made-up strip without a list of points (NULL) and with no points in it: the game reads the first one before it looks how many there are, clang after that. A strip of a model always has its list"
+ }
+}

@@ -1,0 +1,35 @@
+7F320AD0 BottleEnd
+7F320B38 BottlesEnd
+7F320BF0 BottlesUpdate
+7F320C9C BottlesInit
+7F320D4C NewPutBottles          # "NewPutBottleObject" in the table of the scripts' actors
+7F320DD4 BottlesMoveSplinters
+7F320F80 MatrixMove
+7F320FB4 MatrixTurnXY  # a copy of PutTools.h's
+7F321098 BottlesThrowSplinters
+7F321204 RandomBothWays
+7F32125C Random
+7F321280 BottlesPush
+7F321538 PartFoot
+7F321678 ShortsToPlace
+7F3216CC ShortToFloat
+7F3216FC LoadShort
+7F321704 SlicePlace
+7F3217FC MatrixTurnXZY
+7F32193C BottlePlace
+7F3219C8 BottleRests
+7F3219D0 BottleMoveSlices
+7F321A58 BottleShatters
+7F321AD0 BottleFalls
+7F321B9C AnglesAdd
+7F321BD0 BottleTips
+7F321D40 BottleSlides
+7F321E70 SliceFollows
+7F321FB0 SliceTopples
+7F3222DC SliceFalls
+7F3224CC SliceTips
+7F322638 SliceSlides
+7F489EB8 sGravity
+7F489EC8 sBounce
+7F489ED8 sSplinterSize
+7F489EE8 sSplinterBounce

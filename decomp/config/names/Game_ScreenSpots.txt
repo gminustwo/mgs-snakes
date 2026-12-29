@@ -1,0 +1,5 @@
+7F1F3484 ScreenSpotsUpdate
+7F1F3684 ScreenSpotsEnd
+7F1F36B8 ScreenSpotsMakePrim
+7F1F3794 ScreenSpotsInit
+7F1F3828 NewScreenSpots

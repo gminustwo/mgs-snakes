@@ -1,0 +1,19 @@
+7F42E57C FloatingCratesForget # none are there; called by its name's hash
+7F42E5B0 CrateFreeBubble      # one of the nine places for bubbles that isn't in use, -1: none
+7F42E5E0 CrateMoveBubbles
+7F42E6A8 RandomAround         # -range up to range - 1; range a power of two
+7F42E6E4 Random
+7F42E708 RandomBelow          # count a power of two
+7F42E73C CratePush            # away from Snake, unless another one is in the way
+7F42EBA0 CrateHit             # what the targets call
+7F42EFB4 CrateUpdate
+7F42F67C CrateEnd
+7F42F738 CrateMakeTargets
+7F42F918 CrateInit
+7F42FEB8 Random01
+7F42FF00 IntsToVec4
+7F42FF54 IntsToFloat
+7F42FF84 IntToFloat
+7F42FF94 NewFloatingCrate     # (name, map), from a script
+805B1930 sCrateCount
+805B1934 sCrates              # their controls

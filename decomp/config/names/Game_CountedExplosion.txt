@@ -1,0 +1,5 @@
+7F239F44 CountedExplosionUpdate
+7F239F74 CountedExplosionEnd
+7F239F8C CountedExplosionInit
+7F239FD8 NewCountedExplosion
+8057F930 sCount

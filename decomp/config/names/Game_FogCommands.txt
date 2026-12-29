@@ -1,0 +1,5 @@
+7F1C320C FogCommandSet
+7F1C33D0 FogCommandRange
+7F47EB68 sColor
+7F47EB6C sStart
+7F47EB70 sEnd

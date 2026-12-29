@@ -1,0 +1,15 @@
+7F135880 Obey
+7F1359CC Report
+7F135AEC RadioTake
+7F135B6C RadioTalk
+7F135D70 RadioBroken
+7F135E14 AlarmGo
+7F135EDC AlarmGoNear
+7F135F98 AlarmReport
+7F136068 WithoutRadio
+7F136100 LiesTurn
+7F136198 LiesReport
+7F136270 OtherTurn
+7F136308 OtherReport
+7F136474 LiesBegin
+7F136588 OtherBegin

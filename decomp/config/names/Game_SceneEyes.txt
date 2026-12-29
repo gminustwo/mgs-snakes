@@ -1,0 +1,7 @@
+7F23114C TurnTo
+7F2312AC SceneEyesUpdate
+7F231510 SceneEyesEnd
+7F231520 SceneEyesMessage
+7F231584 EyesNew
+7F2316DC NewSceneEyes
+7F2318C4 SetDegrees

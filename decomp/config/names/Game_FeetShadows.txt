@@ -1,0 +1,16 @@
+7F400E84 FeetShadowsUpdate
+7F400EC0 FeetShadowsEnd
+7F400EFC FeetShadowsRun
+7F400F38 FeetShadowsShow         # message 0
+7F400F70 FeetShadowsHide         # message 1
+7F400FA8 FeetShadowsSet          # message 2
+7F401038 FeetShadowsMakePrim
+7F401148 FeetShadowsBegin        # phase 1 (sPhases)
+7F40114C FeetShadowsFrame
+7F4012DC FeetShadowsClear
+7F401338 FeetShadowsAdd
+7F401400 FeetShadowsDraw
+7F401620 FeetShadowsInit
+7F4016C8 FeetShadowsMessage
+7F401748 NewFeetShadows          # fn_7F1BE640 makes it for a cutscene
+7F494AC8 sPhases

@@ -1,0 +1,2 @@
+{"flags": ["-fno-inline-functions", "-fno-optimize-sibling-calls"],
+ "args": {"ModelReplaceTextures": {"3": [0, 10]}}}

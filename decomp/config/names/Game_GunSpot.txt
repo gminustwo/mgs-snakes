@@ -1,0 +1,3 @@
+7F2D0484 GunSpotUpdate
+7F2D05BC GunSpotEnd
+7F2D05E0 GunSpotInit

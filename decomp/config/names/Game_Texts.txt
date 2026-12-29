@@ -1,0 +1,8 @@
+7F019AF0 TextKindsClear
+7F019B00 TextsSet              # from the loader of the text file (7F01F0DC)
+7F019B0C TextKindAdd           # from the same command's "s" and "b"
+7F019B3C TextGet               # (2, item): the codec's help on items; (3, ...): its other messages
+7F019BD8 ReadLittle32
+805567D8 gTextKindCount
+805567DC gTexts
+805567E0 gTextKinds

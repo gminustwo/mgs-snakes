@@ -1,0 +1,32 @@
+7F2C0C60 SwimLeaveGroundAct    # one of Snake's acts under water: he leaves the ground
+7F2C574C SwimFallDeadAct       # the last one of this file: he falls into the water dead
+7F2C0D94 SwimCommon
+7F2C1240 SwimStayAct
+7F2C142C SwimSlowAct
+7F2C15F4 SwimStrokeAct
+7F2C184C SwimFastAct
+7F2C1BA0 SwimFastestAct
+7F2C1E54 SwimDownAct
+7F2C1FE4 SwimStopAct
+7F2C20B0 SwimLandAct
+7F2C2238 SwimSinkAct
+7F2C2418 SwimSinkOtherAct
+7F2C254C SwimTurnBackAct
+7F2C27E8 SwimSinkUprightAct
+7F2C2A50 SwimTurn
+7F2C2DE4 SwimHitAct
+7F2C2FB0 SwimDieSinkingAct
+7F2C30F4 SwimDeadAct
+7F2C330C SwimInAct
+7F2C3490 SwimGoInAct
+7F2C3704 SwimGoOutAct
+7F2C39A4 SwimClimbOutAct
+7F2C3C60 SwimOrder
+7F2C49C8 SwimHitBubbles
+7F2C4A88 SwimHurt
+7F2C4D30 SwimDrowns
+7F2C4D50 SwimDrownAct
+7F2C5020 SwimAsk
+7F2C53E0 SwimCommand
+7F2C54E4 SwimMotionsCommand
+7F2C5588 SwimScriptsCommand

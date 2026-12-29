@@ -1,0 +1,10 @@
+7F459DAC SceneMissileUpdate
+7F45A2F0 Random01
+7F45A338 Random
+7F45A35C SceneMissileEnd
+7F45A39C SceneMissileMakePrim
+7F45A484 SceneMissileInit
+7F45A74C NewSceneMissile         # Game/SceneGlitter.c's message 0 makes it
+7F497F90 sLamp
+805B1B88 sFirstDots
+805B1D88 sDots

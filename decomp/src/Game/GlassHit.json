@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "GlassSetState": "clang makes a jump to its own start of the last call to itself, so that call isn't seen; what is done is the same, and with real calls every run agrees"
+ }
+}

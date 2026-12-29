@@ -1,0 +1,8 @@
+80048A10 VMSetPolicy             # our names, all of them
+80048A18 VMTakeFrame
+80048A5C TakeLeastUsed
+80048C2C TakeRandom
+80048CC0 TakeInTurn
+8027DF68 sFilling
+8027DF6C sPolicy
+8027E468 sNext

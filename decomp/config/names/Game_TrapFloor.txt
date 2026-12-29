@@ -1,0 +1,19 @@
+7F27B88C PlateTransform         # (position, rotation): the current matrix, turned about x, y, z
+7F27BA2C PlateShake             # (plate): between -32 and 32, back and forth
+7F27BA64 PlateUpdate            # (plate): tips over, falls, lands on a corner and turns over
+7F27C0A8 Random
+7F27C0CC AbsF
+7F27C0EC TrapCallSnake          # (self): the script's function for Snake's fall
+7F27C134 TrapCallBreak          # (self): the one for the plate giving way
+7F27C164 ObjectLowest           # (object): y of its lowest part
+7F27C1A0 TrapWhoIsOn            # (self): 0 nobody, 1 Snake, 2 another
+7F27C31C TrapTargetFunc
+7F27C3B8 TrapReadMessages
+7F27C468 TrapSink               # (self, who)
+7F27C634 TrapFall
+7F27C6F4 TrapFloorUpdate
+7F27C760 TrapFloorEnd
+7F27C7C4 TrapFloorInit          # (self, name, map)
+7F27CC48 MapSetCurrent
+7F27CC54 NewTrapFloor           # (name, map): in the script's table as 1F091B
+7F484818 sTrapFloors

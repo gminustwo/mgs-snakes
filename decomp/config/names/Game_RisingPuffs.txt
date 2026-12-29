@@ -1,0 +1,11 @@
+7F403CE0 RisingPuffsMove
+7F403F7C RisingPuffsUpdate       # set by NewRisingPuffs
+7F4041E4 Random01                # Engine/Math.h
+7F40422C Random                  # Engine/Math.h
+7F404250 RandomBothWays          # Engine/Math.h
+7F4042A8 RisingPuffsEnd          # set by NewRisingPuffs
+7F4042DC RisingPuffsInit
+7F404424 RisingPuffsMakeVertices
+7F404760 RisingPuffsMakePrim
+7F4047F8 RisingPuffsMessage      # set by NewRisingPuffs
+7F404954 NewRisingPuffs          # its picture is the film of smoke that Game/SmokePuffs.c has; fn_7F40F4A8 makes it

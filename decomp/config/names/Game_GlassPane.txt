@@ -1,0 +1,6 @@
+7F325C68 GlassPaneEnd
+7F325D7C GlassPaneUpdate
+7F325E68 GlassPaneInit
+7F325F50 NewGlassPane           # in the stages' table of actors; "NewPutGlassObject" in the game's messages
+7F325FD8 GlassPaneInitAt
+7F32621C NewGlassPaneAt         # without a script: RoadGate

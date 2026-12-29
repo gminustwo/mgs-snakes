@@ -1,0 +1,24 @@
+7F174B8C SoldierGearFire        # a bullet, a flash and a case at the gun's muzzle
+7F174D1C SoldierGearReadMessages
+7F174DEC SoldierGearUpdate      # set by fn_7F175E30
+7F174E30 SoldierGearEnd         # the same
+7F174F04 SoldierSling           # calls NewGunSling, as fn_7F13062C does
+7F175170 SoldierSlingLong
+7F1753C8 SoldierSling190AB      # for the gun 0x190AB
+7F1755F0 SoldierStrap           # calls NewStrap
+7F175640 SoldierGearInit        # called by fn_7F175E30 only
+7F47C548 sPlace1
+7F47C558 sPlace2
+7F47C568 sPlace3
+7F47C578 sPlace3Long
+7F47C588 sEnd1
+7F47C598 sEnd2
+7F47C5A8 sEnd3
+7F47C5B8 sMorePlace1
+7F47C5C8 sMorePlace2
+7F47C5D8 sMorePlace3
+7F47C5E8 sMorePlace4
+7F4608DC kLongAngles
+7F47C5F8 sPouches
+7F47C6A0 sMorePouches
+7F47C6F0 sMuzzle

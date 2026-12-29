@@ -1,0 +1,4 @@
+7F1FFB7C WindMovingAt    # WindAt asks it first
+7F1FFC78 Random01        # this file's copies
+7F1FFCC0 Random
+7F1FFCE4 BoxHolds

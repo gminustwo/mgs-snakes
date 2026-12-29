@@ -1,0 +1,5 @@
+7F1B7540 MonitorSwitchDraw
+7F1B771C MonitorSwitchUpdate
+7F1B7824 MonitorSwitchEnd
+7F1B7864 MonitorSwitchInit
+7F1B7910 NewMonitorSwitch

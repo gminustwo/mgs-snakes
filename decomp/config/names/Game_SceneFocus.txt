@@ -1,0 +1,11 @@
+7F1B555C SceneFocusFarBegin
+7F1B5598 SceneFocusFarEnd
+7F1B55D4 SceneFocusNearBegin
+7F1B5610 SceneFocusNearEnd
+7F1B564C FocusValueMove
+7F1B56DC SceneFocusUpdate
+7F1B57A0 SceneFocusEnd
+7F1B57B0 FocusValueSet
+7F1B57D0 SceneFocusMessage
+7F1B5B0C NewSceneFocus            # ActorNew with these functions
+80575800 sFocus

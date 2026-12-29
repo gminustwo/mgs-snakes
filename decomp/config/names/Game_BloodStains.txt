@@ -1,0 +1,15 @@
+7F1E5874 BloodStainsCheck       # given to MarkAdd
+7F1E58B4 BloodStainsClean
+7F1E59E4 BloodStainsMove        # by JeepRoadStep
+7F1E5B00 BloodStainsHideSpots
+7F1E5B44 BloodStainsShowSpots
+7F1E5B94 BloodStainsForget
+7F1E5BF8 BloodStainsAddSpot
+7F1E5D04 BloodStainsUpdate      # set by fn_7F1E65EC
+7F1E5F6C BloodStainsEnd         # the same
+7F1E5FD4 BloodStainsMakePrim
+7F1E611C BloodStainsInit
+7F1E6248 BloodStainsPlace
+8057EFB8 sWait
+8057EFBC sGrowth
+8057EFC0 sStains

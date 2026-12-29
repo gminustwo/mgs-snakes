@@ -1,0 +1,11 @@
+7F1A2254 SceneSmokeUpdate
+7F1A2258 SceneSmokeEnd
+7F1A225C SceneSmokeInit
+7F1A2264 SceneSmokeMessage       # 2: a puff, 0x8000: a new matrix
+7F1A22EC NewSceneSmoke
+7F1A23F0 SmokeShotMove
+7F1A2800 SmokeShotUpdate
+7F1A2928 SmokeShotEnd
+7F1A295C SmokeShotStart
+7F1A2C84 SmokeShotInit
+7F1A2D9C NewSmokeShot

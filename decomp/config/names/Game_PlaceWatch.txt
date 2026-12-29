@@ -1,0 +1,10 @@
+7F00EC9C PlaceWatchLook
+7F00ED0C WatcherUpdate
+7F00ED2C WatcherEnd
+7F00ED30 NewWatcher
+7F00ED88 PlaceWatchUpdate
+7F00ED8C PlaceWatchEnd
+7F00EDB8 PlaceWatchInit
+7F00EE8C NewPlaceWatch           # script command 0xF735AE (table 7F46F2D4)
+80556FF0 gControls
+805575F0 gControlCount

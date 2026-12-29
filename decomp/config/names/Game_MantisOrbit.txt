@@ -1,0 +1,15 @@
+7F05BC64 OrbitRaiseArms        # guess: two bones of sMovingBody, turned about z in opposite ways
+7F05BCD4 OrbitLowerArms
+7F05BD30 OrbitTremble
+7F05BE74 OrbitRise
+7F05BF10 OrbitSettle
+7F05C004 OrbitGoTo
+7F05C0B4 OrbitPlace
+7F05C200 OrbitCircle
+7F05C454 OrbitGoBack
+7F05C67C OrbitUpdate
+7F05C9B4 OrbitEnd
+7F05CA8C OrbitInit
+7F05CB58 NewMantisOrbit        # called from 7F049934 and 7F04A12C, Psycho Mantis's actor
+80558E28 gMantisOrbit
+80558E2C sStateTime

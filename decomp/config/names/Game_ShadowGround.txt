@@ -1,0 +1,6 @@
+7F2CB324 ShadowGroundUpdate
+7F2CB328 ShadowGroundEnd
+7F2CB374 ShadowGroundInit
+7F2CB588 ShadowGroundInitScene
+7F2CB6B8 NewShadowGround        # in gAllActors: a script makes it
+7F2CB774 NewSceneShadowGround

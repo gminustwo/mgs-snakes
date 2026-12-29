@@ -1,0 +1,16 @@
+8005BB14 mdct_backward          # Tremor 2003-03-30 (Xiph), mdct.c
+8005C0A8 XNPROD31
+8005C128 MULT31
+8005C134 XPROD31
+8005C1B8 mdct_bitreverse
+8005C508 XPROD32
+8005C58C MULT32
+8005C598 bitrev12
+8005C5CC mdct_butterflies
+8005C67C mdct_butterfly_generic
+8005CB20 mdct_butterfly_32
+8005CD38 mdct_butterfly_16
+8005CE60 mdct_butterfly_8
+80063D18 sincos_lookup0
+8006411C sincos_lookup1
+801E7F08 bitrev

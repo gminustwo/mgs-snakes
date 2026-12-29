@@ -1,0 +1,16 @@
+7F3EE250 SpreadBlastUpdate
+7F3EE28C SpreadBlastEnd
+7F3EE2D4 SpreadBlastRun
+7F3EE2FC SpreadBlastStart       # message 0
+7F3EE400 SpreadBlastStop        # message 1
+7F3EE45C SpreadBlastMoved       # empty
+7F3EE460 SpreadBlastBegin       # phase 1 (sPhases)
+7F3EE4A4 SpreadBlastFrame
+7F3EEDEC PhasesTime             # guess: a header's function that wasn't static (GUIDE: RandomUnsigned to sqrt), other files call it
+7F3EEE3C PhasesFrames
+7F3EEE44 SpreadBlastInit
+7F3EEFB8 SpreadBlastMessage
+7F3EF0D0 NewSpreadBlast         # SceneEffects.c makes it for a scene
+7F494288 sPhases
+7F494298 sSprites
+7F4942A4 sStreaks

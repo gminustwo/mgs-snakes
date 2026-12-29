@@ -1,0 +1,22 @@
+8000D384 LockMutex
+8000D3A4 InitMutex
+8000D3C4 UnlockMutex
+8000D3E4 ThreadFind
+8000D420 ThreadCurrent
+8000D508 SemaphoresInit
+8000D550 SemaphoreFind
+8000D590 SemaphoreTake
+8000D60C SemaphoreMake
+8000D694 SemaphoreFree
+8000D6E0 SemaphoreSignal
+8000D72C SemaphoreWait
+8000D7C8 DeadThread            # what is left as the function of a thread that ended; the message says so
+8000D800 ThreadMain
+8000D868 ThreadTake
+8000D928 PrintOverflow
+8000DA00 SuspendSelf
+801EC2B0 sTooMany
+801EC2B4 sSemaphores
+801EC388 sLock
+801EC3A0 sLastNumber
+801EC3A8 sThreads

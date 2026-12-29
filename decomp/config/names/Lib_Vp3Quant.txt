@@ -1,0 +1,14 @@
+7F41F754 Vp3SetSteps
+7F41F784 Vp3SetStep
+7F41F814 MakeTables
+7F41FE30 Vp3UseGrayTable
+7F41FE3C Vp3UseChangeTable
+7F41FE48 Vp3UseColorTable
+7F41FE54 Vp3MakeOrder
+7F496A58 kSteps
+7F496B58 kFirstSteps
+7F496BD8 kGray
+7F496C58 kColor
+7F496CD8 kChange
+7F496D58 kVp3Zigzag
+805B1648 sZigzag

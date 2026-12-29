@@ -1,0 +1,24 @@
+80057794 floor0_inverse2        # Tremor 2003-03-30 (Xiph), floor0.c; the functions lie in reverse order, helpers behind their first caller
+80057810 floor0_inverse1
+80057984 floor0_look
+80057B08 vorbis_coslook2_i
+80057B58 toBARK
+80057BE0 floor0_unpack
+80057D24 floor0_free_look
+80057DAC floor0_free_info
+80057DF8 vorbis_lsp_to_curve
+80058190 MULT31_SHIFT15
+8005819C vorbis_fromdBlook_i
+800581F0 vorbis_invsqlook_i
+80058248 vorbis_coslook_i
+800632C0 FROMdB_LOOKUP
+8006334C FROMdB2_LOOKUP
+800633CC INVSQ_LOOKUP_I
+800634D0 INVSQ_LOOKUP_IDel
+800635D0 COS_LOOKUP_I
+800637D4 barklook
+80063844 MLOOP_1
+80063884 MLOOP_2
+800638C4 MLOOP_3
+801E7EB8 ADJUST_SQRT2
+801E7EC0 floor0_exportbundle

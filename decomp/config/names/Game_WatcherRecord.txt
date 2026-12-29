@@ -1,0 +1,2 @@
+7F14ABE4 RecordFind
+7F14AC70 RecordsPass           # in a table of script commands, 7F46E954

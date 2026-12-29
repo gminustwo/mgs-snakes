@@ -1,0 +1,12 @@
+7F43C728 VisitGo                 # he comes, talks and goes, in five steps
+7F43C9FC VisitPlay
+7F43CA40 VisitMeet               # the other scene of the two
+7F43CC7C VisitStepSounds
+7F43CD28 VisitUpdate
+7F43CE34 VisitEnd
+7F43CEBC VisitReadSpeech         # the options 'v'
+7F43CF3C VisitReadScripts        # and 'r'
+7F43CFA4 VisitInit
+7F43D2FC VisitNothing
+7F43D300 NewOtaconVisit          # in the table at 7F46ECDC
+805B1AA0 gOtaconLeft             # 1 when he has gone

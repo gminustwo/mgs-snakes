@@ -1,0 +1,44 @@
+805710E0 sDoorIsShut         # guess: set while he waits behind the door
+805710E1 sFlag
+7F47B658 kInside             # guess
+7F47B668 kOutside            # guess
+7F47B678 kElsewhere
+7F13B058 ActSign
+7F13B168 Obey
+7F13B35C Alarm
+7F13B3C0 Begin
+7F13B3EC Sign
+7F13B4FC SignAgain
+7F13B5A0 DoorWait
+7F13B5DC SignLoud
+7F13B818 SignOther
+7F13BA40 RadioTake
+7F13BB1C RadioTalk
+7F13BC60 RadioTurn
+7F13BE00 RadioBroken
+7F13BE90 NoiseSign
+7F13C0FC NoiseHeard
+7F13C1F0 NoiseHeardFar
+7F13C2D0 AlarmGo
+7F13C3B0 AlarmGoNear
+7F13C41C DoorGo
+7F13C5C8 AlarmReached
+7F13C67C Flee
+7F13C740 BlowFirst
+7F13C7D4 Blow
+7F13C900 Shoot
+7F13CA5C Load
+7F13CAB8 Lowered
+7F13CB38 Fight
+7F13CDB0 CoverBlow
+7F13CE0C CoverShoot
+7F13CEE4 CoverLoad
+7F13CF4C Cover
+7F13D0C4 Aim
+7F13D120 Other
+7F13D238 OtherShoot
+7F13D36C OtherLoad
+7F13D3FC OtherWait
+7F13D464 OtherGo
+7F13D52C OtherNear
+7F13D630 OtherWounds

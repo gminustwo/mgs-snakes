@@ -1,0 +1,8 @@
+7F354BF0 GullDropOnViewUpdate
+7F3553E0 GullDropOnViewEnd
+7F355430 GullDropOnViewMakePrim     # the last parameter 1: the second fan, its middle has no alpha
+7F35565C GullDropOnViewInit
+7F355A88 NewGullDropOnView          # called at 7F35419C when a falling thing is in view and SnakeStatus(3, 0); color 8B9673, spreads and runs down
+7F491C40 sVibration
+7F491C44 sVibration2
+805816D8 sCount

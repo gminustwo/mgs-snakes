@@ -1,0 +1,33 @@
+7F2C9780 CastShadowLookAt       # C_MTXLookAt, made one for row vectors
+7F2C9848 CastShadowAdd          # a free entry
+7F2C98B4 CastShadowRemove
+7F2C98E0 CastShadowFind         # the entry of a name
+7F2C9908 CastShadowControl      # the control with that name in the actor's maps
+7F2C9964 CastShadowLeaveGroup
+7F2C99CC CastShadowStart
+7F2C9BC8 CastShadowJoin         # what the first one is goes into the second one's shadow
+7F2C9C58 CastShadowPart
+7F2C9CEC CastShadowSetDark
+7F2C9D2C CastShadowSetPlace
+7F2C9DB0 CastShadowSetLamp
+7F2C9EAC CastShadowStop
+7F2C9F8C CastShadowsUpdate
+7F2CAA78 VuMadd                 # guess: the PlayStation 2's instruction; adds a product to 801E8028
+7F2CAA88 CastShadowsInit
+7F2CAC0C ShadowRampFill         # a picture whose pixels are their own numbers
+7F2CACC4 ShadowRampSetDepth
+7F2CAD84 ShadowRampMake
+7F2CAE18 ShadowRampFree
+7F2CAE88 CastShadowsEnd
+7F2CAEFC NewCastShadows         # in gAllActors: a script makes it
+7F2CAFB4 CastShadowsMessage     # what a cutscene tells it
+7F2CB1F8 CastShadowsInitScene
+801E8028 gVuAcc                 # guess: stands for the vector unit's accumulator
+80580C88 sCastShadows           # the actor, NULL: none
+80580C8C sHasLamp
+80580C90 sLampDirection
+80580CA0 sLampPlace
+80580CE0 sLights
+7F2CAE64 ShadowRamp
+7F2CB23C NewSceneCastShadows
+80580CB0 gShadowRampMatrix

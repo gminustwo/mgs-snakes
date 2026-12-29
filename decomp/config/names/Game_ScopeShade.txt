@@ -1,0 +1,6 @@
+7F2EE2D4 ScopeShadeCorners
+7F2EE54C ScopeShadeUpdate
+7F2EE738 ScopeShadeEnd
+7F2EE7A0 ScopeShadeInit
+7F2EEA18 NewScopeShade          # (what to do, not used); Snake's actor calls it with 1, 0, -1, -2
+80581338 sShade

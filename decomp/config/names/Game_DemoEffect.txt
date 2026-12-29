@@ -1,0 +1,6 @@
+7F33E498 Complain                 # a copy of the header's
+7F33E4EC DemoEffectMessage
+7F33E540 DemoEffectUpdate
+7F33E56C DemoEffectEnd
+7F33E584 DemoEffectInit
+7F33E5E4 NewDemoEffect              # its message names it

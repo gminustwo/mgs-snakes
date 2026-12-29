@@ -1,0 +1,12 @@
+7F3E1520 ShadePuffsDraw         # writes the prim: squares that grow
+7F3E18C8 ShadePuffsMakeNew      # up to 12 around the matrix
+7F3E1C28 ShadePuffsUpdate
+7F3E1C80 ShadePuffsEnd
+7F3E1CCC ShadePuffsMakeList     # links the free ones
+7F3E1CF4 ShadePuffsMakeVertices
+7F3E1EB0 ShadePuffsInit
+7F3E1FD0 ShadePuffsMessage
+7F3E20CC NewShadePuffs          # called by the scenes' table (Game/SceneThingsEffects.c)
+7F493C68 sAngles
+7F493C98 sDistances
+7F493CC8 sSizes

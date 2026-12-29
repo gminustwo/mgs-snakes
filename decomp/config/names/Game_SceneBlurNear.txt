@@ -1,0 +1,11 @@
+7F233CAC SceneBlurNearDraw
+7F23409C GXEnd
+7F2340A0 GXPosition2s16
+7F2340B0 GXPosition3f32
+7F2340C4 SceneBlurNearUpdate
+7F234180 SceneBlurNearEnd
+7F2341CC SceneBlurNearInit
+7F23429C SceneBlurNearStart
+7F2342E4 SceneBlurNearMessage
+7F2343CC NewSceneBlurNear
+8057F910 sSceneBlurNear

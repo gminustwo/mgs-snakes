@@ -1,0 +1,6 @@
+7F41AC8C SceneDustUpdate
+7F41AC98 SceneDustEnd
+7F41ACA4 SceneDustSetUp           # its place and the usual numbers
+7F41AE18 SceneDustInit
+7F41AE3C SceneDustMessage         # 0: a NewDustCloud; 1 to 6 change its numbers; 0x8000: its place
+7F41B278 NewSceneDust             # ActorNew with these functions; made from the cutscenes' table by fn_7F1B916C

@@ -1,0 +1,22 @@
+7F3B6198 TextureArchivesFree    # frees every entry of gTextureArchives
+7F3B621C TextureArchiveAdd      # (file, name, memory): puts it on the list and fills it in
+7F3B6300 TextureArchiveLoad     # allocates one, then TextureArchiveAdd; GameInit makes it the loader of kind 't'
+7F3B6348 TextureArchiveRemove   # (file) -> its archive, off the list
+7F3B63E0 TextureArchivesForget  # +0x340 of all = 0
+7F3B6544 TextureHasPalette      # formats 8, 9, 10
+7F3B6580 TextureImageLoad       # (image, .tpl, index)
+7F3B65FC TextureFindImage
+7F3B671C TextureFindImageIn
+7F3B6838 TextureArchiveTpl
+7F3B6880 TextureFindIn
+7F3B699C TextureArchiveFind
+7F3B69F4 TextureSize
+7F3B6A68 TextureImageSize
+7F3B6B0C TextureUnlink
+7F3B6B48 TexturePlace
+7F3B6B94 TextureArchivePlace
+8059B6C8 gTextureArchiveCount
+8059B6D0 gFoundTpl              # the .tpl of the last texture found
+8059B6D4 gLoadedArchive         # the name of the last archive added
+8059B6D8 gTextureArchives
+7F4932C8 gSharedVideoMemory     # 0xA0000 at first

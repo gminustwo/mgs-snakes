@@ -1,0 +1,7 @@
+7F35CAB8 DripSourceFindSnake
+7F35CB30 DripSourceMessages
+7F35CBB0 DripSourceUpdate       # set by NewDripSource
+7F35CF00 DripSourceEnd          # the same
+7F35CF40 DripSourceMakePrim
+7F35D070 DripSourceInit
+7F35D348 NewDripSource          # in gAllActors: a script makes it; what falls from it is a guess (NewDrip)

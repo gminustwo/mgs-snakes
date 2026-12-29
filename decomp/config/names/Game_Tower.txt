@@ -1,0 +1,29 @@
+7F0F68C0 TowerSetShown
+7F0F6900 TowerAdd
+7F0F695C TowerRemove
+7F0F6980 TowerSetLeast
+7F0F6990 TowerTellPlace
+7F0F69E0 ScriptReadShortList
+7F0F6A30 TowerChooseZone
+7F0F6A54 TowerTalk
+7F0F6B04 TowerSlotUpdate
+7F0F6C18 Max
+7F0F6C28 TowerLowerAlarm
+7F0F6C88 TowerAlarmUpdate
+7F0F6DB4 TowerRunGuards
+7F0F6E78 TowerSeeSnake
+7F0F6F3C TowerNoiseIsBelow
+7F0F6F74 TowerStateUpdate
+7F0F73B4 TowerUpdate
+7F0F7418 TowerEnd
+7F0F745C TowerInit
+7F0F76A4 NewTower               # (name, maps), from a script: gAllActors has it under 0xA39F58
+7F47A404 sShake1                # the pad's motors, see Game/PadVibration.h
+7F47A408 sShake2
+80561AD4 gTowerCall
+80561AD8 gTowerSeenMap          # guesses, from Snake's place, map and point
+80561ADC gTowerSeenAt
+80561AEC gTowerSeenPlace
+80561AF0 gTower
+80561C1C gTowerAlarm
+80561C28 gTowerState

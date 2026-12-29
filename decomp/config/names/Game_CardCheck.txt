@@ -1,0 +1,10 @@
+7F31CE3C CheckDrawBox
+7F31D1C8 CheckAnswer
+7F31D528 CheckTell
+7F31D580 CheckFindKind          # (card, kind)
+7F31D6D4 CheckCard
+7F31D7FC CheckStep
+7F31D9FC CheckUpdate
+7F31DAD4 CheckEnd
+7F31DB3C CheckInit
+7F31DC80 NewCardCheck           # a script's command: 257988 in the table at 7F46E848

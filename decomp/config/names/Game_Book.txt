@@ -1,0 +1,7 @@
+7F23A6F8 BookUpdate         # set by NewBook
+7F23A77C BookEnd            # set by NewBook
+7F23A7C8 BookInit
+7F23A8D0 MapSetCurrent      # Engine/Actor.h
+7F23A8DC BookMessage        # set by NewBook
+7F23A954 NewBook            # its kind is 21, BOOK in gWeaponNames
+80580948 gBooks

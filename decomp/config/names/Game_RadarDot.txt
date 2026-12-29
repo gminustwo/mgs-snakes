@@ -1,0 +1,4 @@
+7F2EE16C RadarDotUpdate
+7F2EE170 RadarDotEnd
+7F2EE194 RadarDotInit
+7F2EE264 NewRadarDot            # (name, map), from a script (hash 0x4AFE4)

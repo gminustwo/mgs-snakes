@@ -1,0 +1,10 @@
+7F41EF10 Vp3ReadCoded
+7F41EF30 ReadCoded
+7F41F1F8 RunBegin
+7F41F208 RunBit
+7F41F32C ShortRunBit
+7F41F430 Vp3ReadMode
+7F41F58C FirstShort
+7F41F5E8 NextShort
+7F41F670 FirstLong
+7F41F6CC NextLong

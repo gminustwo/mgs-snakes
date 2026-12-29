@@ -1,0 +1,7 @@
+7F33E684 Complain                 # a copy of the header's
+7F33E6D8 FortPutMotionMove
+7F33E8B4 FortPutMotionUpdate
+7F33E8F4 FortPutMotionRead
+7F33EB7C FortPutMotionEnd
+7F33EBA0 FortPutMotionInit
+7F33ECD4 NewFortPutMotion           # its messages name it

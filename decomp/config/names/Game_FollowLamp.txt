@@ -1,0 +1,14 @@
+7F349440 LampAim                  # the pitch and the yaw from one place to another
+7F3494EC FollowLampEnd
+7F349558 LampFollow               # makes the glare in the lens
+7F349618 FollowLampUpdate
+7F349788 LampStep
+7F3497AC LampGoOut
+7F349824 LampInitOn               # for a lamp on an object
+7F349A64 LampInit                 # reads the options l, m, n, p, a, c, s, x, w, v, e, o
+7F349E54 NewFollowLamp            # in the table of all actors, AC5D10
+7F349EDC fn_7F349EDC              # makes one on an object (the jeep's lamps)
+7F349FCC fn_7F349FCC              # message 0x12
+7F34A00C fn_7F34A00C              # 0x13
+7F34A04C fn_7F34A04C              # 0x14
+7F34A090 fn_7F34A090              # 0x15

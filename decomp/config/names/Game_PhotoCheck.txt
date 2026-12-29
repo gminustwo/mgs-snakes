@@ -1,0 +1,7 @@
+7F242E40 QuadArea
+7F242EE0 QuadHolds              # 1: the point is in it (its corners go round one way)
+7F242FB0 PhotoPartHit
+7F243020 PhotoPartsPrepare
+7F243114 PhotoSquareHit
+7F24314C PhotoSquaresPrepare
+7F243224 PhotoCheck

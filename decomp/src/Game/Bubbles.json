@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "BubbleMakeLists": "a pointer is read before it is known whether it is needed: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. Its one caller, BubblesInit, gives it one of the actor's own bubbles, whose lists it has just made"
+ }
+}

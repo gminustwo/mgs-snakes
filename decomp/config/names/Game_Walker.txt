@@ -1,0 +1,24 @@
+7F0E1D80 WalkerReadMessages
+7F0E1E28 WalkerUpdate
+7F0E1F50 WalkerTakeRoute
+7F0E2028 ScriptReadBytes
+7F0E2078 ScriptReadShortList
+7F0E20C8 WalkerReadRoutes
+7F0E2128 WalkerInitControl
+7F0E21C0 WalkerInitBody
+7F0E2258 WalkerInitFigure
+7F0E267C WalkerReadWaits
+7F0E2734 WalkerReadSounds
+7F0E2800 WalkerReadScripts
+7F0E2898 WalkerReadCounts
+7F0E2928 WalkerInitSounds
+7F0E29A4 WalkerReadPoints
+7F0E2A14 WalkerInitPoints
+7F0E2A60 WalkerEnd
+7F0E2B40 WalkerInitMotion
+7F0E2BF0 WalkerGear
+7F0E2C28 WalkerInit
+7F0E2F90 NewWalker                 # in the table of actors as 051DFD
+7F479950 sWaits
+7F0E1698 WalkerStartActing
+7F0E1730 WalkerFrame

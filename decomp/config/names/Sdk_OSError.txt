@@ -1,0 +1,6 @@
+8001E8F8 OSReport
+8001E978 OSPanic
+8001EAA4 OSSetErrorHandler       # from Red Two (Sdk/OSError); the part for floats is new
+8001ECBC OSUnhandledException
+801EE4B0 gErrorHandlers
+8027DE10 gFpscrEnableBits        # OSCreateThread reads it too

@@ -1,0 +1,6 @@
+7F4340AC ZoneShadeUpdate        # shows the prim while Snake is in one of three zones
+7F434170 ZoneShadeEnd
+7F43419C ZoneShadeReadMessages  # 0: on, 1: off
+7F434234 ZoneShadePlace         # corners and color from the script
+7F4343F0 ZoneShadeInit
+7F434474 NewZoneShade           # in the script's table of actors (7F46E7C4)

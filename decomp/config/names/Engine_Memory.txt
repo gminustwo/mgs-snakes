@@ -1,0 +1,13 @@
+805A9FB8 gHeaps
+7F3C8BE0 BlockInit
+7F3C8C34 HeapInit
+7F3C8CB4 HeapsClear
+7F3C8D04 HeapAlloc
+7F3C8EAC BlockOf
+7F3C8EC8 HeapFree
+7F3C9004 HeapShrink
+7F3C90C0 HeapLargest
+7F3C91D0 MemoryShrink
+7F3C91FC HeapsFreeNow
+7F3C927C HeapFreeLater
+7F3C92C4 MemoryFreeLater

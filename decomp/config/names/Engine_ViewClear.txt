@@ -1,0 +1,9 @@
+7F3BF4BC SetCameraLookAt        # (channel, eye with the roll in w, target, zoom)
+7F3BF53C ChannelPassClear       # in both channels' tables of passes
+7F3BF5D8 ScreenClear            # a quad in the fog's color, alpha 0; mode 2 leaves the color alone
+7F3BF734 GXEnd                  # empty
+7F3BF748 GXPosition3s16
+7F3BF75C ChannelShowGroups      # (channel, bits): or-ed into Channel.mGroups
+7F3BF77C MapsShowAll            # gShowAllMaps = 1: ObjectPass then ignores the maps
+7F3BF78C MapsShowSome
+8059F25C gShowAllMaps

@@ -1,0 +1,14 @@
+7F3BEED4 FogSetColor            # (r, g, b): bytes at 7F493490; the overlay's and the clearing quad's color as well
+7F3BEF1C FogGetColor            # (where r, g, b): words
+7F3BEF3C FogSetRange            # 50 and 1376256 at the start of a stage; the names are a guess
+7F3BEF8C FogSetRangeNow
+7F3BEFCC ViewSetDepth           # 50 and 1310720, what ViewSetup gives MakeProjection
+7F3BEFE0 ViewReset              # color, ranges and both channels' cameras
+7F3BF094 MatrixLookAt           # (matrix, eye, target): C_MTXLookAt, made one for row vectors
+7F493490 gFogColor
+7F493494 gFogStart
+7F493498 gFogEnd
+7F49349C gFogStartSet           # what FogSetRange was given last
+7F4934A0 gFogEndSet
+7F4934A4 gViewNear
+7F4934A8 gViewFar

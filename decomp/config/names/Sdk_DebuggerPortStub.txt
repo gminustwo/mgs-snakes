@@ -1,0 +1,8 @@
+800489E0 DbgStubInit             # as in Red Two's src/Sdk/DebuggerPortStub.cpp
+800489E4 DbgStubEnableInterrupts
+800489E8 DbgStubPoll
+800489F0 DbgStubRead
+800489F8 DbgStubWrite
+80048A00 DbgStubReserve
+80048A04 DbgStubUnreserve
+80048A08 DbgStubIsStub

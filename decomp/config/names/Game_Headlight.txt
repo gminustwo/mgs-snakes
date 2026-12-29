@@ -1,0 +1,12 @@
+7F3E314C HeadlightDraw          # writes both prims
+7F3E36D8 HeadlightMove          # new pieces of the trail, and how much it shines at the camera
+7F3E3A08 HeadlightUpdate
+7F3E3B58 HeadlightEnd
+7F3E3BC8 HeadlightMakeList      # links the free ones
+7F3E3BF0 HeadlightMakeVertices
+7F3E3CDC HeadlightInit          # "headlight00_high_msk"
+7F3E3F80 HeadlightMessage
+7F3E417C NewHeadlight           # called by the scenes' table (Game/SceneThingsMonitor.c)
+7F493E18 sSizes
+7F493E6C sAlphas
+7F3E39E8 EffectDistance         # calls VecDistance; other effects use it too

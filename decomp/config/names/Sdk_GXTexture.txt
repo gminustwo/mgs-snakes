@@ -1,0 +1,20 @@
+800445E8 GXInitTexObjCI          # with a palette
+800447E4 GXGetTexObjMipMap       # whether it has smaller levels
+800447FC GXLoadTexObjPreLoaded   # as in Red Two
+800449CC GXInitTlutObj
+80044A9C GXInitTexCacheRegion    # as in Red Two
+80044B90 GXInitTlutRegion
+80044BC8 GXInvalidateTexAll
+80044C10 GXSetTexRegionCallback
+80044C24 GXSetTlutRegionCallback
+80044C38 GXSendTexSize           # our names, these two
+80044CD8 GXSendTexSizes
+80044E54 GXSetTmemConfig         # a guess: which part of the chip's memory each texture's cache gets
+8027DF20 sTexMode0Ids
+8027DF28 sTexMode1Ids
+8027DF30 sTexImage0Ids
+8027DF38 sTexImage1Ids
+8027DF40 sTexImage2Ids
+8027DF48 sTexImage3Ids
+8027DF50 sTexTlutIds
+8027DF58 sMinFilterBits

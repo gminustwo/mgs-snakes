@@ -1,0 +1,9 @@
+7F25D678 MissileSmokeFindFree
+7F25D6B8 MissileSmokeSetFree
+7F25D6C8 MissileSmokeFill
+7F25DC0C MissileSmokeMove
+7F25E494 MissileSmokeUpdate
+7F25E4BC MissileSmokeEnd
+7F25E518 MissileSmokeMakePrim
+7F25EA7C MissileSmokeInit
+7F25EB28 NewMissileSmoke      # by its caller, the Stinger's missile

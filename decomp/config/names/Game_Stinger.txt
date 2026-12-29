@@ -1,0 +1,12 @@
+7F24D530 StingerRaise
+7F24D618 StingerUpdate
+7F24DA94 PrimUseTexture
+7F24DAC8 SituationFlagsSet
+7F24DADC SituationFlagsClear
+7F24DAF0 ObjectUseTextures
+7F24DB24 MapSetCurrent
+7F24DB30 StingerEnd
+7F24DBB4 StingerMakeLamp
+7F24DC84 StingerInit
+7F24DF40 NewStinger              # the table of the weapons' actors at 7F4851AC has it for the weapon 7, STINGER
+7F483028 sStingerMuzzle

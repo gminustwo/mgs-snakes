@@ -1,0 +1,3 @@
+80032030 AXInit
+80032054 AXInitEx                   # the library's version text, then every file's Init
+8027DED0 sVersion

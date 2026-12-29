@@ -1,0 +1,10 @@
+7F395E64 PutFigureStop       # sets 2 in its motion's flags
+7F395E88 PutFigureGoOn       # clears it
+7F395EAC PutFigurePlay       # another motion begins
+7F395F88 PutFigurePlayAgain  # the same without looking what plays
+7F396050 PutFigureShow       # and on the radar
+7F3960B4 PutFigureMessages   # 1 to 12
+7F3963F4 PutFigureUpdate
+7F3966C0 PutFigureEnd
+7F396738 PutFigureInit       # reads the script's options
+7F396DB4 NewPutFigure        # 0x440F2D in gAllActors, made from a script

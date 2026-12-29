@@ -1,0 +1,4 @@
+{
+ "compiler": "1.3.2",
+ "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-fp_contract", "on", "-inline", "off", "-sdata", "0", "-sdata2", "0"]
+}

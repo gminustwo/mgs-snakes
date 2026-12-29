@@ -1,0 +1,5 @@
+7F1766F0 ScriptSoundReadMessages
+7F17689C ScriptSoundUpdate      # set by NewScriptSound
+7F176B34 ScriptSoundEnd         # the same
+7F176B78 ScriptSoundInit        # reads the options
+7F176D88 NewScriptSound         # in the table of actors for scripts, 7F46E864

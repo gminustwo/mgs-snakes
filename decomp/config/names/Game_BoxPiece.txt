@@ -1,0 +1,5 @@
+7F1EEBD4 BoxPieceFindGround
+7F1EEC90 BoxPieceUpdate
+7F1EEDF4 BoxPieceEnd
+7F1EEE18 BoxPieceInit
+7F1EEEC4 NewBoxPiece            # 7F2731B4 (the worn box) calls it for one of its flaps ("cbx_a_futa1_mt": futa is a lid)

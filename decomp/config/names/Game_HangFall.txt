@@ -1,0 +1,2 @@
+7F2F5944 HangFallStart          # comes off, away from its body
+7F2F5AEC HangFallMove           # bounces with sound 0x82

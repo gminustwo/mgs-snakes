@@ -1,0 +1,13 @@
+7F2D5798 DustRingFree
+7F2D57C0 DustRingAdd
+7F2D58F8 DustRingMove
+7F2D5BB4 DustRingsUpdate
+7F2D5E08 DustRingsEnd
+7F2D5E38 DustRingsInit
+7F2D60CC NewDustRings
+7F2D6194 DustTrailUpdate
+7F2D6390 DustTrailEnd
+7F2D6394 DustTrailInit
+7F2D6400 DustTrailMessage
+7F2D6524 NewDustTrail        # the cutscenes make it (fn_7F1B1E04); what the picture shows is a guess
+80580E80 sRings

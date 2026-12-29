@@ -1,0 +1,8 @@
+7F226D70 StunMarksUpdate
+7F227404 RandomBothWays
+7F22745C Random
+7F227480 PrimUseTexture
+7F2274B4 StunMarksEnd
+7F2274FC StunMarksFill
+7F2276E8 StunMarksInit
+7F227830 NewStunMarks           # 7F22D594 and 7F22DA88 make it where they make NewSleepMarks for another state

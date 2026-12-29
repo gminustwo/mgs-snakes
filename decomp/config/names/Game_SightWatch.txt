@@ -1,0 +1,5 @@
+7F22DE70 SightWatchPiece          # (self, start, end)  the ends of the piece that is looked at next
+7F22E048 SightWatchUpdate
+7F22E16C SightWatchEnd
+7F22E170 SightWatchInit
+7F22E20C NewSightWatch            # fn_7F341018 has four, from places of its own to the eye

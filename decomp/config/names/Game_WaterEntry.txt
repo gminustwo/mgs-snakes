@@ -1,0 +1,2 @@
+7F23A52C WaterEntry         # (from, step, radius, height): only when the step goes through the water's surface
+7F23A6D8 AbsF               # Engine/Math.h

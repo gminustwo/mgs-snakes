@@ -1,0 +1,75 @@
+7F285830 LockerBeside            # (name, side): of the pairs 80580604, NULL: none that is closed. Nobody fills the pairs
+7F2858F8 AnglesAreEqual
+7F285938 LockerOrder             # five words, as a message to it has them
+7F285958 LockerReport            # tells the script's function: 4 values of sLockers
+7F2859FC LockerShake             # a dented door hangs askew
+7F285ABC LockerDoorIsBlocked     # somebody stands on one of its sides
+7F285B1C LockerDoorIsBlockedBut
+7F285B88 LockerIsRefused         # always 0
+7F285B90 LockerFindBody          # who lies in it at the start
+7F285D14 AbsF
+7F285D34 LockerAttack            # the door hits who stands in its way
+7F285F40 LockerWallAddFlags
+7F285F54 LockerWallClearFlags
+7F285F68 LockerFrontOn
+7F285F7C LockerFrontOff
+7F285FB0 LockerSideOn
+7F285FC4 LockerSideOff
+7F285FD8 LockerWallOff
+7F285FFC LockerMakeFloor         # the door that lies there can be walked on
+7F286260 GroundLevel
+7F286268 LockerFall
+7F28681C LockerHit               # Target.mFunc
+7F286C5C RoundTo5
+7F286C80 WallRound
+7F286D1C LockerMoveWalls
+7F286DDC LockerIsPushed          # Snake pushes the open door shut
+7F287144 LockerReadOrders
+7F2872D4 ObjectSpreadPart        # all its parts get the first one's matrix
+7F287324 LockersUpdate
+7F287C9C ObjectUseTextures
+7F287CD0 MapSetCurrent
+7F287CDC LockersEnd
+7F287E60 LockerAsk               # ZoneDoor.mFunc: a guard wants it to open or close
+7F287EA0 LockerNew
+7F289154 LockerFind
+7F2891A0 SnakeStands
+7F289234 SnakeOpens              # SnakeAct: opens a locker
+7F28940C SnakeCloses             # shuts it
+7F2894F0 SnakeGetsIn
+7F28961C LockerSeesPoster
+7F289754 SnakeInLocker
+7F28A384 SnakeGetsOut
+7F28A59C SnakeIsFound            # the door was opened from outside (a guess)
+7F28A630 SnakeTriesDoor          # it is locked (a guess)
+7F28A754 SnakeToNextLocker
+7F28AA30 SnakeCanUseLocker
+7F28AC18 SnakeUsesLocker         # called for the list of 80580AE8
+7F28B02C SnakeStuffsBody
+7F28B298 LockerForBody
+7F28B43C SnakeHidesBody
+7F28B654 LockersFrame
+7F28B674 LockersFree
+7F28B694 LockersInit
+7F28B754 NewLockers
+7F28B880 NewLocker
+7F28B620 LockerMotionsCommand    # option 'm': the lockers' motion file
+7F28B80C LockerStateCommand      # option 'n': its mFlags, -1: none of that name
+7F28B84C LockerSnakeCommand      # option 'm': Snake's motion file
+7F4848C8 sPlaces
+7F484950 sLeanRight
+7F484960 sLeanLeft
+7F484970 sHeartbeat
+7F484974 sBodyPlaces
+805805E0 sSnakeMotions
+805805E4 sPairCount
+805805E8 sNextLocker
+805805EC sMotions
+805805F0 sBodyLocker
+805805F4 sBodyMotion
+805805F8 sBodyDoorMotion
+805805FC sHeartTime
+80580600 sLocker
+80580604 sPairs
+80580624 sWay
+80580638 sLockers

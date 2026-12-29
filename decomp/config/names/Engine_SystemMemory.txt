@@ -1,0 +1,6 @@
+8004DCEC GetFromHeap
+8004DD1C FreeToHeap
+8004DE14 GetFromHeapToo
+8004DE44 FreeToHeapToo
+8020E588 sGet
+8020E58C sFree

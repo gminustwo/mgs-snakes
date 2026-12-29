@@ -1,0 +1,10 @@
+7F2EB138 BlinkerAdd
+7F2EB170 BlinkNew                   # guess: it plays a face's motion after random pauses
+7F2EB228 BlinkFree
+7F2EB2C8 BlinkSet
+7F2EB310 BlinkUpdate
+7F2EB43C BlinkerUpdate
+7F2EB484 BlinkerEnd
+7F2EB4E0 BlinkerInit
+7F2EB510 NewBlinker
+80581328 sBlinker

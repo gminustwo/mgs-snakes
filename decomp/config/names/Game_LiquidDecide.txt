@@ -1,0 +1,13 @@
+7F09BAAC DecideAtOnce
+7F09BB4C DecideLook
+7F09BC14 DecideAim
+7F09BCE0 DecideAimRight
+7F09BDAC DecideAimLeft
+7F09BE78 DecideReload
+7F09BEE0 CoverStand
+7F09BF24 CoverReload
+7F09BF5C PlanFight
+7F09BFCC PlanCover
+7F09C010 Decide
+7F475C28 sPauses
+805592B8 sPause

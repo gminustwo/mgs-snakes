@@ -1,0 +1,4 @@
+7F033828 TankShellHit         # what its target calls
+7F03383C NewTankShell         # (model, from, side, aim, force, range, speed, result): only the tank makes it
+7F033CD8 TankShellUpdate
+7F034114 TankShellEnd

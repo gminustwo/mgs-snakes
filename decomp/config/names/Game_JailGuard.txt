@@ -1,0 +1,29 @@
+7F0A84C0 GuardThink1
+7F0A84F0 GuardThink2            # by mMode
+7F0A8564 GuardWatches           # these names: guesses from mCommand
+7F0A85D8 GuardWaits
+7F0A8690 GuardLooks
+7F0A874C GuardAims
+7F0A87B4 GuardShoots
+7F0A8898 GuardCalls
+7F0A8908 GuardGoes
+7F0A89A4 GuardFindAim           # the nearest AimTarget in a direction
+7F0A8AEC GuardAim
+7F0A8BB4 RandomAround
+7F0A8BE8 RandomBelow
+7F0A8CF0 GuardInitShake
+7F0A8D30 GuardShake
+7F0A8DF0 GuardBegin             # the first frame, then GuardUpdate
+7F0A8EDC GuardHit
+7F0A9044 GuardTargetsOn
+7F0A910C GuardTouchOn
+7F0A9150 GuardTargetsOff
+7F0A91F8 GuardUpdate
+7F0A92CC GuardEnd
+7F0A9358 GuardInitTargets
+7F0A9448 GuardInitMark
+7F0A94C0 GuardInitSounds
+7F0A9538 GuardInitParts         # options n j
+7F0A9884 GuardInit
+7F0A99BC NewJailGuard           # the script's command 0x195AAA (table at 7F46E790)
+805594C8 gJailGuard

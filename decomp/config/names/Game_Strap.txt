@@ -1,0 +1,11 @@
+7F117B98 StrapPoint
+7F117BD8 StrapPlace
+7F117C28 StrapLight
+7F117C94 StrapMove
+7F117D90 StrapShow
+7F117E94 StrapUpdate
+7F117EE4 StrapEnd
+7F117F24 StrapInitBand
+7F117FF0 StrapInit
+7F1181A0 StrapNew
+7F118270 NewStrap               # one caller, 7F1755F0: with one of Snake's weapons

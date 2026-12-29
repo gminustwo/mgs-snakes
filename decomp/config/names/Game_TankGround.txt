@@ -1,0 +1,6 @@
+7F030A48 TankStandOnGround
+7F031298 TankLean
+7F031590 TankTargetsUpdate
+7F031648 TankBoxWalls
+7F0317DC TankBoxFloors
+7F031970 TankWallsUpdate

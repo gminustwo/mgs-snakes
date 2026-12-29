@@ -1,0 +1,5 @@
+7F3E6338 SceneTrailUpdate         # empty
+7F3E633C SceneTrailEnd
+7F3E638C SceneTrailInit
+7F3E6430 SceneTrailMessage
+7F3E6588 NewSceneTrail            # called by the scenes' fn_7F1B2B08

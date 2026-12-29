@@ -1,0 +1,6 @@
+7F1AB090 SinFolded
+7F1AB128 BombGasUpdate
+7F1ABC00 BombGasEnd
+7F1ABC34 BombGasInitPrim
+7F1ABDD0 BombGasInit            # its picture is "bombgas6_alp"
+7F1ABF50 NewBombGas

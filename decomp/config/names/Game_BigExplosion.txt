@@ -1,0 +1,11 @@
+7F1E8EF4 BigExplosionUpdate     # set by NewBigExplosion
+7F1E9418 Random                 # Engine/Math.h
+7F1E943C PointAdd               # a static after its caller
+7F1E945C VecMultiply            # the same
+7F1E9490 BigExplosionEnd        # set by NewBigExplosion
+7F1E94F8 BigExplosionMakePrim
+7F1E96C4 BigExplosionInit
+7F1E9CB8 Random01               # Engine/Math.h
+7F1E9D00 PrimUseTexture         # Engine/Prim.h
+7F1E9D34 NewBigExplosion        # sound 0x42, sparks, smoke, ash, game status 0x10; called by 7F239F8C with an object's place
+8057EFF4 sNumber

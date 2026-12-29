@@ -1,0 +1,58 @@
+7F312110 CardsInit              # called once by GameThread
+7F3121BC CardBegin              # the screens' inits
+7F312224 CardEnd
+7F31223C CardHasSaves
+7F31224C CardSetHasSaves        # 1 when files were found (7F31D7FC)
+7F31225C CardSecrets            # a guess: 7F31D7FC ors the last letter but one of all saves' names into it
+7F31226C CardSetSecrets
+7F312278 CardAddSecrets         # the script's command 0x14F225 (table at 7F46E734)
+7F3122A0 CardRemember
+7F31232C CardIsSame
+7F3123F0 CardLookIn
+7F312474 CardLook
+7F312524 CardProbe
+7F312588 CardProbeSizes
+7F3125F4 CardMount
+7F3126D8 CardUnmount
+7F31272C CardFormat
+7F3127B0 FormatMounted
+7F3127D8 CardDelete
+7F312858 DeleteNamed
+7F312888 CardForgetFiles
+7F3128C4 CardFindFiles
+7F3128EC CardFindFilesIn
+7F312998 FindFiles
+7F312AE0 CardCheckRoom
+7F312BD0 CheckBlocks
+7F312C68 CardWrite
+7F312EB8 CardRead
+7F31301C OpenFile
+7F313204 WriteFile
+7F3132F0 WriteCover
+7F3135F0 ReadFile
+7F313708 CloseFile
+7F31376C CardRename
+7F313800 GiveNewName            # a save that is written again gets the name of the new play
+7F313860 GivePhotoName
+7F3138DC MakeHead
+7F3139B8 NextRandom
+7F313A34 Scramble
+7F313AA4 Unscramble
+7F313B14 PackPlay
+7F313C70 UnpackPlay
+7F313DD0 CardRestoreDisks       # the script's command 0x48CD0 (table at 7F46E680)
+7F313E14 MakeSaveName
+7F313E38 MakeName
+7F313F28 TakeChosenName
+7F313F70 MakeTexts
+7F314080 DifficultyLetter
+7F3140F8 WasRemoved             # CARDMount's callback
+80581468 sIsUsed
+80581469 sIsReady
+8058146C sNeedsFiles            # a guess: nothing reads it
+80581470 sNeedsSectors
+80581474 sPhotoSize
+80581478 sPlaySize
+8058147C sSecrets
+80581480 sHasSaves
+80581484 sCard

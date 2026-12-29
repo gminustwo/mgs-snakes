@@ -1,0 +1,7 @@
+7F1DF080 GustStart                  # (actor, which, how many are shown, buffer)
+7F1DF400 GustMove                   # the same
+7F1DF5D0 SprayGustsUpdate
+7F1DF8E8 SprayGustsEnd
+7F1DF91C SprayGustsMakePrim
+7F1DFAB8 SprayGustsInit
+7F1DFBB8 NewSprayGusts              # (name, script): 0xE91477 in gAllActors

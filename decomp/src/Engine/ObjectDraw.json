@@ -1,0 +1,6 @@
+{"opt": "-O0",
+ "args": {"ObjectSkin": {"3": [0, 1], "4": [0, 2]}},
+ "globals": {"gSkinModelCount": [0, 48], "sPrimModelCount": [0, 48], "gStageModelCount": [0, 48], "gRefractModelCount": [0, 48]},
+ "differs": {
+  "SkinSetNormals": "clang's version keeps the inverse in sInverse, the game's on the stack: another address for the logged calls; with the real ones the runs agree",
+  "ObjectDropLists": "the functions of the macro FORGET are not seen by the runs with logged calls; with the real ones the runs agree"}}

@@ -1,0 +1,25 @@
+7F018438 StreamSoundsCount
+7F018448 StreamSoundTakeAny
+7F01848C StreamSoundTake
+7F0184E4 StreamSoundLeave
+7F018504 StreamSoundFree
+7F018524 StreamSoundEnd
+7F0185C0 StreamSoundStop
+7F018648 StreamSoundMessage
+7F01868C StreamSoundSetStop
+7F0186B4 SoundGiveBack
+7F0186EC SoundFill                # the driver's requests, filled from the ring
+7F01893C StreamSoundUpdate        # the stream's blocks into the ring
+7F018A80 StreamSoundStart
+7F018BBC NewStreamSound           # made by the stream for its blocks of kind 1
+7F018CCC StreamSoundVolume
+7F018D14 StreamSoundPause
+7F018D40 StreamSoundGoOn
+7F018D6C StreamSoundMark
+7F018E1C StreamSoundInit
+7F018E6C StreamSoundVoice
+805566F8 sCount
+805566FC sTaken
+80556700 sMarked
+80556704 sKind
+80556710 sVoice

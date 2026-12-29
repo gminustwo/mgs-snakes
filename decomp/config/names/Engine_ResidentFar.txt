@@ -1,0 +1,7 @@
+7F3CC1B0 ResidentFarClear
+7F3CC1C4 ResidentFarMark
+7F3CC1D8 ResidentFarBack
+7F3CC1EC ResidentFarAllocAligned
+7F3CC228 ResidentFarLoad
+805B0C28 sMarked
+805B0C2C sFirst

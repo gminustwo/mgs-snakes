@@ -1,0 +1,5 @@
+7F1ED1B8 CigaretteUpdate
+7F1ED3C8 CigaretteEnd
+7F1ED418 CigaretteInit
+7F1ED4C4 NewCigarette           # the item 17, "CIGS": in the table of items at 7F485470, right after the boxes' 7F274934
+7F47EFD8 sGlow

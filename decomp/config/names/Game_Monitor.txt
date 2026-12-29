@@ -1,0 +1,20 @@
+7F1B6034 MonitorGetAngles
+7F1B6064 MonitorZoom
+7F1B6078 MonitorNumber
+7F1B608C MonitorGetView
+7F1B60CC MonitorAddCamera       # 7F1AAABC, a surveillance camera's init
+7F1B60F4 MonitorRemoveCamera    # its end
+7F1B612C MonitorReadPad
+7F1B65C0 PointsOutside
+7F1B66B4 PointOutside           # the bits of Cohen and Sutherland
+7F1B6728 LineCrossesView
+7F1B6934 MonitorKeepsInside      # 1: the view doesn't reach the edges of what the camera may show
+7F1B6BBC MonitorUpdate
+7F1B6D34 MonitorEnd
+7F1B6D80 MonitorInit
+7F1B6DC8 MonitorMessage
+7F1B6E2C NewMonitor
+80575808 sCameraCount
+8057580C sMonitor
+80575810 gMonitorIsRunning
+80575814 sCameras

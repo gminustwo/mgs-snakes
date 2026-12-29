@@ -1,0 +1,11 @@
+7F279E3C PieceGoAlong           # (self): where it lies may move
+7F279EC8 PieceMove              # (self): one step, with its two ends; -1: gone
+7F27A308 PieceSlide             # (self): down a slope, as GrenadeRoll
+7F27A570 PieceTouch             # (self): as GrenadeTouch
+7F27A6D4 FallingPieceUpdate
+7F27AB00 AbsF
+7F27AB20 MapSetCurrent
+7F27AB2C FallingPieceEnd
+7F27AB64 PieceInitControl       # (self, matrix, velocity, name, height)
+7F27AD1C FallingPieceInit       # (self, matrix, velocity, name, options, height)
+7F27AEC8 ObjectUseTextures

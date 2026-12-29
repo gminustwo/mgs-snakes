@@ -1,0 +1,9 @@
+# A side of the codec is disturbed now and then: src/Game/CodecStatic.c
+7F1965D8 StaticChoose
+7F1966B8 StaticUpdate
+7F196768 StaticEnd
+7F19676C StaticMessage
+7F1967B8 StaticInit
+7F19684C NewCodecStatic
+7F47D058 sStatics
+7F47D060 sChoices

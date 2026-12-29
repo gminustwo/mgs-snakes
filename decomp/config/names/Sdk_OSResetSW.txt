@@ -1,0 +1,7 @@
+80022404 ResetButtonInterrupt   # from Red Two (Sdk/OSResetSW)
+800224F8 OSGetResetButtonState
+8027E0A0 sCallback
+8027E0A4 sDown
+8027E0A8 sState
+8027E0B0 sHeldUp
+8027E0B8 sHeldDown

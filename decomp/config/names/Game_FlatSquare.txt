@@ -1,0 +1,6 @@
+7F415A88 FlatSquareUpdate
+7F415AE4 FlatSquareEnd
+7F415B18 FlatSquarePlace
+7F415C3C FlatSquareMakePrim
+7F415F6C FlatSquareInit
+7F416004 NewFlatSquare           # a textured strip of four points

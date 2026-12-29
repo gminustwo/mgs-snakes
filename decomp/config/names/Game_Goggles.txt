@@ -1,0 +1,9 @@
+7F244364 GogglesUpdate
+7F2444BC SituationFlagsSet
+7F2444D0 SituationFlagsGet
+7F2444E0 GogglesEnd
+7F244530 GogglesInit
+7F244648 NewGoggles
+7F244710 NewThermalGoggles      # the item 13 in the table of items, 7F485410
+7F244734 NewNightGoggles        # the item 12, 7F4853F8
+7F244758 NewGasMask             # the item 11, 7F4853E0 (a guess: no model, an actor over the picture only)

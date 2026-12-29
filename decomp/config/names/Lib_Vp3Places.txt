@@ -1,0 +1,2 @@
+7F421C20 Vp3SetBlockSize       # 8 x 8, and the function pointers
+7F421C58 Vp3MakePlaces

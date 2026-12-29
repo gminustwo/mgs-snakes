@@ -1,0 +1,6 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "flags": ["-ffp-contract=off"],
+ "differs": {
+  "MTX44Inverse": "the game's compiler puts PSMTX44Identity into it, clang calls it: the registers and memory get the same"
+ }, "expanded": ["Size"]}

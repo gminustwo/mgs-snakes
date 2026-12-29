@@ -1,0 +1,5 @@
+7F28C9CC SnakeShadowAsk          # a line from each light (80580A18) through Snake's head (part 12) to a wall; where it ends goes to 805809D4
+7F28CC08 SnakeShadowCommand      # called by the script command 0xE40542 (7F28C394)
+7F4849C8 sGrounds
+805806C8 sIsReady
+805806CC sTrigger

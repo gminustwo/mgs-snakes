@@ -1,0 +1,4 @@
+7F1AAF30 NaomiHairUpdate
+7F1AAF34 NaomiHairEnd
+7F1AAF38 NaomiHairInit          # its model is "nao_hair"
+7F1AAFD8 NewNaomiHair

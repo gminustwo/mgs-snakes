@@ -1,0 +1,4 @@
+7F22B1F4 LeakSplashUpdate       # set by fn_7F22B694
+7F22B49C LeakSplashEnd
+7F22B4C8 LeakSplashMake
+7F22B5C8 LeakSplashInit

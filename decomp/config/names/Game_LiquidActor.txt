@@ -1,0 +1,33 @@
+# The actor of the fist fight with Liquid on Rex: src/Game/LiquidActor.c. All names are guesses from what the code does.
+7F0DA0E4 PlaceClampAround     # (place, middle)
+7F0DA214 CameraFollows        # the camera's modes: 6
+7F0DA3D4 CameraOnLiquid       # 7
+7F0DA45C CameraReturns        # 9
+7F0DA560 CameraGoesRound      # 10
+7F0DA660 EdgeAt               # (place) -> 0 to 7
+7F0DA718 CameraLimitYaw       # (self, 1 or other)
+7F0DA788 CameraAtEdge         # 8
+7F0DAE4C LiquidCameraRun
+7F0DAEC8 LiquidUpdate
+7F0DB1B0 LiquidInitFilm       # the camera's part of the setup
+7F0DB224 LiquidInitTarget
+7F0DB2D4 LiquidReadVoices     # the option v
+7F0DB3D8 LiquidReadForces     # the options y and z
+7F0DB4A8 LiquidInitParts
+7F0DB854 LiquidEnd
+7F0DB8E0 LiquidInit
+7F0DBC10 NewLiquid            # (name, map)
+7F0DBD38 LiquidShowLife       # on his life bar
+7F0DBD54 LiquidInitBar
+7F0DBDEC LiquidInitCamera
+7F0DBEBC LiquidCountBlow      # 1: the third in a row
+7F0DBF14 LiquidIsHit          # his target's function
+7F0DC1BC LiquidSetWalls       # (self, 1 or 0)
+7F0DC21C LiquidSet            # mAct
+7F479458 sLeastLife
+7F47949C sSize
+80561938 sDistance
+8056193C sFrames
+80561940 sLiquid
+80561944 sMode
+80561948 sPosition

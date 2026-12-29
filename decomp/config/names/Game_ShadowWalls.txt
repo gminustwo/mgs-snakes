@@ -1,0 +1,8 @@
+7F452FFC ShadowWallUpdate
+7F453000 ShadowWallEnd
+7F453058 ShadowWallMessage
+7F453150 NewShadowWall          # a cutscene makes it (Game/SceneStarts.c)
+7F4532A0 ShadowWalls
+7F497EF0 sWalls
+7F497F00 sActors
+805B1B00 sCount

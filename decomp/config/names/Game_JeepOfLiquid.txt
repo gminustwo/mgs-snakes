@@ -1,0 +1,69 @@
+7F099108 LiquidJeepUpdate
+7F099538 LiquidJeepEnd
+7F0995C0 LiquidJeepPushes
+7F0997AC LiquidJeepHit
+7F09982C LampSplinters
+7F099920 LampFlicker             # by the bits of a mask, 32 frames long; then it stays dark
+7F099A34 LampBreak
+7F099AC8 LampHit
+7F099B8C LiquidJeepMakeTargets
+7F099D4C LiquidJeepInit
+7F09A244 NewLiquidJeep           # 7F093A5C makes it when the road says so
+7F09A2FC LiquidJeepFollowRoad
+7F09A490 LiquidJeepDrive
+7F09A60C LiquidJeepKeepRight     # event 7, as JeepKeepRight
+7F09A730 LiquidJeepKeepLeft      # event 8, as JeepKeepLeft
+7F09A85C LiquidJeepCrash         # event 9, a guess
+7F09A8F8 LiquidJeepWait          # never set while it runs: replaced at the end of the init
+7F09A94C LiquidJeepSetSpeed
+7F09A96C SpeedToKeep
+7F09AAA8 SpeedNear
+7F09AB54 SpeedKeepRight
+7F09ACCC SpeedBeside
+7F09AD68 SpeedAhead
+7F09AE14 SpeedFar
+7F09AEB8 SpeedFarther
+7F09AF5C LiquidJeepSetSteer
+7F09AF7C RandomAround
+7F09AFC4 SteerAbout
+7F09B02C SteerKeepLeft
+7F09B0F0 SteerKeepRight
+7F09B294 SteerRams               # pushes Snake's jeep to the wall again and again
+7F09B5E8 SteerToLeft
+7F09B6F8 SteerToRight
+7F09B810 LiquidJeepSetThink
+7F09B83C ThinkSwerve
+7F09B914 ThinkRam
+7F475B10 sNear
+7F475B14 gVibrateBoards
+7F475B28 sLamps
+7F475B48 sGunPlace
+7F475B58 sPushed
+7F475B68 sPushMoves
+7F475B6C sSize
+7F475B7C sOffset
+7F475B8C sLampSize
+7F475B9C sPiecesAhead
+7F475BA0 sRamApart
+7F475BA4 sRamApartStep
+7F475BA8 sRamApartLane
+7F475BAC sRamSwing
+7F475BB0 sRamTold
+7F475BB4 sRamSwingStep
+7F475BB8 sRamSwingLane
+7F475BBC sRamTime
+7F475BC0 sRamStep
+7F475BC4 sRamAgain
+7F475BC8 sRamLane
+7F475BCC sRamBoards
+7F475BDC sRamHardLane
+7F475BE0 sRamHardTime
+7F475BE4 sBoardsEach
+7F475BE8 sSplintersEach
+7F475BEC sScrapeEach
+7F475BF0 sBoards1
+7F475C00 sBoards2
+7F475C10 sSqueals
+7F475C20 sSwerveEach
+805592B0 sPushWait
+805592B4 sJeep

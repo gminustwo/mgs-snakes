@@ -1,0 +1,6 @@
+7F26B2D4 DroppedMagazineUpdate
+7F26B844 DroppedMagazineEnd
+7F26B884 DroppedMagazineInit
+7F26BA7C NewDroppedMagazine         # its only caller (7F2752C8) makes it while a gun is loaded, with the number of the gun's magazine
+7F483D60 sModels
+80580238 sNumber

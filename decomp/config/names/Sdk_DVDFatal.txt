@@ -1,0 +1,8 @@
+8002A894 ShowFatalError          # "An error has occurred. Turn the power off"; our name
+8002A920 DVDSetAutoFatalMessaging   # turns that on and off
+8002A990 DVDShowFatalMessage     # our name
+80063098 sTextsInEurope
+8027DE68 sTextJapanese
+8027DE6C sTextEnglish
+8027E190 sShow
+8001F47C OSFatal                 # shows a text and never returns

@@ -1,0 +1,7 @@
+805A9F90 sSystem
+805A9FB0 gFrames
+7F3C875C HeapsInit
+7F3C87CC SystemMessagesClear
+7F3C87EC SystemReset
+7F3C8818 SystemUpdate
+7F3C8864 SystemInit
