@@ -36,10 +36,38 @@ def build(root, scratch, clang):
     subprocess.run([clang, '-shared', '-static', '@' + rsp, '-o', dll], check=True)
 
 
+def built_in(bench):
+    """With every call stood in, the unit's functions the game's code of a function never calls run for real: its compiler had
+    built them into it, so what they call is what the game's function calls itself."""
+    if hasattr(bench.Bench, 'all_stood_in'):
+        return
+    bench.Bench.all_stood_in = bench.Bench.compare
+
+    def compare(self, theirs, sig, size, ours, runs, seconds, mocked):
+        if not mocked:
+            return self.all_stood_in(theirs, sig, size, ours, runs, seconds, mocked)
+        called = set()
+        for p in range(theirs, theirs + size, 4):
+            w = self.g.word(p)
+            if w >> 26 == 18:
+                called.add((p + (w & 0x3FFFFFC) - ((w & 0x2000000) << 1)) & 0xFFFFFFFF)
+        self.mode(True)
+        mine = [x for our, game in self.mine.items() if game not in called and game != theirs for x in (our, game)]
+        for a in mine:
+            self.e.stop(a, 0)
+        try:
+            return self.all_stood_in(theirs, sig, size, ours, runs, seconds, mocked)
+        finally:
+            for a in mine:
+                self.e.stop(a, 1)
+    bench.Bench.compare = compare
+
+
 def work(root, scratch, unit, conf, runs, seconds, part, parts, plain=False, only=''):
     sys.path.insert(0, os.path.join(root, 'tools'))
     import bench
     import check
+    built_in(bench)
     real = ctypes.CDLL
 
     def load(path, *a, **k):
@@ -89,6 +117,7 @@ def both_ways(root, scratch, unit, conf, name, at, runs, seconds):
     decompilation's own build for the console agrees with the game in the same runs."""
     sys.path.insert(0, os.path.join(root, 'tools'))
     import bench
+    built_in(bench)
     got = {}
     for plain in (False, True):
         def compare(self, theirs, sig, size, ours, runs_, seconds_, mocked, real=None):
