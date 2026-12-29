@@ -15,6 +15,7 @@ public:
     virtual bool read(uint64_t off, void* dst, uint32_t len) = 0;
     virtual uint64_t size() const = 0;
     virtual const char* kind() const = 0;
+    virtual bool both() const { return false; }  // both of the game's discs as one (disc_merge.h)
 };
 
 // Opens an ISO/GCM, RVZ/WIA or GCZ file; nullptr (and a message in `error`) if it cannot.

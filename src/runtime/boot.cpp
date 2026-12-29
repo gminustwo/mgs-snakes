@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "../common/disc_image.h"
+#include "../common/disc_merge.h"
 #include "boot.h"
 #include "code_patch.h"
 #include "file_mods.h"
@@ -61,6 +62,10 @@ static std::mutex s_imageMutex;  // (the drive reads on the game thread; a swap 
 static std::string s_discPaths[2];  // "" until known
 static int s_discNow = 0;           // the disc in the drive (0 = disc 1)
 
+// With both images found the drive holds both discs as one (src/common/disc_merge.h) and the game
+// never changes discs. (One image alone: it asks for the other disc, as on the console.)
+static disc::OneDisc* s_both = nullptr;  // s_image, when it is that
+
 bool discOpen(const std::string& path) {
     std::string err;
     auto img = disc::open(path, err);
@@ -72,7 +77,47 @@ bool discOpen(const std::string& path) {
     const bool ok = img->size() > 0x440;
     std::lock_guard lk(s_imageMutex);
     s_image = std::move(img);
+    s_both = nullptr;
     return ok;
+}
+
+bool discBoth() { return s_both != nullptr; }
+u32 discDemoShift() { return s_both ? s_both->demoShift() : 0; }
+const std::vector<std::string>& discSecondStages() {
+    static const std::vector<std::string> none;
+    return s_both ? s_both->secondStages() : none;
+}
+
+// Both discs as one into the drive: false if one of the images is not known or something is wrong
+// with them (logged; the game then changes discs as before). A mod's stage.dat and demo.dat, which
+// are other files on each disc, become part of it here; the other files' mods work as on one disc.
+bool discInsertBoth() {
+    if (s_both) return true;
+    if (s_discPaths[0].empty() || s_discPaths[1].empty()) return false;
+    std::string err;
+    std::unique_ptr<disc::Image> image[4];
+    for (int i = 0; i < 2; i++)
+        if (!(image[i] = disc::open(s_discPaths[i], err))) {
+            logf("disc", "error: disc %d: %s", i + 1, err.c_str());
+            return false;
+        }
+    for (int i = 0; i < 2; i++)
+        if (const std::string file = filemods::fileOfMods(i ? "demo.dat" : "stage.dat"); !file.empty())
+            if (!(image[2 + i] = disc::openPlain(file, err))) logf("mods", "%s", err.c_str());
+    auto both = disc::joinDiscs(std::move(image[0]), std::move(image[1]), std::move(image[2]), std::move(image[3]), err);
+    if (!both) {
+        logf("disc", "error: the two discs could not be put together (%s): the game changes discs", err.c_str());
+        return false;
+    }
+    logf("disc", "both discs as one, the game never changes discs: %s", both->summary().c_str());
+    {
+        std::lock_guard lk(s_imageMutex);
+        s_both = both.get();
+        s_image = std::move(both);
+        s_discNow = 0;
+    }
+    loadFst();
+    return true;
 }
 
 bool discRead(u64 off, void* dst, u32 len) {
@@ -187,7 +232,7 @@ static bool logDiscIdentity(const u8* hdr);
 // Put disc number (0 = disc 1) in the drive: false if that image is not known or cannot be opened.
 bool discInsert(int number) {
     if (number < 0 || number > 1 || s_discPaths[number].empty()) return false;
-    if (number == s_discNow) return true;
+    if (number == s_discNow && !s_both) return true;
     if (!discOpen(s_discPaths[number])) return false;
     s_discNow = number;
     loadFst();  // (the debug listing of files: the other disc's)

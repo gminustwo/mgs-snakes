@@ -37,6 +37,8 @@ bool changedSinceStart();  // a mod switched since the game started (the menu: r
 bool read(disc::Image& img, int discNumber, u64 off, void* dst, u32 len);
 // a file as the game would load it, if a mod replaces it (the disc in the drive): false if not
 bool replacement(int discNumber, const std::string& path, std::string& out);
+// boot.cpp discInsertBoth: the file a mod has for a file of the disc ("stage.dat"), "" if none has one
+std::string fileOfMods(const std::string& path);
 void gameStarted();  // bootDisc: switching mods from now on applies at the next start
 
 }  // namespace rt::filemods

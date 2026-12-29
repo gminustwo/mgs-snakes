@@ -62,6 +62,11 @@ hle     XfbToTexture
 
 # The disc change: the drive model swaps to the disc the game asks for (src/runtime/hle_game.cpp, hw.cpp)
 hle     DVDChangeDiskAsync
+# With both discs as one it never does: a stage "of the other disc" loads like any other, and the places of
+# disc 2's cutscenes are found behind disc 1's (src/runtime/hle_game.cpp, src/common/disc_merge.h)
+hle     StageLoadAskDisk
+hle     NewDiskChange
+hle     DataFilePlace
 
 # The crawl view's dark ring: one full-screen layer in widescreen, or left out (src/runtime/hle_game.cpp)
 hle     OverlayDraw

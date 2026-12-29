@@ -389,7 +389,8 @@ void diStart() {
 // disc number it asked for to diWantDisc): the library stops the drive's motor and waits for the
 // lid to open and close, then reads the disc ID and, when it is the disc asked for, that disc's
 // FST. On the console the player swaps discs then. Here the lid opens by itself a moment after the
-// request, the other image goes in (main.cpp found it next to disc 1) and the lid closes again: the
+// request, the other image goes in (main.cpp found it next to disc 1) and the lid closes again (only
+// when the discs are not in the drive as one: then the game never asks, hle_game.cpp hle_StageLoadAskDisk): the
 // game goes on as if the player had been quick. Asked for the disc already in, the lid still opens
 // and closes (the library waits for that either way).
 int s_diWant = -1;     // the disc the game asked for (0 = disc 1), -1 none
@@ -421,7 +422,7 @@ void onDiCover() {
         di[DICVR] |= 0x01;
         diCoverIrq();
         const int want = s_diWant;
-        if (want != discNumber()) {
+        if (want != discNumber() || discBoth()) {
             if (discInsert(want)) logf("disc", "disc %d in the drive: %s", want + 1, discPath(want).c_str());
             else logf("disc", "error: cannot open disc %d's image %s", want + 1, discPath(want).c_str());
         }
@@ -1609,7 +1610,7 @@ void hwSaveState(state::Writer& w) {
     w.pod(di);
     w.pod(s_diPendingErr);
     w.pod(s_diOp);
-    const int discNow = discNumber();
+    const int discNow = discBoth() ? 2 : discNumber();  // (2: both discs as one)
     w.pod(discNow);
     w.pod(s_diWant);
     w.pod(s_coverStep);
@@ -1668,9 +1669,11 @@ void hwLoadState(state::Reader& r) {
     r.pod(discNow);
     r.pod(s_diWant);
     r.pod(s_coverStep);
-    if (discNow != discNumber() && !discInsert(discNow)) {  // (a state saved on the other disc)
-        logf("disc", "error: this state was saved with disc %d in the drive, and its image is not found", discNow + 1);
-        gfx::toast("DISC " + std::to_string(discNow + 1) + " NOT FOUND: THE GAME MAY STOP");
+    // (a state saved with another disc in the drive, or with both as one: the game's memory has that disc's files)
+    if (discNow == 2 ? !discInsertBoth() : !discInsert(discNow)) {
+        const std::string which = discNow == 2 ? "BOTH DISCS" : "DISC " + std::to_string(discNow + 1);
+        logf("disc", "error: this state was saved with %s in the drive, not found now", discNow == 2 ? "both discs" : discNow ? "disc 2" : "disc 1");
+        gfx::toast(which + " NOT FOUND: THE GAME MAY STOP");
     }
     r.pod(si);
     r.pod(exi);
