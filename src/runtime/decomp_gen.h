@@ -6,6 +6,8 @@ namespace rt {
 
 typedef float V3F __attribute__((ext_vector_type(3)));
 typedef u32 V3I __attribute__((ext_vector_type(3)));
+typedef float V4F __attribute__((ext_vector_type(4)));
+typedef u32 V4I __attribute__((ext_vector_type(4)));
 
 // float to integer as the processor does it: out of range stops at the ends
 R2_AI u32 toS32(double v) {

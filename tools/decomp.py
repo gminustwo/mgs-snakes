@@ -267,7 +267,7 @@ def number(v, t):
 
 
 CTYPE = {'i1': 'bool', 'i8': 'u8', 'i16': 'u16', 'i32': 'u32', 'i64': 'u64', 'ptr': 'u32', 'float': 'float', 'double': 'double',
-         '<3 x float>': 'V3F', '<3 x i32>': 'V3I'}
+         '<3 x float>': 'V3F', '<3 x i32>': 'V3I', '<4 x float>': 'V4F', '<4 x i32>': 'V4I'}
 
 
 def ctype(t):
@@ -470,7 +470,7 @@ class Fn:
         if t == 'double':
             return f'bdbl(ld{k}64(m, {a}))'
         if t[0] == '<':
-            x = [f'ld{k}32(m, u32({a} + {4 * i}u))' for i in range(3)]
+            x = [f'ld{k}32(m, u32({a} + {4 * i}u))' for i in range(int(t[1]))]
             return ctype(t) + '{' + ', '.join(f'bflt({e})' if 'float' in t else e for e in x) + '}'
         if t == 'ptr':
             return f'ld{k}32(m, {a})'
@@ -486,7 +486,7 @@ class Fn:
         k, a = self.place(p)
         x = self.val(v, t)
         if t[0] == '<':
-            for i in range(3):
+            for i in range(int(t[1])):
                 e = f'{x}[{i}]'
                 self.out.append(f'st{k}32(m, u32({a} + {4 * i}u), {f"fbits({e})" if "float" in t else e});')
             return
@@ -689,6 +689,8 @@ class Fn:
         elif base in ('fshl', 'fshr') and t in ('i32', 'i64'):
             w = width(t)
             self.set(dst, t, f'{base}{w}({v[0]}, {v[1]}, {v[2]})')
+        elif base in ('fshl', 'fshr') and t == 'i16':
+            self.set(dst, t, wrap(f'({v[0]} << 16 | {v[1]}) ' + (f'<< ({v[2]} & 15u) >> 16' if base == 'fshl' else f'>> ({v[2]} & 15u)'), t))
         elif base == 'ctlz':
             self.set(dst, t, f'({v[0]} ? __builtin_clz{"ll" if t == "i64" else ""}({v[0]}) - {max(0, 32 - width(t))} : {width(t)})')
         elif base == 'cttz':
@@ -1086,13 +1088,18 @@ class Fn:
                     a.append(f'bflt(ldD32(g_base, u32(c.r[1] + {off}u)))')
                     off += 4
                 else:
-                    raise Skip('double on the stack')
+                    off = (off + 7) & ~7
+                    a.append(f'bdbl(ldD64(g_base, u32(c.r[1] + {off}u)))')
+                    off += 8
             elif t == 'i64':
                 g += 1 - g % 2
-                if g > 9:
-                    raise Skip('i64 on the stack')
-                a.append(f'(u64(c.r[{g}]) << 32 | c.r[{g + 1}])')
-                g += 2
+                if g <= 9:
+                    a.append(f'(u64(c.r[{g}]) << 32 | c.r[{g + 1}])')
+                    g += 2
+                else:
+                    off = (off + 7) & ~7
+                    a.append(f'ldD64(g_base, u32(c.r[1] + {off}u))')
+                    g, off = 11, off + 8
             elif g <= 10:
                 a.append(wrap(f'c.r[{g}]', t) if t != 'ptr' else f'c.r[{g}]')
                 g += 1
