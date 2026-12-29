@@ -1,3 +1,45 @@
 # Functions that stay recompiled when the game is built from its decompilation (tools/decomp.py), or that a hook looks into.
 # Any address in the function  # why                          it stays recompiled
 # Any address in the function  r<n>=<parameter>  # why        it doesn't, but a hook reads this register: the parameter, from 0
+# Assembly in the game, whose C stand-in for other compilers cannot do the same:
+8002FF18  # AICallOnStack: it calls a function on another stack
+8001E474  # OSCallOnStack: it calls a function on another stack
+8001E46C  # OSGetStackPointer: it calls a function on another stack
+8001E2A4  # OSSaveFpuContext: the registers of a context; clang only gets the bookkeeping
+8001E4C8  # OSInitContext: the registers of a context; clang only gets the bookkeeping
+80024FB4  # DBExceptionDestination: entered by an exception, or copied to its vector
+8001CA00  # OSDebugJump: entered by an exception, or copied to its vector
+8001CACC  # OSExceptionVectorEnd: entered by an exception, or copied to its vector
+800237C8  # SystemCallVectorEnd: entered by an exception, or copied to its vector
+8004982C  # VMSetSdr1End: entered by an exception, or copied to its vector
+80049A88  # VMDsiSave: entered by an exception, or copied to its vector
+80049C30  # VMIsiSave: entered by an exception, or copied to its vector
+80009DB0  # TrkInterrupt: entered by an exception, or copied to its vector
+80009E78  # TrkException: entered by an exception, or copied to its vector
+80003154  # fn_80003154: entered by an exception, or copied to its vector
+80003354  # TrkVector0200: entered by an exception, or copied to its vector
+80003454  # TrkVector0300: entered by an exception, or copied to its vector
+80003554  # TrkVector0400: entered by an exception, or copied to its vector
+80003654  # TrkVector0500: entered by an exception, or copied to its vector
+80003754  # TrkVector0600: entered by an exception, or copied to its vector
+80003854  # TrkVector0700: entered by an exception, or copied to its vector
+80003954  # TrkVector0800: entered by an exception, or copied to its vector
+80003A54  # TrkVector0900: entered by an exception, or copied to its vector
+80003D54  # TrkVector0C00: entered by an exception, or copied to its vector
+80003E54  # TrkVector0D00: entered by an exception, or copied to its vector
+80003F54  # TrkVector0E00: entered by an exception, or copied to its vector
+800040A8  # TrkVector0F00Far: entered by an exception, or copied to its vector
+80004054  # TrkVector0F00: entered by an exception, or copied to its vector
+80004154  # TrkVector1000: entered by an exception, or copied to its vector
+80004254  # TrkVector1100: entered by an exception, or copied to its vector
+80004354  # TrkVector1200: entered by an exception, or copied to its vector
+80004454  # TrkVector1300: entered by an exception, or copied to its vector
+80004554  # TrkVector1400: entered by an exception, or copied to its vector
+80004754  # TrkVector1600: entered by an exception, or copied to its vector
+80004854  # TrkVector1700: entered by an exception, or copied to its vector
+80004D54  # TrkVector1C00: entered by an exception, or copied to its vector
+80004E54  # TrkVector1D00: entered by an exception, or copied to its vector
+80004F54  # TrkVector1E00: entered by an exception, or copied to its vector
+80005054  # TrkVector1F00: entered by an exception, or copied to its vector
+80021BF0  # RebootRun: it starts another program
+80022064  # ResetRun: it starts another program
