@@ -685,12 +685,22 @@ static bool s_ownAim = false, s_aimSession = false;
 static float s_ownYaw = 0.f, s_ownPitch = 0.f;  // the game's units
 static int s_ownLastYaw = 0, s_ownLastPitch = 0;
 static u32 s_ownLastAt = 0;
+// (every first-person view of his while he stands, walks or squats; ducts, lockers, scopes and panels keep the game's own.
+// s_aimSession: it is the shooter controls' aiming view, not the player's own first-person view)
+// (hit while he aims he does something else for a moment: the view stays the player's, his facing is the game's meanwhile)
+static u32 s_ownFreeAt = 0;
 static bool ownAimWanted() {
-    return settings::get().fpsMode && firstPersonAim() && (input::shooterAiming() || s_aimSession);
+    if (!settings::get().fpsMode || !firstPersonAim()) return false;
+    if (fps::freeAct()) {
+        s_ownFreeAt = viRetraceCount();
+        return true;
+    }
+    return s_ownAim && !fps::aimAct() && !fps::lockerAct() && viRetraceCount() - s_ownFreeAt < 90;
 }
+bool firstPersonOwnNow() { return s_ownAim && ownAimWanted(); }
 bool firstPersonAimSession() { return s_aimSession && firstPersonAim(); }
 bool firstPersonAimView(float& yaw, float& pitch) {
-    if (!s_ownAim || !ownAimWanted()) return false;
+    if (!s_ownAim || !ownAimWanted() || !(s_aimSession || input::shooterAiming())) return false;
     yaw = s_ownYaw;
     pitch = s_ownPitch;
     return true;
@@ -738,9 +748,11 @@ void hle_FirstPersonView(Ctx& c) {
     if (ownAimWanted() && yawAddr && pitchAddr && isMem1(obj) && isMem1(obj + 0xB00)) {
         if (!s_ownAim) firstPersonAimFrom(s16(rd16(obj + kViewFacing)), s16(rd16(pitchAddr)));
         const u16 yaw = u16(s16(int(std::lround(s_ownYaw)))), pitch = u16(s16(int(std::lround(s_ownPitch))));
-        for (u32 a : {obj + kViewFacing, obj + kViewTurnTarget, obj + kViewTargetYaw, yawAddr}) wr16(a, yaw);
+        if (fps::freeAct())
+            for (u32 a : {obj + kViewFacing, obj + kViewTurnTarget}) wr16(a, yaw);
+        for (u32 a : {obj + kViewTargetYaw, yawAddr}) wr16(a, yaw);
         for (u32 a : {obj + kViewTargetPitch, pitchAddr}) wr16(a, pitch);
-        s_aimSession = true;
+        if (input::shooterAiming()) s_aimSession = true;
         s_ownLastYaw = s16(yaw);
         s_ownLastPitch = s16(pitch);
         s_ownLastAt = viRetraceCount();
@@ -1121,9 +1133,11 @@ void hle_OverlayDraw(Ctx& c) {
         logged = int(shown);
         logf("wide", "crawl view's shade ring %s", shown ? "drawn as one layer" : "left out (setting crawl_shade)");
     }
-    gatherBp(shown ? 0x7E5C5221 : 0x7E5C5231);
+    // (aiming over his shoulder: the game draws what he sees through a mask or his hood over a view that is not his)
+    const u32 mark = fps::aims() && settings::get().fpsMode == 2 ? 0x7E5C5240 : shown ? 0x7E5C5220 : 0x7E5C5230;
+    gatherBp(mark | 1);
     orig(c);
-    gatherBp(shown ? 0x7E5C5220 : 0x7E5C5230);
+    gatherBp(mark);
 }
 
 // --- first-person view: Invert Y and gyro aiming -----------------------------------------------
@@ -1177,7 +1191,8 @@ static void areaRingTick() {
 bool firstPersonAim() {
     static const u32 flag = gameSym("FirstPersonFlag");
     if (!s_inPlay || !flag || codecOpen()) return false;
-    if (ringDrawn() && !s_areaRing) return false;
+    // (the crawl view's ring; the diving mask at the dock draws one like it, and there he stands)
+    if (ringDrawn() && !s_areaRing && !fps::freeAct() && !fps::aims()) return false;
     return rd32(flag) == 1;
 }
 

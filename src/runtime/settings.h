@@ -193,6 +193,11 @@ struct Settings {
     bool fpsShooter = true;
     // ... over the shoulder: how far behind Snake the view sits, in centimeters (the game's units are millimeters)
     int shoulderDistance = 90;
+    // ... the dot in the picture's middle, where he looks and shoots: 0 always, 1 only while a weapon is aimed, 2 never
+    int fpsReticle = 0;
+    // The first-person view button (R3 in the shooter controls, RB / Z else) as a switch: a press turns the view on, the next
+    // one off; off: the view lasts while it is held, as the game's
+    bool firstPersonToggle = false;
     // ... Snake's body in view (fps_mode.cpp: the view ahead of his face): looking down shows him; his own animations
     // were not made for it (his raised arm, his swinging arms and leaning head cross the view), so off by default -
     // none of him, as the game's own first-person view
@@ -317,14 +322,15 @@ struct Settings {
     // combination held together: controller buttons by SDL name, keys by SDL key name, " + "
     // between them; empty = none
     int stateSlot = 1;
-    std::string hotkeyPad[6] = {"back + rightshoulder", "back + leftshoulder", "back + dpright", "back + dpleft", "back + dpup",
-                                "back + dpdown"};
-    std::string hotkeyKeys[6] = {"F5", "F8", "F7", "F6", "F9", "F10"};
+    std::string hotkeyPad[7] = {"back + rightshoulder", "back + leftshoulder", "back + dpright", "back + dpleft", "back + dpup",
+                                "back + dpdown", "back + rightstick"};
+    std::string hotkeyKeys[7] = {"F5", "F8", "F7", "F6", "F9", "F10", "F2"};
 };
 // hotkey actions (the index into hotkeyPad / hotkeyKeys)
 // (HkToggleTextures: texture packs hidden / shown at once, mods.cpp toggleTexturesShown)
 // (HkLogMarker: a numbered marker line in the session log, for bug reports: "marker 3 is where it went wrong")
-enum HotkeyAction : int { HkSaveState = 0, HkLoadState, HkNextSlot, HkPrevSlot, HkToggleTextures, HkLogMarker, HkCount };
+// (HkCamera: the next camera in play, fpsMode: the game's, first person, over the shoulder)
+enum HotkeyAction : int { HkSaveState = 0, HkLoadState, HkNextSlot, HkPrevSlot, HkToggleTextures, HkLogMarker, HkCamera, HkCount };
 const char* hotkeyDefault(int action, bool pad);
 
 Settings& get();
@@ -342,6 +348,7 @@ const char* keyboardLayoutName(int layout);    // as settings.ini writes it (mc_
 // where gameTime / inputDisplay go, as settings.ini writes it (index 0: off)
 inline constexpr const char* kOverlayPlaceNames[] = {"off", "top_right", "top_center", "top_left", "bottom_left", "bottom_center", "bottom_right"};
 inline constexpr int kOverlayPlaceCount = 7;
+inline constexpr const char* kReticleNames[] = {"always", "aiming", "off"};  // fpsReticle, as settings.ini writes it
 const char* lowerWeaponName(int which);        // as settings.ini writes it (off, l3, r3, both)
 const char* gyroModeName(GyroMode m);
 const char* speakersName(Speakers s);  // as settings.ini writes it

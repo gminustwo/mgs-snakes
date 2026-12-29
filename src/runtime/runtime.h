@@ -274,6 +274,7 @@ bool firstPersonAim();                        // hle_game.cpp: in play, the view
 // a turn; positive yaw turns left, positive pitch looks down): raw mouse look
 void firstPersonTurn(float yaw, float pitch);
 void firstPersonAimFrom(int yaw, int pitch);  // hle_game.cpp: first-person mode's own aim in the game's view begins there
+bool firstPersonOwnNow();                    // ... its angles are the player's now (not the game's, nor a scope's or a locker's)
 bool firstPersonAimSession();                // ... it lasts (the game's view still up after L2 was let go)
 bool firstPersonAimView(float& yaw, float& pitch);  // ... its angles now (the game's units), while it holds
 bool firstPersonOwnAim(int& yaw, int& pitch);  // ... the angles last aimed at (false: none lately)
@@ -282,6 +283,14 @@ bool active();                          // the world's camera is Snake's eyes no
 void look(float yaw, float pitch);      // radians: yaw left positive, pitch up positive (at the camera's next update)
 void faceLook();                         // Snake turned to where the view looks, now (a punch or an action about to be done)
 bool aimWalk();                          // the stick may walk him with the weapon raised (standing, not at a wall)
+bool aims();                             // the mode draws the aiming view (L2, the right mouse button)
+bool freeAct();                          // he stands, walks or squats: where he faces is the player's
+bool aimAct();                           // ... looks through the PSG1's scope or the Stinger's sight, or has the Nikita up
+bool lockerAct();                        // ... gets into a locker, stands in it, gets out
+bool missileFlies();                     // a Nikita's missile is on its way
+// the weapon in his hands (slot 0: none), its flags in the game's table, and whether it has a view of its own all the time
+bool heldWeapon(int& slot, u32& flags, bool& ownView);
+void keepGunUp();
 void strafe(bool on, float angle);       // walking aim: he goes this way from the aim (radians, left +), facing the aim
 void frameStart();                       // hle_game.cpp: the game frame begins (before the game moves him)
 void saveState(u32& hiddenObj, u32& hiddenBits, u32& armsActor);  // (save states: the body it hid, the arms it showed;
@@ -365,6 +374,8 @@ namespace input {
 void init(bool pads);  // pads: Aurora PAD (after the window exists); false = R2_INPUT script only
 void poll();  // once per frame: Aurora pads/keyboard -> SI controller state
 bool shooterAiming();  // first-person mode's shooter controls aim now (L2, the right mouse button: the game's first-person view)
+bool firstPersonHeld();  // the player's own first-person view button is on (held, or switched on: first_person_toggle)
+int weaponPressure();    // how hard the weapon button is pressed for the game now (0-255), -1: as the pad says
 bool shooterAimHeld();  // ... L2 / the right button held with a weapon, standing or moving (moving: the game's walking aim)
 void rumble(int chan, u32 cmd);  // SI motor bits: 0 stop, 1 rumble, 2 hard stop
 void previewRumble();  // the Vibration setting changed: a short rumble at its strength

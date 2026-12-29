@@ -221,3 +221,24 @@
 7F090F84 NewBullet               # (gun's matrix r3, flags r4, side r5, size r6, force r7, range r8, speed r9, weapon r10, stack: ricochets)
 7F01BA5C ControlSetMaps          # (control r3, map's bits r4): which part of the stage he is in
 7F024090 ControlSetPosition      # (control r3, place r4): puts him there, his feet and the ground under him with it
+80556C78 AimTargets              # (bss) the list of who can be aimed at: the first +0x00 (AimTarget: place's matrix +0x00, flags +0x0C, control +0x10, next +0x1C)
+7F10B744 LineIsBlocked           # (part of the stage r3, from r4, to r5, kinds r6, flags of the walls r7 and floors r8 that do not count) -> 1: a wall or a floor is between them
+7F10B7C4 LineBlockedAt           # (place r3): where LineIsBlocked met it
+8056B44C ShownGrounds            # (bss) the number of the part of the stage that is shown now
+7F24A30C HeldGunUpdate           # (gun r3: HeldGun of Game/HeldGun.c - its holder's body +0x1C4, the part of it +0x224): a gun in Snake's hand: its laser, its shots
+7F3CB280 PadsUpdate              # the game's pad records filled (Pads, GvPads), at every frame's start
+7F493700 Pads                    # (module data) as GvPads, what the game reads: +0x18 the buttons' pressures (7: the weapon button's), +0x28 flags (1 off, 2 off by the script)
+80580A78 NikitaState             # (bss) 0 no missile, 1 it flies, 2 - 4 it ends
+7F29E364 SnakeStandAct           # what Snake does (his actor's +0xA44): he stands
+7F29E874 SnakeMoveAct            # ... walks and runs
+7F2A01F0 SnakeSquatAct           # ... squats
+7F2AFA94 SnakeAimRifleAct        # ... looks through the PSG1's scope
+7F2B02F0 SnakeAimStingerAct      # ... through the Stinger's sight
+7F2ACDD4 SnakeNikitaAct          # ... aims the Nikita and steers its missile
+7F2894F0 SnakeGetsIn             # ... gets into a locker,
+7F289754 SnakeInLocker           # ... stands in it,
+7F28A384 SnakeGetsOut            # ... gets out
+7F28A59C SnakeIsFound            # ... is pulled out of it
+7F2AB418 SnakeShootAct           # what his arms do (+0xA58): he aims and shoots (its step +0xA78, the frame of the last shot +0xA84)
+7F28A754 SnakeToNextLocker       # ... goes on to the locker beside it
+80580638 LockersPtr              # (bss) the stage's lockers (count u16 +0x20, Locker[] of 0x470 bytes +0x24)

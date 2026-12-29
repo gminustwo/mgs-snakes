@@ -183,6 +183,8 @@ void refreshModifiers() {
     if (st.fpsMode && st.fpsShooter)
         for (int x : {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_STICK})
             bound.push_back(x);
+    // (a stick's click comes by accident while the stick is pushed: never a modifier - the other button of its combination is)
+    for (int x : {SDL_GAMEPAD_BUTTON_LEFT_STICK, SDL_GAMEPAD_BUTTON_RIGHT_STICK}) bound.push_back(x);
     s_modifiers.clear();
     for (int a = 0; a < settings::HkCount; a++) {
         const Set& c = combo(a, 0);
@@ -222,6 +224,13 @@ void fire(int action) {
         char buf[64];
         snprintf(buf, sizeof buf, "MARKER %d IN THE LOG", n);
         gfx::toast(buf);
+        break;
+    }
+    case settings::HkCamera: {  // the next camera in play
+        static const char* const names[] = {"CAMERA: THE GAME'S", "CAMERA: FIRST PERSON", "CAMERA: OVER THE SHOULDER"};
+        s.fpsMode = (std::clamp(s.fpsMode, 0, 2) + 1) % 3;
+        settings::save();
+        gfx::toast(names[s.fpsMode]);
         break;
     }
     default: break;
@@ -321,15 +330,17 @@ void selfTest() {
 
 void tick() {
     static const bool test = envFlag("R2_HOTKEY_TEST");
-    // R2_TEXTURE_TOGGLE_TEST=<seconds>: the texture pack hotkey's action once, then (automated
-    // runs take no hotkeys)
-    if (static const char* tt = getenv("R2_TEXTURE_TOGGLE_TEST"); tt) {
+    // R2_HOTKEY_FIRE=<seconds>:<camera|textures|marker>[,...]: a hotkey's action then (automated runs take no hotkeys)
+    if (static const char* next = getenv("R2_HOTKEY_FIRE"); next && *next) {
         static const u64 t0 = tbNow();
-        static bool done = false;
-        if (!done && double(tbNow() - t0) / double(kTbClock) >= atof(tt)) {
-            done = true;
-            logf("hotkey", "texture toggle test");
-            fire(settings::HkToggleTextures);
+        char* end = nullptr;
+        const double at = strtod(next, &end);
+        if (end && *end == ':' && double(tbNow() - t0) / double(kTbClock) >= at) {
+            const int which = end[1] == 'c' ? settings::HkCamera : end[1] == 'm' ? settings::HkLogMarker : settings::HkToggleTextures;
+            logf("hotkey", "test: hotkey %d", which);
+            fire(which);
+            next = strchr(end, ',');
+            if (next) next++;
         }
     }
     selfTest();
@@ -351,6 +362,7 @@ void tick() {
                  : a == settings::HkLoadState      ? "load state"
                  : a == settings::HkToggleTextures ? "texture packs"
                  : a == settings::HkLogMarker      ? "log marker"
+                 : a == settings::HkCamera         ? "camera"
                                                    : "slot");
             fire(a);
             if (d == 0) s_mutedUntilUp = combo(a, d);
