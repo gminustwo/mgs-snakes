@@ -278,6 +278,27 @@ void report() {
     s_ticks = 0;
 }
 
+// R2_INTERPRET=<lo>-<hi>[,...] (tests): the functions there run in the interpreter, from the game's own code. A wrong
+// one among the converted functions is found by halving the range.
+void markForTest() {
+    static const char* spec = getenv("R2_INTERPRET");
+    if (!spec) return;
+    u32 n = 0;
+    for (const char* s = spec; *s;) {
+        char* end;
+        const u32 lo = u32(strtoul(s, &end, 16)), hi = *end == '-' ? u32(strtoul(end + 1, &end, 16)) : lo + 4;
+        for (u32 i = 0; i < g_funcCount; i++) {
+            const u32 a = g_funcTable[i].addr;
+            if (a < lo || a >= hi || (g_fnFlags[i] & kFnChanged)) continue;
+            g_fnFlags[i] |= kFnChanged;
+            s_changed.push_back(i);
+            n++;
+        }
+        if (end == s) break;
+        s = *end ? end + 1 : end;
+    }
+    if (n) logf("mods", "test: %u functions run in the interpreter (R2_INTERPRET=%s)", n, spec);
+}
 }  // namespace
 
 void boot(bool discMatchesBuild) {
@@ -301,6 +322,7 @@ void boot(bool discMatchesBuild) {
 
 void moduleLinked(u32 module, u32 bss) {
     setLive(module);
+    markForTest();
     for (const RelModule* m = g_relModules; m->path; m++) {
         if (m->addr != module) continue;
         const bool sameBss = m->bss == bss;

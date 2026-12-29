@@ -279,6 +279,20 @@ def ctype(t):
     raise Skip('type ' + t)
 
 
+def pieces(t):
+    """[(offset, bits, how far left)] for a whole number whose bytes are not 1, 2, 4 or 8, such as i24; else nothing."""
+    m = re.fullmatch(r'i(\d+)', t)
+    n = (int(m[1]) + 7) // 8 if m else 1
+    if n in (1, 2, 4, 8) or n > 8:
+        return []
+    out, at = [], 0
+    for b in (4, 2, 1):
+        if n - at >= b:
+            out.append((at, 8 * b, 8 * (n - at - b)))
+            at += b
+    return out
+
+
 def width(t):
     m = re.fullmatch(r'i(\d+)', t)
     if not m:
@@ -460,6 +474,10 @@ class Fn:
         if t == 'ptr':
             return f'ld{k}32(m, {a})'
         n = self.m.layout(t)[0] * 8
+        parts = pieces(t)
+        if parts:       # three bytes of a color and the like: the highest first
+            whole = 'u64' if width(t) > 32 else 'u32'
+            return '(' + ' | '.join(f'{whole}(ld{k}{b}(m, u32({a} + {o}u))) << {left}u' for o, b, left in parts) + ')'
         e = f'ld{k}{n}(m, {a})'
         return wrap(e, t) if n < 32 or width(t) not in (32, 64) else e
 
@@ -473,6 +491,12 @@ class Fn:
             return
         x = f'fbits({x})' if t == 'float' else f'dbits({x})' if t == 'double' else x
         n = self.m.layout(t)[0] * 8
+        parts = pieces(t)
+        if parts:
+            if k == 'P':
+                raise Skip('writes ' + t + ' to the pipe')
+            self.out += [f'st{k}{b}(m, u32({a} + {o}u), u32({x} >> {left}u));' for o, b, left in parts]
+            return
         self.out.append(f'gp{n}({x});' if k == 'P' else f'st{k}{n}(m, {a}, {x});')
 
     # -- calls
@@ -739,13 +763,13 @@ class Fn:
             if n < 32 and op == 'mul':
                 e = f'u32({a}) * u32({b})'
         elif op == 'shl':
-            e = f'{a} << {b}' if fixed or n < 32 else f'slw({a}, {b})' if not wide else f'({b} & 64 ? 0 : {a} << {b})'
+            e = f'{a} << {b}' if fixed or n < 32 else f'slw({a}, {b})' if not wide else f'shl64({a}, u32({b}))'
             if n < 32:
                 e = f'u32({a}) << ({b} & 31)'
         elif op == 'lshr':
-            e = f'{a} >> {b}' if fixed or n < 32 else f'srw({a}, {b})' if not wide else f'({b} & 64 ? 0 : {a} >> {b})'
+            e = f'{a} >> {b}' if fixed or n < 32 else f'srw({a}, {b})' if not wide else f'shr64({a}, u32({b}))'
         elif op == 'ashr':
-            e = f'{ctype(t)}({signed(a, t)} >> {b})' if fixed or n < 32 else f'srawV({a}, {b} & 63)' if not wide else f'u64(s64({a}) >> ({b} & 64 ? 63 : {b} & 63))'
+            e = f'{ctype(t)}({signed(a, t)} >> {b})' if fixed or n < 32 else f'srawV({a}, {b} & 63)' if not wide else f'sar64({a}, u32({b}))'
         elif op in ('udiv', 'urem'):
             e = (f'divwu({a}, {b})' if op == 'udiv' else f'({a} - divwu({a}, {b}) * {b})') if not wide else f'({b} ? {a} {"/" if op == "udiv" else "%"} {b} : 0)'
         elif op in ('sdiv', 'srem'):
@@ -920,7 +944,10 @@ class Fn:
                 self.out.append('LEAVE; return;')
             else:
                 t, v = self.typed(rest)
-                self.out.append(f'{{ const {ctype(t)} x_ = {self.val(v, t)}; LEAVE; return x_; }}')
+                x = self.val(v, t)
+                if v in ('undef', 'poison') and t in ('i32', 'ptr'):     # nothing is returned: what the last call left there
+                    x = 'c.r[3]'
+                self.out.append(f'{{ const {ctype(t)} x_ = {x}; LEAVE; return x_; }}')
             return
         if op == 'unreachable':
             self.out.append(f'illegal(c, {self.u.here(self.f):#x}u, 0);')

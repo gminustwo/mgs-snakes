@@ -20,6 +20,22 @@ R2_AI u32 fshr32(u32 a, u32 b, u32 n) { return n & 31 ? a << (32 - (n & 31)) | b
 R2_AI u64 fshl64(u64 a, u64 b, u64 n) { return n & 63 ? a << (n & 63) | b >> (64 - (n & 63)) : a; }
 R2_AI u64 fshr64(u64 a, u64 b, u64 n) { return n & 63 ? a << (64 - (n & 63)) | b >> (n & 63) : b; }
 
+// 64-bit shifts by any amount as the console's helpers (__shl2i, __shr2u, __shr2i) do them: the game shifts by -1 for "no
+// item", and by less than 0 on purpose where only the lower half is used. (The word shifts take six bits of the amount.)
+R2_AI u64 shl64(u64 v, u32 n) {
+    const u32 hi = u32(v >> 32), lo = u32(v);
+    return u64(slw(hi, n) | srw(lo, 32 - n) | slw(lo, n - 32)) << 32 | slw(lo, n);
+}
+R2_AI u64 shr64(u64 v, u32 n) {
+    const u32 hi = u32(v >> 32), lo = u32(v);
+    return u64(srw(hi, n)) << 32 | (srw(lo, n) | slw(hi, 32 - n) | srw(hi, n - 32));
+}
+R2_AI u64 sar64(u64 v, u32 n) {
+    const u32 hi = u32(v >> 32), lo = u32(v);
+    const u32 low = srw(lo, n) | slw(hi, 32 - n);
+    return u64(srawV(hi, n & 63)) << 32 | (s32(n - 32) > 0 ? low | srawV(hi, (n - 32) & 63) : low);
+}
+
 // a structure copied (everything is read before anything is written)
 template <u32 N> R2_AI void copyTo(u8* m, u32 to, u32 from) {
     u32 w[N / 4 + 1];
