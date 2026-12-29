@@ -416,6 +416,18 @@ void cheatsTick() {
             logf("cheat", "test: weapon %d given (%d rounds, most %d)", w, rd16s(ammo + 2 * w), most);
         }
     }
+    // R2_EQUIP=<weapon>[,<item>] (tests, with a cheat on): that weapon and that item in Snake's hands (slots as in cheat_list.h, 0
+    // none), two seconds after he comes into play
+    if (static const char* equip = getenv("R2_EQUIP"); equip && *equip) {
+        static int wait = 0;
+        if (s_inPlay && wait >= 0 && ++wait > 120) {
+            wait = -1;
+            const int w = atoi(equip), i = strchr(equip, ',') ? atoi(strchr(equip, ',') + 1) : -1;
+            wr16(rec + recOff(0x128), u16(w));
+            if (i >= 0) wr16(rec + recOff(0x12A), u16(i));
+            logf("cheat", "test: weapon %d and item %d in hand", w, i);
+        }
+    }
     static bool told = false;
     if (!told) {
         told = true;

@@ -18,6 +18,10 @@
 // boot. Calls out of interpreted code go to recompiled functions (or interpreted ones, if those
 // are marked too); returns go back to the recompiled caller. Where a small function was expanded at
 // a call (src/recompiler/flow.cpp), its flag is tested first: marked, it is called after all.
+//
+// Functions from the decompilation have numbers, texts and tables in their own code that the game's
+// function reads from its data. The build lists them (g_decompCopies): where the disc or a mod has
+// something else there, the functions that use it are marked, too, and read it as the game does.
 #include "code_patch.h"
 
 #include <algorithm>
@@ -50,6 +54,12 @@ struct Chunk {
 };
 
 std::vector<Range> s_ranges;
+struct Data {
+    u32 lo = 0, module = 0;
+    std::vector<u8> bytes;  // initialized data as on the disc
+};
+std::vector<Data> s_data;
+size_t s_copyPos = 0;
 // code the game changes itself, left out of the comparison: the SDK's VM library writes the
 // pager's addresses into its DSI / ISI stubs at boot (VMInstallVectors); the port takes page
 // faults natively (vm.cpp), so the stubs never run
@@ -72,6 +82,7 @@ int s_depth = 0;
 u64 s_outer = 0, s_ticks = 0;  // outermost interpreted calls; sampled time in them (x16)
 
 constexpr size_t kChunksPerRetrace = 96;    // ~384 KiB compared per retrace
+constexpr size_t kCopiesPerRetrace = 1024;  // constants compared per retrace
 constexpr u32 kLogMax = 100;                // lines about single functions
 constexpr u64 kReportRetraces = 1800;       // 30 s
 
@@ -101,7 +112,7 @@ void functionsAt(u32 addr, F&& f) {
     }
 }
 
-void mark(u32 i, bool byMod, u32 where) {
+void mark(u32 i, bool byMod, u32 where, bool data = false) {
     if (g_fnFlags[i] & kFnChanged) return;
     for (const auto& [lo, hi] : s_ignore)
         if (g_funcTable[i].addr >= lo && g_funcTable[i].addr < hi) return;  // (code that never runs here)
@@ -110,7 +121,11 @@ void mark(u32 i, bool byMod, u32 where) {
     (byMod ? s_byMods : s_onDisc)++;
     if (s_logged < kLogMax) {
         s_logged++;
-        if (byMod)
+        if (data)
+            logf("mods", "%s a constant of the game at %08X, which %s uses: that function runs in the interpreter%s",
+                 byMod ? "a mod changed" : "the disc has another value for", where, describeAddr(g_funcTable[i].addr).c_str(),
+                 byMod ? " from now on" : "");
+        else if (byMod)
             logf("mods", "a mod changed the game's code at %08X, in %s: that function runs in the interpreter from now on", where,
                  describeAddr(g_funcTable[i].addr).c_str());
         else
@@ -119,6 +134,60 @@ void mark(u32 i, bool byMod, u32 where) {
         if (s_logged == kLogMax) logf("mods", "(no more lines about single functions; the count is in the [mods] summary lines)");
     }
 }
+
+#ifdef R2_DECOMP
+bool haveCopies() { return g_decompCopyCount && !memcmp(regionId(), "GGSEA4", 6); }  // (only that release is decompiled)
+
+// what is in guest memory now (false: not there, or not all of it: a page the game's pager has put away)
+bool guestBytes(u32 a, u32 n, std::vector<u8>& out) {
+    out.resize(n);
+    for (u32 k = 0; k < n;) {
+        const u32 len = std::min(n - k, 0x1000 - ((a + k) & 0xFFF));
+        const u8* p = isVm(a + k) ? (s_linked.empty() ? nullptr : vmPeek(a + k, false)) : isMem1(a + k) ? hp(a + k) : nullptr;
+        if (!p) return false;
+        memcpy(out.data() + k, p, len);
+        k += len;
+    }
+    return true;
+}
+
+void checkCopy(const DecompCopy& c, const u8* now, bool byMod) {
+    u32 h = 0x811C9DC5u;
+    for (u32 k = 0; k < c.size; k++) h = (h ^ now[k]) * 0x01000193u;
+    if (h == c.hash) return;
+    for (u32 k = 0; k < c.users; k++) mark(g_decompCopyUsers[c.first + k], byMod, c.addr, true);
+}
+
+// constants [first, last) of the list, as they are in guest memory
+void checkCopies(size_t first, size_t last) {
+    static std::vector<u8> now;
+    for (size_t k = first; k < last && k < g_decompCopyCount; k++)
+        if (guestBytes(g_decompCopies[k].addr, g_decompCopies[k].size, now)) checkCopy(g_decompCopies[k], now.data(), true);
+}
+
+// the list's first constant that ends after a
+size_t copyAt(u32 a) {
+    const DecompCopy* end = g_decompCopies + g_decompCopyCount;
+    return size_t(std::partition_point(g_decompCopies, end, [&](const DecompCopy& c) { return c.addr + c.size <= a; }) - g_decompCopies);
+}
+
+// the disc's constants against the build's
+void compareCopies() {
+    if (!haveCopies()) return;
+    const u32 before = u32(s_changed.size());
+    for (u32 k = 0; k < g_decompCopyCount; k++) {
+        const DecompCopy& c = g_decompCopies[k];
+        for (const Data& d : s_data)
+            if (c.addr >= d.lo && c.addr + c.size <= d.lo + d.bytes.size()) checkCopy(c, d.bytes.data() + (c.addr - d.lo), false);
+    }
+    if (s_changed.size() != before) logf("mods", "%u more functions use constants the disc has other values for", u32(s_changed.size()) - before);
+}
+#else
+bool haveCopies() { return false; }
+void checkCopies(size_t, size_t) {}
+void compareCopies() {}
+constexpr u32 g_decompCopyCount = 0;
+#endif
 
 const Range* rangeAt(u32 a) {
     for (const auto& r : s_ranges)
@@ -154,7 +223,11 @@ bool addModule(const RelModule& m, u32 bss) {
         return false;
     }
     for (const auto& s : linked.sections) {
-        if (!s.exec || !s.fileOff) continue;
+        if (!s.fileOff) continue;
+        if (!s.exec) {
+            s_data.push_back({s.addr, m.addr, {file.begin() + s.fileOff, file.begin() + s.fileOff + s.size}});
+            continue;
+        }
         Range r;
         r.lo = s.addr;
         r.hi = s.addr + s.size;
@@ -183,15 +256,20 @@ bool buildImage() {
     s_imageTried = true;
     const u64 t0 = tbNow();
     s_ranges.clear();
+    s_data.clear();
     std::string dol, err;
     if (!discReadDolData(dol, err) || dol.size() < 0x100) {
         logf("mods", "cannot read main.dol to check the game's code: %s", err.c_str());
         return false;
     }
     const u8* d = reinterpret_cast<const u8*>(dol.data());
-    for (int i = 0; i < 7; i++) {  // text sections
+    for (int i = 0; i < 18; i++) {  // 7 text sections, 11 of data
         const u32 off = be32(d + i * 4), addr = be32(d + 0x48 + i * 4), size = be32(d + 0x90 + i * 4);
         if (!size || u64(off) + size > dol.size()) continue;
+        if (i >= 7) {
+            s_data.push_back({addr, 0, {d + off, d + off + size}});
+            continue;
+        }
         Range r;
         r.lo = addr;
         r.hi = addr + size;
@@ -228,6 +306,7 @@ void compareWithBuild(bool onlyModules) {
     }
     logf("mods", "the disc's game code%s: %u of this build's functions differ, %u are not in it", onlyModules ? " (modules)" : "",
          differ, missing);
+    compareCopies();
     if (differ + missing > 2000)
         logf("mods", "warning: that much of the game runs in the interpreter, which is much slower than the recompiled code");
 }
@@ -278,6 +357,27 @@ void report() {
     s_ticks = 0;
 }
 
+// R2_INTERPRET=<lo>-<hi>[,...] (tests): the functions there run in the interpreter, from the game's own code. A wrong
+// one among the converted functions is found by halving the range.
+void markForTest() {
+    static const char* spec = getenv("R2_INTERPRET");
+    if (!spec) return;
+    u32 n = 0;
+    for (const char* s = spec; *s;) {
+        char* end;
+        const u32 lo = u32(strtoul(s, &end, 16)), hi = *end == '-' ? u32(strtoul(end + 1, &end, 16)) : lo + 4;
+        for (u32 i = 0; i < g_funcCount; i++) {
+            const u32 a = g_funcTable[i].addr;
+            if (a < lo || a >= hi || (g_fnFlags[i] & kFnChanged)) continue;
+            g_fnFlags[i] |= kFnChanged;
+            s_changed.push_back(i);
+            n++;
+        }
+        if (end == s) break;
+        s = *end ? end + 1 : end;
+    }
+    if (n) logf("mods", "test: %u functions run in the interpreter (R2_INTERPRET=%s)", n, spec);
+}
 }  // namespace
 
 void boot(bool discMatchesBuild) {
@@ -301,6 +401,7 @@ void boot(bool discMatchesBuild) {
 
 void moduleLinked(u32 module, u32 bss) {
     setLive(module);
+    markForTest();
     for (const RelModule* m = g_relModules; m->path; m++) {
         if (m->addr != module) continue;
         const bool sameBss = m->bss == bss;
@@ -315,6 +416,7 @@ void moduleLinked(u32 module, u32 bss) {
             } else {
                 s_ranges.erase(std::remove_if(s_ranges.begin(), s_ranges.end(), [&](const Range& r) { return r.module == module; }),
                                s_ranges.end());
+                s_data.erase(std::remove_if(s_data.begin(), s_data.end(), [&](const Data& r) { return r.module == module; }), s_data.end());
                 if (!addModule(*m, bss)) return;
                 buildChunks();
             }
@@ -360,6 +462,10 @@ void retrace() {
             ch.seen = h;
             checkWords(ch.lo, ch.hi);
         }
+        if (haveCopies()) {
+            checkCopies(s_copyPos, s_copyPos + kCopiesPerRetrace);
+            s_copyPos = s_copyPos + kCopiesPerRetrace < g_decompCopyCount ? s_copyPos + kCopiesPerRetrace : 0;
+        }
     }
     if (s_retraces - s_lastReport >= kReportRetraces) {
         if (!s_changed.empty()) report();
@@ -375,11 +481,16 @@ void checkNow() {
     if (!s_imageOk) return;
     for (const auto& r : s_ranges)
         if (r.live) checkWords(r.lo, r.hi);
+    if (haveCopies()) checkCopies(0, g_decompCopyCount);
 }
 
 void touched(u32 addr, u32 len) {
     if (!g_codeWatch) return;
     checkWords(addr, addr + len);
+#ifdef R2_DECOMP
+    if (haveCopies())
+        for (size_t k = copyAt(addr); k < g_decompCopyCount && g_decompCopies[k].addr < addr + len; k++) checkCopies(k, k + 1);
+#endif
 }
 
 bool runChanged(Ctx& c, u32 addr, u32 index) {

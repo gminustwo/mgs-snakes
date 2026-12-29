@@ -40,7 +40,26 @@ constexpr u32 kPortArena = 0x8F000000, kPortArenaSize = 0x80000;
 // The game's pager runs on a stack of its own, after the arena (vm.cpp pageFault): a page fault
 // comes in the middle of a recompiled function, whose stack pointer may be in a host register only
 constexpr u32 kPagerStack = kPortArena + kPortArenaSize, kPagerStackSize = 0x10000;
-constexpr u32 kPortMapped = kPortArenaSize + kPagerStackSize;
+// Constants of the decompilation's functions that have no place in the game (tools/decomp.py DATA)
+constexpr u32 kDecompData = kPagerStack + kPagerStackSize, kDecompDataSize = 0x40000;
+static_assert(kDecompData == 0x8F090000);
+#ifdef R2_DECOMP
+extern const u8 g_decompData[];
+extern const u32 g_decompDataSize, g_decompFunctions;
+// The game's constants (numbers, texts, tables) those functions have copies of: the game's function reads them from its data,
+// where a mod may change them (code_patch.cpp). FNV-1a 32 of the bytes; users: indices in the function table.
+struct DecompCopy {
+    u32 addr;
+    u16 size;
+    u32 hash;
+    u32 first;
+    u16 users;
+};
+extern const DecompCopy g_decompCopies[];
+extern const u32 g_decompCopyCount;
+extern const u16 g_decompCopyUsers[];
+#endif
+constexpr u32 kPortMapped = kPortArenaSize + kPagerStackSize + kDecompDataSize;
 // The game's heap extension: 8 MiB of RAM right after MEM1 (physical 0x01800000-0x01FFFFFF,
 // cached 0x81800000 and uncached 0xC1800000, mapped with MEM1 like a 32 MiB console), which the
 // game is never told about (0x80000028 says 24 MiB) and only gets for an allocation its full
