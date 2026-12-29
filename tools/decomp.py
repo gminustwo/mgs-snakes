@@ -686,6 +686,9 @@ class Fn:
             self.set(dst, t, f'({signed(v[0], t)} {"<" if base == "smin" else ">"} {signed(v[1], t)} ? {v[0]} : {v[1]})')
         elif base == 'abs':
             self.set(dst, t, wrap(f'({signed(v[0], t)} < 0 ? 0u - {v[0]} : {v[0]})', t))
+        elif base in ('ucmp', 'scmp') and t == 'i32':
+            a, b = v[:2] if base == 'ucmp' else (signed(x, args[0][0]) for x in v[:2])
+            self.set(dst, t, f'u32(({a} > {b}) - ({a} < {b}))')
         elif base in ('fshl', 'fshr') and t in ('i32', 'i64'):
             w = width(t)
             self.set(dst, t, f'{base}{w}({v[0]}, {v[1]}, {v[2]})')
