@@ -578,6 +578,14 @@ void hle_ObjectPose(Ctx& c) {
     if (!orig) fatal("hle_ObjectPose: ObjectPose is not hooked at its symbols.txt address");
     using namespace fps;
     const u32 pose = c.r[3], obj = c.r[4];
+    // R2_LISTS_LOG=1: what the game's lists for drawing a swapped body come to (cast_model.cpp counts it beforehand)
+    static const bool listsLog = getenv("R2_LISTS_LOG") != nullptr;
+    if (listsLog && isMem1(obj) && isMem1(obj + 0x144) && isMem1(rd32(obj + 0x48)) && rd32(rd32(obj + 0x48) + 0x10) >> 24 == 1) {
+        static u32 seen[3];
+        const u32 now[3] = {rd32(obj + 0x13C), rd32(obj + 0x140), rd32(obj + 0x144)};
+        if (memcmp(seen, now, sizeof now)) logf("game", "lists of the body %08X: %d plain, %d blended, %d shadow", obj, int(now[0]), int(now[1]), int(now[2]));
+        memcpy(seen, now, sizeof now);
+    }
     const bool tilt = s_tiltObj && obj == s_tiltObj && s_tilt != 0.f;
     const bool turn = s_turnBack != 0.f && obj && (obj == s_turnObj || obj == s_turnArms);
     const u32 rots = (tilt || turn) && isMem1(pose) && isMem1(pose + 0x40) ? rd32(pose + 0x34) : 0;

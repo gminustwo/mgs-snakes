@@ -133,6 +133,8 @@ void set(const std::string& key, const std::string& value) {
         for (int i = 0; i < chars::kCount; i++)
             if (value == chars::kList[i].key) s.playAs = i;
     }
+    else if (key == "mgs2_path") s.mgs2Path = value;
+    else if (key == "mgs3_path") s.mgs3Path = value;
     else if (key == "mantis_card") {
         for (int i = 0; i < kMantisCardCount; i++)
             if (value == kMantisCardNames[i]) s.mantisCard = i - 1;
@@ -463,13 +465,16 @@ bool save() {
     fprintf(f, "background_audio=%d\n", s.backgroundAudio);
     fprintf(f, "# ask GitHub for a newer release at start (the menu offers to install it)\n");
     fprintf(f, "check_updates=%d\n", s.checkUpdates);
-    fprintf(f, "# the disc the game starts from: 1 or 2 (2 when its image is found)\n");
     fprintf(f, "# the game's text and subtitles: game (the disc's own), english, french, german, italian, spanish or japanese\n");
     fprintf(f, "language=%s\n", kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)]);
     fprintf(f, "# play as another character, with Snake's moves (from the next area): snake");
     for (int i = 1; i < chars::kCount; i++) fprintf(f, ", %s", chars::kList[i].key);
     fprintf(f, "\n");
     fprintf(f, "play_as=%s\n", chars::kList[std::clamp(s.playAs, 0, chars::kCount - 1)].key);
+    fprintf(f, "# your copies of Metal Gear Solid 2 and 3, for their characters: a PlayStation 2 disc image (.iso), or the Master\n");
+    fprintf(f, "# Collection's folder; empty: looked for in Steam's libraries and in this folder's \"characters\"\n");
+    fprintf(f, "mgs2_path=%s\n", s.mgs2Path.c_str());
+    fprintf(f, "mgs3_path=%s\n", s.mgs3Path.c_str());
     fprintf(f, "# Discord Rich Presence: your Discord profile shows where Snake is (through the Discord app on this PC)\n");
     fprintf(f, "discord_presence=%d\n", s.discordPresence);
     fprintf(f, "# auto (the system's speaker setup), stereo (Pro Logic II matrix-encoded), 5.1 or 7.1\n");

@@ -114,12 +114,19 @@ the quick ones: resume, the save state slot, save and load.
   "Snake's body" draws his own body too (off by default: his animations were not made for a
   first-person view). The codec, cutscenes, crawling through ducts and the game's other first-person
   views keep the game's own camera.
-- **Play as another character.** GAME > "Play as" puts Snake's moves on another character's body:
-  Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
+- **Play as another character.** The CHARACTERS page shows every character turning in front of you
+  and puts Snake's moves on their body: Meryl, Otacon, Liquid Snake, Revolver Ocelot, Sniper Wolf (also in her parka), Psycho Mantis,
   Vulcan Raven, the Ninja, Kenneth Baker, the DARPA Chief, or a Genome Soldier (arctic gear,
   parka, heavy armor or hazmat suit). The bodies are the game's own, read from your disc, with
   their own hair, coats and belt gear in place of Snake's bandana and pouches. The change applies
   at the next area or loaded save. Cutscenes keep Snake.
+- **Characters of Metal Gear Solid 2 and 3.** With your own copy of those games, 35 characters of
+  *Sons of Liberty* (Raiden, Pliskin, Olga, Fortune, Vamp, Fatman, Solidus and more) and 36 of
+  *Snake Eater* (Naked Snake, The Boss, EVA, Ocelot, Volgin, the Cobras and more) are on the
+  CHARACTERS page too. Metal Gear Solid 2 is read from the Master Collection on Steam (found by
+  itself) or a PlayStation 2 disc image, Metal Gear Solid 3 from a PlayStation 2 disc image: choose
+  it on the page, or put the `.iso` in the `characters` folder next to your saves. Nothing of
+  either game comes with this program, and nothing is written to your copy.
 - **Psycho Mantis.** Move the controller to port 2, 3 or 4 from the menu, and choose which games
   he finds on your memory card and how many saves he counts. The menu also has Meryl's codec
   frequency, for anyone without the case's back.
