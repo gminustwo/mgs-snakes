@@ -1702,8 +1702,8 @@ void pageGame(settings::Settings& s) {
                   "once: the game goes straight on to the scenes after it and the results."))
         s_changed = true;
     if (toggleRow("Skip the mission log", s.skipMissionLog,
-                  "After a save loads, the game's question \"Read Mission Log?\" is answered NO for you: the game "
-                  "goes straight on to where you saved."))
+                  "After a save loads, the game does not ask \"Read Mission Log?\": it goes straight on to where you "
+                  "saved."))
         s_changed = true;
     {
         const bool sel = rowBegin("Letterbox",

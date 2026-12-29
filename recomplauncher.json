@@ -134,7 +134,7 @@
     },
     {
       "id": "skip_mission_log", "label": "Skip the mission log", "group": "Game",
-      "help": "After a save loads, the game's question \"Read Mission Log?\" is answered NO for you: the game goes straight on to where you saved.",
+      "help": "After a save loads, the game does not ask \"Read Mission Log?\": it goes straight on to where you saved.",
       "choices": [
         { "label": "Off", "set": { "skip_mission_log": "0" } },
         { "label": "On", "set": { "skip_mission_log": "1" } }

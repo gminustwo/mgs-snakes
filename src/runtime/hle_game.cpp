@@ -764,32 +764,45 @@ void hle_FirstPersonView(Ctx& c) {
     }
 }
 
-// --- Skip the mission log (setting skip_mission_log; the user, 2026-12-21) ----------------------------
-// After a save loads the load screen asks "Read Mission Log?" (YES / NO, YES first). Its object (LoadMenuUpdate r3, every
-// frame) keeps its step at +0x8C - 10 while it asks (memory dumps with YES and with NO chosen: 2 the save list, 5 "Load
-// file?", 6-8 reading the card, 0x13-0x15 starting the game after NO) - and the cursor at +0x97 (0 YES, 1 NO). With the
-// setting the port moves the cursor to NO and presses A once for the player, through the game's own menu; a moment
-// after the question appears (the menu takes no press while it fades in), again if it is still there a second later.
+// --- Skip the mission log (setting skip_mission_log; the user, 2026-12-21 and 2026-12-29) --------------
+// Once a save is read the load screen puts up "Read Mission Log?" and waits (LoadMenuUpdate r3, the decompilation's
+// CardScreen: state kCardWorks -> kCardLoaded). With the setting that step is left out: as the game goes to the question,
+// its movement (the last one queued) and its text are taken back, and what the game does for NO is done in the same
+// frame - the title screen ends, the script's function gets 0, the chosen row and the slot's mark leave. The same
+// offsets and names of movements in every release.
 void hle_LoadMenuUpdate(Ctx& c) {
-    static const GuestFn orig = lookupOrig(gameSym("LoadMenuUpdate"));
+    static const GuestFn orig = lookupOrig(gameSym("LoadMenuUpdate")), titleSend = lookupFn(gameSym("TitleSend"));
     if (!orig) fatal("hle_LoadMenuUpdate: LoadMenuUpdate is not hooked at its symbols.txt address");
-    constexpr u32 kStep = 0x8C, kCursor = 0x97, kMissionLogQuestion = 10;
-    const u32 obj = c.r[3];
-    static u32 askedAt = 0;
-    if (settings::get().skipMissionLog && isMem1(obj) && isMem1(obj + 0x100) && rd32(obj + kStep) == kMissionLogQuestion &&
-        rd8(obj + kCursor) <= 1) {
-        const u32 now = viRetraceCount();
-        if (!askedAt) askedAt = now;
-        wr8(obj + kCursor, 1);
-        const u32 since = now - askedAt;
-        if (since == 20 || (since >= 80 && since % 60 == 20)) {
-            input::tapForGame(PAD_BUTTON_A, 6);
-            if (since == 20) logf("game", "Read Mission Log? answered NO (setting skip_mission_log)");
-        }
-    } else {
-        askedAt = 0;
-    }
+    constexpr u32 kKind = 0x34, kQueue = 0x40, kQueueWrite = 0x68, kIsTwoLines = 0x70, kResult = 0x88, kState = 0x8C, kHasText = 0x90,
+                  kFirst = 0x134, kSlot = 0x340, kChosen = 0x434A, kSize = 0x13E60;  // (CardScreen)
+    constexpr u32 kKindLoads = 0, kWorks = 9, kLoaded = 10, kLeaves = 19;
+    constexpr u32 kTitleEnd = 7;
+    constexpr u32 kQuestionComes = 0xF394B1, kRowLeaves = 0xA4E93A, kMarkLeaves = 0x5A7E60;  // (+ the row, + the slot)
+    const u32 self = c.r[3];
+    const bool works = settings::get().skipMissionLog && titleSend && isMem1(self) && isMem1(self + kSize) &&
+                       rd32(self + kKind) == kKindLoads && rd32(self + kState) == kWorks;
     orig(c);
+    if (!works || rd32(self + kState) != kLoaded) return;
+    u32 write = rd32(self + kQueueWrite);
+    const u32 last = (write + 9) % 10;
+    const u32 row = u32(s8(rd8(self + kChosen))) - rd32(self + kFirst), slot = rd8(self + kSlot);
+    if (write >= 10 || rd32(self + kQueue + 4 * last) != kQuestionComes || row > 8 || slot > 1) {
+        logf("game", "Read Mission Log?: the load screen is not as expected, the question stays");
+        return;
+    }
+    write = last;
+    for (const u32 movement : {kRowLeaves + row, kMarkLeaves + slot}) {
+        wr32(self + kQueue + 4 * write, movement);
+        write = (write + 1) % 10;
+    }
+    wr32(self + kQueueWrite, write);
+    wr32(self + kHasText, 0);
+    wr32(self + kIsTwoLines, 0);
+    wr32(self + kResult, 0);
+    wr32(self + kState, kLeaves);
+    c.r[3] = kTitleEnd;
+    titleSend(c);
+    logf("game", "Read Mission Log?: not asked (setting skip_mission_log)");
 }
 
 // --- Run on diagonals (issue #12) ------------------------------------------------------------

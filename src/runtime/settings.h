@@ -178,7 +178,7 @@ struct Settings {
     // The staff roll at the end ends as it starts (issue #64; hle_StaffRollUpdate): the game goes on to the
     // scenes after it and the results
     bool skipCredits = false;
-    // The question after a save loads, "Read Mission Log?", answered NO for the player (hle_LoadMenuUpdate)
+    // The question after a save loads, "Read Mission Log?", left out (hle_LoadMenuUpdate)
     bool skipMissionLog = false;
     // First-person mode (fps_mode.cpp): in play the camera is Snake's eyes and the right stick or the mouse looks around;
     // the codec, cutscenes, menus and the game's own first-person view keep the game's camera
