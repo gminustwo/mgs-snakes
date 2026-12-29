@@ -7,8 +7,10 @@
 8001E46C  # OSGetStackPointer: it calls a function on another stack
 8001E2A4  # OSSaveFpuContext: the registers of a context; clang only gets the bookkeeping
 8001E4C8  # OSInitContext: the registers of a context; clang only gets the bookkeeping
+8001DC60  # LCDisable: throws the cache away without writing it back
 80024FB4  # DBExceptionDestination: entered by an exception, or copied to its vector
 8001CA00  # OSDebugJump: entered by an exception, or copied to its vector
+8001CAD0  # OSDefaultExceptionHandler: entered by an exception, or copied to its vector
 8001CACC  # OSExceptionVectorEnd: entered by an exception, or copied to its vector
 800237C8  # SystemCallVectorEnd: entered by an exception, or copied to its vector
 8004982C  # VMSetSdr1End: entered by an exception, or copied to its vector
