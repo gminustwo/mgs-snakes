@@ -378,10 +378,11 @@ void fiberEntry(HostFiber* f) {
     s_recs[ctx] = Rec{f, Kind::Running, nullptr, nullptr};
     const u32 pc = rd32(ctx + kSrr0);
     logf("thread", "fiber %d starts context %08X at %s (sp=%08X)", f->id, ctx, describeAddr(pc).c_str(), c.r[1]);
+    const u32 back = c.lr;      // (a function from the decompilation does not put LR back)
     dispatch(c, pc);
     // The entry returned: continue at LR (OSExitThread), as blr would.
-    dispatch(c, c.lr);
-    fatal("thread context %08X ran past its exit (lr=%08X)", ctx, c.lr);
+    dispatch(c, back);
+    fatal("thread context %08X ran past its exit (lr=%08X)", ctx, back);
 }
 
 // Fibers nothing can resume any more go back to the pool. A fiber is resumed only through a
