@@ -1,0 +1,15 @@
+7F3F9EF8 RollUpdate
+7F3F9F34 RollEnd
+7F3F9F54 RollRun
+7F3F9F7C RollBegin              # message 0
+7F3F9FA4 RollStop               # message 1
+7F3F9FDC RollSetPlace           # message 0x8000
+7F3FA028 RollMakeModel
+7F3FA120 RollDropModel
+7F3FA160 RollShow               # begin of phase 1
+7F3FA174 RollFrame              # frames of phase 1
+7F3FA344 RollInit
+7F3FA41C RollMessage
+7F3FA48C NewRollingModel        # guess at what it is. A scene makes it (Game/SceneThingsC.c)
+7F494960 sPhases
+7F494970 sModels

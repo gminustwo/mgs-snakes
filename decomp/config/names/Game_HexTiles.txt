@@ -1,0 +1,10 @@
+7F2D4578 HexTilesPlace
+7F2D47C8 HexTilesMakeFill
+7F2D48BC HexTilesMakeEdges
+7F2D49B0 HexTilesUpdate
+7F2D4CCC HexTilesEnd
+7F2D4D24 HexTilesInit
+7F2D4E40 NewHexTiles         # made by TwinGunShot where it hits (a guess from its shape)
+7F4862F8 sFill
+7F486358 sEdge
+7F4863C8 sPlaces

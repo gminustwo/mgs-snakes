@@ -1,0 +1,4 @@
+7F1E0A28 GunFumesUpdate         # set by NewGunFumes
+7F1E0BA8 GunFumesEnd            # the same
+7F1E0BAC GunFumesInit
+7F1E0BD0 NewGunFumes            # guess

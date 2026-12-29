@@ -1,0 +1,5 @@
+7F11B94C HolsterShow       # hides it with its owner, changes its model
+7F11BAEC HolsterUpdate
+7F11BB50 HolsterEnd
+7F11BB9C HolsterInit
+7F11BCA8 NewHolster        # called where a guard gets his gun; the part it hangs on is a guess

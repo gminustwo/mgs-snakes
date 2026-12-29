@@ -1,0 +1,18 @@
+7F008E34 BreakableBurst
+7F009238 BreakableShow
+7F009268 BreakableStartTimers
+7F0092D4 BreakableHit         # what the target calls
+7F00953C BreakableUpdate
+7F009660 BreakableEnd
+7F0096A0 BreakableMakeTarget
+7F009814 BreakableInit
+7F009E04 MatrixTurn
+7F009F64 IntsToVec4
+7F009FB8 IntsToFloat
+7F009FE8 IntToFloat
+7F009FF8 NewBreakable         # (name, map), from a script
+7F46F910 sSplinterLife
+7F46F914 sSplinterScale
+7F46F918 sSplinterSpeed
+7F46F91C sSplinterColor
+8054A188 sRotation

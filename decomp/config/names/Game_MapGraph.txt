@@ -1,0 +1,10 @@
+7F2462C0 MapGraphMessage
+7F246360 MapGraphFindBars
+7F24642C MapGraphBars
+7F246920 MapGraphStay
+7F24697C MapGraphWatch
+7F2469DC MapGraphUpdate
+7F246A64 MapGraphMove
+7F246BDC MapGraphEnd
+7F246C08 MapGraphInit
+7F246CA4 NewMapGraph

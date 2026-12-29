@@ -1,0 +1,5 @@
+7F199138 SceneReadFigure
+7F1992E4 SceneEndFigure
+7F19938C SceneTellFigure
+7F19A85C NewSceneActor
+7F1993CC FigureFind

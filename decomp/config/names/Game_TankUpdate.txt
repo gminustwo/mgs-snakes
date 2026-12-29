@@ -1,0 +1,6 @@
+7F02A8B8 TurnsToRadians
+7F02AAC8 FindSnakeWay
+7F02AC20 TankUpdate              # NewTank gives them to its actor
+7F02B878 TankEnd
+7F470988 sLeftDust
+7F470998 sRightDust

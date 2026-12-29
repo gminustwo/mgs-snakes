@@ -1,0 +1,6 @@
+7F2D4EF8 StreakCorners
+7F2D50A4 HitStreaksUpdate
+7F2D52E0 HitStreaksEnd
+7F2D5304 HitStreaksInit
+7F2D5718 NewHitStreaks       # made by TwinGunShot where it hits a wall
+7F486438 kUp

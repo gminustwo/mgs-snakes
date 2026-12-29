@@ -1,0 +1,5 @@
+7F212C80 SpotStays
+7F212CE0 RadarSpotUpdate        # set by NewRadarSpot
+7F212DF0 RadarSpotInit
+7F212FD0 RadarSpotEnd           # the same
+7F213008 NewRadarSpot           # (name, map), from a script (hash 836975)

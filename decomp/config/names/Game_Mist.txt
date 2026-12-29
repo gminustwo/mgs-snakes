@@ -1,0 +1,24 @@
+7F00EF14 BoxHasBall
+7F00EF80 MistBlow                # called by 7F1EBC4C with a place and a radius
+7F00F070 MistAddWalker           # called for Snake by MistInit, and by 7F062C60
+7F00F134 WalkersMove
+7F00F1E8 WalkersFind
+7F00F308 WalkersBlow
+7F00F3B4 PatchBlow
+7F00F4C0 SpriteBlow
+7F00F5B8 sqrtf                   # the library's: three steps from frsqrte. The whole module calls this copy
+7F00F628 PatchMove
+7F00FB4C MistMessages
+7F00FC08 MistUpdate
+7F00FD10 MistEnd
+7F00FD74 PatchMakePrim
+7F00FE30 SpriteStart
+7F010184 PatchStart
+7F010298 MistReadScript
+7F0103F4 MistInit
+7F0104EC NewMist                 # script command (table 7F46EFEC)
+80555F88 gMist
+80580B60 gSnakeControl           # his place, step and size; compared with the entries of 80556FF0
+7F114EE0 MatrixTranspose         # calls the library's 4 x 4 transpose
+7F00FAF4 cosf                    # the library's, like sqrtf
+80017E28 cos                     # goes to the library's cosine kernel for small arguments (80018390 to the sine's)

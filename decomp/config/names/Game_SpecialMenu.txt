@@ -1,0 +1,67 @@
+7F30B6C4 SpecialDrawBox         # as PhotoDrawBox
+7F30B9B4 SpecialAnswer          # as PhotoAnswer, for two of the pages
+7F30C1A4 SpecialTell            # (self, page, value) to the script's function
+7F30C1F4 FramesToTime
+7F30C2D4 MainRun
+7F30C730 AlbumShowPhoto
+7F30C7B4 FindPlace              # a photo's, by its story, eye and angles
+7F30C8D8 AlbumOpenPhoto
+7F30CA8C AlbumShowTitle
+7F30CC08 AlbumShowColor
+7F30CCFC AlbumLoadPage
+7F30CE08 AlbumCardIsGone
+7F30CEA4 AlbumLoad
+7F30D034 AlbumRun
+7F30ECAC TagsClear
+7F30ECFC TagsCount
+7F30EDBC TagsRead               # from the text 6E4D93: name, birthday, blood type of each dog tag
+7F30EF44 TagsShow
+7F30F144 TagsRun
+7F30FD60 CodeFrames
+7F30FD7C TimesShow
+7F310020 TimesRun
+7F3103E8 AskRun
+7F31057C PickRun
+7F310924 DrawText
+7F310988 DrawHelp
+7F3109EC SpecialRun
+7F310B44 SpecialUpdate
+7F310C78 TagsLayoutEvent
+7F310E00 MainLayoutEvent
+7F311174 TimesLayoutEvent
+7F311430 SpecialEnd
+7F3114F8 SpecialBegin
+7F311A18 SpecialInit
+7F311D6C PlacesRead             # from the text 6F289C
+7F311E94 NewSpecialMenu
+7F31209C BossTimesSet           # in a table of what scripts can call (7F46EADC)
+7F468400 kTagUp
+7F468430 kTagDown
+7F4686E0 kLevelShown
+7F468710 kMainLeaves
+7F468724 kMainUp
+7F468738 kMainDown
+7F468758 kPhotoUp
+7F468768 kPhotoDown
+7F468778 kLetterLeft
+7F4687A4 kLetterRight
+7F4687D0 kLetterDone
+7F468800 kColorUp
+7F46880C kColorDown
+7F468818 kListLeft
+7F46882C kListRight
+7F468840 kTimeRows
+7F46886C kTimeMinutes
+7F468898 kTimeSeconds
+7F4688C4 kTimeHundredths
+7F4688F0 kLevelUp
+7F4688FC kLevelDown
+7F468908 kTimesOther
+7F468910 kAskOther
+7F468918 kPickChosen
+7F468928 kPickShown
+7F468938 kTagPictureNames
+7F4896D4 kAhead
+7F489768 kBloodTypes
+80581418 sFlags
+80581440 sTimes

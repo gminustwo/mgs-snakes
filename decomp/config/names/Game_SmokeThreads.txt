@@ -1,0 +1,5 @@
+7F40ED3C SmokeThreadsUpdate
+7F40EDE4 SmokeThreadsEnd
+7F40EDF0 SmokeThreadsInit
+7F40EE50 SmokeThreadsMessage
+7F40EF10 NewSmokeThreads        # fn_7F1AF19C (Game/SceneEffects.c) makes it

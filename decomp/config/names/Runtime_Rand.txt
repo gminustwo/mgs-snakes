@@ -1,0 +1,3 @@
+800147F0 srand
+8027DDC8 sSeed
+800147F8 rand                  # 0 to 0x7FFF

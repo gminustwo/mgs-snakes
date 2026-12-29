@@ -1,0 +1,6 @@
+7F419684 SmokeSpoutUpdate
+7F419730 SmokeSpoutEnd
+7F41973C SmokeSpoutSetCloud
+7F419868 SmokeSpoutInit
+7F419904 SmokeSpoutMessage
+7F419BC0 NewSmokeSpout          # makes a PuffCloud every other frame

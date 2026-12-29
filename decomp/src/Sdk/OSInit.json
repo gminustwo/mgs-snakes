@@ -1,0 +1,13 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OSInitFloats": "the game sets every float register to 0, which C can't; the stand-in for clang only turns the floats on, through functions of PPCArch",
+  "OSInit": "the game's compiler put OSGetConsoleType into it, clang calls it",
+  "OSDebugIntegrator": "assembly that starts from the state an exception leaves; clang gets an empty one",
+  "OSDebugJump": "assembly that starts from the state an exception leaves; clang gets an empty one",
+  "OSExceptionVector": "assembly that starts from the state an exception leaves; clang gets an empty one",
+  "OSExceptionVectorDebug": "assembly that starts from the state an exception leaves; clang gets an empty one",
+  "OSExceptionVectorNumber": "assembly that starts from the state an exception leaves; clang gets an empty one",
+  "OSDefaultExceptionHandler": "assembly in the game that saves the registers it was entered with; the stand-in for clang does not"
+ }
+}

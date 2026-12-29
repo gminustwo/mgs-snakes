@@ -1,0 +1,12 @@
+7F3C4748 BoxOutside             # (matrix, box, ?, world, model part, flags) -> 0: in the picture, 1: partly, 2: outside
+7F3C4AA8 TransformPoint         # as the one of Engine/Transform.c, with a matrix of this file's own
+7F3C4B08 TransformSet           # likewise
+7F3C4B38 BoxDepth
+7F3C4C44 ObjectPlaceWhole
+7F3C4F2C ObjectSeeParts
+7F3C5270 ObjectPlaceMoved
+7F3C5348 ObjectPlaceTurned
+7F3C54A8 ObjectPlace
+7F3C57CC ObjectPlaceShadow
+7F3C58B4 ObjectsPlace           # in the channels' tables of passes (7F493078)
+805A15C0 sTransform

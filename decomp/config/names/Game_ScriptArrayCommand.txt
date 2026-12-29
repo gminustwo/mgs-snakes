@@ -1,0 +1,1 @@
+7F2DA09C ArraySetCommand        # in the script's table as D28272

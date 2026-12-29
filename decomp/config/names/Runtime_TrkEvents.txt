@@ -1,0 +1,6 @@
+800073C4 TrkFreeEvent           # from Red Two (Sdk/TrkEvents), as the others
+800073E8 TrkMakeEvent
+80007400 TrkPostEvent
+800074E0 TrkGetEvent
+80007594 TrkInitEvents
+801E93C0 sEvents

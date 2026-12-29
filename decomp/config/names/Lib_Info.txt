@@ -1,0 +1,9 @@
+8005A670 vorbis_synthesis_headerin      # Tremor 2003-03-30 (Xiph), info.c
+8005A7C0 _vorbis_unpack_books
+8005AB7C _vorbis_unpack_comment
+8005ACEC _vorbis_unpack_info
+8005AE30 vorbis_info_clear
+8005B010 vorbis_info_init
+8005B064 vorbis_comment_clear
+8005B138 vorbis_comment_init
+8005B160 _v_readstring

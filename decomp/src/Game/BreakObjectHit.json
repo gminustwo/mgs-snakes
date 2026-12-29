@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "BreakThingHit": "a pointer is read before it is known whether it is needed: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. It is only ever set as the function of a thing's target, by NewPutBreakObject's part in BreakObjectInit, together with that thing"
+ }
+}

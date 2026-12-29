@@ -1,0 +1,12 @@
+7F008354 ToppleRunScript
+7F0083A0 ToppleStart
+7F0084A8 ToppleHit            # what the target calls
+7F00853C ToppleDepth          # how far the lowest corner of its box is below the middle, as it is turned now
+7F0085C8 ToppleUpdate
+7F0087B8 ToppleEnd
+7F0087F8 ToppleMakeTarget
+7F0089F0 ToppleInit
+7F008D18 IntsToVec4
+7F008D6C IntsToFloat
+7F008D9C IntToFloat
+7F008DAC NewTopple            # (name, map), from a script; model 0x659198

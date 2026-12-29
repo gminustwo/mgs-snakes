@@ -1,0 +1,25 @@
+# The frequencies that the codec remembers, and the list of them: src/Game/CodecMemory.c
+7F1968F8 CodecMemoryText
+7F196948 CodecMemoryCount
+7F19697C CodecMemoryFrequency
+7F1969BC CodecMemorySet
+7F1969FC CodecMemoryChoose
+7F196AA4 MemoryUpdate
+7F196AA8 MemoryEnd
+7F196B68 MemoryShow
+7F196B94 MemoryDraw
+7F196D2C MemoryMakeText
+7F196FE0 MemoryMakeLine
+7F197020 MemoryShowPicture
+7F197030 MemoryMakeFrequency
+7F1971D4 MemoryInit
+7F197464 NewCodecMemory
+7F197518 CodecMemoryClear
+7F47D088 sBoxes
+7F47D0A8 sPlaces
+7F47D0C8 sDigits
+7F47D0F0 sMemories
+7F47D130 gCodecMemoryLine
+80573290 sList
+80573294 sLineOf
+805732B4 sEntryOn

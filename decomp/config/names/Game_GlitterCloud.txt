@@ -1,0 +1,6 @@
+7F1782F4 SinFolded              # Engine/Math.h
+7F17838C GlitterCloudUpdate     # set by NewGlitterCloud
+7F1784E4 GlitterCloudEnd        # the same
+7F178520 GlitterCloudFill
+7F1787C8 GlitterCloudInit
+7F178854 NewGlitterCloud        # its picture is "w00_sky_add_alp"

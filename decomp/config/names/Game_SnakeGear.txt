@@ -1,0 +1,6 @@
+7F29D408 SnakeTakeWeapon       # the one in gState
+7F29D6E0 SnakeChangeWeapon     # to what the player has chosen, if he can
+7F29DA3C SnakeTakeItem
+7F29DCAC SnakeChangeItem       # to what the player has chosen, if he can
+7F29DF8C SnakePutWeaponAway
+7F29E014 SnakePutItemAway

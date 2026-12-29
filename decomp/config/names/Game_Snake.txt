@@ -1,0 +1,25 @@
+7F2B76A4 SnakeUpdateLife        # what he gets and loses, a ration that he eats by himself, his death, and when his bar goes
+7F2B7CB4 RationLife             # the file's own copy of the one in Game/ItemWindow.c
+7F2B7CE4 SnakeActs              # messages, pads, what he does, and what others see of him
+7F2B8934 SnakeUpdate
+7F2B9838 SnakeEnd
+7F2B9980 SnakeInitControl
+7F2B9BD4 SnakeGear              # the function's own name
+7F2B9CBC SnakeInitBody
+7F2B9F88 NewSnakeLags
+7F2B9FB4 SnakeInitPose
+7F2BA4F8 SnakeInitTargets
+7F2BA660 SnakeInitRadar
+7F2BA694 SnakeInitCameras
+7F2BA6BC SnakeBlend
+7F2BA6F0 SnakeNewEyes
+7F2BA7EC SnakeNewCorner
+7F2BA870 SnakeNewEyes2
+7F2BA95C SnakeInitArms
+7F2BAD70 SnakeInitPad
+7F2BADAC SnakeInit
+7F2BB0B0 NewSnake
+7F48605C sArms
+7F466B74 kGear
+7F2BB18C SnakePlace            # NULL: he isn't there
+7F2BB1B8 SnakeInJeep

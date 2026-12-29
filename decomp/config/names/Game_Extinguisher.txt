@@ -1,0 +1,10 @@
+7F1EFB80 ExtinguisherMakeCloud
+7F1EFCF8 ExtinguisherEnd
+7F1EFD9C ExtinguisherMakeSprites
+7F1EFE80 PuffBounce
+7F1F011C ExtinguisherSpray
+7F1F0C24 ExtinguisherUpdate
+7F1F0E04 ExtinguisherShot
+7F1F0FC0 ExtinguisherHit
+7F1F1100 ExtinguisherInit
+7F1F1C1C NewExtinguisher        # the actor 0x2DFB3F of the scripts: bursts when it is shot, its hose flails and sprays; a guess from all that

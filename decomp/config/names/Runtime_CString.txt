@@ -1,0 +1,4 @@
+800148A8 strchr # as in Red Two (Sdk/CString)
+800148D8 strncmp
+80014A6C strncpy
+80014A40 strcat

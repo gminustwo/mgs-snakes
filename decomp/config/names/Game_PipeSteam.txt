@@ -1,0 +1,26 @@
+7F1FDE2C PipeSteamCovers         # projects each sprite's half width and height and multiplies them
+7F1FE060 PipeSteamUpdate         # set by NewPipeSteam
+7F1FE77C Random01
+7F1FE7C4 Random
+7F1FE7E8 PrimUseTexture
+7F1FE81C PipeSteamEnd
+7F1FE850 PipeSteamMakePrim
+7F1FE94C PipeSteamMakeTargets
+7F1FEB28 PipeSteamInit
+7F1FF050 DirectionsMeet
+7F1FF098 NewPipeSteam            # that it is steam from pipes is a guess: puffs, drops on the lens, damage, the item 42
+7F1FF174 PipeSteamTable          # in the table of the stages' commands, 7F46EC6C; returns itself
+7F1FF1B4 NewPipeSteamHurts
+7F1FF2C4 NewPipeSteamLong
+7F1FF3D4 PipeSteamHurtsTable     # 7F46EC8C
+7F1FF414 PipeSteamLongTable      # 7F46E7F4
+7F1FF454 NewPipeSteamColored     # called by a cutscene's function, 7F1B8A34
+7F1FF554 PipeSteam1Table         # 7F46F06C
+7F1FF594 NewPipeSteam1
+7F1FF6B8 PipeSteam2Table         # 7F46F12C
+7F1FF6F8 NewPipeSteam2
+8057F4F8 sSound
+8057F4FC sIsPipe1
+8057F500 sCoveredBefore
+8057F504 sCovered
+8057F508 sFrame

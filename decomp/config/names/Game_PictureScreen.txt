@@ -1,0 +1,26 @@
+7F2E2BA8 SinFolded              # its own copy, before its first caller
+7F2E2C40 PictureScreenPlain
+7F2E2C5C PictureScreenIsMissing
+7F2E2C70 PictureScreenAdd
+7F2E2CD0 PictureScreenRemove
+7F2E2D38 PicturesDraw           # a chain of pictures and all that hang on them, into the screen's display lists
+7F2E3F64 GXEnd
+7F2E3F68 GXTexCoord2s16
+7F2E3F78 GXColor1u32
+7F2E3F84 GXPosition2s16
+7F2E415C PictureAlloc
+7F2E41A0 PictureFree
+7F2E41D4 PictureAllocFunc
+7F2E41F8 PictureFreeFunc
+7F2E421C ScreenAlloc
+7F2E423C ScreenFree
+7F2E43A4 OverlayDraw
+7F2E44D4 PictureScreenUpdate
+7F2E4588 PictureScreenEnd
+7F2E4628 PictureScreenHook      # the call that draws the pictures of one order
+7F2E46E8 PictureScreenInit
+7F2E4858 NewPictureScreen
+80581120 gPictureScreen
+80581140 sWhiteTexture
+80581180 sWhitePixels
+7F4865F8 sNotIn

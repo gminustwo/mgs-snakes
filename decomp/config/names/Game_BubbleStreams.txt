@@ -1,0 +1,6 @@
+7F35BE3C BubbleStreamsMessages
+7F35BEBC BubbleStreamsUpdate    # set by NewBubbleStreams
+7F35C2DC BubbleStreamsEnd       # the same
+7F35C330 BubbleStreamsMakePrim
+7F35C4A0 BubbleStreamsInit
+7F35C618 NewBubbleStreams       # guess: its sprites rise to 80556DEC, the height of the water; made at 7F35ECE0 and 7F42F918

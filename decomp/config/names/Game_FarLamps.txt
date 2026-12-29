@@ -1,0 +1,6 @@
+7F1F9278 FarLampsMakePrim
+7F1F9368 FarLampsUpdate
+7F1F96D4 FarLampsEnd
+7F1F9734 FarLampsHit              # what its targets call
+7F1F97C0 FarLampsInit             # reads the options t, u, s, p, z
+7F1F9B20 NewFarLamps              # ActorNew with these functions; in the table of all actors

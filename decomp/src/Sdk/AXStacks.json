@@ -1,0 +1,6 @@
+{
+  "mwcc": ["-O4,p", "-inline", "auto"],
+  "differs": {
+    "AXFreeVoice": "the game's compiler puts AXPushFree into it, clang calls it: the registers and memory get the same"
+  }
+}

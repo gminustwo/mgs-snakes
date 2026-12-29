@@ -1,0 +1,13 @@
+7F4555B0 RandomWhole          # both ends can come
+7F4555FC Random
+7F455620 RandomTimes           # RandomWhole times a number
+7F4556A4 VecSize                # only calls PSVECMag
+7F4556C4 VecApart               # the same code as Engine/Vector.c's VecDistance
+7F4556F0 VecMix
+7F45573C VecAcross
+7F455800 VecTurnYZ
+7F455884 VecTurnYX
+7F455908 VecsScatter
+7F455A50 VecAlong
+7F455AC8 VecTowards
+7F455B50 ColorToFloats

@@ -1,0 +1,2 @@
+7F2D2E48 HeapSpacerUpdate
+7F2D2E6C HeapSpacerEnd

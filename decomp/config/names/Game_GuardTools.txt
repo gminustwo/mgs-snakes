@@ -1,0 +1,7 @@
+7F47C538 gFromHead
+7F1747B8 ScriptVector
+7F173B68 Random
+7F173C9C ObjectUseTextures
+7F173E20 AbsF
+80572F58 gZoneLengths
+7F173EA8 MatrixReadPlace

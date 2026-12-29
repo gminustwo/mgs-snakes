@@ -1,0 +1,14 @@
+7F02CE74 TankCameraIsBusy        # shows a track or the hatch, or did less than 30 frames ago
+7F02CED4 NewTankCamera           # called through the table of the script's commands
+7F02D1C4 TankCameraUpdate
+7F02E1A4 TankCameraEnd
+7F02E1E0 ShowTurret              # Tank.xdf4_ 2
+7F02E478 ShowHatch               # Tank.xdf4_ 3 and Tank.mHatchTime; "hatch" is a guess
+7F02E6DC ShowTrack               # Tank.mTrackTime
+7F02E934 ShowFightFar
+7F02EB3C ShowFight
+7F02ED48 CameraGo                # (camera, eye, target, how)
+7F02F368 Follow                  # (to, from, goal, least, most)
+7F02F690 MatrixGetPose           # (place, angles, matrix)
+80557710 gTankCamera
+80557708 gTank

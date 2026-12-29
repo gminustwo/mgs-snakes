@@ -1,0 +1,25 @@
+7F11DBDC GunPlace
+7F11DD3C CarriedGunFindBack
+7F11DDA4 CarriedGunFindHand
+7F11DE74 CarriedGunToBack
+7F11DF20 CarriedGunToHand
+7F11DFC4 CarriedGunInHand
+7F11E0AC CarriedGunGoesToBack
+7F11E110 CarriedGunOnBack
+7F11E178 CarriedGunGoesToHand
+7F11E220 CarriedGunMove        # by its state
+7F11E284 CarriedGunShow
+7F11E318 CarriedGunUpdate
+7F11E3A0 CarriedGunEnd
+7F11E3F0 CarriedGunInit
+7F11E790 NewCarriedGun         # called where a guard gets his gun
+7F47ADC0 sPlace1
+7F47ADD0 sAngles1
+7F47ADD8 sPlace2
+7F47ADE8 sAngles2
+7F47ADF0 sPlace3
+7F47AE00 sAngles3
+7F47AE08 sPlace4
+7F47AE18 sAngles4
+7F47AE20 sPlaceKind
+7F47AE30 sAnglesKind

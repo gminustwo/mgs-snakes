@@ -1,0 +1,5 @@
+7F23AA50 BlastDamageUpdate      # set by 7F23ADAC
+7F23AAB8 WasHit
+7F23AAF4 BlastDamageHit         # the boxes' function: takes the hit back when a wall is between
+7F23AE48 BlastDamageInit
+7F23AF70 BlastDamageMakeTargets

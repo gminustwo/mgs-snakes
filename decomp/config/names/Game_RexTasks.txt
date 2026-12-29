@@ -1,0 +1,36 @@
+7F085BA0 RexTasksInit
+7F085BCC RexSetTask
+7F085D14 RexStand
+7F085D84 RexStandEnd
+7F085D8C RexStandBegin
+7F085DAC RexWalk
+7F085E44 RexWalkEnd
+7F085E80 RexWalkBegin
+7F0861CC RexOpenLid            # the actor made of 0xC1A9C3 ... and the missile's body that ends: a guess
+7F086480 RexFire
+7F086950 RexFireEnd
+7F0869A0 RexFireBegin
+7F086AB0 RexShake
+7F086BCC RexTreadOn
+7F086CD8 RexTread
+7F087B10 RexTreadEnd
+7F087B18 RexTreadBegin
+7F087B38 RexTest               # reads the third controller
+7F087E84 RexTestEnd
+7F087E8C RexTestBegin
+7F475320 sLids
+7F47532C sLids2
+7F475338 sMissileTurns
+7F475358 sMissileFrom
+7F475388 sMissileFrom2
+7F4753B8 sEdge
+7F4753C8 sEdge2
+7F4753D8 sTasks
+7F475414 sMissilesAtOnce
+7F475418 sScrapeFrom
+7F475428 sScrapeTo
+7F475438 sShakeNear
+7F47543C sShakeFar
+7F475440 sShakeLeast
+7F475444 sShakeMost
+7F475448 sTreadSize

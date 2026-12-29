@@ -1,0 +1,7 @@
+7F03414C TrackDustMove
+7F034350 TrackDustUpdate
+7F0343F0 TrackDustEnd
+7F034424 TrackDustPlace
+7F034670 TrackDustInit
+7F034794 NewTrackDust           # (place, size): made where the tank's tracks are (7F02FD34, 7F02FE28)
+7F03484C ExplodeAt              # (place): 7F23ADAC with the sizes the tank uses; a guess

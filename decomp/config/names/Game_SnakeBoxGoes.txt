@@ -1,0 +1,1 @@
+7F28DBD8 SnakeBoxGoesCommand     # script command 0x1D9B53 (table at 7F46E7D0)

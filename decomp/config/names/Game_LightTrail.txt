@@ -1,0 +1,11 @@
+7F3DD7A4 LightTrailDraw
+7F3DDCD0 LightTrailAdd
+7F3DDFA8 LightTrailUpdate
+7F3DE160 LightTrailEnd
+7F3DE1C0 TrailLightsLink
+7F3DE1E8 LightTrailMakeSprites
+7F3DE2D4 LightTrailInit
+7F3DE514 LightTrailMessage
+7F3DE668 NewLightTrail          # guess: the ninja's eye (Ninja.mEye) and a light of the cutscenes; its smaller sprites stay behind and fade
+7F493A08 sSizes
+7F493A5C sAlphas

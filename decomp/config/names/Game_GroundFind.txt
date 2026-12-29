@@ -1,0 +1,9 @@
+7F105DF4 IsOverCorners          # the cross products of its sides and the way to the point are all positive
+7F105E7C CornersHeight          # the plane through the first corner
+7F105EB8 CellFindFloors
+7F1062B8 MovingFindFloors
+7F1066A0 FoundToFloor
+7F106944 MovingToFloor
+7F106FEC ToFloorOrder           # y and z change places
+7F107008 FloorHeightAt
+8056B940 sSearch                # what fn_7F106A30 found

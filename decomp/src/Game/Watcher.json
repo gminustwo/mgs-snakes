@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "fn_7F12ED84": "fn_7F173D6C and fn_7F173E40 set only the first number of the sines and cosines that fn_7F10F6E8 goes through: it works out the other three angles from what the stack held, and nobody uses them"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "GunFlashPuffsFill": "both sides take the same sines and cosines, in another order: sinf and cosf only calculate, and Random01 is called as often and in the same order among its own calls"
+ }
+}

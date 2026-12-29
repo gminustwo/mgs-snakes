@@ -1,0 +1,5 @@
+8004E09C ArtPitchFactor
+801E7818 sCents
+801E79A8 sOctaves
+801E79D8 sHalftones
+801E7A08 sHalftonesDown

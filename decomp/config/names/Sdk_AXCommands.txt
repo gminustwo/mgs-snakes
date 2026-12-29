@@ -1,0 +1,12 @@
+80032938 AXGetCommandCycles
+80032940 AXGetCommandList           # the finished list; the next one goes into the other buffer
+8003297C AXBuildCommandList
+8003302C AXInitCommands
+80033050 AXSetMode
+801E1C80 gAxCompressorTable
+801F2C20 sLists
+8027E310 sListIndex
+8027E314 sWrite
+8027E318 sCycles
+8027E31C sCompressor
+8027E320 gAxMode

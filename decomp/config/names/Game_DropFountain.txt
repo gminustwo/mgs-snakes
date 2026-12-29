@@ -1,0 +1,6 @@
+7F362710 DropFountainMessages
+7F362880 DropFountainUpdate     # set by NewDropFountain
+7F362E08 DropFountainEnd        # set by NewDropFountain
+7F362E5C DropFountainMakePrim
+7F36322C DropFountainInit
+7F36342C NewDropFountain        # guess: drops thrown up in a ring; called at 7F35D8EC and 7F3609E0

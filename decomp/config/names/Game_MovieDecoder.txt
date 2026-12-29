@@ -1,0 +1,10 @@
+7F41BDE8 AllocZero
+7F41BE40 Free
+7F41BE68 WorkAlloc
+7F41BEC0 WorkFree
+7F41BEF8 MovieCodecAdd
+7F41BF28 MovieDecoderOpen         # names from their use in mpegGCN.c
+7F41BFC4 MovieDecoderDecode
+7F41C008 MovieDecoderClose
+7F41C05C MovieCodecFind
+805B0E70 sCodecs

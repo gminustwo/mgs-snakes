@@ -1,0 +1,11 @@
+7F233458 SceneBlurFarDraw
+7F233848 GXEnd
+7F23384C GXPosition2s16
+7F23385C GXPosition3f32
+7F233870 SceneBlurFarUpdate
+7F23392C SceneBlurFarEnd
+7F233978 SceneBlurFarInit
+7F233A38 SceneBlurFarStart
+7F233A80 SceneBlurFarMessage
+7F233B68 NewSceneBlurFar
+8057F908 sSceneBlurFar

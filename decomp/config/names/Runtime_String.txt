@@ -1,0 +1,7 @@
+80014918 strcmp                # word by word while no byte is zero
+80014AB0 strcpy
+80014B68 strlen
+800050B4 memset
+8001213C memcmp
+800121E0 memmove
+8001258C sprintf

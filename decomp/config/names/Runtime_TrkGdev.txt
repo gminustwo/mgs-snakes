@@ -1,0 +1,13 @@
+8000CC4C TrkGdevEnableInterrupts    # all by their places in gTrkDriver (TrkChooseCable)
+8000CC70 TrkGdevPoll
+8000CCE0 TrkGdevAfterRun
+8000CD04 TrkGdevBeforeRun
+8000CD28 TrkGdevWrite
+8000CDE8 TrkGdevRead
+8000CEDC TrkGdevClose
+8000CEE4 TrkGdevOpen
+8000CF08 TrkGdevShutdown
+8000CF10 TrkGdevInit
+801EBB80 sBytes
+801EC080 sRing
+8027DF90 sOpen

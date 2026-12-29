@@ -1,0 +1,13 @@
+7F1A0428 SceneCameraOff          # these three: script functions 0xE4A9A8, 0xB2552D, 0xB74E82
+7F1A0448 SceneCameraOn
+7F1A0468 SceneCameraFree
+7F1A049C SceneCamera
+7F1A04C0 SceneCameraLook
+7F1A0700 SceneCameraTurn
+7F1A0990 SceneCameraTake
+7F1A0A24 SceneCameraUpdate
+7F1A0CB0 SceneCameraEnd
+7F1A0D08 SceneCameraInit
+7F1A0DE0 SceneCameraMessage
+7F1A0E00 NewSceneCamera          # 7F1981D0, the cutscenes' own messages, makes it
+80574700 sSceneCamera

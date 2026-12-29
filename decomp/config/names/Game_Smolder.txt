@@ -1,0 +1,6 @@
+7F00E074 SmolderUpdate
+7F00E25C SmolderInit
+7F00E2BC SmolderEnd
+7F00E2C0 NewSmolder
+7F02A56C RandomSigned
+7F1D3B04 NewSmoke

@@ -1,0 +1,70 @@
+80041500 GXSetVtxDesc               # (attribute, type): called 5-9 times after GXClearVtxDesc before a model is drawn
+80041BD4 GXClearVtxDesc
+80042220 GXSetTexCoordGen2          # (coordinate, function, source, matrix, normalize, matrix after: 0x7D none)
+800424A0 GXSetNumTexGens
+80042A40 GXPixModeSync              # writes the pixel engine's control register again, after a copy
+80042E0C GXBegin                    # (0x98 a strip, format, vertices)
+8004302C GXSetCullMode
+80043070 GXGetCullMode              # (where)
+80043188 GXSetTexCopySrc            # (left, top, width, height)
+80043238 GXSetTexCopyDst            # (width, height, format 6, mipmap)
+800438AC GXCopyTex                  # (image, clear)
+80043A70 GXInitLightAttn            # (light, 3 + 3 floats)
+80043D38 GXInitSpecularDir          # stores the half vector at +0x34, the direction * -2^20 at +0x28
+80043E1C GXInitLightColor
+80043E28 GXLoadLightObjImm
+80043EA4 GXSetChanAmbColor
+80043F94 GXSetChanMatColor
+80044084 GXSetNumChans
+800440C0 GXSetChanCtrl
+80044178 GXGetTexBufferSize         # (width, height, format, mipmap, levels): its result is allocated for a picture
+8004439C GXInitTexObj
+80044630 GXInitTexObjLOD
+800447BC GXGetTexObjWidth
+800447CC GXGetTexObjHeight
+800447DC GXGetTexObjFmt             # 8, 9, 10: with a palette
+80044978 GXLoadTexObj
+80044A04 GXLoadTlut
+8004538C GXSetIndTexCoordScale
+800454D0 GXSetIndTexOrder
+800455BC GXSetNumIndStages
+800455E0 GXSetTevDirect
+80045628 GXSetTevIndBumpST
+80045818 GXSetTevColorIn
+8004585C GXSetTevAlphaIn
+800458A0 GXSetTevColorOp
+80045908 GXSetTevAlphaOp
+80045970 GXSetTevColor
+80045ADC GXSetTevKColorSel
+80045C5C GXSetAlphaCompare
+80045D2C GXSetTevOrder
+80045EC8 GXSetNumTevStages
+80045EF0 GXSetFog                   # (kind: 4 exponential, 0 none; start, end, near, far, color)
+80046238 GXSetBlendMode
+8004628C GXSetColorUpdate
+800462B8 GXSetAlphaUpdate
+800462E4 GXSetZMode
+80046318 GXSetZCompLoc
+8004634C GXSetPixelFmt
+80046420 GXSetDither
+80046538 GXBeginDisplayList
+80046600 GXEndDisplayList
+800466D4 GXCallDisplayList
+80046A30 GXLoadPosMtxImm
+80046AB0 GXLoadNrmMtxImm
+80046B34 GXSetCurrentMtx
+80046B68 GXLoadTexMtxImm
+80046D70 GXSetScissor
+80046E30 GXSetScissorBoxOffset      # adds 342 to both, BP register 0x59
+80047774 TPLGetPalette              # (where, "shared/dummy.tpl")
+800479D0 TPLGet
+80047A1C TPLGetGXTexObjFromPalette
+80047AF0 TPLGetGXTexObjFromPaletteCI
+80049C9C TPLBind                    # adds the file's address to its offsets, each picture once
+80043A8C GXInitLightAttnA           # +0x10, three floats
+80043A9C GXInitLightAttnK           # +0x1C
+80043AAC GXInitLightSpot            # (light, angle, kind): 90 degrees at most
+80043C3C GXInitLightDistAttn        # (light, distance, brightness, kind)
+80043D0C GXInitLightPos             # +0x28
+80043D1C GXInitLightDir             # +0x34, turned round
+800447B0 GXGetTexObjData            # its image's address

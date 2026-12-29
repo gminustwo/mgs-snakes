@@ -1,0 +1,6 @@
+7F204788 DustAirUpdate
+7F204B88 DustAirEnd
+7F204BBC DustAirMakePrim
+7F204E8C DustAirInit            # texture 0xA79D6E
+7F204F9C DustAirMessage         # (self, message, value) 0: shown, 1: hidden
+7F205014 NewDustAir             # (blocks of 512, color) made for a scene (Game/SceneEffects.c)

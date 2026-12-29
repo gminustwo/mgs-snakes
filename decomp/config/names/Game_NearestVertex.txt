@@ -1,0 +1,3 @@
+7F30375C FindNearestVertex
+7F303DB0 WorkToFloats
+7F303E18 WorkFromShorts

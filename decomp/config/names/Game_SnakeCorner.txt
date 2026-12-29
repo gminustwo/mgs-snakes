@@ -1,0 +1,16 @@
+7F2A5394 CornerMotion       # begins the motion for this side and pose from the lists sCornerMotions
+7F2A53F0 CornerCanAim       # the list has a motion for stepping out and the faced box doesn't forbid it (its bits 2, 4)
+7F2A5460 CornerButton       # the pad's bit 0x200000 or 0x400000, by the side
+7F2A54A8 CornerAim          # goes over to the act of sCornerAims
+7F2A54F4 CornerLook         # looks round the corner: the four acts after it set side and pose and call it
+7F2A60C8 CornerTurnOut
+7F2A6338 CornerBeginAim
+7F2A6438 CornerTurnBack
+7F2A651C CornerShoot        # steps out and shoots: the four acts after it call it
+7F485E88 sLeft
+7F485EAC sRight
+7F485ED0 sLeftSquats
+7F485EF4 sRightSquats
+7F485F18 sCornerMotions
+7F485F28 sCornerAims
+7F292CC4 AbsF                   # the copy of this file (Snake's)

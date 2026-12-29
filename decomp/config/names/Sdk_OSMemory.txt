@@ -1,0 +1,7 @@
+800216CC MemoryReset            # in the list of reset functions
+80021708 MemoryInterrupt        # the memory's five interrupts
+80021774 Config24MB             # 16 MB and 8 MB
+800217F4 Config48MB             # 32 MB and 16 MB
+80021874 RealMode
+8002188C OSInitMemory           # called by OSInit
+801E0DB8 sMemoryReset

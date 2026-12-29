@@ -1,0 +1,1 @@
+{"mwcc": ["-O4,p", "-inline", "auto", "-char", "unsigned", "-d", "LONG_WORDS"], "flags": ["-DLONG_WORDS", "-funsigned-char"]}

@@ -1,0 +1,4 @@
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F2B4CB4 HangBegin
+7F2B4D84 HangEnd
+7F2B4E10 HangKeepOnLine

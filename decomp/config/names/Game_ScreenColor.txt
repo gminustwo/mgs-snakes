@@ -1,0 +1,8 @@
+7F22FE5C ScreenColorDraw
+7F22FECC ScreenColorUpdate
+7F22FF78 ColorBetween
+7F230078 ScreenColorEnd
+7F2300B8 ScreenColorStart
+7F2300DC ScreenColorMessage
+7F230218 ColorMix
+7F230318 ScreenColorInit

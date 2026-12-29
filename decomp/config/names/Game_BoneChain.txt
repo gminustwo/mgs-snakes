@@ -1,0 +1,5 @@
+7F300024 BoneChainMake                      # its memory
+7F3000A4 BoneChainFree
+7F3000D0 BoneChainMove                      # its frame
+7F301A84 DivideByRoot
+7F301AD8 MatrixInvertTo

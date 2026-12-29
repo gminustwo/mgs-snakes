@@ -1,0 +1,19 @@
+{
+ "differs": {
+  "NikitaInit": "clang builds NikitaViewOn in, which the game calls; with that one called as well only this is left: the owner's place is copied into a local that nobody uses, and clang leaves the copy out, which shows only with a made-up owner at NULL",
+  "NikitaSteer": "clang builds NikitaViewOff in, a small helper that the game calls: the runs see what it does instead of the call. With it called as well every run agrees",
+  "NikitaInitCamera": "clang builds NikitaViewOn in, a small helper that the game calls: the runs see what it does instead of the call. With it called as well every run agrees"
+ },
+ "args": {
+  "NikitaMakePrim": {
+   "4": [
+    1,
+    1
+   ],
+   "5": [
+    0,
+    32
+   ]
+  }
+ }
+}

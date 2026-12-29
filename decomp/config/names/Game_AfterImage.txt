@@ -1,0 +1,4 @@
+7F2CE31C ImagePlaceParts        # as fn_7F1103C8 in Motion.c does it, for an object
+7F2CE404 AfterImageUpdate
+7F2CE704 AfterImageEnd
+7F2CE758 AfterImageInit

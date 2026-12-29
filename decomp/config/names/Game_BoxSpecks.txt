@@ -1,0 +1,5 @@
+7F1ECC9C BoxSpecksUpdate
+7F1ECEF0 BoxSpecksEnd
+7F1ECF24 BoxSpecksMakeSprites
+7F1ECFEC BoxSpecksInit
+7F1ED070 NewBoxSpecks           # called by the two actors of the cardboard box (7F274260 looks for "cbx_a") with the model's size

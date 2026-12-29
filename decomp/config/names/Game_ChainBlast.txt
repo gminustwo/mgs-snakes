@@ -1,0 +1,12 @@
+7F42B80C BlastBegin             # the first explosion; frame 50 of them
+7F42BA14 BlastReadMessages
+7F42BA84 BlastHit               # what the targets call
+7F42BB70 BlastUpdate
+7F42C3E0 BlastEnd
+7F42C4BC BlastMakeTargets
+7F42C668 BlastInit
+7F42CD30 NewChainBlast          # (name, map), from a script; a guess: with the option "g" they set each other off
+805B1760 sGroupWent
+805B1764 sBlast3
+805B17A4 sBlast2
+805B17E4 sBlast1

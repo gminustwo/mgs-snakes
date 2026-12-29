@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "fn_7F008120": "clang leaves out the whole walk along the stack frames: it only reads and nothing comes of it"
+ }
+}

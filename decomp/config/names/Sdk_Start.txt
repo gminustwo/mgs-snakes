@@ -1,0 +1,11 @@
+800051EC RestartIfHeld          # reads the buttons at 0x800030E4
+8000522C SetTalksToNetwork
+80005238 TalksToNetwork
+80005240 __start
+8000539C InitRegisters          # the stack and the two registers of small data
+8000542C InitData               # copies and clears the program's parts; from Red Two (Sdk/Start), like the ones after it
+800054EC InitHardware           # floats on, HID2, caches
+80005510 CodeFlush
+80005544 gStartCopies
+800055B0 gStartClears
+8027E0D0 sTalksToNetwork

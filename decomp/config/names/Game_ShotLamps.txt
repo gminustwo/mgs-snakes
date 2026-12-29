@@ -1,0 +1,7 @@
+7F1F9BD0 ShotLampsMakePrim
+7F1F9CC0 ShotLampsMessages        # 0: off, 1: on
+7F1F9D58 ShotLampsUpdate
+7F1FA2E4 ShotLampsEnd
+7F1FA36C ShotLampsHit             # what its targets call
+7F1FA4DC ShotLampsInit            # reads the options t, u, v, s, b, p, z
+7F1FA9A8 NewShotLamps             # ActorNew with these functions; in the table of all actors

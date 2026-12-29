@@ -1,0 +1,4 @@
+7F2061D8 RainSprayUpdate
+7F20676C RainSprayEnd
+7F2067A0 RainSprayMakePrim
+7F206908 RainSprayInit          # (self, object, control, model) texture 0x75FFA1, points from the model's 'c' file

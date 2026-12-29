@@ -1,0 +1,10 @@
+7F012304 CameraRead              # (camera, options): what the script's command says about it
+7F0132A4 CameraRunCommand        # command 9531F9 (camera, ...)
+7F013444 ViewSetSizes            # (view, first, second): the use is a guess
+7F013490 ViewSetShift            # (view, x and y): the use is a guess
+7F0134D0 ChannelMapCommand       # command DBAC8A: c = view, m = the map it shows
+7F46FB20 sEverywhere
+7F4703F8 gViewFirstSize
+7F470408 gViewSecondSize
+8055769C gViewIsShifted
+805576AC gViewShift

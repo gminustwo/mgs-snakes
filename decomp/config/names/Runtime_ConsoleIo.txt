@@ -1,0 +1,2 @@
+80014FBC ConsoleWrite # as in Red Two (Sdk/ConsoleIo), and the debugger gets the text too
+8027DFC0 sConsoleReady

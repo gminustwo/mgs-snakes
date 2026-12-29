@@ -1,0 +1,14 @@
+7F3E974C PuffSourceMove
+7F3E9DB0 PuffSourceEmit
+7F3EA398 MatrixApplyTo          # MatrixApply with the result first
+7F3EA43C MatrixTurnZTo          # these three the same
+7F3EA468 MatrixTurnYTo
+7F3EA494 MatrixTurnXTo
+7F3EA4C0 MatrixClear            # PSMTX44Identity
+7F3EA4E0 PuffSourceUpdate
+7F3EA54C PuffSourceEnd
+7F3EA598 PuffsJoin
+7F3EA5C0 PuffSourceFill
+7F3EA694 PuffSourceInit
+7F3EA7DC PuffSourceMessage
+7F3EAA90 NewPuffSource          # actor: puffs fly from a place while its time runs

@@ -1,0 +1,20 @@
+{
+ "args": {
+  "ChannelMaps": {
+   "1": [
+    0,
+    1
+   ]
+  }
+ },
+ "globals": {
+  "gMapCount": [
+   0,
+   30
+  ],
+  "gMapObjectCount": [
+   0,
+   47
+  ]
+ }
+}

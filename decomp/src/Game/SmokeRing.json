@@ -1,0 +1,10 @@
+{
+ "types": {
+  "Prim": {
+   "mBuffer": [0, 1]
+  },
+  "SmokeRing": {
+   "mCount": [1, 12]
+  }
+ }
+}

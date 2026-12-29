@@ -1,0 +1,15 @@
+7F024B78 CameraFind              # (name)
+7F026928 CameraSetBlend          # (camera, kind, kind of the target's, frames, frames)
+7F026B18 ViewChange              # (view): sets bit 1 of its flags
+7F026CD8 CameraGetPose           # angles and distance from eye and target
+7F026D8C CameraGetAngles         # the angles only
+7F026E70 CameraPlaceEye          # from target, angles and distance
+7F026F84 ViewCamera              # (view) -> the camera it shows
+7F026FB0 ViewSetBlendIn
+7F026FD4 ViewSetBlendTarget
+7F027088 CameraMakeOther         # (camera, number): room for a second one, -1: no memory
+7F0270E4 CameraFreeOther
+7F03AC98 CameraHold              # (camera, frames, started): an actor that goes on with a copy
+80557610 gCameraWork
+80557720 gCameraHeld
+8055775C gCameraFollowed

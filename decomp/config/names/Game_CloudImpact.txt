@@ -1,0 +1,7 @@
+7F416418 CloudImpactUpdate0
+7F4165F8 CloudImpactUpdate
+7F416624 CloudImpactEnd
+7F416634 CloudImpactSetClouds
+7F416AEC CloudImpactInit
+7F416BB0 CloudImpactMessage
+7F416C0C NewCloudImpact          # up to four clouds of puffs and a dark square

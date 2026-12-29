@@ -1,0 +1,8 @@
+7F3B2D1C DrawHooksInit
+7F3B2D40 DrawHookInit       # (hook, name, flags, stages, order, function, capacity of its list)
+7F3B2D9C DrawHookAdd        # sorted by the order
+7F3B2DF4 DrawHooksBegin     # the first of each channel's passes
+7F3B2E04 DrawHooksEnd
+7F3B2E14 DrawHooksRun       # stands six times among the main channels' passes
+8059B618 gDrawHookStage     # 1, then doubled by each DrawHooksRun
+8059B61C gDrawHooks

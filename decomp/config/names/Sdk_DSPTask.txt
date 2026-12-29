@@ -1,0 +1,6 @@
+8027E3C0 gDspSwitchPending      # DSPAssertTask: another task asked for its turn
+8027E3C4 gDspSwitchTo
+8027E3C8 gDspTemporaryTask      # only ever cleared
+8027E3CC gDspLastTask
+8027E3D0 gDspFirstTask
+8027E3D4 gDspTask               # runs now

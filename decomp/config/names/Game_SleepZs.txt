@@ -1,0 +1,11 @@
+7F236BF0 ClampByte
+7F236C14 SleepZsColor
+7F236C88 SleepZsPlace
+7F236D08 SleepZsLast
+7F236E4C SleepZsRise
+7F236F3C SleepZsWait
+7F23702C SleepZsUpdate
+7F237184 SleepZsEnd
+7F2371B0 SleepZsFill
+7F237278 SleepZsInit
+7F237350 NewSleepZs             # guess: three pictures that rise from the head of a Corpse and grow; the other choice are the stars

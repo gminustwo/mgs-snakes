@@ -1,0 +1,5 @@
+7F3C60BC ScriptLoadFile        # what LoadFile calls for files of kind 'g'
+7F3C60F4 ScriptSetName
+7F3C6100 ScriptInit
+7F3C6148 ScriptReset
+805A16F4 sScriptName

@@ -1,0 +1,12 @@
+7F430044 TanksAim               # makes both a target of Snake's aim
+7F4300CC TanksBlowUp            # begins the row of explosions
+7F430154 TanksHit               # what the targets call
+7F4302EC TanksUpdate
+7F430958 TanksEnd
+7F430A48 TanksMakeTargets
+7F430B8C TanksInit
+7F431134 NewFuelTanks           # (name, map), from a script; "fuel tanks" is a guess
+7F497340 sFire1
+7F497350 sFire2
+7F497360 sPieceHeight
+805B1948 sHasPieces

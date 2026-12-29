@@ -1,0 +1,4 @@
+7F1B1CD0 fn_7F1B1CD0
+7F1B2450 SceneGrainsStart         # calls NewSceneGrains
+7F1B248C SceneGunSlingStart       # calls NewSceneGunSling
+7F1B24DC fn_7F1B24DC

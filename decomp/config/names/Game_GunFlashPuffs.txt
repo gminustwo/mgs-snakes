@@ -1,0 +1,6 @@
+7F266BE8 GunFlashPuffsUpdate    # set by NewGunFlashPuffs
+7F266C30 GunFlashPuffsEnd       # the same
+7F266C64 GunFlashPuffsFill
+7F266FD0 GunFlashPuffsInit
+7F2670A0 NewGunFlashPuffs       # its picture is "blood_2bw_msk"
+7F483B90 sRow

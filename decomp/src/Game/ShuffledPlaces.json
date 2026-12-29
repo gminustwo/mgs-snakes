@@ -1,0 +1,1 @@
+{"skip": {"ShuffledPlacesInit": "made-up scripts give more than its 16 places, and made-up random numbers lie outside their range: both write past the arrays on the stack"}}

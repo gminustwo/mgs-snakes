@@ -1,0 +1,4 @@
+7F305598 IdleClothDraw
+7F30559C IdleClothUpdate
+7F3055BC IdleClothEnd
+7F305680 NewIdleCloth          # in a table of what scripts can call

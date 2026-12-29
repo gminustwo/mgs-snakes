@@ -1,0 +1,11 @@
+7F32924C Complain  # a copy of PutTools.h's
+7F3292A0 ShardTurn
+7F329388 GlassDustEnd
+7F3293D0 GlassDustUpdate
+7F32985C GlassDustInit
+80581498 sSoundTime
+8058149C sShardCount
+7F48A318 sShardShapes
+7F48A5B8 sShardStrip
+7F48A5E0 sBoxSize
+7F48A5F0 sBounce

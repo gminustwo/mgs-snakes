@@ -1,0 +1,24 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "flags": [
+  "-fno-delete-null-pointer-checks"
+ ],
+ "differs": {
+  "KeepResponse": "clang calls SIGetStatus where the game's compiler expanded it; the same code runs",
+  "SIGetResponse": "clang calls KeepResponse where the game's compiler expanded it; the same code runs"
+ },
+ "args": {
+  "SIAlarm": {
+   "1": [
+    2149507808,
+    2149507848,
+    2149507888,
+    2149507928
+   ]
+  }
+ }
+}

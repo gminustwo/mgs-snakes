@@ -1,0 +1,17 @@
+7F3433B8 Complain                 # a copy of the header's
+7F34340C FencePlace
+7F343574 FenceMoveShade         # the flat picture beside the fence: its shade is a guess
+7F343690 FenceMove
+7F34382C FenceMoveWall
+7F34389C FenceUpdate
+7F343924 FenceMessages
+7F343A08 FenceEnd
+7F343A68 FenceMakeWall
+7F343D0C Vec4ToInts
+7F343D68 FloatToInt
+7F343D88 FenceMakeShade
+7F343EB8 FenceInit
+7F344018 NewPutElevatorFence    # by its own messages
+7F491390 sSoundPlace
+7F4913A0 sShadeCorners
+7F491420 sShadePoints

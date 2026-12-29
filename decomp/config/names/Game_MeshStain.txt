@@ -1,0 +1,9 @@
+7F1C2A9C StainColorsToWhole
+7F1C2B34 StainPartColor
+7F1C2B38 StainPartPlace
+7F1C2BB8 MeshStainAdd
+7F1C2E6C MeshStainSetObject
+7F1C2EBC MeshStainUpdate
+7F1C2EC0 MeshStainEnd
+7F1C2FA4 MeshStainInit
+7F1C315C NewMeshStain

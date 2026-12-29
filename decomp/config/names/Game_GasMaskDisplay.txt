@@ -1,0 +1,10 @@
+7F27733C GasMaskMessage
+7F277394 GasMaskStart
+7F2773D8 GasMaskClose
+7F277420 GasMaskRun
+7F277464 GasMaskOpen
+7F277504 GasMaskUpdate
+7F277654 GasMaskEnd
+7F277680 GasMaskInit
+7F277714 GasMaskShowMessage
+7F27778C NewGasMaskDisplay       # GogglesInit makes it for item 11

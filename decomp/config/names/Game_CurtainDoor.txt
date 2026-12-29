@@ -1,0 +1,11 @@
+7F2E03AC DoorReadMessages
+7F2E0420 ScriptVecOr
+7F2E04D0 DoorSetWall
+7F2E0614 DoorMakePoints
+7F2E069C DoorFold
+7F2E0748 DoorUpdate
+7F2E0940 MapSetCurrent
+7F2E094C DoorEnd
+7F2E0990 DoorInit
+7F2E0C48 NewCurtainDoor          # in the table of the scripts' functions, 7F46EB74
+7F486538 sEnds

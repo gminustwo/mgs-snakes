@@ -1,0 +1,20 @@
+7F10B808 RiderAdd                # hangs an entry with a function on a wall's or floor's list; called by things that stick to one
+7F10B854 RiderRemove
+7F10B8DC RidersTell              # calls every entry's function
+7F10B948 WallTellRiders
+7F10B970 FloorTellRiders
+7F10B99C CornerAdd
+7F10BDA4 Most
+7F10BDB8 Least
+7F10BDCC WallTurn                # like fn_7F10BF44, with angles
+7F10C554 CornersBox
+7F10C5E4 CornersLevel3
+7F10C610 CornersLevel4
+7F10C648 CornersNormal           # the cross product of two sides, 32000 long
+7F10CDF4 FloorTurn
+7F10D4AC FloorNewAt
+7F10D680 WallIsMoving            # the flag that fn_7F10C1C8 and fn_7F10D22C set
+7F10D6C4 RiderMovePoint          # back by the matrix of before, on by the one of now
+7F10D7DC RiderMoveMatrix
+7F47A7D0 kNewWall
+7F47A7E0 kNewFloor

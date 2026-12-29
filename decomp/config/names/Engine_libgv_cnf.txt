@@ -1,0 +1,15 @@
+7F3CC080 MemoryMapInit
+805ACBE8 gMemoryStart
+805ACBEC sVirtual1
+805ACBF0 gStageHeapStart
+805ACBF4 gResidentFarEnd
+805ACBF8 sVirtual2
+805ACBFC gVirtualStart
+805ACC04 gResidentEnd
+805ACC08 sHeap1
+805ACC0C sHeap2
+805ACC10 sHeap3
+805ACC14 gMainHeapEnd
+805ACC18 gMainHeapStart
+805ACC1C gMemorySize
+805ACC20 gMainHeapSize

@@ -1,0 +1,4 @@
+7F1D2DD4 HolsterGlowUpdate
+7F1D3080 HolsterGlowEnd
+7F1D30B4 HolsterGlowInit
+7F47EE00 sLights                # from the thing's matrix, of Snake's leg

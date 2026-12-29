@@ -1,0 +1,5 @@
+7F28D154 PartnerSetOrder
+7F28D1DC PartnerFind             # no function was found that writes the list and its count
+805806F8 sOrder
+80580718 sPartners
+8058071C sPartnerCount

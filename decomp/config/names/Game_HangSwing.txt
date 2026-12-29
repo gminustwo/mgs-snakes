@@ -1,0 +1,3 @@
+7F2F304C HangSwingMeasure       # the longest axis of the model's first part, as HangBetweenMeasure
+7F2F329C HangSwingReset         # its far end straight at the axis' end: forgets how it swung
+7F2F33B4 HangSwingMove

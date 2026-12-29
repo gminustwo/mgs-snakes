@@ -1,0 +1,57 @@
+7F05CBE8 ContainerBodyEnd
+7F05CC08 ContainerObjectWith
+7F05CC5C ContainerObject
+7F05CC80 ContainerBodyInit
+7F05CCDC ContainerMakeShapes        # walls and floors of a turned box
+7F05DB0C WallPointToInts            # x, z, y, height to whole x, y, z, height
+7F05DB68 ContainersMakeBarriers
+7F05DC30 ContainersEndBarriers
+7F05DC9C ContainersMakeWalls
+7F05DEFC ContainersMakeOtherWalls   # without the walls' flag 0x800
+7F05E19C ContainersEndWalls
+7F05E274 ContainersPlaceBarriers
+7F05E498 ContainersShapeWalls
+7F05E67C ContainersLimitLevels      # damage: 5 at most
+7F05E700 FallTurnVector
+7F05E764 ContainersJolt
+7F05E984 ContainersMakePieces       # switched off
+7F05EA94 AnglesApproach
+7F05EAE4 PlaceApproach
+7F05EBA4 ContainersSetEnd
+7F05EC2C ContainersMoveWalls
+7F05ECB4 ContainersTip
+7F05ED84 ContainersCountDown
+7F05EDC0 ContainersCountDownOnce
+7F05EDF4 ContainersSlide
+7F05EEB8 ContainersWatch            # who stands where one would fall
+7F05EFDC ContainersMakeLoose
+7F05F0E0 ContainersInitLoose
+7F05F1CC ContainersBurst
+7F05F338 ContainersUpdateModel
+7F05F484 ContainersSetModel
+7F05F510 ContainerOf
+7F05F524 ContainerAtPlace
+7F05F568 ContainersShow
+7F05F57C ContainersPlaceIsSafe
+7F05F5DC ContainersCountHits
+7F05F7F8 ContainersCheckShown
+7F05F844 ContainersShowDamage
+7F05FBA4 ContainersMessages
+7F05FC50 ContainersCloseGap
+7F05FE08 ContainersUpdate
+7F060C38 ContainerHurt
+7F060C4C ContainerHit               # the targets' function
+7F060D3C ContainersInitTargets
+7F060FBC ContainersInitWalls
+7F061090 ContainersInitExtra        # empty
+7F061094 ContainersInitOne
+7F061108 ContainersInitAll
+7F0614A0 ContainersEndAll
+7F0616A4 ContainersInitRest
+7F061A14 ContainersReport           # the damage, to the script
+7F061B2C ContainersEnd
+7F061CBC ScriptReadShorts
+7F061D14 ContainersInit
+7F061F74 NewContainers              # the containers in Raven's hall (a guess); an actor's (name, map)
+7F4719A0 sFallVibration1
+7F4719AC sFallVibration2

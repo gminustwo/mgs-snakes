@@ -1,0 +1,11 @@
+7F1D4E60 SparkNot
+7F1D4E68 Spark
+7F1D50EC SmokeUpdate
+7F1D5458 SmokeWait
+7F1D5538 SparksAndSmokeUpdate
+7F1D55A0 SparksAndSmokeEnd
+7F1D55D4 SmokePlace
+7F1D58A4 SmokeInit
+7F1D59CC SparksAndSmokeInit
+7F1D5A2C NewSparksAndSmoke     # made by fn_7F247C1C, once, when something is hit hard enough: its body is taken away then
+7F47EE20 sFront

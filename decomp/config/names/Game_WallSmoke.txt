@@ -1,0 +1,6 @@
+7F324FDC SinFolded              # Engine/Math.h
+7F325074 WallSmokeUpdate
+7F325324 WallSmokeEnd
+7F325358 WallSmokeMakePrim
+7F325644 WallSmokeInit
+7F325740 NewWallSmoke

@@ -1,0 +1,8 @@
+7F1AC480 ScatterHide
+7F1AC4D0 ScatterThrow
+7F1AC8BC ScatterUpdate
+7F1ACEC8 ScatterEnd
+7F1ACF18 ScatterInit
+7F1AD100 ScatterStart           # called by 7F20FB48 and 7F211FA8 for the one they have
+7F1AD270 ScatterMessage
+7F1AD6F8 NewScatter

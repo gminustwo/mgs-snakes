@@ -1,0 +1,17 @@
+7F303E68 SetQuotient           # a number by the root of another, to gVuQuotient
+7F303EC0 ClothAlloc
+7F303F8C ClothFree
+7F303FD4 ClothPose
+7F304114 ClothPutNormals
+7F304134 FirstPartsPushBack
+7F3041DC FirstPartsPushBackOfModel
+7F30428C ClothMove
+7F304B4C WorkNormalToInts
+7F304B94 FloatsToInts
+7F304C08 WorkPointToInts
+7F304C9C ClothPullSprings
+7F304E84 ClothBlow
+7F3052C8 ClothBegin
+7F305554 ClothUpdate
+7F4890C0 kUp
+7F3054F8 NormalApply           # PointApply with a 0 in w

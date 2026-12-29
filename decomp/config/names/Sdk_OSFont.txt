@@ -1,0 +1,13 @@
+8001FF64 OSGetFontEncode
+80020048 OSLoadFont
+8002037C OSGetFontTexel
+8027DE20 sEncode
+8027E058 sFont
+8027E05C sUnused
+8027E060 sWidths
+8027E064 sPerSheet
+8001FC54 LetterOf                # which of the font's letters a character is
+8001FDF0 Unpack                  # Yay0
+8001FFBC ReadFromRom
+801E0250 sOneByte
+801E03D0 sTwoBytes

@@ -1,0 +1,9 @@
+7F20AE0C FloatToShort
+7F20AE40 ToShort
+7F20AE58 WindRead               # the script's options
+7F20B0C8 WindWaver              # returns 1 when a gust begins
+7F20B368 WindGust               # returns 0 when it is over
+7F20B4C0 WindUpdate
+7F20B9AC WindEnd
+7F20B9B0 WindInit
+7F20BAB0 NewWind                # in the table of actors a script can make (7F46EF44)

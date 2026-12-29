@@ -1,0 +1,4 @@
+7F3A7B94 LastVoiceEnd          # empty
+7F3A7B98 LastVoiceUpdate       # starts it, then lets the time until the game is over run out
+7F3A7C78 LastVoiceInit
+7F3A7CF0 NewLastVoice          # the script's command 0xEB9F12

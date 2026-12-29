@@ -1,0 +1,11 @@
+7F0F8B7C StaffRollEnd
+7F0F8BDC StaffRollNumber        # reads one from the text
+7F0F8C24 StaffRollCommands
+7F0F8F98 StaffRollRead          # a line
+7F0F9070 StaffRollHeight
+7F0F911C RollLineStart
+7F0F9138 RollLineNew
+7F0F9204 StaffRollUpdate
+7F0F9538 StaffRollInit
+7F0F96EC NewStaffRoll           # in the table of actors
+8002C8E8 VIGetRetraceCount      # a counter that the interrupt of the video chip counts up (guess: by its place in the library)

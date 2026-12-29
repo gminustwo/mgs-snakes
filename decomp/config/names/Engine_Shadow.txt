@@ -1,0 +1,21 @@
+7F3B3D8C ShadowSeesBox          # always 0
+7F3B3DB0 ShadowDrawCaster
+7F3B3E7C ShadowDrawGround
+7F3B3ED0 ShadowSetLight
+7F3B4048 ShadowPassOld          # a pass, in a table at 7F493090
+7F3B4544 ShadowDrawObject
+7F3B492C ShadowDrawLists
+7F3B4CB4 ShadowClear
+7F3B4DF0 ShadowClearAlpha
+7F3B4E98 ShadowSetPicture
+7F3B4FE4 ShadowSetGround
+7F3B5480 ShadowPassPictures     # a pass, 7F49306C
+7F3B5A78 ShadowPassGround       # a pass, 7F49308C
+7F4932C0 gShadowFar
+7F4932C4 gShadowNearer
+8059B6A4 gShadowKind            # 1 and 2 are asked for; 0 when a map comes (MapAddObject)
+8059B6A8 gShadowTexture
+7F3B4DC8 GXEnd                  # the library's inline functions
+7F3B4DCC GXTexCoord2u16
+7F3B4DDC GXPosition3s16
+7F3B5458 GXSetTexCoordGen

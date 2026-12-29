@@ -1,0 +1,15 @@
+7F2031B4 HelipadLightsCanSee
+7F2031BC HelipadLightsHit           # a part of Snake's body is within the picture's circle
+7F203260 HelipadLightsChooseGoals
+7F203444 Random                     # this file's copies
+7F203468 HelipadLightsUpdate
+7F204294 PrimUseTexture
+7F2042C8 AbsF
+7F2042E8 HelipadLightsEnd
+7F20435C HelipadLightsMakeBeam
+7F204470 HelipadLightsInit
+7F2046E4 NewHelipadLights           # in a table of the script's commands, 7F46F1DC; its model is "area02a_helipad"
+7F47F4F8 sUp
+7F47F504 sGlows
+7F47F524 sLamps
+7F47F544 sUpAtStart

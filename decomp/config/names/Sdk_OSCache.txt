@@ -1,0 +1,16 @@
+8001DA0C DCEnable                # from Red Two (Sdk/OSCache), like all of these
+8001DA7C DCStoreRange
+8001DAAC DCFlushRangeNoSync      # dcbf without the sc at the end
+8001DAD8 DCStoreRangeNoSync      # dcbst without it
+8001DB04 ICInvalidateRange
+8001DB38 ICFlashInvalidate
+8001DB48 ICEnable
+8001DB5C LCSetUp
+8001DC28 LCEnable
+8001DC60 LCDisable
+8001DC88 LCLoadBlocks
+8001DCAC LCLoadData
+8001DD58 LCQueueWait             # HID2 has the number of waiting transfers
+8001DD6C L2GlobalInvalidate
+8001DE04 OnMachineCheck          # the first error handler set
+8001DF64 OSInitCache

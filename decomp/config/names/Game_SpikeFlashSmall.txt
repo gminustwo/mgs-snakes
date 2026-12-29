@@ -1,0 +1,14 @@
+7F4182D0 SpikeFlashSmallUpdate
+7F4183BC SpikeFlashSmallEnd
+7F4183F0 SpikeFlashSmallInit
+7F418840 Random01
+7F418888 Random
+7F4188AC SpikeFlashSmallMakeVertices
+7F418B20 SpikeFlashSmallMakePrim
+7F418BB0 NewSpikeFlashSmall
+7F418C78 SceneSpikesSmallUpdate
+7F418C84 SceneSpikesSmallEnd
+7F418C90 SceneSpikesSmallSetUp
+7F418CF8 SceneSpikesSmallInit
+7F418D1C SceneSpikesSmallMessage
+7F418E98 NewSceneSpikesSmall

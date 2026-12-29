@@ -1,0 +1,7 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "Config24MB": "assembly in the game, for registers a program cannot change under the test's feet; clang gets a stand-in",
+  "Config48MB": "assembly in the game, for registers a program cannot change under the test's feet; clang gets a stand-in"
+ }
+}

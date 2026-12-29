@@ -1,0 +1,6 @@
+7F459134 SceneGlitterAdd
+7F4593A0 SceneGlitterUpdate
+7F45979C SceneGlitterEnd
+7F4597C0 SceneGlitterMessage     # 0: a missile's flame, 1: it lights up, 2: and specks, 3: ends, 4: smoke behind it, 0x8000: a matrix
+7F459910 SceneGlitterInit
+7F459CF4 NewSceneGlitter         # fn_7F1BAE34 makes it for a cutscene

@@ -1,0 +1,47 @@
+8002AC00 ViInterrupt              # from Red Two (Sdk/VI), as most of these
+8002AE74 VISetPreRetraceCallback
+8002AEB8 VISetPostRetraceCallback
+8002AEFC ViTimingOf
+8002AF9C ViStart
+8002B19C VIInit
+8002B64C VIWaitForRetrace
+8002B6A0 ViSetBuffers
+8002B974 ViSetLines
+8002BB14 VIConfigure              # its message names it
+8002C33C VIConfigurePan           # its parts are VIConfigure's, with another place in the buffer
+8002C6D0 VIFlush
+8002C800 VISetNextFrameBuffer
+8002C86C VISetBlack
+8002C8E8 VIGetRetraceCount
+8002C8F0 ViIsFirstHalf            # which half picture is being sent
+8002C958 VIGetCurrentLine         # half lines, halved
+8002C9F0 VIGetTvFormat            # makes three kinds of all of them
+8002CA58 VIGetDTVStatus
+8002CA94 ViPixelOf                # what is shown while the beam is there
+8002CCB0 ViPosition
+801E1654 sTimings
+801E17D0 sFilter
+801EF448 sNext                    # what is in the registers from the next picture on
+801EF4C0 sFlushed                 # and waits for the interrupt
+801EF538 sPicture
+8027DE80 sVersion
+8027E1A8 sInitialized
+8027E1AC sRetraces
+8027E1B0 sIsFlushed
+8027E1B4 sQueue
+8027E1BC sBefore
+8027E1C0 sAfter
+8027E1C4 sOnPosition              # nobody sets it
+8027E1C8 sEncoder
+8027E1CC sMoveX                   # from the console's battery memory
+8027E1CE sMoveY
+8027E1D0 sModeChanges
+8027E1D8 sChanged                 # a bit for each register, the first one highest
+8027E1E0 sFlushedModeChanges
+8027E1E8 sFlushedChanged
+8027E1F0 sCurrentTiming
+8027E1F4 sCurrentTv
+8027E1F8 sNextBuffer
+8027E1FC sCurrentBuffer           # nobody reads it
+8027E200 sHasBuffer
+8027E204 sWarned

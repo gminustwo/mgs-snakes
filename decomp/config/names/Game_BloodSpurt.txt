@@ -1,0 +1,10 @@
+7F25CEEC BloodSpurtUpdate
+7F25D288 BloodSpurtEnd
+7F25D2D4 BloodSpurtMakeTrail
+7F25D3BC BloodSpurtInit
+7F25D5C0 NewBloodSpurt
+7F483618 sMuzzle
+80580028 gTrail
+7F3C8470 ResourceId
+7F3C8480 ResourceGet
+7F3CA75C NameHash

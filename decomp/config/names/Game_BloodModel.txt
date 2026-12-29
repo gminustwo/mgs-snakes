@@ -1,0 +1,3 @@
+7F1CEB10 BloodModelUpdate       # set by fn_7F1CEC04
+7F1CEB34 BloodModelEnd          # the same
+7F1CEB74 BloodModelInit         # the model 0xAB985C on part 12, left out with the flag 8 like the blood effects (a guess)

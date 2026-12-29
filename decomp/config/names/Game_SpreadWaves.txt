@@ -1,0 +1,13 @@
+7F3DA864 SpreadWavesMove
+7F3DACF4 EffectScale
+7F3DAD28 EffectDirection
+7F3DADD4 EffectRoot
+7F3DAE20 EffectSpeed            # lbl_7F47E5D0, but 0.1 to 10
+7F3DAE50 SpreadWavesAdd
+7F3DB020 SpreadWavesUpdate
+7F3DB078 SpreadWavesEnd
+7F3DB0C4 WavesLink
+7F3DB0EC SpreadWavesMakePrim
+7F3DB2A8 SpreadWavesInit
+7F3DB3C8 SpreadWavesMessage     # 0: a wave with this size, life, speed, slowing; 0x8000: a matrix
+7F3DB4C8 NewSpreadWaves         # called by 7F1AEF3C

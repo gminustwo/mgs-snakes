@@ -1,0 +1,4 @@
+7F3257F0 PointsNormal
+7F325854 ArcBurstUpdate
+7F3259A0 ArcBurstInit
+7F325BA8 NewArcBurst

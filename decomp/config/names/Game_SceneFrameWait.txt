@@ -1,0 +1,4 @@
+7F230E64 SceneFrameWaitUpdate
+7F230E68 SceneFrameWaitEnd
+7F230E78 SceneFrameWaitMessage
+7F230ED8 NewSceneFrameWait          # ActorNew with these functions; the cutscenes' table makes it (Game/SceneEffects.c)

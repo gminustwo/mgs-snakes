@@ -1,0 +1,47 @@
+7F18D928 CodecOpenSave
+7F18D9A4 CodecSave
+7F18DB64 CodecBlackNew
+7F18DC38 CodecDarken
+7F18DC84 CodecBrighten
+7F18DCDC CodecEndFaces
+7F18DD44 CodecEndClosedFaces
+7F18DDB0 CodecNothing
+7F18DDB4 CodecResetHeld
+7F18DDC4 CodecActList
+7F18E13C CodecSetAct
+7F18E14C CodecTune
+7F18E2AC CodecReadScript
+7F18E334 CodecIsScriptRead
+7F18E360 CodecStartScript
+7F18E3A4 CodecScriptRuns
+7F18E3CC CodecFreeScript
+7F18E404 CodecUpdateSign
+7F18E7B4 CodecZoomIn
+7F18E818 CodecStopGame
+7F18E840 CodecOverlayOn
+7F18E85C CodecOpenParts
+7F18E8F8 CodecOverlayOff
+7F18E938 CodecResumeGame
+7F18E9B0 CodecAnswer
+7F18E9E0 CodecActEnd
+7F18EE3C CodecActScript
+7F19065C CodecActTalk
+7F1909A4 CodecOpen
+7F190B1C CodecBegin
+7F190BDC CodecMayOpen
+7F190DB4 CodecActWait
+7F19126C CodecHideSign
+7F19136C CodecLockCommand      # in the table of the script's commands
+7F191390 CodecUpdate
+7F191428 CodecEnd
+7F1914B0 CodecMessage
+7F191520 NewCodec              # in the table of the script's tasks
+7F191728 CodecCallComes
+7F191870 CodecMemoryCommand    # in the table of the script's commands
+7F19194C CodecCommand          # the same
+7F191E00 CodecDraw
+7F47CC90 sFrequency
+7F47CC94 sTalkedTo
+80573078 sTalks
+8057307C sZoom
+80573080 sCodec

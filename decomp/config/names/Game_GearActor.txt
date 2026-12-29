@@ -1,0 +1,9 @@
+7F0F83D8 GearActorUpdate
+7F0F83DC GearActorEnd
+7F0F83E0 GearActorMakeGear
+7F0F8454 GearActorInit
+7F0F84D4 NewGearActor           # in the table of actors
+7F45FC40 kAngles
+7F45FC48 kPlace
+7F45FC58 kPlace2
+7F45FC68 kGear

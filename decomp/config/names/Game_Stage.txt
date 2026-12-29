@@ -1,0 +1,7 @@
+7F012184 StageReturnSet        # the load command's "r" (+0x20 of the record); notes whether it is a new one
+7F012240 StageNameGet          # the name to load: +0x20 when StageReturnSet brought a new one, else +0x30
+7F012278 StageArgumentSet      # (0 or 1, text)
+7F0122B0 StageArgumentGet
+7F0122CC StageArgumentsClear
+805560E8 gStageReturns
+80556CC0 gStageLoad

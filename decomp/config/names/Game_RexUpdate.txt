@@ -1,0 +1,29 @@
+7F06E98C RexUpdate            # every frame, from fn_7F06B6F0
+7F06EF28 RexEnd               # from fn_7F06B710
+7F471DF0 gRexKept
+7F474D58 sGunSize
+7F474D68 sGunRight            # the sides are guesses
+7F474D78 sGunLeft
+7F474DA8 sSparkAt
+7F474DB8 sSparkEnds
+7F474E18 sSparkStarts
+7F474E78 sSparkColor
+7F474E88 sSparkSize
+7F474E8C sSparkFrames
+7F474E90 sSparkEvery
+7F474E94 sSmokeEvery          # smoke is a guess
+7F474E98 sSmokeAt
+7F474EA8 sSmoke
+7F474EAC sStumpLeft
+7F474EBC sStumpRight
+7F474ECC sStumpColor
+7F474EDC sStumpSize
+7F474EE0 sStumpFrames
+7F474EE4 sStumpEvery
+7F474EE8 sSteps
+7F474F0C sBrokenSteps
+7F474F1C sToe
+7F474F2C sToeTurn
+7F474F34 sMissilePlaces
+7F474F64 sFrontSize
+7F474F74 sFrontAt

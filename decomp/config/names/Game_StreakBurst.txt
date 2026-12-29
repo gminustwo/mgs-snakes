@@ -1,0 +1,6 @@
+7F1ADAE4 StreakCorners
+7F1ADC90 StreakBurstUpdate
+7F1ADF28 StreakBurstEnd
+7F1ADF4C StreakBurstInit
+7F1AE360 NewStreakBurst
+7F47E4E8 kUp

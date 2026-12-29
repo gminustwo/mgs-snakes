@@ -1,0 +1,4 @@
+7F114428 NumberedSoundsClear
+7F114458 NumberedSoundsCommand  # in the script's table of commands, hash FBB291
+7F1144C8 NumberedSoundGet       # (0x1000001 .. 0x1000008, result)
+8056D130 sSounds                # 8 of 4 bytes

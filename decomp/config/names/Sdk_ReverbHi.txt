@@ -1,0 +1,12 @@
+80034F3C ReverbHiCreate         # makes the delay lines; from Red Two (Musyx/Reverb), which has a relative of it
+800354C4 ReverbHiCrosstalk      # from Red Two (Musyx/ReverbHi): the same code
+80035654 ReverbHiChannel
+80035B60 ReverbHiFree           # gives the lines back
+80035C84 AXFXReverbHiInit       # switches it off, makes it from the settings behind it
+80035CF4 AXFXReverbHiCallback   # runs for each frame's samples of a bus
+801E5580 sDelays
+8027EA28 kSignedZero
+8027EA30 kGain
+8027EA34 kMiddleGain
+8027EA38 kLastGain
+80018580 powf                   # pow as a float: 10 to the power -3 * delay / (32000 * time)

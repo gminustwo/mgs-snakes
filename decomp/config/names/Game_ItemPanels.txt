@@ -1,0 +1,30 @@
+7F19A974 PanelsDraw
+7F19A994 PanelDrawPicture
+7F19ABAC PanelDrawRounds
+7F19AD04 PanelDrawNarrow
+7F19AE1C PanelDrawBack
+7F19BB8C GXEnd
+7F19BB90 GXTexCoord2s16
+7F19BBA0 GXPosition2s16
+7F19BBB0 ItemPanelsUpdate
+7F19BD4C ItemPanelsEnd
+7F19BDD8 ItemPanelsInit
+7F19C070 NewItemPanels
+80573550 sPanels
+80573554 sShakeX                # what is added to a crossed picture's place; nobody here sets it
+80573558 sShakeY
+8057355C sPanelFlags
+80573560 sRationAlpha           # where the ration was drawn in this frame; nobody here reads it
+80573564 sRationY
+80573568 sRationX
+8057356C sRationIsShown
+80573570 sFrameImages
+80573674 sWeaponImages
+80573BF0 sItemImages
+80574548 sFrameTextures
+8057455C sWeaponTextures
+805745C8 sItemTextures
+7F47D1A8 sItemPictures
+7F47D260 sWeaponPictures
+7F47D2CC sFramePictures
+7F47D314 sTitles

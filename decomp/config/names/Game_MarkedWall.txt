@@ -1,0 +1,4 @@
+7F2EEFB8 MarkedWallUpdate
+7F2EF2D4 MarkedWallEnd
+7F2EF2D8 MarkedWallInit
+7F2EF390 NewMarkedWall          # (place, normal, half the width, half the height)

@@ -1,0 +1,16 @@
+7F225038 LightRingTurn
+7F225190 LightRingsHide
+7F22523C LightRingsShow
+7F2252E8 LightRingsMessages
+7F225394 LightRingsUpdate
+7F225658 LightRingsEnd
+7F225704 Max3
+7F225734 Min3
+7F225764 LightRingSetColor
+7F2257F0 LightRingNew
+7F225E0C LightRingsMakeGlow
+7F22662C LightRingsReadScript
+7F2267E8 LightRingsNewObject
+7F226890 LightRingsInit
+7F226C40 NewLightRings          # a script's command makes it (7F46EC84)
+7F482248 sArc

@@ -1,0 +1,10 @@
+7F1FD4F0 LensDropsMessages       # any message ends it
+7F1FD558 LensDropsUpdate         # set by NewLensDrops
+7F1FD9A0 RandomBothWays
+7F1FD9F8 Random
+7F1FDA1C PrimUseTexture
+7F1FDA50 LensDropsEnd
+7F1FDA90 LensDropsMakePrim
+7F1FDB8C LensDropsInit
+7F1FDC30 NewLensDrops            # called by PipeSteamInit; what it shows is a guess from the numbers
+8057F4F0 sDrops

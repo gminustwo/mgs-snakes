@@ -1,0 +1,5 @@
+7F1FF81C Random01        # this file's copies; the function that called it first is not in the game
+7F1FF864 Random
+7F1FF888 WindAt          # by its results: a box's direction and strength, else the global wind
+7F1FF9A4 BoxHolds
+7F1FFA40 WindStrengthAt  # the same, returns the strength

@@ -1,0 +1,4 @@
+7F3D6240 SceneGustUpdate          # does nothing
+7F3D6244 SceneGustEnd             # the same
+7F3D6248 SceneGustMessage         # 0: another gust, 0x8000: its matrix
+7F3D637C NewSceneGust             # called by 7F1B99F4, a cutscene's thing

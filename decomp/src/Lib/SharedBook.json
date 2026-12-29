@@ -1,0 +1,19 @@
+{
+ "compiler": "2.5",
+ "mwcc": [
+  "-O4,s",
+  "-use_lmw_stmw",
+  "on",
+  "-pool",
+  "off",
+  "-inline",
+  "off,deferred",
+  "-sdata",
+  "0",
+  "-sdata2",
+  "0"
+ ],
+ "differs": {
+  "vorbis_book_init_decode": "the runs' made-up bitreverse and _make_words give places outside the tables, where the order of reads and writes counts. With the file's own functions and qsort run for real and memory from the allocator, 1200 made-up books come out the same"
+ }
+}

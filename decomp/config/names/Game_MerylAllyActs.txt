@@ -1,0 +1,7 @@
+7F07D3D8 AllyFaceCamera
+7F07D500 AllyHide
+7F07D580 AllyCountHideTime
+7F07E424 AllyAim
+7F07E718 AllyMayTease           # guess
+7F07E818 AllyShootBegin
+7F4751D4 sHand

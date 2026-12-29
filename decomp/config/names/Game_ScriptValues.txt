@@ -1,0 +1,2 @@
+7F174ADC ScriptFirstAndRest     # the first of an option's numbers apart from the others
+7F174B54 ScriptCallWith         # calls fn_7F174790 (ScriptCall if there is a name) with one argument

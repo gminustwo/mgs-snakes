@@ -1,0 +1,3 @@
+7F485E54 sSlopeSpeed  # guess: 1.5, times the speed of his motion when he runs on a slope with the bit 0x10000 of mStatus2
+7F29E364 SnakeStandAct
+7F29E874 SnakeMoveAct          # he walks and runs

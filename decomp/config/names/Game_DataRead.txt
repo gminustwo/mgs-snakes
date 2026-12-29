@@ -1,0 +1,2 @@
+7F0FCF74 DataRead                       # DiscRead from a place in one of gDataFiles
+7F0FCFD8 DataReadStatus

@@ -1,0 +1,10 @@
+7F00E348 BackdropMessages
+7F00E3E8 BackdropUpdate
+7F00E478 BackdropEnd
+7F00E4AC BackdropMakePrim
+7F00EA88 BackdropInit
+7F00EBEC NewBackdrop
+7F3C9624 MessagesFor
+7F350270 PrimEnd
+7F3C664C ScriptFind
+7F3C6B4C ScriptNumber

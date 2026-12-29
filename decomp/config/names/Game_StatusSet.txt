@@ -1,0 +1,8 @@
+7F0208BC DiskRegion             # the fourth letter of the disk's name; script function 6B9E07 (table 7F46EC14)
+7F0208E4 GameStatusSet
+7F0208F8 GameStatusClear
+7F02090C GameStatus2Set
+7F020920 GameStatus2Clear
+7F020934 HudFlags2Set
+7F020948 HudFlags2Clear
+80556CBC gHudFlags2             # saved and restored together with HudWindowFlags (7F022260)

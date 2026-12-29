@@ -1,0 +1,7 @@
+7F3440F0 Complain                 # a copy of the header's
+7F344144 ElevatorShadesUpdate   # guess: shades; the message says NewPutElevator
+7F3442C8 ElevatorShadesEnd
+7F344320 ElevatorShadesInit
+7F491538 sBackPoints
+7F491578 sSidePoints
+7F4915B8 sPlainPoints

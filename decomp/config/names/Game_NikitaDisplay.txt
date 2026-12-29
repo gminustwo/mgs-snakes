@@ -1,0 +1,14 @@
+7F255750 NikitaDisplayMessage
+7F2557A8 NikitaDisplayFindPictures
+7F255850 NikitaDisplayMovePointer
+7F2559CC NikitaDisplayMoveCross
+7F255C40 NikitaDisplayMoveLines
+7F255CE0 NikitaDisplayDrawNumbers
+7F255E78 NikitaDisplayMarkTarget
+7F2561F8 NikitaDisplayShowTime
+7F256260 NikitaDisplayHide
+7F2562D0 NikitaDisplayRun
+7F256380 NikitaDisplayOpen
+7F256450 NikitaDisplayUpdate
+7F2564E0 NikitaDisplayEnd
+7F25650C NikitaDisplayInit

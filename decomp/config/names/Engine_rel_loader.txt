@@ -1,0 +1,9 @@
+800066EC fn_800066EC
+800066F0 LoadNames              # does nothing with a file .str
+800066F8 LoadModule
+800067E0 RunModule
+80006814 LoadGameModule
+801DE660 sNames
+801E8020 sProlog
+80062330 sTextColor
+80062334 sBackColor

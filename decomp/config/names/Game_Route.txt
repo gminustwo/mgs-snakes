@@ -1,0 +1,5 @@
+7F019E14 RouteUpdate           # (route, goal, how near is there): called each frame where Snake walks by himself (7F28B8A0)
+7F019E5C RouteArrive
+7F019F20 RouteFollow
+7F01A098 RoutePointSet
+7F01A108 RouteInit

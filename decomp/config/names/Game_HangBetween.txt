@@ -1,0 +1,2 @@
+7F2F3EA8 HangBetweenMeasure     # the longest axis of the model's first part
+7F2F4058 HangBetweenMove        # on one part, turned to a place on another

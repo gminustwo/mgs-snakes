@@ -1,0 +1,6 @@
+7F1F1CCC PuffJetUpdate
+7F1F21AC PuffJetEnd
+7F1F21E0 PuffJetMakePrim
+7F1F22AC PuffJetInit
+7F1F2420 NewUsualPuffJet
+7F1F2484 NewPuffJet

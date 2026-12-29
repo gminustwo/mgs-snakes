@@ -1,0 +1,5 @@
+80042D8C GXSendDirty             # what each bit of mDirty stands for
+80042EDC GXSendEmptyVertices     # from Red Two (Sdk/GXGeometry)
+800430B4 GXSetCoPlanar
+800430E8 GXSendGenMode
+80042FE4 GXEnableTexOffsets

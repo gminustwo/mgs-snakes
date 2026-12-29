@@ -1,0 +1,16 @@
+# The names are after what they put into WatcherWork.mNoticed. All of them are called by fn_7F1342B0 only.
+7F133248 SenseAlarm        # noise 3
+7F133288 SenseNoise        # the other noises
+7F133310 SenseCommonSpot   
+7F1333A4 SenseSpot         
+7F13346C SenseHeldGuard    # WatcherSquad.mBusy, a guess
+7F133508 SenseLying        # from WatcherList: somebody who lies there
+7F133570 SenseLight        # what fn_7F24BF10 says about Snake's gun while he aims this way: its laser or lamp, a guess
+7F13364C SenseTouch        # Snake is where the guard is
+7F1337EC ZoneAbove         # the difference of two zones' heights
+7F133830 SenseParts        # parts and points of Snake by themselves
+7F133C14 BitsWithout       
+7F133C4C SenseNear         # a guess
+7F133E6C SenseHidden       # a guess
+7F133F3C SenseBox          # Snake moves in the item 6
+7F134264 SenseReport       # from WatcherSquad.mReportNames

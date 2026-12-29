@@ -1,0 +1,12 @@
+7F256900 CameraDisplayMessage
+7F256A2C CameraDisplayFindPictures
+7F256B50 CameraDisplayMoveHorizon
+7F256D40 CameraDisplayScaleCross
+7F256E3C CameraDisplayTurnCross
+7F25703C CameraDisplayDrawNumbers
+7F2571BC CameraDisplayHide
+7F25722C CameraDisplayRun
+7F2572D4 CameraDisplayOpen
+7F25739C CameraDisplayUpdate
+7F257440 CameraDisplayEnd
+7F25746C CameraDisplayInit

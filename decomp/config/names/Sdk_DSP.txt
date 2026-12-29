@@ -1,0 +1,11 @@
+80038078 DSPCheckMailToDSP      # from Red Two (Sdk/DSP): the same code
+80038088 DSPCheckMailFromDSP
+80038098 DSPReadMailFromDSP
+800380B0 DSPSendMailToDSP
+800380C4 DSPInit                # its messages name it
+80038188 DSPCheckInit           # returns what DSPInit sets
+80038190 DSPAddTask
+80038200 DSPAssertTask          # asks for a task's turn: 2 in the control register interrupts the sound processor
+800382C8 DSPDebugPrintf         # saves its arguments and does nothing
+8027E3B8 sInitialized
+8027DEE8 sVersion

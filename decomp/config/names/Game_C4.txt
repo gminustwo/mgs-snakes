@@ -1,0 +1,16 @@
+7F23847C C4ListAdd
+7F2384F4 C4ListRemove
+7F23857C C4Tell
+7F23869C C4Hit
+7F238884 C4Together
+7F238970 C4Ride
+7F238A50 C4Fall
+7F238C20 C4Messages
+7F238CDC C4Update
+7F23924C C4End
+7F23931C C4InitTarget
+7F2395E8 C4Init
+7F2398D0 NewC4                  # the file's data ends with its name in Japanese letters (7F482B80); made when Snake uses the weapon 9
+7F482B58 sOffset
+7F482B68 sBodyOffset
+7F482B78 sTurn

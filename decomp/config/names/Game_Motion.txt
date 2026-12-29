@@ -1,0 +1,40 @@
+7F10F3FC MotionFileGet          # (name): the file 'm' if it begins with the number of a file with several motions
+7F10F448 MotionLoad             # loader for 'm'
+7F10F4D0 MotionSoundsLoad       # loader for 's'
+7F10F530 FaceLoad               # loader for 'f'; that these are faces is a guess
+7F110A80 AbsF
+7F110BD8 MotionSetSounds        # (motion, map, kind, two sounds): what 7F10E66C plays with
+7F110C94 MotionLayerSetFlag8    # (layer, on)
+7F110CBC MotionStartHeight      # (motion, number)
+7F110D24 MotionLayerBegin       # (layer, data, time): all its tracks
+7F1110C4 MotionLayerNext        # its frame
+7F1112FC PathBegin
+7F1113FC ReadBits               # (at, bit, count)
+7F111428 ReadSigned             # (at, bit, count)
+7F111468 CurveBegin
+7F11165C SecondBegin
+7F111774 FootBegin
+7F111828 TurnsBegin
+7F111900 MovesBegin
+7F111B14 PathNext
+7F111D20 CurveNext
+7F11215C SecondNext
+7F11244C FootNext
+7F112580 MovesNext
+7F112968 MovesGet               # (layer, bones): into the scratchpad
+7F1129D0 TurnsGet               # (layer, bones)
+7F112AD8 TurnsNext
+7F112C04 TurnRead               # one key of a bone
+7F112D68 ReadMasked             # (at, bit, mask)
+7F112D88 ReadTurn               # (at, bit, to): four numbers of 12 bits
+7F112F0C ReadSignedMasked       # (at, bit, count, mask)
+7F112F44 TurnTimes              # (to, a, b)
+7F112FB4 MotionMirror           # (turns, flags)
+7F47A858 kNone                  # 0, 0, 0, 1
+7F47A868 sLow0
+7F47A874 sHigh0
+7F47A880 sLow1
+7F47A890 sHigh1
+7F47A8A0 sLow2
+7F47A8BC sHigh2
+7F47A8D4 sHigh3

@@ -1,0 +1,11 @@
+800126E4 vprintf
+8001285C WriteToBuffer # as in Red Two (Sdk/Printf)
+800128C8 WriteToFile
+80012920 Format
+80013094 FormatDouble
+800137B0 RoundDecimal
+800138DC FormatExactly # %a
+80013C14 FormatLongLong
+80013F28 FormatLong
+80014180 ParseConversion
+8001277C fprintf

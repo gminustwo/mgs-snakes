@@ -1,0 +1,6 @@
+# The last picture over the new one while Snake is tortured: src/Game/ScreenPulse.c
+7F0DC260 ScreenPulseDraw      # a DrawCallFunc
+7F0DC3F0 ScreenPulseUpdate
+7F0DC4AC ColorSet             # (color, r, g, b, a)
+7F0DC4C0 ScreenPulseEnd
+7F0DC50C ScreenPulseInit

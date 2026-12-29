@@ -1,0 +1,7 @@
+7F37CF34 FigureMessages
+7F37CF94 FigurePlay
+7F37CFD4 FigureTurn
+7F37D024 FigureUpdate
+7F37D148 FigureEnd
+7F37D1B0 FigureInit
+7F37D658 NewLockerFigure          # a command makes it (table 7F46F084)

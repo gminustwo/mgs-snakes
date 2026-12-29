@@ -1,0 +1,11 @@
+7F227EC0 SleepMarksMessage
+7F227F08 SleepMarkPlace
+7F2280B8 ClampByte
+7F2280DC SleepMarkGrow
+7F2281A0 SleepMarksUpdate
+7F228400 PrimUseTexture
+7F228434 SleepMarksEnd
+7F228474 SleepMarksFill
+7F22856C SleepMarksInit
+7F228688 NewSleepMarks          # its texture is "zzz_msk"
+7F228738 NewSleepMarksAbove

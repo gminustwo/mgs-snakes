@@ -1,0 +1,9 @@
+7F332960 BreakPartDrop
+7F332B48 MatrixMove
+7F332B7C RandomBothWays
+7F332BD4 MatrixTurnXY             # a copy of the header's
+7F332CB8 Random
+7F332CDC BreakAll
+7F332F78 BreakObjectMessages
+7F33307C BreakFollowFeet
+7F48E278 sBitSize

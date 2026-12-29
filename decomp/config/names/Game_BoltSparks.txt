@@ -1,0 +1,4 @@
+7F4500A8 BoltSparksUpdate
+7F4501A0 BoltSparksEnd
+7F4501CC BoltSparksInit
+7F4504B4 NewBoltSparks

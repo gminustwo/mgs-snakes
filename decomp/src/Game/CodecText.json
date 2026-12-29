@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "CodecTextLine": "without a text the width is never set, and the game returns what a register held. Its one caller draws the answers of a script's selectmenu, whose SelectCommand reads a text for each answer it counts; were one missing, the game itself would place the picture by a leftover"
+ }
+}

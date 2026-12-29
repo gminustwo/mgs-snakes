@@ -1,0 +1,51 @@
+7F07AAB0 AllyTurnBones
+7F07AB04 AllyUpdate
+7F07ADAC AllyEnd
+7F07AF34 AllyInitNothing
+7F07AF3C AllyInitTargets
+7F07B000 AllyInitOptions        # options x v s g m e l j
+7F07B498 AllyReadAreas          # option t
+7F07B518 AllyReadTexts          # option c
+7F07B5B0 AllyReadScripts        # option r
+7F07B618 AllyReadSteps          # option f; used by fn_7F07E10C
+7F07B680 AllyInit
+7F07BBF0 NewMerylAlly           # the script's command 0x3E96C1 (table at 7F46E9C8)
+7F07BCB8 AllyInitControl
+7F07BD6C AllyInitBody
+7F07BE18 AllyCopyLife
+7F07BE28 AllyInitLifeBar        # "Meryl"
+7F07BEBC AllyInitMark
+7F07BF68 AllyMoveMark
+7F07CA40 AllyHeld               # guess
+7F07CCC4 MerylGear              # what she wears; MerylActor.c uses it as well
+7F07CDB4 AllyShake
+7F07CE60 AllyInitCamera
+7F45E1BC kVoices                # used where the script's option c gives a text for each
+7F45E21C kGearFixed
+7F45E2E0 kGearMore
+7F475298 sAllySwings
+80558EB8 gMerylAlly             # set by her frame, cleared by her end
+80558EBC gAllyIsScene1Or2
+80558EC8 gAllyFalls             # guess; counted by fn_7F07F4F4
+80558ECC gAllyState
+80558ED0 gAllyControl
+80558ED4 gAllyPosition
+80558EE4 gAllyBody
+80558F14 gAllyLife
+7F45E1F4 kAngles0
+7F45E1FC kPlace0
+7F45E20C kPlace0b
+7F45E238 kAngles1
+7F45E240 kPlace1
+7F45E250 kAngles2
+7F45E258 kPlace2
+7F45E268 kAngles3
+7F45E270 kPlace3
+7F45E280 kAngles4
+7F45E288 kPlace4
+7F45E298 kAngles5
+7F45E2A0 kPlace5
+7F45E2B0 kAngles6
+7F45E2B8 kPlace6
+7F45E2C8 kAngles7
+7F45E2D0 kPlace7

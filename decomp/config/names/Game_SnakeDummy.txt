@@ -1,0 +1,4 @@
+7F28EF90 SnakeDummyUpdate
+7F28EF94 SnakeDummyEnd
+7F28EFE0 SnakeDummySetUp
+7F28F17C NewSnakeDummy           # script command 0x6EAA10

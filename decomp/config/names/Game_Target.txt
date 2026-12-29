@@ -1,0 +1,59 @@
+7F0146B0 TargetEnd
+7F014788 TargetInit
+7F01488C TargetSetName
+7F0148A0 TargetAdd
+7F0148D4 TargetSetSize
+7F014944 TargetSetPlace
+7F014964 TargetSetMatrix
+7F0149BC TargetSetMatrixPlace
+7F014A08 TargetSetLine
+7F014A50 TargetAddParts
+7F014AF8 TargetRemoveParts
+7F014B60 TargetSetKind
+7F014B6C TargetSetFunc
+7F014B78 TargetSetDamage
+7F014BBC TargetSetTouch
+7F014BE4 TargetSetPush
+7F014DF8 TargetHurt
+7F014ED0 TargetsPushApart
+7F0150A4 TargetsTouch
+7F0150C0 TargetForget
+7F015128 TargetForgetPush
+7F015180 TargetHide
+7F015190 TargetShow
+7F0151A0 TargetMiddle
+7F01521C TargetForgetKind
+7F015298 TargetsAreApart
+7F017130 NewTargets
+7F0171A0 TargetsFirst
+7F0171C8 TargetAimAt
+7F0171DC TargetSetSide
+7F0171F4 TargetAimAtHeld
+7F014560 TargetsReset
+7F0145F0 TargetListAdd           # at the end of the targets
+7F014654 TargetListAddAttack     # at the front of the attacks
+7F014C20 DamageLife
+7F014C84 TargetTakePush
+7F014E88 SpansWay                # how far one span has to go to leave the other
+7F015310 BoxAround               # a box from two of its corners
+7F015418 LineMeetsBox
+7F015914 BoxesMeet
+7F0159D0 SpansMeet
+7F015A00 TurnedBoxesMeet
+7F015FB8 LineMeetsTurnedBox
+7F0162F8 LineMeetsTarget
+7F0166CC LineMeetsPart
+7F016A60 TargetHit
+7F016C34 TargetsUpdate
+7F016CB4 TargetsCompare
+7F0170EC TargetKindsMeet
+7F017104 AttacksClear
+7F017120 TargetsEnd
+80556160 sWork
+805565E0 sNoDamage
+80556600 sTargets
+80556150 sPushesTurned
+80556154 sPartHit
+7F46FB40 sEdges
+7F46FBA0 sPushes
+7F3B2F44 TransformSet            # the one of Engine/Transform.c

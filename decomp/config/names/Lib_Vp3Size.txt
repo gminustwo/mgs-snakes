@@ -1,0 +1,6 @@
+7F420FF4 FindPixels
+7F42123C Vp3FreeBlocks
+7F4213F4 AllocBlocks
+7F4217C8 Vp3FreePictures
+7F42183C AllocPictures
+7F421924 Vp3SetSize

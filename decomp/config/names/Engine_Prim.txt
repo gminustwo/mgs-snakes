@@ -1,0 +1,69 @@
+7F01B234 CurrentTexture
+7F3C2534 PrimSetTexture
+7F3C2408 PrimNew
+7F3B6420 TextureFind
+80556904 gTextureSet
+7F3BF79C PrimPieceSort
+7F3BF7D4 PrimsSortAll
+7F3BF8AC PrimDrawReset
+7F3BF914 PrimMakeList
+7F3BFBB8 GXEnd                  # empty; called after the vertices of each GXBegin
+7F3BFBBC GXTexCoord1x8          # these three are the same code, called in the order position, color, picture
+7F3BFBC8 GXColor1x8
+7F3BFBD4 GXPosition1x8
+7F3BFBE0 PrimMakeSpriteList
+7F3BFD00 PrimDrawInit           # its allocations name the file, GCN_prim2.c
+7F3C0278 PrimFogKeep
+7F3C02D0 PrimFogRestore
+7F3C0324 PrimPieceDraw
+7F3C0A84 PrimPieceDrawKind
+7F3C0B60 PrimDrawTurnedSprites
+7F3C0D64 GXTexCoord2u16
+7F3C0D74 GXColor1u32
+7F3C0D94 PrimDrawSprites
+7F3C0F60 PrimDrawSpriteList
+7F3C0FA8 PrimDrawStrip
+7F3C12A4 PrimDrawLines
+7F3C15D8 PrimDrawDots
+7F3C1728 GXSetTexCoordGen
+7F3C1750 PrimMatricesReset
+7F3C176C PrimMatricesLoad
+7F3C17E8 PrimPieceMatrix
+7F3C1970 PrimPieceFindDepth
+7F3C1AC4 PrimBoxMissed
+7F3C1C08 PrimMakeBox
+7F3C1E0C PrimsSort              # in the channels' tables of passes (7F493098)
+7F3C208C PrimSetWorld
+7F3C20B4 PrimMake
+7F3C2440 PrimDelete
+7F3C2478 PrimFree
+7F3C2578 PrimSetBuffers
+7F3C2618 PrimMakeTurnedCorners
+7F3C2808 PrimMakeCorners
+7F3C2978 PrimMemoryFromScript   # in the table of script commands
+7F3C29D4 PrimMemoryReset
+7F3C29E8 PrimDrawEnd
+8059F280 sWorld
+8059F2C0 gPrimMemoryLimit
+8059F2C4 gPrimMemoryUsed
+8059F2C8 gPrimsByDepth
+8059F3E0 sDraw
+7F4934D0 sMatrixIds
+7F4934F8 sIndexedFormat
+7F493518 sDirectFormat
+7F49327C kIdentityMatrix
+7F493230 kZeroVec               # 0, 0, 0
+80025A3C PSMTX44Copy
+8001DA4C DCFlushRange
+80042184 GXSetArray
+80042F64 GXSetLineWidth
+80042FA4 GXSetPointSize
+8004176C GXSetVtxDescv
+800424DC GXSetMisc              # 1: the count of vertices after which the state is sent again
+800425CC GXResetWriteGatherPipe
+80044794 GXInitTexObjWrapMode
+80046744 GXProject
+800469E8 GXGetProjectionv
+80046D4C GXGetViewportv
+7F3C1BE8 AbsF
+7F3C0D80 GXPosition3f32

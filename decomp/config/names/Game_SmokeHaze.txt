@@ -1,0 +1,10 @@
+7F404A54 SmokeHazeMove
+7F404CF0 SmokeHazeUpdate         # set by NewSmokeHaze
+7F405154 RandomBothWays          # Engine/Math.h
+7F4051AC Random                  # Engine/Math.h
+7F4051D0 SmokeHazeEnd            # set by NewSmokeHaze
+7F405204 SmokeHazeInit
+7F4053FC SmokeHazeMakeVertices
+7F405528 SmokeHazeMakePrim
+7F4055B8 SmokeHazeMessage        # set by NewSmokeHaze
+7F405714 NewSmokeHaze            # its picture is the film of smoke that Game/SmokePuffs.c has

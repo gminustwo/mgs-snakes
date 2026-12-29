@@ -1,0 +1,1 @@
+8000DADC fn_8000DADC           # __va_arg: the compiler calls it for va_arg

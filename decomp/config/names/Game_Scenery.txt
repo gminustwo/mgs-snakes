@@ -1,0 +1,12 @@
+7F11BD68 SceneryHideCommand    # in a table of script commands
+7F11BDAC SceneryShowCommand    # the same
+7F11BDF0 SceneryPlace
+7F11BE70 SceneryReadMessages   # 0 hide, 1 show, 2 turn, 3 move, 5 end
+7F11C020 SceneryDistance
+7F11C090 SceneryChoose         # which of its models is seen
+7F11C164 SceneryUpdate
+7F11C310 SceneryEnd
+7F11C3A4 SceneryInit
+7F11CB40 NewScenery            # made from a script, by a table
+7F11CBC8 NewSceneryForCommands # the same, remembered in sScenery
+80570A50 sScenery

@@ -1,0 +1,22 @@
+80035E48 SetPanLevels           # turns the two pans into levels
+80035F04 MIXInit
+80035FCC MIXSetSoundMode
+80035FD4 MIXGetSoundMode
+80035FDC MIXInitChannel
+80036E58 MIXReleaseChannel      # its voice is NULL from then on
+80036E78 MIXSetInput
+80036EA0 MIXSetAuxA
+80036EC8 MIXSetAuxB             # not in Pro Logic II, which has its rear levels in the second bus
+80036EFC MIXSetPan
+80036F68 MIXSetSPan
+80036FD4 MIXSetFader
+80036FFC MIXUpdateSettings      # once for each 5 ms: ramps from the last levels to the new ones
+801E55A0 sVolumes
+801E5D2C sPans
+801E5F2C sRearPans
+801E602C sRearSpreads
+801E612C sStreamVolumes
+80209500 sChannels
+8027E3A8 sStreamStep
+8027E3AC sStreamGoal
+8027E3B0 sSoundMode

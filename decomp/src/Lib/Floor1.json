@@ -1,0 +1,3 @@
+{"compiler": "2.5", "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-pool", "off", "-inline", "off,deferred", "-sdata", "0", "-sdata2", "0"],
+ "differs": {"floor1_look": "the made-up partitions have more than the 65 posts that sortpointer has room for, and what lies behind it on the stack is not the same",
+             "floor1_unpack": "the made-up oggpack_read gives more bits than it is asked for: a class above 15 leads behind the tables of 16, into the next one"}}

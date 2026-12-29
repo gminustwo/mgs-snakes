@@ -1,0 +1,7 @@
+7F1A4050 SceneLaserUpdate
+7F1A4314 SceneLaserEnd
+7F1A434C SceneLaserMakeDot
+7F1A444C VerticesCopy
+7F1A4474 SceneLaserInit
+7F1A4614 SceneLaserMessage       # 0: seen, 1: hidden, 0x8000: a new matrix
+7F1A46E8 NewSceneLaser

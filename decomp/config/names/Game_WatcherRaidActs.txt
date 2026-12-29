@@ -1,0 +1,12 @@
+7F14C210 ActCall
+7F14C2E4 ActSign
+7F14C404 ActLook
+7F14C510 Act10          # by the order that begins it (fn_7F14CF0C); also of the ones below
+7F14C610 Act23
+7F14C700 Act24
+7F14C870 Act26
+7F14C960 Act11
+7F14CA54 ActStay
+7F14CB7C Act16
+7F14CC6C Act8
+7F14CD74 ActThrow       # fn_7F384AF4 is an actor that falls and bounces

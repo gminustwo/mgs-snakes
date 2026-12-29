@@ -1,0 +1,2 @@
+80011530 FileWriteBuffer # as in Red Two (Sdk/FileBuffer): writes out what the buffer holds
+800115F4 FileEmptyBuffer

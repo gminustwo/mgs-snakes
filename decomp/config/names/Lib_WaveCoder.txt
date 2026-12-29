@@ -1,0 +1,43 @@
+7F428AF8 NewBranchBand
+7F428B74 NewTopBand
+7F428BC0 NewLeafBand
+7F428C0C BandFree
+7F428C6C NewBands               # splits a plane as often as it has levels
+7F428DAC Log2Of                 # 16 * log2
+7F428E00 WaveFail               # prints it and ends the program
+7F428E38 PutRun                 # like CoderPutLength without bits: only the ranges
+7F428ED0 GetRun
+7F428F44 PlaneCoderFree
+7F428F88 NewReader
+7F429038 NewWriter
+7F4290EC ModelLearn
+7F429254 ModelFree
+7F42928C ModelReset
+7F4293F8 NewModel
+7F4295C8 ModelGet
+7F4296A0 PutMark
+7F429700 GetMark
+7F429770 TakeBitOff
+7F4298C4 GetPlanes
+7F429B8C WriterFinish
+7F429BC4 WaveRead
+7F429C9C WaveFileToPixels
+7F429CC0 PictureToPixels
+7F429D3C PutCorner              # the smallest band: each point against its neighbors
+7F429F64 GetCorner
+7F42A1A0 ModelsReset
+7F42A210 PlaneCoderBegin
+7F42A2A8 PlaneCoderEnd
+7F42A348 GetPass
+7F42A638 PictureTransform
+7F42A7EC NewWaveFile
+7F42A888 NewEmptyWaveFile
+7F42A970 WaveFileFree
+7F42A9DC NewBandsFor
+7F42AAD4 BandMeasure
+7F42ACDC BandBits               # an estimate: a table for each size of the neighbors
+7F42AFAC WaveWrite
+7F42B0A4 PutPlanes
+7F42B478 PutPass
+7F42B6C4 ModelPut
+7F497124 sLog2

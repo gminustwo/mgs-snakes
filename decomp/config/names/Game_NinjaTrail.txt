@@ -1,0 +1,7 @@
+7F0BB4A4 NinjaTrailMove
+7F0BB5DC NinjaTrailColor
+7F0BB6EC NinjaTrailUpdate
+7F0BB770 NinjaTrailMakeVertices
+7F0BB8D0 NinjaTrailInit
+7F0BB9EC NinjaTrailEnd
+7F0BBA10 NewNinjaTrail           # Game/Ninja's init gives it his sword's matrix and both ends of the blade

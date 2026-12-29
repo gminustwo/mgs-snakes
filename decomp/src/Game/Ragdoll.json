@@ -1,0 +1,8 @@
+{
+ "differs": {
+  "ChainFromPose": "a value that is read first and not needed on this way through (the body and its motion, for a chain without joints): clang leaves the read out, which shows only with a made-up pointer to nowhere. In every other run both do the same, and without clang's optimizer all runs agree",
+  "ChainToPose": "a value that is read first and not needed on this way through (the body and its motion, for a chain without joints): clang leaves the read out, which shows only with a made-up pointer to nowhere. In every other run both do the same, and without clang's optimizer all runs agree",
+  "GoalMove": "a value that is read first and not needed on this way through (the chain's mCount, while the figure falls): clang leaves the read out, which shows only with a made-up pointer to nowhere. In every other run both do the same, and without clang's optimizer all runs agree",
+  "ShadowPose": "clang copies one matrix with memmove, the game word by word: the same bytes"
+ }
+}

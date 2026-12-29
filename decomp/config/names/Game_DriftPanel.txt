@@ -1,0 +1,9 @@
+7F1B1168 DriftPanelMessage
+7F1B11CC DriftPanelDraw
+7F1B159C DriftPanelStep
+7F1B1610 DriftPanelUpdate
+7F1B16E4 Random01
+7F1B172C Random
+7F1B1750 DriftPanelEnd
+7F1B1774 DriftPanelInit
+7F1B1AE8 NewDriftPanel

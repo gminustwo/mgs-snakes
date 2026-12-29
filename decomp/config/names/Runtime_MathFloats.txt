@@ -1,0 +1,7 @@
+# The library's functions for floats, each over the one for doubles; powf and the others are names of the module's copies.
+80018580 PowFloat
+800185A4 TanFloat
+800185C8 SinFloat
+800185EC CosFloat
+80018610 AtanFloat
+80018634 FloatKind               # math.h's __fpclassifyf

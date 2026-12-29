@@ -1,0 +1,5 @@
+{"mwcc": ["-O4,p", "-inline", "auto", "-d", "LONG_WORDS"], "flags": ["-DLONG_WORDS", "-finline-functions"],
+ "differs": {
+  "CARDMayRead": "clang calls CARDMayWrite where the game's compiler expanded it; the same code runs",
+  "CARDOpen": "clang calls CARDFindFile where the game's compiler expanded it; the same code runs"
+ }}

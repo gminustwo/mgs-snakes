@@ -1,0 +1,12 @@
+7F0DC64C BlastLineUpdate
+7F0DC6B0 BlastLineStart
+7F0DC738 BlastBoxUpdate
+7F0DC790 BlastBoxEnd
+7F0DC7B4 BlastBoxInit
+7F0DC8E4 BlastBoxHit
+7F0DC8FC BlastLineEnd
+7F0DC934 BlastLinePlace
+7F0DCA18 BlastReadVector
+7F0DCA60 BlastLineInit
+7F0DCCD8 NewBlastLine          # (name, map), from a script: gAllActors has it under 0x2865B6
+7F4794B8 sPush

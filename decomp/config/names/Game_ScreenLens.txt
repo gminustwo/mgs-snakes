@@ -1,0 +1,13 @@
+7F413B9C ScreenLensMove
+7F413D64 ScreenLensDraw
+7F4140FC GXEnd
+7F414100 GXTexCoord2f32
+7F414110 GXColor4u8
+7F414128 GXPosition3f32
+7F41413C GXSetTexCoordGen
+7F414164 ScreenLensUpdate
+7F414184 ScreenLensEnd
+7F4141C4 ScreenLensSet
+7F4141D4 ScreenLensInit
+7F414254 ScreenLensMessage
+7F4142F4 NewScreenLens           # a disk with a copy of the picture on it

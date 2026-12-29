@@ -1,0 +1,7 @@
+7F1D684C BubbleTrailUpdate
+7F1D6CD8 BubbleTrailEnd
+7F1D6D0C BubbleTrailMake
+7F1D6E28 BubbleTrailInit
+7F1D6EF0 NewBubbleTrail         # guess: it is made when 80580B6C or a part of Snake says so, and only shows below 80556DEC
+7F1D6FD0 BubbleTrailColorCommand    # from the table at 7F46EB3C
+8057EF40 sColor

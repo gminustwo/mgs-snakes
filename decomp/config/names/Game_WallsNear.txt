@@ -1,0 +1,8 @@
+7F107368 WallCompare            # keeps the two nearest
+7F10765C CellFindWalls
+7F1079E4 MovingFindWalls
+7F107D1C CellsAround
+7F107EF8 SourceToWall
+7F108058 MovingToWall
+7F108150 SourcesFlags
+8056B978 sSearch                # what fn_7F1081A8 found

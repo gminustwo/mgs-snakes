@@ -1,0 +1,32 @@
+7F31DD40 Acceleration           # (from, to, distance): v2 = v1 + 2as
+7F31DD5C TitleMusic             # guess: the streamed sound that loops there, unless it or another one plays
+7F31DDE8 TitleMusicFade         # (frames)
+7F31DE30 TitleCameraUnder       # the camera under the water
+7F31DF00 TitleCameraAway        # the camera at another place, with fog far away
+7F31DFD8 WaterLineInit
+7F31E024 WaterLineUpdate
+7F31E5C4 GXEnd
+7F31E5C8 GXTexCoord2s16
+7F31E5D8 GXColor1u32
+7F31E5E4 GXPosition2s16
+7F31E5F4 WaterLineStart
+7F31E6E8 TitleBegin             # with the water's surface
+7F31E744 TitleUnder             # the surface is past
+7F31E7C0 ColorMix               # (color, color, part)
+7F31E968 TitleDrawShade
+7F31ED58 TitleRipple            # rows of the picture shifted by a wave
+7F31F1D4 TitleFlicker
+7F31F2DC TitleBubbles
+7F31F4C8 TitleDrawRipple
+7F31F6EC TitleFade              # (self, frames): below 0 it goes
+7F31F7DC TitleSend              # a message to 0xFD95C1; the menus call it
+7F31F828 TitleReadMessages
+7F31F888 TitleObey
+7F31FA70 TitleMove
+7F31FBE0 TitleUpdate
+7F32028C TitleEnd
+7F320308 TitleDraw
+7F3204AC GXPosition3s16
+7F3204C0 TitleInit              # its layout 7AC238 is the hash of "main_title"
+7F320A14 NewTitleScreen         # 67F639 in the table of the scripts' actors
+7F489E48 kWaterLineSteps

@@ -1,0 +1,7 @@
+7F1C87FC WaterDomeUpdate
+7F1C8C50 WaterDomeEnd
+7F1C8C84 WaterDomeMakePrim
+7F1C9148 WaterDomeInit
+7F1C9290 NewWaterDome
+8057DEC0 sCos
+8057DEF0 sSin

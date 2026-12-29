@@ -1,0 +1,4 @@
+7F33C2D4 fn_7F33C2D4              # the way from a blast
+7F33C404 fn_7F33C404              # the pad shakes when a thing is hit
+80581618 lbl_80581618             # gState->x108_ when the pad shook last
+8058161C lbl_8058161C             # what the first one returns

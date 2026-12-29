@@ -1,0 +1,6 @@
+7F1981D0 SceneReadCommand
+7F198264 SceneReadEffect
+7F198358 SceneEndEffect
+7F1992E4 SceneEndFigure
+7F19938C SceneTellFigure
+7F199678 SceneNewEffect

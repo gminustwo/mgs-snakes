@@ -1,0 +1,28 @@
+800324B4 AXInitAux
+80032598 AXGetAuxAInput             # the addresses of the buffers, for AXBuildCommandList
+800325CC AXGetAuxAInputSurround
+800325EC AXGetAuxAOutput
+80032608 AXGetAuxAOutputRight
+80032628 AXGetAuxAOutputSurround
+80032648 AXGetAuxBOutputSurround
+80032668 AXGetAuxBInput
+8003269C AXGetAuxBOutput
+800326B8 AXGetSecondOutput
+800326D4 AXGetSecondOutputNext
+800326F0 AXProcessAux               # calls the effects
+8003292C AXRegisterAuxACallback
+801EFF20 sAuxA
+801F15A0 sAuxB
+8027E2D8 sCallbackA
+8027E2DC sCallbackB
+8027E2E0 sContextA
+8027E2E4 sContextB
+8027E2E8 sInputA
+8027E2EC sOutputA
+8027E2F0 sInputB
+8027E2F4 sOutputB
+8027E2F8 sInputIndex
+8027E2FC sOutputIndex
+8027E300 sSecondIndex
+8027E304 sSecondNextIndex
+8027E308 sEffectIndex

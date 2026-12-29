@@ -1,0 +1,11 @@
+7F3671F0 GullYawAlongWall
+7F367360 GullHitFunc            # given to TargetSetFunc by 7F36EB8C
+7F367514 GullLean               # into the turn
+7F3675A4 GullMotionPart
+7F36763C PosePlayerIsDone
+7F36765C GullBeginMotion
+7F367718 GullPlay
+7F3677F0 GullStand
+7F367A14 GullSetMove
+7F367A24 GullWalk
+7F367CD4 GullFly

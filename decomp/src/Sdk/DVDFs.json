@@ -1,0 +1,6 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "DVDEntryToPath": "the game's compiler put the first call of itself into it once, clang calls it: the same code runs"
+ }
+}

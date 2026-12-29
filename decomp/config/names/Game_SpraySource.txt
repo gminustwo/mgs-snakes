@@ -1,0 +1,5 @@
+7F410488 SpraySourceUpdate
+7F410500 SpraySourceEnd
+7F41050C SpraySourceInit
+7F4105E8 SpraySourceMessage
+7F4106FC NewSpraySource         # fn_7F1AF22C (Game/SceneEffects.c) makes it

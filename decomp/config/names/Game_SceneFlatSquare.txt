@@ -1,0 +1,6 @@
+7F4160DC SceneFlatSquareUpdate
+7F4160E8 SceneFlatSquareEnd
+7F4160F4 SceneFlatSquareSet
+7F416168 SceneFlatSquareInit
+7F41618C SceneFlatSquareMessage
+7F416354 NewSceneFlatSquare

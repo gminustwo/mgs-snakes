@@ -1,0 +1,7 @@
+7F19C6B4 TextWindowAddDraw
+7F19C70C TextWindowDraw         # its DrawCallFunc
+7F19C774 TextWindowWrite
+7F19C80C TextSetCommand         # sets Text.mCommand
+7F19CC48 TextWindowUpdate       # an ActorFunc
+7F19CC6C TextWindowEnd          # an ActorFunc
+7F19CCB4 TextWindowInit

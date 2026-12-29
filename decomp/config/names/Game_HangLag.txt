@@ -1,0 +1,5 @@
+7F2F4FE8 HangLagMeasure
+7F2F51A0 HangLagAlloc
+7F2F51E0 HangLagReset
+7F2F5338 HangLagFree
+7F2F5364 HangLagMove

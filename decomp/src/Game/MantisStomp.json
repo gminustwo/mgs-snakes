@@ -1,0 +1,7 @@
+{
+ "differs": {
+  "StompTurn": "only mPlaces[].w: StompPlace never sets its middle.w, so it is what the stack held; mPlaces are read only in this file, by x, y and z",
+  "StompUpdate": "as in StompTurn"
+ },
+ "args": {"StompPlace": {"2": [0, 2]}, "StompRise": {"4": [0, 2]}, "StompTurn": {"4": [0, 2]}, "StompReturn": {"4": [0, 2]}}
+}

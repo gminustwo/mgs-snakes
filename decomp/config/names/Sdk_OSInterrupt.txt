@@ -1,0 +1,16 @@
+80020680 OSDisableInterrupts
+80020694 OSEnableInterrupts
+800206A8 OSRestoreInterrupts
+800206CC OSSetInterruptHandler
+800206E8 OSGetInterruptHandler
+800206FC OSInitInterrupts
+80020770 InterruptApplyMask     # from Red Two (Sdk/OSInterrupt), like all of the file
+80020A48 OSMaskInterrupts
+80020AD0 OSUnmaskInterrupts
+80020B58 InterruptDispatch
+80020E9C InterruptException
+801E0D60 sInterruptOrder
+8027E068 sHandlers
+8027E06C gLastInterruptPlace    # read by OSUnhandledException for its report
+8027E070 gLastInterrupt
+8027E078 gLastInterruptTime

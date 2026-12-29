@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "ViewShakeUpdate": "sinf(..) * Random01(): the game calls Random01 first, clang sinf, which changes nothing: the same random numbers go to the same places"
+ }
+}

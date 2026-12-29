@@ -1,0 +1,14 @@
+7F3262CC PrimCopyBuffer         # the shown buffer into the other one
+7F326398 GlassShowPieces        # hides the whole pane, shows the pieces
+7F326444 GlassPiecesLeft
+7F32647C GlassTellHit           # scripts, noise, the attack's function
+7F3265DC GlassLineMeets         # a line and a piece
+7F3266C4 TriangleHolds
+7F32679C TriangleSide
+7F3267D0 GlassPieceIsNear
+7F326888 GlassMakeEdge
+7F326D78 VerticesSetAlpha
+7F326E0C GlassSetState
+7F326F44 GlassDropDust
+7F326FA8 PointsClear
+7F326FE4 GlassPieceShot

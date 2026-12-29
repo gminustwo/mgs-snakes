@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "BedInit": "clang looks for 'p' before 'd', the game the other way round: ScriptFind only notes where it found the option, and fn_7F0242F4 sets that anew from whichever it was given, 'd' last"
+ }
+}

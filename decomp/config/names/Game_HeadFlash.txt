@@ -1,0 +1,5 @@
+7F2278D8 HeadFlashUpdate
+7F227A00 PrimUseTexture
+7F227A34 HeadFlashEnd
+7F227A60 HeadFlashInit
+7F4822A8 sCorners

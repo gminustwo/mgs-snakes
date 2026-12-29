@@ -1,0 +1,11 @@
+7F22E30C SecondViewBehind
+7F22E428 SecondViewShow
+7F22E600 SecondViewUpdate
+7F22E888 SecondViewEnd
+7F22E8F8 SecondViewMakeCamera
+7F22E9B8 SecondViewStart
+7F22EC08 SecondViewInit
+7F22EC9C NewSecondView            # in the script's table of actors (7F46E674)
+7F22EDEC SecondViewUncover
+7F22EF5C SecondViewShows          # in the script's table at 7F46EA34
+8057F860 sSecondView

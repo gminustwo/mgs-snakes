@@ -1,0 +1,8 @@
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F2AD824 PlantC4OnHeldAct      # C4 on somebody
+7F2AF1B4 PlantBookAct
+7F2AD9CC PlantC4FloorAct
+7F2ADF64 PlantC4WallAct
+7F2AE1E0 PlantBookArm
+7F2AE298 PlantBend
+7F2AE874 PlantClaymoreAct

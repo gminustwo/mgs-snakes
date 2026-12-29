@@ -1,0 +1,8 @@
+7F01A118 ZoneAt                # (map, zone): 64 bytes each
+7F01A150 MapGround             # (map): 0x5C bytes each
+7F01A16C PlaceZone
+7F01A174 PlaceMap
+7F01A17C PlaceZoneAt
+7F01A1C8 PlaceMake             # (map, zone, zone): the smaller zone in the lowest byte
+7F01A1F0 MapNumber             # 0 for bit 30, 1 for bit 29, ... 31: none of them
+8056B448 gMaps

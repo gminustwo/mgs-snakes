@@ -1,0 +1,15 @@
+7F1A3010 SceneBulletUpdate
+7F1A34E8 SceneBulletEnd
+7F1A352C SceneBulletAim
+7F1A38C4 SceneBulletMakeTarget
+7F1A3A6C SceneBulletMakeLine
+7F1A3CB0 SceneBulletInit
+7F1A3DC8 NewSceneBullet          # Bullet.c's code with 0x10 bytes less in the struct
+7F1A3E90 SceneBulletFire         # called by the actor 7F1A2F14 that a cutscene's table makes
+7F47E390 sSize
+7F47E394 sForce
+7F47E398 sRange
+7F47E39C sSpeed
+7F47E3A0 sWeapon
+7F47E3A4 sFlags
+7F47E3A8 sSide

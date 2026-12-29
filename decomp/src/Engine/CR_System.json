@@ -1,0 +1,1 @@
+{"compiler": "1.3.2", "mwcc": ["-O4,p", "-inline", "off", "-sdata", "0", "-sdata2", "0", "-use_lmw_stmw", "on", "-fp_contract", "on", "-str", "pool"], "args": {"fn_8004D21C": {"1": [8, 512], "2": [1, 64]}}}

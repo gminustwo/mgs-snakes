@@ -1,0 +1,9 @@
+7F1A8CA0 FilmGrainDraw           # noise over the picture
+7F1A8EDC GXEnd
+7F1A8EE0 GXTexCoord2s16
+7F1A8EF0 GXPosition2s16
+7F1A8F00 FilmGrainUpdate
+7F1A90F4 FilmGrainEnd
+7F1A912C FilmGrainMessage
+7F1A91C8 FilmGrainInit
+7F1A92E0 NewFilmGrain            # made by 7F1AF900 from a list of things in a cutscene

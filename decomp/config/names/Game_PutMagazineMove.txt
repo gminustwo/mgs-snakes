@@ -1,0 +1,19 @@
+7F32C2C8 MagazineBox
+7F32C438 BoxExtend                # a copy of the header's
+7F32C4F0 PointTurn
+7F32C510 NormalApply
+7F32C56C SheetFall
+7F32C800 MatrixMoveBy             # a copy of the header's
+7F32C840 MatrixTurnZY             # a copy of the header's
+7F32C924 SheetFly
+7F32CA50 SheetTip
+7F32CBDC MagazineDustUpdate
+7F32CD08 MagazineDustStart
+7F32CE34 Random
+7F32CE58 Random01
+7F32CEA0 RandomBothWays
+7F32CEF8 MagazinePagesUpdate
+7F32D228 MagazinePageStart
+7F32D444 MagazinePlaceParts
+7F32D4FC MagazinesUpdate
+7F48DBA0 sDustSpeed

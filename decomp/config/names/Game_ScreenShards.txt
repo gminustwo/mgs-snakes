@@ -1,0 +1,23 @@
+7F220134 ShardsMakeLeave
+7F2205E8 GXEnd
+7F2205EC GXTexCoord1x16
+7F2205F8 GXColor1x16
+7F220604 GXPosition1x16
+7F220610 ShardsMakeAppear
+7F220AD0 ShardsMakeEdges
+7F221140 ShardsAge
+7F221180 ShardsWriteLeave
+7F22133C ShardsWriteAppear
+7F2214F4 ScreenShardsUpdate
+7F22169C ScreenShardsEnd
+7F221770 ScreenShardsDraw
+7F221CDC ShardsFirstPoints
+7F221D6C ShardsFirstEdges
+7F221DFC ShardsMakeGrid
+7F221F58 ShardsInit
+7F22212C ScreenShardsReadOptions
+7F22222C ScreenShardsInit
+7F2223EC NewScreenShards         # in gAllActors: a script makes it. Guess: the picture breaks into hexagons between two scenes
+8057F7E8 sShards
+7F4821D0 sEdgeCorners
+7F4821EC sEdgeWays

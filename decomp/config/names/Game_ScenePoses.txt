@@ -1,0 +1,9 @@
+7F1987F4 SceneReadPose
+7F198814 SceneReadPackedPoses
+7F198974 TakePose
+7F198D64 TakePacked
+7F19908C TakeAngles
+7F1990B4 TakePlace
+805734F8 sNext
+805734FC sLeft
+80573500 sName

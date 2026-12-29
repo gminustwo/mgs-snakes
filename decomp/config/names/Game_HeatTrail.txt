@@ -1,0 +1,34 @@
+7F401840 HeatTrailUpdate         # set by NewHeatTrail
+7F40187C HeatTrailEnd            # set by NewHeatTrail
+7F401904 HeatTrailRun
+7F401988 HeatTrailStart
+7F401B5C HeatTrailStop
+7F401BA8 HeatTrailSetSparks
+7F401BDC HeatTrailNothing        # an empty function, called with the trail
+7F401BE0 HeatTrailMakeCloud
+7F401C54 HeatTrailFreeCloud
+7F401CA8 CopyScreen              # a DrawCall's function, set by HeatTrailInit
+7F401D94 HeatTrailDraw           # a DrawCall's function, set by HeatTrailInit
+7F402564 GXEnd                   # Sdk/GXVert.h
+7F402568 GXTexCoord2f32          # Sdk/GXVert.h
+7F402578 GXColor4u8              # Sdk/GXVert.h
+7F402590 GXPosition3f32          # Sdk/GXVert.h
+7F4025A4 GXSetTexCoordGen        # Sdk/GX.h
+7F4025CC HeatTrailAddSparks
+7F402A90 Random01                # Engine/Math.h
+7F402AD8 Random                  # Engine/Math.h
+7F402AFC HeatTrailClearPatches
+7F402B7C HeatTrailAddPatch
+7F402C7C RandomBothWays          # Engine/Math.h
+7F402CD4 HeatTrailRemovePatch
+7F402CE8 HeatTrailShowPatches
+7F402CF0 HeatTrailMovePatches
+7F402F78 HeatTrailBegin          # in sPhases
+7F402F98 HeatTrailFrame          # in sPhases
+7F403318 HeatTrailInit
+7F403560 HeatTrailMessage        # set by NewHeatTrail
+7F403654 NewHeatTrail            # its sprites' picture is the film of smoke that Game/SmokePuffs.c has
+7F494AD8 sPhases
+805B0E48 sCount
+805B0E4C sCopyCall
+805B0E50 sScreen

@@ -1,0 +1,34 @@
+7F0A2B40 TorturerUpdate         # Ocelot at the torture machine; that it is him is a guess
+7F0A2C30 TorturerEnd
+7F0A2C94 TorturerReadPatrol     # the same code as MantisReadPatrol
+7F0A2D08 TorturerReadPoints
+7F0A2DA0 TorturerReadLines      # voices from a table, subtitles from the script's "v"
+7F0A2E78 TorturerReadScripts    # the script's "a"
+7F0A2EE0 TorturerNoSteps
+7F0A2EF4 TorturerInit
+7F0A30D8 TorturerReset
+7F0A3180 NewTorturer     # (name, map), from a script: in the table at 7F46E6DC
+7F0A3218 TorturerMakeCamera
+7F0A32E8 TorturerSend
+7F0A3330 TorturerRunSteps
+7F0A33DC TorturerWork
+7F0A3578 TorturerBegin
+7F0A3698 TorturerBeginOther     # the same code again
+7F0A37B8 TorturerPhaseBegin
+7F0A38C4 TorturerPhaseWork
+7F0A3974 TorturerPhaseEnd
+7F0A39CC TorturerPhaseSteps
+7F0A3A4C TorturerPhaseNothing
+7F0A3A50 TorturerPhasePlace
+7F0A3BA8 TorturerRunPhase
+7F0A3C8C TorturerSetMotion
+7F0A3CE0 TorturerMotionDone     # the same code as MantisMotionDone
+7F0A3CF4 TorturerNothing
+7F0A3CF8 TorturerPullLever      # these three: guesses by their sounds
+7F0A3D8C TorturerPushLever
+7F0A3E28 TorturerTurnSwitch
+7F0A3EBC TorturerMessages
+7F0A404C TorturerSetFlags
+7F0A4180 TorturerFrame
+7F477EC0 sTorturerSteps
+805594A8 gTorturer

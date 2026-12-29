@@ -1,0 +1,5 @@
+7F1E45D8 BloodSprayMakeGroup    # called by the update when a group begins
+7F1E49E4 BloodSprayUpdate       # set by fn_7F1E50F0
+7F1E4D20 BloodSprayEnd          # the same
+7F1E4D54 BloodSprayMakePrim
+7F1E4E7C BloodSprayInit

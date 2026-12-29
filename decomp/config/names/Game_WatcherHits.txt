@@ -1,0 +1,2 @@
+7F47BFD0 sFarAway
+7F1639A4 WatcherStepDone       # the copy of its own (Game/Watcher.h)

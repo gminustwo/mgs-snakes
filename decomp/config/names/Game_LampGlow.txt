@@ -1,0 +1,7 @@
+7F17A61C LampGlowMessages       # a message whose first word is 0 ends it
+7F17A690 LampGlowUpdate
+7F17A89C LampGlowEnd
+7F17A8D8 LampGlowMakePrim
+7F17AA10 LampGlowInit
+7F17AAF8 NewLampGlow            # guess: it flickers and may hang on a matrix
+7F17ABC0 NewLampGlowFromScript  # (name, script), listed at 7F46F2FC

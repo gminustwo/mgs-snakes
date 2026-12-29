@@ -1,0 +1,3 @@
+7F33C984 SceneClothesMake
+7F33CC60 NewSceneClothes            # SceneActorAddThings calls it when the scene is changed; 7F490BF0, just before, says DemoAllChange
+7F490C00 sKnot

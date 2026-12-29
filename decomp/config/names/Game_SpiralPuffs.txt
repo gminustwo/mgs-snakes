@@ -1,0 +1,6 @@
+7F44CB80 SpiralPuffsUpdate
+7F44CE8C PairRandom01             # Game/PairMath.h
+7F44CEC8 SpiralPuffsEnd
+7F44CEF4 SpiralPuffsInit
+7F44D220 PairTranspose            # Game/PairMath.h
+7F44D24C NewSpiralPuffs

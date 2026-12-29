@@ -1,0 +1,6 @@
+7F361710 PointWakeAdd           # WakeAdd (Game/Wake.c) with fixed numbers
+7F361C3C PointWakeUpdate        # set by NewPointWake
+7F3622F8 PointWakeEnd           # set by NewPointWake
+7F36235C PointWakeMakePrim
+7F362564 PointWakeInit
+7F36262C NewPointWake           # called at 7F35D8EC with a place that goes on moving

@@ -1,0 +1,12 @@
+7F3E567C FlatRingsMove
+7F3E59F4 FlatRingsStart           # as many as message 0 said
+7F3E5CA0 FlatRingsUpdate
+7F3E5CF8 FlatRingsEnd
+7F3E5D44 FlatRingsLink            # all into the list of the free ones
+7F3E5D6C FlatRingsMakePrim
+7F3E5F28 FlatRingsInit
+7F3E6048 FlatRingsMessage
+7F3E6228 NewFlatRings             # called by the scenes' fn_7F1B21EC
+7F493EF0 sTurns
+7F493F04 sDistances
+7F493F18 sSizes

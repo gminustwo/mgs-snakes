@@ -1,0 +1,10 @@
+7F3C892C ActorAdd
+7F3C8968 PauseSet
+7F3C897C PauseClear
+7F3C8990 ActorSetMessage
+7F3C89B8 ActorWait
+7F3C89DC ActorEndOn
+7F3C89F0 ActorIsEndedByOthers
+7F3C89FC ActorIsEndedByLevel
+7F3C8A08 ActorSend
+7F3C8A30 ActorSetUpdate

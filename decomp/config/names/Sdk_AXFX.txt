@@ -1,0 +1,4 @@
+80035DF8 AllocFromHeap          # what 8027DEE0 points at
+80035E20 FreeToHeap             # what 8027DEE4 points at
+8027DEE0 gAXFXAlloc             # ReverbHiCreate gets its lines from it
+8027DEE4 gAXFXFree

@@ -1,0 +1,3 @@
+7F198358 SceneEndEffect
+7F199678 SceneNewEffect
+7F1995F4 SceneThingUpdate

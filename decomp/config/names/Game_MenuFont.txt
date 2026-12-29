@@ -1,0 +1,42 @@
+7F0B941C MenuFontBegin
+7F0B9454 MenuFontEnd
+7F0B9494 MenuFontUpdate
+7F0B94E4 MenuFontInit
+7F0B96B4 MenuFontStart
+7F0B987C MenuTextColor
+7F0B98C4 MenuTextColorCommon
+7F0B9904 MenuTextGray
+7F0B9934 MenuTextGrayCommon
+7F0B9960 MenuTextPlace
+7F0B99CC MenuTextBlend
+7F0B9A40 MenuTextBlendCommon
+7F0B9A6C GlyphsAlign
+7F0B9AF0 GlyphVertices
+7F0B9BAC GlyphsDraw
+7F0B9C94 MenuTextDrawWith
+7F0BA0B4 MenuTextDraw
+7F0BA0E8 MenuTextDrawCommon
+7F0BA11C MenuTextPrint
+7F0BA1C0 MenuTextPrintSmall
+7F0BA25C MenuTextsEnd
+7F0BA2A4 NewMenuTexts
+7F0BA35C MenuTextDrawSized
+7F0BA390 MenuTextDrawStep
+7F0BA3C8 MenuTextDrawHalf
+7F0BA3FC MenuFontFindImages
+7F0BA474 MenuFontImage
+7F0BA4B4 MenuFontDraw
+7F0BA504 GXTexCoord2s16  # two copies of the same code: the one used last stands first
+7F0BA514 GXPosition2s16
+7F0BA524 GXEnd
+805596E0 sUnused  # set to 0 each frame, never read here
+805596E4 sAtOnce
+805596E8 sImages
+805597A0 sListMemory
+805617A0 sDraw
+805617B0 sCommon
+7F45ED60 sWidths0
+7F45EDC0 sWidths2
+7F478570 gMenuWidths1
+7F4783F0 sTextures
+8001266C vsprintf  # guess: by its use

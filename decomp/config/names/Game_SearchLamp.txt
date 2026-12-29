@@ -1,0 +1,17 @@
+7F33853C SearchLampEnd
+7F338588 SplintersThere           # the same as in Game/WatchCamera.c
+7F3385D8 SearchLampSparks
+7F3387C8 Random                   # a copy of the header's
+7F3387EC LampTurnTo
+7F3388FC SearchLampFollow
+7F33897C SearchLampBreaks
+7F3389FC SearchLampUpdate
+7F338AE8 SearchLampHit
+7F338D80 SearchLampGlassHit
+7F338DD4 SearchLampInit           # reads the options l, m, n, E, p, i, b, f, o
+7F339018 SearchLampTargets
+7F339484 AbsF                     # a copy of the header's
+7F3394A4 IntsToVec4               # a copy of the header's
+7F3394F8 IntsToFloat              # a copy of the header's
+7F339528 IntToFloat               # a copy of the header's
+7F339538 NewSearchLamp            # ActorNew with these functions; in the table of all actors

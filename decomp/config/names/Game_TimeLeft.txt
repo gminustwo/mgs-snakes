@@ -1,0 +1,12 @@
+7F380CB4 TimeLeftIsHidden
+7F380D1C TimeLeftMakePictures
+7F380EE0 TimeLeftReadMessages
+7F380FF8 TimeLeftUpdate
+7F3814D8 TimeLeftEnd
+7F381524 TimeLeftInit
+7F3816DC NewTimeLeft             # in gAllActors (7F46EB58) as 57EFDB
+7F381784 TimeLeftCommand         # a script command, from the table at 7F46F24C, as EDDE39
+7F4924C0 sPlaceY
+80581710 sFlags
+80581714 sBombs
+80581718 sTime

@@ -1,0 +1,5 @@
+80585DC0 gMerylLife            # of the same field as her life bar
+80585DC4 gMerylStamina
+80585DC8 gMeryl                # set by her init, cleared by her end
+80585DD0 gMerylHold            # her blow and Snake's reaction to it (7F43DE4C)
+80585DD4 gMerylPosition

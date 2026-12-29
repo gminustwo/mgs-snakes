@@ -1,0 +1,9 @@
+7F432C30 RandomAround
+7F432C90 RandomBelow
+7F432CC4 FigureHeight           # as in Game/Topple.c
+7F432D68 FigureHit              # what the target calls
+7F432EF4 FigureUpdate
+7F433158 FigureEnd
+7F43319C FigureMakeTarget
+7F4332F8 FigureInit
+7F43360C NewDeskFigure          # (name, map), from a script

@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "MenuTextPrint": "two bytes of padding in the va_list: the game's compiler clears them, clang leaves them alone; nobody reads them",
+  "MenuTextPrintSmall": "two bytes of padding in the va_list: the game's compiler clears them, clang leaves them alone; nobody reads them"
+ }
+}

@@ -1,0 +1,10 @@
+7F3C5B28 ScriptChooseIf        # the block to run: if, elseif ('i'), else ('e')
+7F3C5BBC ScriptIf              # the commands' names are the words whose NameHash is in the table 7F493558
+7F3C5BF8 ScriptSwitch
+7F3C5C94 ScriptEval
+7F3C5CD0 ScriptReturn
+7F3C5D20 ScriptPrint
+7F3C5D8C ScriptCallCommand
+7F3C5E0C ScriptAddOwnCommands
+7F493558 sCommands
+7F493588 sOwnCommands

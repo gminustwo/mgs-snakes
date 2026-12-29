@@ -1,0 +1,15 @@
+7F022518 SpotListsInit          # at the start of a stage (7F01F27C)
+7F02255C SpotListGet            # (number)
+7F022594 SpotListInit           # (list, +0xC)
+7F0225B4 SpotListAdd
+7F022618 SpotListRemove
+7F0226A0 SpotGet                # (list, number)
+7F0226C8 SpotAdd
+7F022724 SpotRemove
+7F0227A8 SpotInit               # (spot, position, place, +0x14): the place is corrected if the position isn't in its zone
+7F022860 CommonSpotGet
+7F02288C CommonSpotAdd
+7F0228B8 CommonSpotRemove
+7F0228E4 PlaceMapBit
+80556E30 gCommonSpots
+80556E48 gSpotLists

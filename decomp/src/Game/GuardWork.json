@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "fn_7F0E8E28": "clang leaves out the read of mActs->mFlags, of which nothing comes either way, so it doesn't fail for a made-up NULL; mActs is set when the work is made"
+ }
+}

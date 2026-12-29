@@ -1,0 +1,12 @@
+7F259260 ClaymoreBlastShake
+7F259304 ClaymoreBlastUpdate
+7F25932C ClaymoreBlastEnd
+7F259330 ClaymoreBlastInit
+7F25976C NewClaymoreBlast
+7F483390 kShake2
+7F483398 kShake1
+7F4833A0 sSpread
+7F4833B0 sBefore
+80580010 sLastBlast
+80580014 sShake1
+8058001C sShake2

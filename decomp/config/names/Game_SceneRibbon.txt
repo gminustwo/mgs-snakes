@@ -1,0 +1,7 @@
+7F45A7FC SceneRibbonColor
+7F45A8B0 SceneRibbonUpdate
+7F45AA54 SceneRibbonEnd
+7F45AA78 SceneRibbonMessage      # 0: shown, 1: hidden, 2: color, width and length, 0x8000: a matrix
+7F45ABCC SceneRibbonInit
+7F45AE4C NewSceneRibbon          # fn_7F1BBB2C makes it for a cutscene
+7F497FA0 sCorners

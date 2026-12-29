@@ -1,0 +1,5 @@
+7F114160 MaterialSoundsClear    # all 256 entries of the table free
+7F1141B4 MaterialRemove         # (set, material)
+7F114214 MaterialNew            # the first free entry
+7F114318 MaterialSoundsCommand  # in the script's table of commands, hash 82E25E
+8056D150 sMaterials             # 256 entries of 8 bytes, then 12 sounds of 4 bytes for each

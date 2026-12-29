@@ -1,0 +1,8 @@
+7F1B4724 SceneStealthUpdate
+7F1B495C SceneStealthEnd
+7F1B496C SceneStealthInit
+7F1B49D0 SceneStealthMessage
+7F1B4BE4 NewSceneStealth          # ActorNew with these functions
+7F47E5D8 sArcs
+7F47E62C sWaveStep
+7F47E630 sWaveMost

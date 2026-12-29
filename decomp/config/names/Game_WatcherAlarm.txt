@@ -1,0 +1,45 @@
+7F156150 ActSign  # a motion of his own for kOrderSign
+7F1561FC ActLook  # he looks around while he stands
+7F156370 Obey  # WatcherActs.mObey: begins the act for mOrders
+7F15652C WantsOther  # is he to go for the other target (x194_)?
+7F156564 Choose  # what he begins with
+7F15669C ChooseHurt  # the same with hurt arms or legs
+7F1567F8 MayShoot  # 0: Snake is somewhere where he should not from this side (a guess)
+7F156888 PutOnGoggles
+7F156990 FightAim
+7F156B98 GuardWait
+7F156C54 ComeGo
+7F156D90 ComeClose
+7F156F08 PostGo
+7F156F84 PostClose
+7F157018 SixthClose
+7F15708C FightHit
+7F1570FC FightSurprised
+7F157188 FightWatch
+7F1572E4 FightShoot
+7F1573E0 FightLoad
+7F15743C HurtAim
+7F157530 HurtSeventh
+7F157584 HurtRetreat
+7F1575FC HurtHelpless
+7F15760C HurtWait
+7F15766C OtherGo
+7F1577A0 OtherClose
+7F157908 OtherAim  # the other target, as FightAim
+7F157AB0 OtherShoot
+7F157BD4 OtherLoad
+7F157C64 OtherPause
+7F157CD8 Goggles
+7F157D08 Come
+7F157D4C ToDoor
+7F157E04 Hide
+7F157E48 LeaveGo
+7F157ECC LeaveGone
+7F157EDC Leave
+7F157F20 Post
+7F158030 Sixth
+7F1580C4 Fight
+7F158140 StandGuard
+7F158170 FightHurt
+7F1581F0 ToOther
+7F158234 FightOther

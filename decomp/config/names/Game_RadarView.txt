@@ -1,0 +1,4 @@
+7F03C1BC fn_7F03C1BC
+7F03C1CC fn_7F03C1CC
+7F03C1DC fn_7F03C1DC
+7F03C214 fn_7F03C214           # looks for a name in the list behind a control; 0x768E91 changes the sounds of steps

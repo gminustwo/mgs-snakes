@@ -1,0 +1,6 @@
+8003DC9C CARDMayAccess           # whether the file is this game's
+8003DD30 CARDMayWrite            # or its permissions let this game write
+8003DE64 CARDMayRead             # or all games may read it
+8003DF58 CARDFindFile            # (card, name, number out); as in Red Two
+8003E218 CARDIsOpen              # returns 0 (a guess at the name)
+8027DF02 gCardPermissions        # the bits of a file's permissions that count

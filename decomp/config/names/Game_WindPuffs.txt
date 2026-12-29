@@ -1,0 +1,8 @@
+7F408EA8 WindPuffsMove
+7F4091B8 WindPuffsUpdate
+7F40951C WindPuffsEnd
+7F409550 WindPuffsInit
+7F409694 WindPuffsMakeVertices
+7F409864 WindPuffsMakePrim
+7F4098F4 WindPuffsMessage
+7F409A50 NewWindPuffs           # made by fn_7F40F4A8, with other smoke; the wind is lbl_7F47ED28 (Game/SmokePlume.h)

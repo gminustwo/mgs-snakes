@@ -1,0 +1,1 @@
+7F28C394 SnakeShadowStart        # script command 0xE40542 (table at 7F46F1C0)

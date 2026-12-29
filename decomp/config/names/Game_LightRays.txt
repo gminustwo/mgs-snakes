@@ -1,0 +1,13 @@
+7F3DB5D0 LightRaysMove
+7F3DBA54 LightRaysAdd
+7F3DBFBC EffectCross
+7F3DC020 EffectSubtract
+7F3DC060 EffectAdd
+7F3DC10C LightRaysUpdate
+7F3DC164 LightRaysEnd
+7F3DC1B0 RaysLink
+7F3DC1D8 LightRaysMakePrim
+7F3DC394 LightRaysInit
+7F3DC4B8 LightRaysMessage       # 0: starts, with 13 numbers; 1: all are gone; 0x8000: a matrix
+7F3DC628 NewLightRays           # called by 7F3E0EA0
+7F4939B0 sBrightness

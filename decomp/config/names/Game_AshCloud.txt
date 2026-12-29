@@ -1,0 +1,11 @@
+7F1E9E2C IsInBox
+7F1E9E78 BoxHolds               # Sdk/MTX.h
+7F1E9F14 AshCloudUpdate         # set by NewAshCloud
+7F1EA5A0 VecAddTo               # a static after its caller
+7F1EA5D4 RandomBothWays         # Engine/Math.h
+7F1EA62C Random                 # Engine/Math.h
+7F1EA650 AshCloudEnd            # set by NewAshCloud
+7F1EA694 AshCloudInit
+7F1EA88C Random01               # Engine/Math.h
+7F1EA8D4 NewAshCloud            # called by a big explosion with its place; ash is a guess
+8057EFF8 sCloud

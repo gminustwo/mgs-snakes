@@ -1,0 +1,20 @@
+7F2485F4 HeldGrenadeUpdate
+7F2494F0 HeldGrenadeEnd
+7F2495A4 HeldGrenadeInit
+7F249888 HeldGrenadeNew
+7F249990 NewHeldChaff           # these four: the weapons' table at 7F485128, numbers 10, 11, 16, 17 (gWeaponNames)
+7F2499B4 NewHeldStun
+7F2499D8 NewHeldMagazine
+7F2499FC NewHeldGrenade
+7F482CC8 sWeapons
+7F482CD8 sModels
+7F482CF8 sPieces
+7F482D18 sThrow
+7F482D28 sDrop
+7F482D38 sStrengthZ
+7F482D3C sStrengthY
+7F482D40 sMagazineAt
+7F482D50 sOtherHandAt
+8057FFD8 sMagazineAtPtr
+8057FFDC sPiecesPtr
+8057FFE0 sModelsPtr

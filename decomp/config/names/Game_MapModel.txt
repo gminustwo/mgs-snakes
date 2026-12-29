@@ -1,0 +1,51 @@
+7F2E78EC MapModelStep
+7F2E7A44 MapModelMessage
+7F2E7AC8 MapPointToChannel         # Engine/Transform.c has the same for all
+7F2E7B0C MapPointToScreen
+7F2E7B94 AbsF
+7F2E7BB4 MapChannelTake
+7F2E7C28 MapChannelGiveBack
+7F2E7C54 MapModelSetAct
+7F2E7C64 MapModelLook
+7F2E7DB4 MapPartsShow
+7F2E7E34 MapTextDraw
+7F2E7F78 MapTextColor
+7F2E7FD0 MapTextMake
+7F2E8034 MapModelNothing
+7F2E8038 MapMarkPlace
+7F2E8200 MapModelChoose
+7F2E8490 MapModelTurn
+7F2E8954 MapHereBlink
+7F2E89F0 MapChosenBlink
+7F2E8A8C MapModelRunPlain
+7F2E8C6C MapHudBack
+7F2E8D28 SituationFlagsClear
+7F2E8D3C MapModelRun
+7F2E90BC MapModelWait
+7F2E94A8 SituationFlagsSet
+7F2E94BC MapModelUpdate
+7F2E9570 MapModelEnd
+7F2E9644 LightSetColor
+7F2E96A8 LightSetFirst
+7F2E970C LightSetPlace
+7F2E9728 MapLightsInit
+7F2E9960 MapPartSetLight
+7F2E99BC MapPartSetPlain
+7F2E99E8 ObjectClearFlags       # the same as fn_7F173820 of Game/GuardTools.c
+7F2E9A2C MapModelInit
+7F2E9E1C MapPartFind
+7F2E9E64 MapModelRead           # the script's options
+7F2E9FB8 NewMapModel            # gAllActors has it under 0xEC06EE
+7F2EA098 MapMarksLight
+7F2EA1A8 MapModelReadFloor
+7F486660 sPartOfFloor
+7F486690 sFloorOrder
+7F4866C0 sTargetBy
+7F4866CC sEyeBy
+7F4866D8 sCorner
+7F4866EC sMarkNames
+80581288 sStartFloor
+8058128C sMarks
+805812A0 sLastZoom
+805812A4 sIsOpen
+805812A8 sMapModel

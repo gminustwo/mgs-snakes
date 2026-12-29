@@ -1,0 +1,9 @@
+7F0E3D4C GuardWaits
+7F0E3D70 GuardSees
+7F0E3D94 GuardBegins
+7F0E3DD0 GuardAims
+7F0E3E14 GuardShoots
+7F0E3E98 GuardLooks
+7F0E3F18 GuardFights
+7F0E3FD8 GuardDecides
+7F0E401C RoadGuardThink

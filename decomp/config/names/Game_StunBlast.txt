@@ -1,0 +1,5 @@
+7F23A070 StunBlastUpdate    # set by NewStunBlast
+7F23A0A0 StunBlastEnd       # set by NewStunBlast
+7F23A0B8 StunBlastInit
+7F23A104 NewStunBlast       # called by 7F23D9F8 when a thrown thing of kind 11 (STUN.G in gWeaponNames) goes off
+8057F938 sStunBlasts

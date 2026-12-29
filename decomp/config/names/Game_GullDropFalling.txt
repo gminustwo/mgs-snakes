@@ -1,0 +1,12 @@
+7F35403C SinFolded
+7F3540D4 IsOnScreen                 # leaves w = 1 in the place it is given
+7F35419C GullDropFallingHit
+7F354234 GullDropFallingAddTarget
+7F3542EC GullDropFallingMove
+7F354468 Random
+7F35448C Random01
+7F3544D4 GullDropFallingUpdate
+7F35464C GullDropFallingEnd
+7F354680 GullDropFallingMakePrim
+7F35491C GullDropFallingInit
+7F354B48 NewGullDrop                # GullFlock lets them fall

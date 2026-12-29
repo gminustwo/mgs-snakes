@@ -1,0 +1,42 @@
+7F04E7A8 ThingMakeWalls       # four walls around a box
+7F04E8A4 ThingFind
+7F04E8EC IsSwarm1             # these compare its name's hash; what they are called is a guess
+7F04E924 IsSwarm2
+7F04E95C IsShaker
+7F04E978 IsSpeaker
+7F04E9B0 IsOfRow8
+7F04EA00 IsOfRow6
+7F04EA44 IsRow1
+7F04EA7C IsRow2
+7F04EAB4 IsRow3
+7F04EAEC IsRow4
+7F04EB24 IsRow5
+7F04EB5C IsPicture
+7F04EB84 IsWalled
+7F04EBA0 IsVanisher
+7F04EBBC IsStomper
+7F04EBF4 ThingSmash           # another model in place of its own
+7F04EDE4 ThingSet
+7F04EDF8 ThingShake
+7F04F1E8 ThingUpdateTouch
+7F04F364 ThingHas
+7F04F37C ThingClear
+7F04F390 ThingHit             # what its targets call
+7F04FA38 ThingPush
+7F04FBF4 ThingList
+7F04FC50 ThingUpdate
+7F050094 ThingCount
+7F0500AC ThingSetHeight
+7F0501C0 ThingEnd
+7F0502FC ThingMakeTargets
+7F0508D4 ThingTouch           # what its touching target calls
+7F050950 ThingReadOptions
+7F050A94 ThingInit
+7F0512F8 NewMantisThing       # (name, map), from a script: in the table at 7F46F0A0
+805578F0 gThingCount
+805578F4 gMantisSmashedA
+805578F8 gMantisSmashedB
+805578FC sSmashedC
+80557950 sMovingBody
+80557954 gThings
+7F471440 sTouchForce

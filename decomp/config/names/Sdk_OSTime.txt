@@ -1,0 +1,7 @@
+80024A8C OSGetTime
+80024AA4 OSGetTick
+80024AAC OSGetSystemTime
+80024B10 DaysToDate             # from Red Two (Sdk/OSTime)
+80024CAC OSTicksToCalendarTime
+801E0DC8 sYearDays
+801E0DF8 sLeapYearDays

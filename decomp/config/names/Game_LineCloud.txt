@@ -1,0 +1,16 @@
+7F3F6964 NewLineCloud           # the third kind of cloud: an actor with an array of lines behind it
+7F3F6A18 LineCloudFree
+7F3F6A38 LineCloudPlace     # its prim's place
+7F3F6A64 LineCloudClear          # all lines go
+7F3F6A90 LineCloudRun
+7F3F6A98 LineCloudShow
+7F3F6AC8 LineCloudAdd           # a new line; 0: all are in use
+7F3F6BC0 LineCloudInit
+7F3F6C38 LineCloudUpdate
+7F3F6C58 LineCloudEnd
+7F3F6C78 LineCloudMakePrim
+7F3F6DDC LineCloudReset
+7F3F6E34 LineCloudFrame
+7F3F6E7C LineCloudDropPrim
+7F3F6EB4 LineCloudDraw
+7F3F7474 CloudLineReset

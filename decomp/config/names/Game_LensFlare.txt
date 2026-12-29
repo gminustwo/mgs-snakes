@@ -1,0 +1,9 @@
+7F21AC50 LensFlareMessage
+7F21AD68 LensFlareHide
+7F21AD9C LensFlareShow
+7F21ADD0 LensFlareUpdate
+7F21B224 LensFlareEnd
+7F21B278 LensFlareMake
+7F21B43C LensFlareInit
+7F482040 sFlareTextures
+7F482080 sFlareSpots

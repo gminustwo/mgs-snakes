@@ -1,0 +1,6 @@
+7F17CD40 BodyArcsReadMessages   # its first word is the new state
+7F17CDE8 BodyArcsAdd            # (self, from, by, to, away): parts of the body
+7F17CF48 BodyArcsUpdate
+7F17D1B0 BodyArcsStop
+7F17D1B4 BodyArcsInit
+7F17D254 NewBodyArcs            # (name, body, color, frames); made when Mantis's ball hits Snake

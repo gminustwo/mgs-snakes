@@ -1,0 +1,9 @@
+7F3F03F0 RestOf
+7F3F0430 TurnWithin
+7F3F0488 LengthOf
+7F3F04C8 LengthFlat
+7F3F04FC DistanceBetween
+7F3F054C BlendMode
+7F3F0568 ColorBrightened
+7F3F06A4 EffectsAreFull         # a guess: effects are not made when it is 0. Its place in this file too
+7F494778 sBlends

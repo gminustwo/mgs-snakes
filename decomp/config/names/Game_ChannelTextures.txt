@@ -1,0 +1,3 @@
+7F013550 ChannelSetMaps          # (channel, bits of maps)
+7F013564 UnusedClear             # at the start of a stage
+805568E4 gChannelMaps            # MapsShow (Game/Map.c) adds what can be seen through open doors

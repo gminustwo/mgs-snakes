@@ -1,0 +1,4 @@
+{
+  "mwcc": ["-O4,p", "-inline", "auto"],
+  "expanded": ["Read", "Write", "WaitForDma"]
+}

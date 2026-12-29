@@ -1,0 +1,8 @@
+80046A80 GXLoadPosMtxIndx        # a matrix by its number in the array 0x15
+80046B00 GXLoadNrmMtxIndx3x3     # 0x16
+80046C1C GXLoadTexMtxIndx        # 0x17
+80046C74 GXSendViewport          # our name: XF 0x101A-0x101F from GXData; config/symbols.txt took it for GXSetViewport
+80046D04 GXSetViewport
+80046DE8 GXGetScissor
+80046E70 GXSetClipMode           # XF 0x1005
+80046E98 GXSendMatrixNumbers     # our name: XF 0x1018 and 0x1019

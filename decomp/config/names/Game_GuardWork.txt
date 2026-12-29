@@ -1,0 +1,15 @@
+7F0E7500 GuardSetParts
+7F0E7E74 GuardTurnWaist         # to mAimAt
+7F0E7F68 GuardAimAtSnake
+7F0E8024 GuardTurnTo            # mAimFlags say with what
+7F0E90B8 GuardShake
+7F0E93AC GuardGroupOf           # which counter of shots a part has
+7F0E93D4 GuardFindHit           # sets xef8_ to what happened
+7F0E9780 GuardFindNothing       # returns 0
+7F0E97D4 GuardPose
+7F479B10 sLimitsWide
+7F479B18 sLimitsUsual
+7F479B20 sLimitsLow
+7F479B28 lbl_7F479B28           # the sizes of the boxes; fn_7F0EF780 reads them as well
+80561AB0 sLimit
+80570AB0 sMotions

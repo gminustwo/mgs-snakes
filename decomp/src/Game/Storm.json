@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "AfterCarePartner": "clang reads work->mStorm only where it is used, the game always: it shows only with a made-up work at NULL; the caller has read other fields of it before",
+  "AfterCareUsual": "clang reads work->mStorm only where it is used, the game always: it shows only with a made-up work at NULL; the caller has read other fields of it before"
+ }
+}

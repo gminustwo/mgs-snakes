@@ -1,0 +1,11 @@
+7F278834 PhotoDrawBox
+7F278B50 PhotoAnswer
+7F278E3C PhotoTake
+7F278F10 PhotoShowStage
+7F278F78 PhotoNewName
+7F2790AC PhotoWrite
+7F279188 PhotoRun
+7F279960 PhotoUpdate
+7F279ADC PhotoEnd
+7F279B2C PhotoLayoutEvent
+7F279BBC PhotoInit

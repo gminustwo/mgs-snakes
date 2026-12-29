@@ -1,0 +1,42 @@
+8002DF40 PadUpdateOrigin          # from Red Two (Sdk/PadDriver), as most of these: brings the resting position to the form of PADStatus
+8002E0E4 PadOriginCallback
+8002E1A8 PadOriginUpdateCallback
+8002E274 PadProbeCallback
+8002E34C PadTypeCallback          # what is connected: goes on by its kind
+8002E678 PadReceiveCheckCallback  # the kind again, after an error
+8002E7B8 PADReset
+8002E8C8 PADRecalibrate
+8002E9DC PADInit
+8002EB2C PADRead
+8002EE2C PADControlMotor
+8002EEE4 PADSetSpec
+8002EF44 PadMakeStatus0           # PADStatus from what the first development controllers send
+8002F0B8 PadMakeStatus1
+8002F22C PadMakeStatus2           # from what the sold ones send
+8002F69C PadOnReset               # the reset function: recalibrates the sticks
+8002F758 PadSampled
+8002F7B8 PADSetSamplingCallback
+8002F80C PADDisableRecalibration  # a guess: the bit it sets keeps PADRecalibrate from it
+801E1A68 sResetFunction
+801EFDD0 sTypes
+801EFDE0 sOrigins
+801EFE10 sProbeCommands
+8027DE98 sVersion
+8027DE9C sResettingChannel
+8027DEA0 sStickPatchBits
+8027DEA4 sAnalogMode
+8027DEA8 sSpec
+8027DEAC sMakeStatus
+8027DEB0 sReadOriginCommand
+8027DEB4 sCalibrateCommand
+8027E218 sInitialized
+8027E21C sEnabledBits
+8027E220 sResettingBits
+8027E224 sRecalibrateBits
+8027E228 sWaitingBits
+8027E22C sCheckingBits
+8027E230 sPendingBits
+8027E234 sNoOriginBits
+8027E238 sSamplingCallback
+8027E23C sRecalibrated
+8027E240 gPadForcedSpec

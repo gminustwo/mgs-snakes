@@ -1,0 +1,5 @@
+7F1D0004 WaterRingUpdate        # set by fn_7F1D0654
+7F1D0150 WaterRingEnd           # the same
+7F1D01A0 WaterRingFill
+7F1D05B0 WaterRingInit
+8057EF30 gWaterRings            # no more than 33 of them

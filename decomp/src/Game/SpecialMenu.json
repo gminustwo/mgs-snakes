@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "TagsRun": "SpecialAnswer leaves state and menu unset on any page but the tags' and the album's, and TagsRun only runs on the tags' page"
+ }
+}

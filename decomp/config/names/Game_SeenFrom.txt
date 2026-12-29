@@ -1,0 +1,8 @@
+7F117300 SeenFromIsSeen
+7F1173E8 SeenFromLook
+7F11750C ViewIsOn               # the same code as 7F117260
+7F117530 SeenFromMessages
+7F1175D0 SeenFromUpdate
+7F11763C SeenFromEnd
+7F11766C SeenFromInit
+7F117B10 NewSeenFrom            # the script's command 0x82D33E

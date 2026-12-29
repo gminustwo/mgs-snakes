@@ -1,0 +1,4 @@
+7F1BD7C4 GearSetUpdate
+7F1BD7C8 GearSetEnd
+7F1BD7CC GearSetInit            # what somebody wears, by his model's file
+7F1BD9DC NewWornGear             # called for a thing of a cutscene, 7F1BE564

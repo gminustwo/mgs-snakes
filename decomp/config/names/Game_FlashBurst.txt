@@ -1,0 +1,6 @@
+7F1788FC SinFolded              # a dozen files have a copy (tools/twins.py)
+7F178994 FlashBurstUpdate
+7F178B54 FlashBurstEnd
+7F178B90 FlashBurstMakePrim
+7F178EE4 FlashBurstInit
+7F178F70 NewFlashBurst          # guess: its picture is "w00_sky_add_alp"

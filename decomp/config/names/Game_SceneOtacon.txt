@@ -1,0 +1,4 @@
+7F1AAD64 SceneOtaconUpdate
+7F1AAD90 SceneOtaconEnd
+7F1AADBC SceneOtaconInit
+7F1AAE78 NewSceneOtacon          # the hair is the one Game/Walker.c gives Otacon

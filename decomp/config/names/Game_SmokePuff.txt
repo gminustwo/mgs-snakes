@@ -1,0 +1,4 @@
+7F1ED58C SmokePuffUpdate
+7F1ED76C SmokePuffEnd
+7F1ED7A0 SmokePuffMakeSprites
+7F1EDA44 SmokePuffInit

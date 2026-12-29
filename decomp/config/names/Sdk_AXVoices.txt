@@ -1,0 +1,28 @@
+80033CDC AXGetVoiceCount
+80033CE4 SyncVoice                  # copies what changed to the sound processor's block, and what it changed back
+80034430 AXPrintVoices              # by priority; those the time is not enough for are stopped
+800346A8 AXGetVoiceParams
+800346B4 AXClearVoice
+800346F4 AXInitVoices
+800348F4 AXSetVoiceSrcType
+800349B8 AXSetVoiceState
+80034A14 AXSetVoiceType
+80034A60 AXSetVoiceDelayOn
+80034AC4 AXSetVoiceDelayGoal
+80034B20 AXSetVoiceAddress
+80034C30 AXSetVoiceLoopAddress
+80034C84 AXSetVoiceEndAddress
+80034CD8 AXSetVoiceAdpcm
+80034D7C AXSetVoiceSrcRatio
+80034E14 AXSetVoiceAdpcmLoop
+80034E80 AXSetVoiceLowPass
+801E1B98 sSrcCycles
+801E1BAC sMainCycles
+801E1BEC sAuxCycles
+801F7D00 sParams
+801FBA00 sDelays
+801FCA00 sUpdates
+80200A00 sVoices
+8027E388 sMostCycles
+8027E38C sCycles
+8027E390 sCount

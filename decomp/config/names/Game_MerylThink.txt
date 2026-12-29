@@ -1,0 +1,74 @@
+7F3A2698 PlaceIsInside         # where she fights; elsewhere she only watches
+7F3A26F8 PlaceIsInCorner       # Snake there begins the next phase
+7F3A2730 MerylRunScript        # one of the script functions from her option a
+7F3A2768 GuardBegin            # the later scene: phase (guess), then the step
+7F3A27B0 AwayBegin
+7F3A2894 BackRecover
+7F3A29A0 LaterStrike           # by how Snake stands: three commands
+7F3A2B40 BackHold              # with Snake's moves, see gMerylHold
+7F3A2C90 LaterAngry
+7F3A2E44 GuardStand
+7F3A2F00 GuardRecover
+7F3A300C GuardHold
+7F3A315C AwayStand
+7F3A3274 BackStared            # one of five voices, then anger + 1
+7F3A346C BackStand
+7F3A3658 GuardWalk
+7F3A36AC AwayWalk
+7F3A3724 BackWalk
+7F3A37B8 BackChase
+7F3A3864 BackReach
+7F3A390C GuardReach
+7F3A396C GuardReachSnake
+7F3A39DC AwayReach
+7F3A3A5C BackReachSnake
+7F3A3ACC GuardStart
+7F3A3B88 GuardStrike
+7F3A3BF4 AwayStart
+7F3A3C58 BackStrike
+7F3A3CC4 BackWait
+7F3A3D28 Guard
+7F3A3D6C Away
+7F3A3D9C Back
+7F3A3DE0 MerylThinkLater       # script option s is not 0
+7F3A3E98 MerylGoToSnake        # sets mTarget
+7F3A3ECC MerylGoToNextPatrol
+7F3A3F64 MerylGoToPatrol
+7F3A3FE0 MerylGoAway           # to one fixed place
+7F3A4058 MerylFindWay          # as RouteFollow (Game/Route.c)
+7F3A4178 MerylWalk
+7F3A41F0 MerylReach            # as RouteArrive
+7F3A42C0 LastBegin             # the first scene
+7F3A43B4 LastStart
+7F3A4454 FirstRecover
+7F3A44B0 FirstStrike
+7F3A46AC FirstAngry
+7F3A4818 EarlyPatrol
+7F3A48B4 SnakeIsIn
+7F3A4948 SnakeIsAtDoor
+7F3A4998 EarlyStand
+7F3A4D1C FirstStared
+7F3A4EFC FirstStaredOther
+7F3A50A8 LateStand
+7F3A5470 LastStand
+7F3A55AC LateWalk
+7F3A56F8 EarlyWalk
+7F3A57A8 FirstChase
+7F3A59C0 LastWalk
+7F3A5A50 LateReach
+7F3A5B5C EarlyReach
+7F3A5C18 FirstReachSnake
+7F3A5CD4 LastReach
+7F3A5DB0 Begin
+7F3A5DE0 LastModeStart
+7F3A5E24 LateFollow
+7F3A5E68 LastFollow
+7F3A5EAC EarlyWait
+7F3A5F2C FirstModeStrike
+7F3A5FA4 LateWait
+7F3A5FFC LastWait
+7F3A6054 PhaseBegin
+7F3A6084 PhaseEarly
+7F3A60C8 PhaseLate
+7F3A6120 PhaseLast
+7F3A6184 MerylThinkFirst       # script option s is 0

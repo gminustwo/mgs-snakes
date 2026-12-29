@@ -1,0 +1,3 @@
+80009BC4 TrkUnlock              # from Red Two (Sdk/TrkNotify), by their calls
+80009BCC TrkLock
+80009BD4 TrkInitLock

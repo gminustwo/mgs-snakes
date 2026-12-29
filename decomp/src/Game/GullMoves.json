@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "GullHitFunc": "only for a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is; the game always has the object"
+ }
+}

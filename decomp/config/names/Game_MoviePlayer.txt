@@ -1,0 +1,7 @@
+7F03ADD4 MovieEnd
+7F03AE14 MoviePlayerBegin
+7F03AE54 MoviePlayerUpdate
+7F03AEE0 MoviePlayerEnd
+7F03AF10 MoviePlayerRead
+7F03AFD4 NewMoviePlayer         # (name); from the task that loads stages (7F01FAC0, 7F020254)
+80556D10 gMovieState

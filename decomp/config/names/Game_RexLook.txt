@@ -1,0 +1,5 @@
+7F071D90 RexLook
+7F474FD8 sLookPoints
+7F4750B8 sCries               # voices
+7F4750C8 sPitch
+7F4750CC sHeadTurn

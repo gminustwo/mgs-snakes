@@ -5,23 +5,25 @@
 [![Discord](https://img.shields.io/discord/1576049471647912086?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/8ZPcu2gJpM)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
 
-A static recompilation of **Metal Gear Solid: The Twin Snakes** (GameCube) for PC.
+A PC port of **Metal Gear Solid: The Twin Snakes** (GameCube), built on a decompilation of the game.
 
-The game's own PowerPC code (`main.dol` and the game module `mgso.rel` it links at start) is
-translated to C++ ahead of time and runs on a native runtime that stands in for the console's
-hardware. **No game data is included**: you need your own disc images of the game, discs 1 and 2
-of the same release - USA (`GGSEA4`), Europe (`GGSPA4`) or Japan (`GGSJA4`), revision 0; RVZ,
-ISO/GCM (NKit ISOs too), WIA or GCZ - for the downloads as for your own build. Each release's code
-is recompiled from its own discs, so all three run as they are, with their own saves. The European
-release runs at 50 frames a second, as on a PAL console: its game timing is built for 50 Hz (at 60
-it ran 1.2 times too fast).
+The game's code is in [`decomp/`](decomp) as C, written from the original function by function, and runs on a
+native runtime that stands in for the console's hardware. That is the USA release; the European and Japanese
+releases' code is still recompiled: translated from the disc's machine code when the port is built.
+
+**Twin Snakes Recomp does not include any copyrighted assets.** You need your own copy of the game: disc images of
+discs 1 and 2 of the same release - USA (`GGSEA4`), Europe (`GGSPA4`) or Japan (`GGSJA4`), revision 0; RVZ,
+ISO/GCM (NKit ISOs too), WIA or GCZ - for the downloads as for your own build. The disc you start decides which one
+runs; each has its own saves. The European release runs at 50 frames a second, as on a PAL console: its game timing
+is built for 50 Hz (at 60 it ran 1.2 times too fast).
 
 **Downloads**: Windows (zip), Linux / Steam Deck (AppImage), macOS (Apple Silicon, zip) and
 Android (APK, experimental) builds are on the [Releases](../../releases) page. They contain the
-game's code in recompiled form, none of its data: start the program and choose your disc images
+game's code in compiled form, none of its data: start the program and choose your disc images
 on the launcher's disc page (type or paste a path, pick it in the file dialog, or find it in the
-built-in browser). Disc 2 next to disc 1 is found by itself. Or build it yourself (below): the
-build recompiles the game from your disc 1. The Windows zip is portable (everything of yours
+built-in browser). Disc 2 next to disc 1 is found by itself. The USA discs run decompiled code: 18,349
+of its 18,643 functions, with the rest and the other releases from the recompiler. Or build it yourself
+(below), from your own disc 1. The Windows zip is portable (everything of yours
 stays in its `user` folder) and brings the Visual C++ runtime with it; it needs a CPU with AVX2
 (Intel Haswell / AMD Ryzen or newer) and says so otherwise. For older processors there is a
 **compat** download (`-windows-x64-compat.zip`, `-x86_64-compat.AppImage`), a little slower, which
@@ -178,15 +180,23 @@ Known limits:
 
 ## Building (Windows)
 
-Requirements: Visual Studio 2022 Build Tools (C++), CMake 3.25+, Ninja, clang-cl (LLVM).
+Requirements: Visual Studio 2022 Build Tools (C++), CMake 3.25+, Ninja, clang-cl (LLVM); for the
+decompiled code also Python 3 and [MSYS2](https://www.msys2.org)'s clang
+(`pacman -S mingw-w64-ucrt-x86_64-clang`; LLVM's own Windows installer may lack PowerPC).
 
 ```powershell
-# 1. Build: recompiles the game straight from your disc 1 image (RVZ, WIA, GCZ, ISO or GCM)
+# 1. Build, with your disc 1 image (RVZ, WIA, GCZ, ISO or GCM)
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Disc "<your Twin Snakes disc 1.rvz>"
 
 # 2. Run
 build\windows\mgs_snakes.exe --disc "<your Twin Snakes disc 1.rvz>"
 ```
+
+**The decompiled code.** The build turns [`decomp/`](decomp) into the port's code (`tools/decomp.py`) and
+takes the few functions it lacks from your disc. It says "The USA release's game code: .../decomp" when it
+does; without Python or a recent clang that knows PowerPC (23 works, 18 is too old) it says so and recompiles
+everything. CMake's `R2_DECOMP_CLANG` and `R2_DECOMP_PYTHON` name others, `R2_DECOMP=OFF` leaves the decompiled
+code out.
 
 The code generated from your disc ends up in `build/` and is yours alone: never share it.
 `tools\rvz.py` (Python + libzstd) can extract a disc or convert it to ISO.
@@ -301,6 +311,10 @@ where others can upvote them. What to have at hand for a bug report:
 
 ## How it works
 
+- [`decomp/`](decomp): the decompiled game, C for the console's processor, checked function by function against
+  the original. `tools/decomp.py` has clang compile it for that processor and writes the result as C++ that uses
+  the console's memory as the recompiled code does, so that both kinds of function call each other and the hooks,
+  cheats, code mods and save states work the same with either.
 - `src/recompiler`: finds the functions of `main.dol` and of the module (`shared/mgso.rel`,
   linked here at the addresses the game gives it) without symbols, and writes one C++ function
   per PowerPC function. It follows registers and stack slots through the whole program
@@ -318,7 +332,8 @@ Bousendorfer. Rendering is [Aurora](https://github.com/encounter/aurora)'s.
 ## Legal
 
 Twin Snakes Recomp is not affiliated with or endorsed by Konami, Silicon Knights or Nintendo.
-This repository contains no game code or data: you supply your own discs. Licensed under the MIT
-license (see `LICENSE`), which covers this repository's own code only, not the game's code that a
-build (and the prebuilt downloads) contain in recompiled form; third-party libraries (NVIDIA DLSS among them, © NVIDIA Corporation) keep their
+This repository contains no assets from the game, and we do not condone piracy: play with your own
+copy. Licensed under the MIT license (see `LICENSE`), which covers the port's own code only, not the game's:
+neither the decompiled source in [`decomp/`](decomp) nor the game code that a build (and the prebuilt
+downloads) contain in compiled form; third-party libraries (NVIDIA DLSS among them, © NVIDIA Corporation) keep their
 own licenses.

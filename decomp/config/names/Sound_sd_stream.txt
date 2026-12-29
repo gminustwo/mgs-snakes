@@ -1,0 +1,6 @@
+80052124 StreamIdsInit
+80052138 StreamNextId          # never 0
+8005215C StreamLevel
+800521A4 StreamGetVoices
+80052240 StreamsChoose
+80211D80 sNextId

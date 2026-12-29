@@ -1,0 +1,11 @@
+7F3EACC4 HotSpotDraw
+7F3EB300 HotSpotAdd
+7F3EB57C HotSpotUpdate
+7F3EB800 HotSpotEnd
+7F3EB860 LightsJoin
+7F3EB888 HotSpotFill
+7F3EB974 HotSpotInit
+7F3EBCAC HotSpotMessage
+7F3EBF38 NewHotSpot             # actor: a row of lights to a glow ahead of it, texture hotspot00_msk
+7F494030 sSizes
+7F494084 sParts

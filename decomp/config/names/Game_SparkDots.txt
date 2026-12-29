@@ -1,0 +1,6 @@
+7F3CDD5C SparkDotsUpdate
+7F3CDEF8 SparkDotsEnd
+7F3CDF2C SparkDotsMakeVertices
+7F3CDFF0 SparkDotsStart
+7F3CE340 SparkDotsInit          # texture "col128_add"
+7F3CE40C NewSparkDots           # (count, matrix, angles, color, life, fall, speed); Game/Breakable calls it for splinters

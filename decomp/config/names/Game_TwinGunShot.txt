@@ -1,0 +1,16 @@
+7F2D6650 StreakCorners
+7F2D6808 TwinGunShotHits
+7F2D686C TwinGunShotHitEffect2
+7F2D6934 TwinGunShotHitEffect
+7F2D6BD0 TwinGunShotUpdate
+7F2D6EA0 MapSetCurrent
+7F2D6EAC TwinGunShotEnd
+7F2D6EF0 TwinGunShotAim
+7F2D72B8 TwinGunShotMakeTarget
+7F2D73CC TwinGunShotMakeLine
+7F2D7600 TwinGunShotInit
+7F2D76C8 NewTwinGunShot      # a near twin of NewBullet
+7F486448 sLeft1
+7F486478 sRight1
+7F4864A8 sLeft2
+7F4864D8 sRight2

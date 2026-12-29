@@ -1,0 +1,8 @@
+80039ED4 CardReverseBits         # as in Red Two
+8003A040 CardReadLocked          # a read whose answer doesn't matter, or is covered
+8003A184 CardRandomLength
+8003A248 CARDUnlock              # (slot, 12 bytes for the card's number)
+8003ADA0 CardDspStarted          # sends the question's address
+8003AE10 CardDspDone             # gives the card the answer and goes on with mounting
+801E6380 gCardDspProgram         # for the sound processor: works out the answer
+8027DEF8 sRandom

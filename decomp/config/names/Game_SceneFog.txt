@@ -1,0 +1,12 @@
+7F232878 SceneFogStart
+7F2328EC SceneFogUpdate
+7F232AF4 Between
+7F232B04 ColorMix
+7F232BC8 SceneFogInit
+7F232BD8 SceneFogMessage
+7F232D94 NewSceneFog
+7F232E64 SceneFogEnd
+8057F870 sFog
+8057F874 sFogStart
+7F482B20 sFogColor
+7F482B24 sFogEnd

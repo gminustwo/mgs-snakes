@@ -1,0 +1,13 @@
+{
+ "differs": {
+  "RavenSeesSnake": "fn_7F173D6C works out four angles and uses the first; the other three come from numbers it never set, whatever the stack held",
+  "RavenThink": "fn_7F173D6C works out four angles and uses the first; the other three come from numbers it never set, whatever the stack held. Likewise the last word (w) of the place fn_7F10A700 keeps as the start of its line (sLine.mFrom): only x, y and z were set, and only those are read",
+  "RavenAim": "clang calls YawOf before RandomSigned, the game after it: YawOf only calculates",
+  "RavenBeginAim": "fn_7F173D6C works out four angles and uses the first; the other three come from numbers it never set, whatever the stack held",
+  "RavenWalk": "fn_7F173D6C works out four angles and uses the first; the other three come from numbers it never set, whatever the stack held",
+  "RavenDecide": "fn_7F173D6C works out four angles and uses the first; the other three come from numbers it never set, whatever the stack held",
+  "RavenHitBy": "only for a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is; the game always has the object",
+  "RavenHitFunc": "only for a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is; the game always has the object",
+  "RavenPartHitFunc": "only for a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is; the game always has the object"
+ }
+}

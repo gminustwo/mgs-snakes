@@ -1,0 +1,1 @@
+7F2DCF94 ScriptRandom            # in the table of the scripts' functions, 7F46E994

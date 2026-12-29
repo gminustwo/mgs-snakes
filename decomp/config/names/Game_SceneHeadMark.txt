@@ -1,0 +1,3 @@
+7F1C1524 SceneHeadMarkInit
+7F1C1588 NewSceneHeadMark
+7F1C1630 SceneHeadMarkStart    # in gAllActors

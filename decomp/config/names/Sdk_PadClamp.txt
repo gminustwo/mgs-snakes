@@ -1,0 +1,3 @@
+8002DC8C PadClampRound
+8002DE34 PADClampCircle
+800630B0 sRegion

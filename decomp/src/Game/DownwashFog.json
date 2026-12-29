@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "DownwashFogUpdate": "only the w of the puffs' places and of the points drawn from them: FogPuffPlace never sets its step.w, so it is what the stack held; Prim.c draws sprites by x, y and z"
+ }
+}

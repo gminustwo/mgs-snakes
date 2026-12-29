@@ -1,0 +1,1 @@
+8002A79C DVDCompareDiskID        # game, company, number, version

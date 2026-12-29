@@ -1,0 +1,44 @@
+7F043B88 MantisUpdate
+7F043E38 MantisEnd
+7F043F4C MantisWatchPads      # the hints about the other controller port: after a minute, a script each
+7F044094 MantisPlaceTargets
+7F044108 MantisHitHead        # what the target of his head calls
+7F0441A4 MantisHitPart        # and those of the others
+7F044214 MantisMakeTargets
+7F0443C0 MantisReset
+7F04468C MantisReadPatrol     # a way of the map's as points
+7F044700 MantisReadPoints
+7F044788 MantisMakePictures   # what is shown while the screen is black: "HIDEO" (a guess)
+7F04493C MantisReadVoices
+7F0449E4 MantisReadScripts
+7F044A4C MantisReadX10D8
+7F044AB4 MantisInit
+7F044CA8 NewMantis            # (name, map), from a script: in the table at 7F46ED9C
+7F044D54 MantisMakeBody
+7F044E00 MantisMakeControl
+7F044EC0 MantisShowLife
+7F044EDC MantisMakeLifeBar    # "PSYCHO MANTIS"
+7F044F74 MantisMakeMark
+7F044FF0 MantisUpdateMark
+7F04502C MantisMessages
+7F0450B4 MantisHit
+7F045738 MantisMakeCamera
+7F045878 MantisRunPortScript
+7F0458BC MantisRunTimeScript
+7F045900 MantisMakeShake
+7F045938 MantisSetActs        # by the game's difficulty
+7F045D28 MantisPlaceSmooth    # the matrix his object is put with follows him slowly
+7F04604C MantisCountFade
+7F0471F0 MantisTease
+7F047B00 MantisPushApart
+7F047C0C MantisCountSafe
+7F047CC8 MantisForgetHit
+7F0485A4 MantisHurtAct
+7F048778 MantisHurtLightAct
+7F470F78 gMantisActs
+7F470FA8 sBehindMeryl
+7F47105C sSize
+7F47106C sOffset
+7F47107C sPartBoxes
+7F045B40 MantisMotionDone
+7F045B54 MantisSetMotion      # begins a motion, if it isn't the one that plays

@@ -1,0 +1,4 @@
+7F1DB350 HitRaysUpdate          # set by 7F1DB83C
+7F1DB500 HitRaysEnd             # the same
+7F1DB534 HitRaysMakePrim
+7F1DB7C0 HitRaysInit

@@ -1,0 +1,9 @@
+7F1EAAE8 ThrownSmokeUpdate      # set by NewThrownSmoke
+7F1EAFE8 Random01               # Engine/Math.h
+7F1EB030 Random                 # Engine/Math.h
+7F1EB054 PrimUseTexture         # Engine/Prim.h
+7F1EB088 ThrownSmokeEnd         # set by NewThrownSmoke
+7F1EB0C8 ThrownSmokeMakePrim
+7F1EB234 ThrownSmokeInit
+7F1EB510 NewThrownSmoke         # called by an explosion (7F205494), as the next one is
+7F1EB5C4 NewThrownSmokeSized

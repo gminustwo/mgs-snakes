@@ -1,0 +1,3 @@
+7F474FC0 sLeastTurn
+7F474FC4 sNose                # a guess: a point far in front of part 11
+7F071C7C AbsF

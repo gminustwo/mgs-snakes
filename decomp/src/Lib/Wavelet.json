@@ -1,0 +1,41 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-use_lmw_stmw",
+  "on",
+  "-fp_contract",
+  "on",
+  "-pool",
+  "off",
+  "-inline",
+  "off",
+  "-sdata",
+  "0",
+  "-sdata2",
+  "0"
+ ],
+ "args": {
+  "RowTransformBack": {
+   "2": [
+    8,
+    64
+   ],
+   "4": [
+    1,
+    16
+   ]
+  },
+  "WaveRound": {
+   "3": [
+    32,
+    256
+   ]
+  },
+  "PointsToFloats": {
+   "3": [
+    32,
+    256
+   ]
+  }
+ }
+}

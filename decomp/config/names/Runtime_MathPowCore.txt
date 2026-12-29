@@ -1,0 +1,4 @@
+80015C54 PowCore
+80062D80 kNear
+80062D90 kLogHigh
+80062DA0 kLogLow

@@ -1,0 +1,2 @@
+8003B134 CardSegmentRead         # as in Red Two
+8003B274 CardPageWritten

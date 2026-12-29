@@ -1,0 +1,7 @@
+7F23A19C LooseThingInit
+7F23A1B4 LooseThingAdd
+7F23A1C8 LooseThingRemove       # 1: it was on the list
+7F23A204 LooseThingsMessages
+7F23A340 LooseThingsUpdate      # set by NewLooseThings
+7F23A4C4 LooseThingsEnd         # set by NewLooseThings
+7F23A4C8 NewLooseThings

@@ -1,0 +1,7 @@
+7F32EE2C MagazinesScatter
+7F32F290 MatrixMoveBy             # a copy of the header's
+7F32F2D0 MatrixTurnZY             # a copy of the header's
+7F32F3B4 RandomBothWays
+7F32F40C Random
+7F32F430 MagazinesMessages     # one with the word 1: MagazinesScatter
+7F48DED0 sDustSize

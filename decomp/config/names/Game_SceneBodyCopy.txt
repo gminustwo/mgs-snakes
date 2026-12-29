@@ -1,0 +1,8 @@
+7F1B3E28 SceneBodyCopyUpdate      # copies the matrices of the other body's parts
+7F1B3FDC SceneBodyCopyEnd
+7F1B401C SceneBodyCopyInit
+7F1B413C SceneBodyCopyFade
+7F1B4160 SceneBodyCopyMessage
+7F1B4280 NewSceneBodyCopy         # ActorNew with these functions
+7F1B4378 IsLeftOut                # 1 for 19 models
+7F1B44E8 SceneBodyCopyStart       # calls NewSceneBodyCopy

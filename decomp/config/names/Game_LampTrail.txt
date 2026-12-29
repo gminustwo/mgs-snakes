@@ -1,0 +1,6 @@
+7F1D172C PlacesDiffer
+7F1D1778 LampTrailMove
+7F1D1B7C LampTrailUpdate        # set by fn_7F1D1E80
+7F1D1BE4 LampTrailEnd           # the same
+7F1D1C18 LampTrailFill
+7F1D1CF8 LampTrailInit

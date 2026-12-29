@@ -1,0 +1,8 @@
+7F0BAF48 NinjaImageThrowBegins  # guess: called when it begins
+7F0BAF58 NinjaImageThrowEnds  # guess
+7F0BAF68 NinjaImageRemember
+7F0BB024 NinjaImageDecide
+7F0BB160 NinjaImagePlace
+7F0BB24C NinjaImageUpdate
+7F0BB29C NinjaImageEnd
+7F0BB2C0 NinjaImageInit

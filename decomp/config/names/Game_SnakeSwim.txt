@@ -1,0 +1,17 @@
+7F2BDDB0 AbsF
+7F2BED5C Random
+7F2BF1C8 RandomBothWays
+7F2BC730 SwimCameraWay
+7F2BCB60 SwimCameraOutside
+7F2BDB34 SwimRightStick
+7F2BDDD0 SwimSlide
+7F2BDFD4 SwimShiftBody
+7F2BE080 SwimTurnAlong
+7F2BE8FC SwimKeepInside        # the ground and the ceiling
+7F2BF9CC SwimCameraAhead
+7F2BFA4C SwimFloatAct          # at the surface
+7F2BFB94 SwimSurfaceAct
+7F2BFD94 SwimDiveAct
+7F2C0108 SwimComeUpAct
+7F2C0474 SwimStandAct          # on the ground
+7F2C0928 SwimWalkAct

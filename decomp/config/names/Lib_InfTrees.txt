@@ -1,0 +1,12 @@
+7F2F27D4 huft_build             # zlib 1.1.3
+7F2F2C78 inflate_trees_bits
+7F2F2D18 inflate_trees_dynamic
+7F2F2E94 inflate_trees_fixed
+7F467748 cplens
+7F4677C4 cplext
+7F467840 cpdist
+7F4678B8 cpdext
+7F486A28 fixed_bl
+7F486A2C fixed_bd
+7F486A30 fixed_tl
+7F487A30 fixed_td

@@ -1,0 +1,31 @@
+7F1A47E0 DropSetBend
+7F1A4808 DropSetParts
+7F1A4858 DropMixPlace
+7F1A4A30 DropMixShift
+7F1A4B6C DropPlace
+7F1A4FD0 WaterDropsUpdate
+7F1A52D0 WaterDropsEnd
+7F1A5368 DropInit
+7F1A5510 RandomBetween
+7F1A55B8 WaterDropAdd            # (x, y, life): the first that isn't in use starts there
+7F1A5778 DropMakeLists
+7F1A58C4 DropSetFormat
+7F1A58FC WaterDropsDraw          # copies the screen, then draws every drop with it
+7F1A5B34 WaterDropsInit
+7F1A5D44 NewWaterDrops           # fn_7F1AA26C passes the hash of "SnowWaterDropsOnCamera"
+7F1A5E04 NewWaterDropsFromScript # in the table of actors a script can make
+80575738 sWaterDrops
+8057573C sPart
+8057574C sMixed
+8057575C sMixed2
+8057576C sMixed1
+8057577C sCorner1
+8057578C sCorner2
+8057579C sCorner3
+805757AC sCorner4
+805757BC sSize
+805757CC sParts
+805757DC sBend
+7F1A58A8 GXEnd
+7F1A58AC GXTexCoord1x16
+7F1A58B8 GXPosition1x16

@@ -1,0 +1,9 @@
+7F245980 PauseScreenChoose
+7F245B1C PauseScreenUpdate
+7F245C68 PauseScreenEnd
+7F245CA0 PauseScreenInit
+7F245D34 NewPauseScreen         # the script's command 0xCE4235 (table at 7F46F08C)
+7F245DE4 PauseScreenToggle      # the script's command 0x94DB7C (table at 7F46EDDC)
+8057FFD0 sIsOff
+7F465000 kUp
+7F46500C kDown

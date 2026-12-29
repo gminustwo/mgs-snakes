@@ -1,0 +1,9 @@
+7F381F24 EyelidsHideWithBody
+7F381F74 EyelidsShow
+7F381FCC EyelidsChoose
+7F3821BC EyelidsUpdate
+7F382374 EyelidsEnd
+7F3823C0 EyelidsInit             # "gbs_eye0" and so on: eyelids' models
+7F492530 sBack
+7F492540 sNowhere
+7F3828F4 fn_7F3828F4             # makes them

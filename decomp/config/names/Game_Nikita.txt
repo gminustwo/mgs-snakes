@@ -1,0 +1,36 @@
+7F23EE58 NikitaHits
+7F23EEDC NikitaHits2
+7F23EF40 NikitaPitch
+7F23F104 StickEase
+7F23F14C NikitaLook
+7F23F2F4 NikitaShow
+7F23F3D0 NikitaTurn
+7F23F4D4 NikitaSteer
+7F23F5D0 NikitaViewOff
+7F23F624 SituationFlagsSet
+7F23F638 NikitaShutDoor
+7F23F684 NikitaSilence
+7F23F714 NikitaUpdate
+7F2404E8 NikitaEnd
+7F240594 NikitaMakePrim
+7F240664 NikitaStagger
+7F24075C NikitaInitTargets
+7F240868 NikitaInitControl         # its name is "Nikita" for the map's boxes
+7F240968 NikitaInitBody
+7F240A40 NikitaInitCamera
+7F240B14 NikitaViewOn
+7F240B5C NikitaInit
+7F240DF0 NewNikita
+7F240F20 NikitaExplode
+7F482BD8 sFlame
+8057F968 sNikita
+8057F970 sDots
+8055690C gAllMaps
+80580A28 gMissilesFly              # bit 2 while a Nikita flies, bit 0 while a Stinger missile does
+80580A30 gNikitaMax
+80580A40 gNikitaMin
+80580A60 gNikitaDoor
+80580A64 gNikitaPlace
+80580A74 gNikitaTime
+80580A76 gNikitaTimeLeft
+80580A78 gNikitaState

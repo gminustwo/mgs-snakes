@@ -1,0 +1,23 @@
+80038B9C CARDDefaultCallback     # does nothing; the names without a note: as in Red Two
+80038BA0 CARDSyncCallback        # wakes the thread in CARDSync
+80038BD4 CARDPulledOut
+80038DC4 CardTransferred         # the end of a transfer by DMA
+80038E6C CARDBusFree             # somebody else has let go of the bus
+80038FB0 CARDReadStatus
+8003914C CardTooLate             # the alarm set for erasing and writing
+800391F0 CardRetry               # sends the last command again
+8003941C CardUnlocked            # goes on with a command that had to wait for the bus
+8003952C CardStart               # takes the bus and sets the alarm
+800396E0 CARDReadSegment         # 512 bytes
+80039814 CARDWritePage           # 128 bytes
+80039930 CARDEraseSector
+80039ABC CARDGetFontEncode       # what CARDInit got from OSGetFontEncode (a guess at the name)
+80039AC4 CARDSetDisk
+80039AFC CARDGetControl
+80039BB4 CARDPutControl
+80039DEC CARDSync
+8020AD00 gCards                  # one CARDControl for each slot
+8020AF20 gCardAnyDisk            # stands for the disc when all files may be opened
+8027E3D8 sFontEncode
+8027DEF0 sVersion
+801E6368 sReset                  # unmounts both cards

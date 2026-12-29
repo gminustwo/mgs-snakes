@@ -1,0 +1,5 @@
+7F1EF188 LightConeUpdate
+7F1EF734 LightConeEnd
+7F1EF770 LightConeMakeSprites
+7F1EF84C LightConeInit
+7F1EFA70 NewLightCone           # sprites in a row from a place, larger and weaker; made by a lamp with a model (7F349824) that messages switch

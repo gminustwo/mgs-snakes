@@ -1,0 +1,21 @@
+7F00A080 DiscSetBusy
+7F00A090 DiscClearBusy
+7F00A0A0 DiscWaitForTask
+7F00A0EC DiscSetStatus
+7F00A0F8 DiscHasRead          # wakes the reader's thread
+7F00A15C DiscHasReadChunk     # the drive's callback: copies the chunk out of the buffer and asks for the next one
+7F00A28C DiscReadChunk
+7F00A384 DiscReadFile
+7F00A430 DiscReadWhere
+7F00A4B8 DiscWaitForRead
+7F00A4E0 DiscDoRequest
+7F00A640 DiscThread
+7F00A6C4 DiscAsk
+7F00A70C DiscClose
+7F00A760 DiscOpen
+7F00A804 DiscStatus
+7F00A818 DiscReadPieces
+7F00A864 DiscRead
+7F00A890 DiscReaderInit
+7F00A8E0 DiscReaderStart
+7F00A968 DiscOpenAll

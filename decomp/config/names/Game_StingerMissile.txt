@@ -1,0 +1,28 @@
+7F240F5C StingerMissileHits
+7F240FDC StingerMissileFollow
+7F241404 StingerMissileUpdate
+7F241EA8 StingerMissileEnd
+7F241F44 StingerMissileMakePrim
+7F24202C StingerMissileInitControl
+7F242144 StingerMissileInitBody
+7F24230C StingerMissileInitTarget
+7F242390 StingerMissileInit
+7F242868 NewStingerMissile          # "stg_msl", "rai_stg_fire"; ammunition 7
+7F242A04 StingerMissileCommand      # reads the options t, m, p, d, l, s; only a table at 7F46EE64 has it
+7F482C10 sLamp
+7F482C20 sTail
+7F482C30 sMiddle
+8055690C gAllMaps
+8057FB70 sIsFlying
+8057FB74 sCount
+8057FB7C sStart
+8057FB8C sLife
+8057FB90 sPull
+8057FB94 sFaster
+8057FB98 sSpeedMost
+8057FB9C sTurn
+8057FBA0 sAhead
+8057FBB0 sFirstDots
+8057FDB0 sDots
+80580A28 gMissilesFly
+80580A50 gStingerPlace

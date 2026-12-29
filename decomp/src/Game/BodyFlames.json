@@ -1,0 +1,9 @@
+{
+ "flags": [
+  "-fno-inline-functions",
+  "-fno-optimize-sibling-calls"
+ ],
+ "differs": {
+  "BodyFlamesUpdate": "a pointer is read before the function finds that it has nothing to do: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. BodyFlamesInit has gone through the same body and object before this can run"
+ }
+}

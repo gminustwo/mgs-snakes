@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "ChamberSmokeGrowSlowly": "the game works out where the picture lies in the texture and then writes other numbers over it: clang leaves the reads of the texture out, which shows only with a made-up NULL; what was read is used by neither",
+  "ChamberSmokeGrow": "as in ChamberSmokeGrowSlowly: the reads of the texture that nothing uses"
+ }
+}

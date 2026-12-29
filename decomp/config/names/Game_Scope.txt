@@ -1,0 +1,8 @@
+7F24477C ScopeLook
+7F244830 ScopeNothing
+7F244834 ScopeUpdate
+7F2448BC ScopeEnd
+7F2448E0 ScopeBegin
+7F24492C SituationFlagsSet
+7F244940 ScopeInit
+7F244A08 NewScope               # in the table of items, 7F485428

@@ -1,0 +1,9 @@
+7F3D483C FogPuffStart
+7F3D48F0 FogPuffSet
+7F3D4974 GustFogPlace             # all puffs in a row, once
+7F3D4B90 GustFogUpdate
+7F3D4D98 GustFogEnd
+7F3D4DCC GustFogSetUp
+7F3D4F20 GustFogInit
+7F3D4F9C GustFogMessage
+7F3D5040 NewGustFog               # called by SceneGustMessage

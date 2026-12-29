@@ -1,0 +1,5 @@
+7F2F03CC inflate_blocks_reset   # zlib 1.1.3
+7F2F0464 inflate_blocks_new
+7F2F04EC inflate_blocks
+7F2F1210 inflate_blocks_free
+7F4676F8 border

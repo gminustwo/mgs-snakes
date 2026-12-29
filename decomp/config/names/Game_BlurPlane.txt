@@ -1,0 +1,7 @@
+7F2D79F4 BlurDistance           # returns what it is given
+7F2D79F8 BlurPlaneUpdate
+7F2D7C58 BlurPlaneEnd
+7F2D7C98 BlurPlaneShow          # (self, name, map): what it is drawn with
+7F2D7D68 BlurPlaneInit          # (self, name, x3c, distance, other)
+7F2D7ECC BlurPlaneDraw
+7F2D8270 GXEnd                  # the library's empty inline function

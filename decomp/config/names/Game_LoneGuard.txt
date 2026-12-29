@@ -1,0 +1,64 @@
+7F434554 LoneTurnFromWall
+7F43574C LoneSetAct
+7F435764 LoneSetMotion
+7F4357A8 LoneMotionEnded
+7F4357BC LoneHasFlags
+7F4357D0 LoneSetFlags
+7F4357E0 LoneClearFlags
+7F4357F0 LoneTurnBones
+7F4358E8 LoneClearTurns
+7F435920 LoneSetMode
+7F435958 LoneShowOnRadar
+7F435980 LoneHideOnRadar
+7F4359A8 LoneNoteSnakeNear
+7F435A8C LoneWallBefore
+7F435CC8 LoneIsInBox
+7F435D14 LoneSnakeIsInBox
+7F435D58 LoneUpdateSnakeBits
+7F436160 LoneSetWay
+7F4361F8 LoneTurnToSnake
+7F436240 LoneSnakeDistance
+7F436530 LoneAimAtSnake
+7F4367C4 LoneGoToDoor
+7F436914 LoneLeave
+7F4369D4 LoneTellEnd
+7F436A18 LoneBeginMode
+7F436D58 LoneSetAlarm
+7F436E64 LoneStepSounds
+7F4344FC LoneShake
+7F4345BC LoneUpdate
+7F434738 LoneEnd
+7F4347DC LoneInitCamera
+7F434874 LoneInitWall
+7F434904 LoneInitVoices
+7F43499C LoneInitScripts
+7F434A04 LoneHit                # his target's function
+7F434DC4 LoneRunInto            # mTouch's
+7F434EB4 LoneInitTargets
+7F434FF0 LoneInitWays           # the stage's patrols 0 to 4
+7F435168 LoneBegin
+7F435460 LoneInitBody
+7F43569C NewLoneGuard           # the script's command 0x5B9F50 (table at 7F46E640)
+7F435C2C LoneNextPoint
+7F435C3C LoneGoToPoint
+7F435F7C LoneInterrupt
+7F43614C LoneSnakeIsOut         # of the box
+7F436174 LoneLookAhead
+7F4362B0 LoneSees               # a guess
+7F4363FC LoneFacesSnake
+7F436684 LoneTellDoor           # calls the script
+7F4366C0 LoneOpenDoor           # message 1 to the door
+7F436744 LoneCloseDoor          # message 2
+7F436800 LoneBleed
+7F436874 LoneIsDone             # a guess
+7F436B18 LoneMatrixAngles
+7F436DE4 LoneAlarmFalls
+7F437020 LoneBoxIsOdd           # a guess: Snake was in the box for 24 frames
+7F437428 LoneAnswerNoise        # a guess
+7F437034 MapSetCurrent
+7F46DB0C sVoices
+7F4974F4 sFarAhead
+7F497558 sForce
+7F49755C sBodySize
+7F49756C sTouchSize
+7F49757C sNoOffset

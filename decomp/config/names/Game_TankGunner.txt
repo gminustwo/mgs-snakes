@@ -1,0 +1,6 @@
+7F034928 TankGunnerHitLow
+7F034D38 TankGunnerHit
+7F035344 NewTankGunner          # (tank)
+7F03576C TankGunnerDie          # (him, by force): the next one comes later
+7F035994 TankGunnerUpdate
+7F0365E4 TankGunnerEnd

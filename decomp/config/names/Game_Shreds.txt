@@ -1,0 +1,6 @@
+7F3338CC ShredsMove
+7F333954 ShredsUpdate
+7F333A24 ShredsEnd
+7F333A50 ShredsMake
+7F333E8C ShredsInit
+7F333F70 NewShreds              # fn_7F330D1C makes it

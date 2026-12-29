@@ -1,0 +1,7 @@
+7F14810C Obey                  # WatcherActs.mObey; the steps by fn_7F1485EC's switch
+7F1481D8 StepFace
+7F148248 StepTurn
+7F1482F0 StepLook
+7F1483D4 StepLookLong
+7F1484D8 StepStare
+7F148584 NoticeAgain

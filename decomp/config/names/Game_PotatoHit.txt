@@ -1,0 +1,8 @@
+7F335894 PotatoNearest
+7F3358CC PotatoHit
+7F335D28 RandomBothWays         # a copy of the header's
+7F335D80 Random                 # a copy of the header's
+7F335DA4 PotatoBoxHoles
+7F336020 PotatoBoxHole
+7F336220 BoxExtend                # a copy of the header's
+7F3362D8 PotatoBoxHit

@@ -1,0 +1,12 @@
+7F34FD64 PointByMatrix
+7F34FD90 WayByMatrix
+7F34FDFC PointBetween
+7F34FE74 CurvePoint             # the two constant matrices are those of Hermite's curve
+7F34FF90 WayLength
+7F34FFD0 PlaceDistance
+7F350018 FloorDistance
+7F350054 WayTo
+7F3500D0 BoxHasPoint
+7F35014C IsNearer
+7F491B70 sCurvePlace
+7F491BB0 sCurveSpeed

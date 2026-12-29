@@ -1,0 +1,19 @@
+7F3FD090 ChargeBeamUpdate
+7F3FD0CC ChargeBeamEnd
+7F3FD154 ChargeBeamRun
+7F3FD18C ChargeBeamShow         # message 0
+7F3FD1E4 ChargeBeamHide         # message 1
+7F3FD268 ChargeBeamFade         # message 2
+7F3FD2EC PhasesNow              # mPhase; stands here because this file called it first
+7F3FD2F4 ChargeBeamCharge       # message 3
+7F3FD354 ChargeBeamAim
+7F3FD394 ChargeBeamBegin        # phase 1 (sPhases)
+7F3FD448 ChargeBeamFrame
+7F3FDFD0 ChargeBeamChargeBegin  # phase 2
+7F3FE078 ChargeBeamChargeFrame
+7F3FE41C ChargeBeamInit
+7F3FE730 ChargeBeamMessage
+7F3FE7EC NewChargeBeam          # a cutscene makes it (Game/SceneThingsB.c)
+7F494A50 sPhases
+7F494A68 sSparks
+7F494A8C sStreaks

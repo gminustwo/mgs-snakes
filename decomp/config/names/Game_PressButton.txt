@@ -1,0 +1,3 @@
+7F2DF4F4 PressButtonUpdate
+7F2DF610 PressButtonInit
+7F2DF6D0 NewPressButton          # in the table of the scripts' functions, 7F46EDBC

@@ -1,0 +1,13 @@
+7F1087BC Swap
+7F1087D0 SortCorners            # the same as in Game/Map.c
+7F108858 IsInCorners
+7F108980 EdgeSide
+7F108A04 PlaneNormal
+7F108A70 ClipLine
+7F108DCC CutLine
+7F109350 PieceMeetWalls
+7F109790 PieceMeetFloors
+7F109B4C MeetMovingWalls
+7F109F68 MeetMovingFloors
+8056BDE0 sWall
+8056BEE0 sLine                  # the line fn_7F10A700 looked along last and what it met

@@ -1,0 +1,2 @@
+7F28D824 SnakePeepUpdate
+7F28D97C SnakePeepCommand        # script command 0xEB9F12 (table at 7F46F218)

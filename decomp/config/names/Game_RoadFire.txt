@@ -1,0 +1,13 @@
+7F179018 SinFolded
+7F1790B0 RoadFireBurn
+7F1796BC RoadFireSmoke
+7F179B8C RoadFireUpdate
+7F179D20 RoadFireEnd
+7F179D9C RoadFireMakeFlames     # "blood_2bw_msk", orange
+7F17A0F0 RoadFireMakeSmoke      # "bombpowder7_msk"
+7F17A304 RoadFireInit
+7F17A4C0 NewRoadFire            # guess: made for the chase, where JeepRoadStep moves it
+7F17A56C NewRoadFireFor         # (matrix, frames)
+7F47C8C8 sPuffRise
+7F47C8CC sPuffRiseSpread
+7F47C8D0 sPassed

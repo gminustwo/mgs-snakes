@@ -1,0 +1,16 @@
+7F342794 Complain                 # a copy of the header's
+7F3427E8 BookFloorMoved         # given to RiderAdd
+7F3428B4 BookTakeFloor
+7F342954 BookInitTarget
+7F342B34 BookInitPages
+7F342C00 BookInitBody
+7F342DFC MatrixMoveBy             # a copy of the header's
+7F342E3C MatrixTurnBy           # guess: an inline of a header
+7F342FF8 BookMessages           # reads its messages and does nothing with them
+7F34303C BookBodyEnd
+7F343094 BookPageEnd
+7F3430F4 BookObjectEnd          # given to ActorSetFuncs
+7F343160 BookObjectUpdate       # given to ActorSetFuncs
+7F34321C BookObjectInit
+7F3432B8 BookObjectMessage      # given to ActorSetMessage
+7F3432F8 NewBookObject          # "NewPutBookObject" in its messages

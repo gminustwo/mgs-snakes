@@ -1,0 +1,10 @@
+{
+ "differs": {
+  "fn_7F364490": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read",
+  "fn_7F366ECC": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read",
+  "fn_7F3657D8": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read",
+  "fn_7F3668DC": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read",
+  "fn_7F366F28": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read",
+  "GullReadMessages": "only for a gull without a flock or a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is. Nothing comes of that read"
+ }
+}

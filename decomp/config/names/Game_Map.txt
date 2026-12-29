@@ -1,0 +1,44 @@
+7F01AF80 MapObject
+7F01AF94 MapObjectsHide        # a script command
+7F01AFE4 MapObjectsShow        # a script command
+7F01B034 MapBitAgain
+7F01B054 MapNumberAgain
+7F01B074 MapsEnd
+7F01B0E0 MapIndex
+7F01B120 GroundsMaps
+7F01B16C ChannelMaps
+7F01B1CC MapsGrounds
+7F01B234 CurrentTexture        # the maps' groups; named before that was known
+7F01B29C MapSetGround
+7F01B2EC MapSetLights
+7F01B334 MapAddObject
+7F01B42C MapDefine             # in the list of functions that the script knows by hash (7F02445C)
+7F01B5E0 MapsInit
+7F01B710 MapOfBits
+7F01B74C MapFind
+7F01B788 MapBitOfName
+7F01B7CC MapNameOfBits
+7F01B814 MapsDoCommand
+7F01B938 ActorMapsChanged
+7F01B968 MapsShowCommand
+7F01B9FC ControlSetGround
+7F01BA5C ControlSetMaps
+7F01BADC MapsAt
+7F01BB48 MapsShow
+7F01BC44 ActorsMapsChanged
+7F01BC6C ChannelSetOn
+7F01BCA8 ControlPass
+7F01BF90 SortCorners
+7F01C018 MapBit
+7F01C024 GroundsSetShown
+8056B44C gShownGrounds            # GroundsSetShown sets it
+80556914 gMapObjects
+805569D4 gMapObjectCount
+805569D8 gMapList
+80556C44 gMapCount
+80556860 gPassages
+805568E0 gPassageCount
+805568F4 gShownMaps
+8055690C gAllMaps
+80556910 gMapCommandDepth
+8056B450 gAllGrounds

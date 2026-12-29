@@ -1,0 +1,17 @@
+7F3AED88 InstancesInit          # a drawing hook, 0x6940F2
+7F3AEDF8 InstancesShow
+7F3AEE44 InstancesHide
+7F3AEE84 InstancesMakeList      # the mesh as a display list
+7F3AF02C InstancesDrawOne
+7F3AF214 InstancesDraw          # the hook's function
+7F3AF3CC InstancesNew
+7F3AF484 InstancesFree
+7F3AF4C4 InstancesSetup         # the graphics chip's state for them
+7F3AB840 DisplayListAlloc       # (size): zeroed, on a border of 32
+8059A3E0 sReady
+8059A3E4 sHook
+7F3AF004 GXEnd                  # the library's inline functions, last used first
+7F3AF008 GXTexCoord1x16
+7F3AF014 GXNormal1x16
+7F3AF020 GXPosition1x16
+7F3AF678 GXSetTexCoordGen       # Sdk/GX.h

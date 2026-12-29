@@ -1,0 +1,4 @@
+7F455104 PointMarkUpdate        # ends it at once
+7F455124 PointMarkEnd
+7F455148 PointMarkInit
+7F4554D8 NewPointMark           # a dot, or three lines in red, green and blue along a matrix' axes; a help for the makers (a guess)

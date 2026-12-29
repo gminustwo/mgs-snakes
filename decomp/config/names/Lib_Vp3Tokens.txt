@@ -1,0 +1,3 @@
+7F41FF44 Vp3FindToken
+7F41FFA4 ReadToken
+7F420C24 Vp3ReadTokens

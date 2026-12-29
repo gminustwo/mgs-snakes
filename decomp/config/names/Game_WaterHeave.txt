@@ -1,0 +1,7 @@
+7F1C9C64 WaterHeavePlace
+7F1C9F08 WaterHeaveUpdate       # set by fn_7F1CA758
+7F1CA214 WaterHeaveEnd
+7F1CA248 WaterHeaveMakePrim
+7F1CA4C0 WaterHeaveInit
+8057DF20 sCos
+8057DFA0 sSin

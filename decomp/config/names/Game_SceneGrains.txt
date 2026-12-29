@@ -1,0 +1,9 @@
+7F1B2F14 SceneGrainsBurst         # makes some out of the free ones
+7F1B3240 Random
+7F1B3264 RandomBothWays
+7F1B32BC Random01
+7F1B3304 SceneGrainsUpdate
+7F1B36A0 SceneGrainsEnd
+7F1B36F0 SceneGrainsInit
+7F1B3878 SceneGrainsMessage
+7F1B39BC NewSceneGrains           # ActorNew with these functions

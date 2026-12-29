@@ -1,0 +1,21 @@
+7F0FE400 StreamBuffersInit
+7F0FE438 StreamPieceRead                # DiscReadPieces' callback
+7F0FE5D4 StreamBufferMoveRest
+7F0FE6AC BytesFromTo                    # round the end
+7F0FE6C4 StreamRequestFinish
+7F0FE6D0 StreamBufferRead
+7F0FE7A8 StreamBufferSetMemory
+7F0FE7B4 StreamBufferStart
+7F0FE848 StreamBufferStep
+7F0FE974 StreamBufferUnused
+7F0FE9A8 StreamBufferBegin
+7F0FE9FC StreamBufferEnd
+7F0FEA08 StreamBufferUpdate
+7F0FEC24 StreamBufferNextKind
+7F0FEC80 StreamBufferStop
+7F0FECFC StreamBufferState
+7F0FED14 StreamsAreRead
+7F0FED64 StreamBufferIsRead
+80562AE8 sReading
+80562AEC sBuffers
+80562B6C sSemaphore

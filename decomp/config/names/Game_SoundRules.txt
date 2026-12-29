@@ -1,0 +1,4 @@
+7F39AE44 SoundIsAllowed         # always 1; the first of the five functions for the driver (a guess)
+7F39AE4C SoundKind              # 2 for a list of sounds, 1 for all others
+7F39B104 SoundLimits            # two small numbers for a sound (a guess)
+7F39B190 SoundRulesInit         # hands the five functions to the driver

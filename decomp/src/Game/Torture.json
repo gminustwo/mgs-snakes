@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "TortureMakeControl": "clang looks for 'p' before 'd', the game the other way round: ScriptFind only notes where it found the option, and fn_7F0242F4 sets that anew from whichever it was given, 'd' last",
+  "TortureListenByKind": "both ways do the same, so clang does not read mKind, which shows only with a made-up pointer to nowhere"
+ }
+}

@@ -1,0 +1,5 @@
+7F1D7004 RisingBubblesUpdate    # set by NewRisingBubbles
+7F1D7220 RisingBubblesEnd       # the same
+7F1D7268 RisingBubblesMakePrim
+7F1D75A4 RisingBubblesInit
+7F1D766C NewRisingBubbles       # guess: they rise to 80556DEC, the height of the water

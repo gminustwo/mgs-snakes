@@ -1,0 +1,17 @@
+7F3FA564 FireballUpdate
+7F3FA5A0 FireballEnd
+7F3FA5F4 FireballRun
+7F3FA630 FireballBegin
+7F3FA658 FireballPlaced         # empty
+7F3FA65C FireballShow           # begin of phase 1
+7F3FA6B0 FireballFrame          # frames of phase 1
+7F3FB304 FramesOf               # n / lbl_7F47E5D0. Game/BlastCloud.c calls it too
+7F3FB348 Random01
+7F3FB390 Random
+7F3FB3B4 FireballClear
+7F3FB4AC FireballAddPuff
+7F3FB6B8 FireballMovePuffs
+7F3FB918 FireballInit
+7F3FBA68 NewFireball            # guess at what it is
+7F494980 sPhases
+7F494990 sClouds

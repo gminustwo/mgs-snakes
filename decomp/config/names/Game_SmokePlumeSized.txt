@@ -1,0 +1,1 @@
+7F3CD728 NewSmokePlumeSized     # (place, life, color, width, height, in the wind?, maps); perhaps the last function of SmokePlume.c

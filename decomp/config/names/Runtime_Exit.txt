@@ -1,0 +1,6 @@
+80062260 gExitCalls
+801EDD68 sAtExit
+8027DFA0 gAborting             # as in Red Two (Sdk/Abort)
+8027DFA4 sAtExitCount
+8027DFAC sCloseConsole
+8000E4EC exit

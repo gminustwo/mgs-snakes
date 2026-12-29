@@ -1,0 +1,7 @@
+7F426BC0 AllocClear            # GV_AllocMemory, then zeros
+7F426C0C NewWavePicture
+7F426E4C WavePictureClear
+7F426ECC WavePictureFree
+7F426F70 WaveTableFree
+7F427014 NewWaveTable
+7F427298 NewWaveTableFor       # as large as a picture

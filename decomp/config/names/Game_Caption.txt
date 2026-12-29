@@ -1,0 +1,15 @@
+7F01C514 CaptionSize
+7F01C538 CaptionUpdate
+7F01C55C CaptionEnd
+7F01C5AC CaptionMakeLists
+7F01C704 CaptionDraw
+7F01C73C CaptionInit
+7F01C814 NewCaption
+7F01C8C0 CaptionShow           # Subtitles calls it with a stream's name and its text
+7F01C970 CaptionHide
+7F01C998 CaptionSetY
+7F01C9AC CaptionOff
+7F01C9E0 TextLayoutWidth
+7F46FE68 sShifts
+7F46FE74 sShownName
+80556C50 gCaption

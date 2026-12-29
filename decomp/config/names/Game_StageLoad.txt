@@ -1,0 +1,41 @@
+7F0FCFF8 WaitForDisc                    # semaphore made in StageLoadBegin
+7F0FD020 WaitForJob
+7F0FD048 SignalJob
+7F0FD070 SignalDisc
+7F0FD098 KeysFromData                   # two numbers from the first 16 bits; MGS2 on the PlayStation 2 had such a code (a guess)
+7F0FD0C4 Decode                         # empty, called with each piece of data
+7F0FD0C8 DiscIsThere
+7F0FD0F4 ReadStart
+7F0FD158 JobReadPacked                  # zlib's "1.1.3", two buffers of 64 KB in turn
+7F0FD3A8 RequestFinish
+7F0FD3B4 JobReadPlain
+7F0FD458 StageReaderRun                 # the thread "STGDEC"
+7F0FD588 JobStartPacked
+7F0FD5F8 JobStartPlain
+7F0FD660 StageReaderStart
+7F0FD6D8 StageReaderStop
+7F0FD704 StageListRead
+7F0FD7BC StagesFind                     # the list at the start of stage.dat
+7F0FD8A8 StageFind
+7F0FD92C GroupIsRead
+7F0FD98C GroupMode
+7F0FD9F8 StageReadNext
+7F0FDAE4 StageRead
+7F0FDC84 GroupAlloc
+7F0FDD0C GroupRead
+7F0FDD98 StageLoadBegin
+7F0FDF34 StageLoadUpdate
+7F0FDF7C StageLoadStep
+7F0FE360 FileAlignment
+7F0FE380 StageLoadEnd
+80561F00 sWhere
+80561F04 sHeadSize
+80561F08 sHead
+80561F0C sLoad
+80561F10 sStages
+80562AC8 sListHead
+80562AD8 sSleeper
+80562ADC sKey1
+80562AE0 sKey2
+80562AE4 sReader
+8001DA7C DCStoreRange                   # dcbst, sync

@@ -1,0 +1,14 @@
+7F3D2668 DriftPuffWait
+7F3D2744 DriftPuffStart
+7F3D2860 DriftPuffGrow
+7F3D28E0 DriftPuffAge
+7F3D2910 DriftPuffPlace
+7F3D2984 DriftPuffBegin
+7F3D29C8 DriftSmokeUpdate
+7F3D2D38 DriftSmokeEnd
+7F3D2D6C DriftSmokeSetUp
+7F3D2ECC DriftSmokeInit         # texture "k_smoke00_alp"
+7F3D2F48 DriftSmokeMessage
+7F3D2FEC NewDriftSmoke          # (count, life, color)
+7F3D3120 DriftSmokePlace        # (self, matrix)
+7F3D3148 DriftSmokeTurnOn       # (self, on)

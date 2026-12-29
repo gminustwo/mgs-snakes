@@ -1,0 +1,19 @@
+7F3635F0 GullSetTakeHits
+7F3635F8 GullSound              # by a table of four and more, 7F491EC0
+7F363634 GullCry
+7F363660 GullFlockForgetCallers
+7F3636A4 GullFlockAddAttacker
+7F3636F0 GullFlockAddCaller
+7F36373C GullStartWaits
+7F3637DC GullRandomBetween
+7F363874 GullCountWaits
+7F3638B4 GullFindSounds         # which motion makes what sound in which frame
+7F363A94 GullFlockHurtSnake     # sends word 0x1F, 2 to 4 and 180 to Snake's control
+7F363E00 GullSetNextState
+7F363E0C GullRandom
+7F363EE4 GullSetState
+7F3641A0 AimTargetFindNamed
+7F364228 GullFindVictim
+7F366F84 GullReadMessages
+7F367050 GullTakeOrder          # by the message's first word, 0 to 0x22
+7F491EC0 sSounds

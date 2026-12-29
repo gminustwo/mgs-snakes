@@ -1,0 +1,16 @@
+7F28B8A0 SnakeWalkIsThere
+7F28B9B8 SnakeWalkAct
+7F28C160 SnakeWalkOrder
+7F28C358 SnakeWalkCommand        # the script's command 0xD9C080 (table at 7F46F110): from now on it can order this
+7F4849A8 sHowMotions
+80580640 sIsBackwards
+80580644 sPoint
+80580658 sRoute
+80580678 sHasRoute
+8058067C sScript
+80580680 sFlags
+80580684 sYaw
+80580688 sTime
+8058068C sHow
+80580690 sGoal
+805806A0 sOrder

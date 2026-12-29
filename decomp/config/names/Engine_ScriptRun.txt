@@ -1,0 +1,27 @@
+7F3C74C8 ScriptClearCommands
+7F3C74D8 ScriptAddCommands
+7F3C74F0 ScriptRemoveCommands
+7F3C7548 ScriptFindCommand
+7F3C75A0 ScriptRunCommand
+7F3C7614 ScriptSetLanguage     # with GameLanguage, 7F2DAA48
+7F3C7628 ScriptCountFunctions
+7F3C7650 ScriptFunctionCode
+7F3C76C4 ScriptFunctionFind    # by its name, then by its name and the language
+7F3C7728 ScriptCall
+7F3C776C ScriptRunCall
+7F3C77F8 ScriptFindFunction
+7F3C7850 ScriptGetText
+7F3C7898 ScriptLoad
+7F3C797C ScriptFont            # given to 7F0209A8, which keeps it as the font of kind 2
+7F3C7990 ScriptGetFile
+7F3C79E4 ScriptSetFile
+7F3C7A38 ScriptRunBlock
+7F3C7A90 ScriptRunCode
+7F3C7B70 ScriptRun
+7F3C7BC0 ScriptRunLocals
+7F3C7C0C ScriptRunMain
+7F493698 sNoArgs
+805A8BC0 sCommandLists
+805A8BC4 sTexts
+805A8BD4 sCode
+805A8BE4 gScriptVersion

@@ -1,0 +1,38 @@
+7F21E2A4 BubbleSetBend
+7F21E2CC BubbleSetParts
+7F21E31C BubbleMixPlace
+7F21E4F4 BubbleMixShift
+7F21E630 BubblesPlace
+7F21EB30 BubbleFindFree
+7F21EB54 BubblesMove
+7F21EE98 Random01
+7F21EEE0 Random
+7F21EF04 AbsF
+7F21EF24 LensBubblesUpdate
+7F21F338 LensBubblesEnd
+7F21F3C8 BubblesInit
+7F21F584 BubblesFill            # half of them, taken at random, begin again
+7F21F810 BubblesClear
+7F21F86C BubblesMakeLists
+7F21FBE8 GXEnd
+7F21FBEC GXTexCoord1x16
+7F21FBF8 GXPosition1x16
+7F21FC04 LensBubblesDraw        # copies the screen, then draws all bubbles with it
+7F21FDC4 LensBubblesInit
+7F220018 NewLensBubbles         # called by DropStreamUpdate and at 7F2C0108, 7F35D8EC
+7F220104 LensBubblesPush        # called at 7F35D8EC
+7F4821B0 sShiftSize
+8057F6F0 sBubbles
+8057F6F4 sShifts
+8057F714 sPositions
+8057F734 sPart
+8057F744 sMixed
+8057F754 sMixed2
+8057F764 sMixed1
+8057F774 sCorner1
+8057F784 sCorner2
+8057F794 sCorner3
+8057F7A4 sCorner4
+8057F7B4 sSize
+8057F7C4 sParts
+8057F7D4 sBend

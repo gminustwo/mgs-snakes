@@ -1,0 +1,5 @@
+7F037260 TankCannonUpdate
+7F037ED0 TankGunUpdate
+7F039280 TankRecoil             # while Tank.xe9c_[0] counts down
+7F0395A0 TankChooseGoal
+7F4709E0 sSnakeHeight

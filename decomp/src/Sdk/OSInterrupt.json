@@ -1,0 +1,13 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "differs": {
+  "OSDisableInterrupts": "the game reads and writes the machine state itself, the stand-in for clang through PPCMfmsr and PPCMtmsr",
+  "OSEnableInterrupts": "the game reads and writes the machine state itself, the stand-in for clang through PPCMfmsr and PPCMtmsr",
+  "OSRestoreInterrupts": "the game reads and writes the machine state itself, the stand-in for clang through PPCMfmsr and PPCMtmsr",
+  "InterruptException": "assembly in the game that saves the registers it was entered with; the stand-in for clang does not"
+ }
+}

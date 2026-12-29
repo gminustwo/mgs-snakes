@@ -1,0 +1,12 @@
+7F31C454 PagesAnswer
+7F31C4B4 PagesFind              # (text, end, page, pages, kept)
+7F31C594 PagesWrite
+7F31C61C PagesDraw
+7F31C684 PagesChoose
+7F31C964 PagesUpdate
+7F31CA0C PagesEnd
+7F31CA64 PagesLayoutStep
+7F31CB98 PagesInit              # layout 92EC05
+7F31CD60 NewTextPages           # a script's command: B73C0F in the table at 7F46EFA8
+7F468DD8 sLeft
+7F468DE4 sRight

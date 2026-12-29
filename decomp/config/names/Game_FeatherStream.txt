@@ -1,0 +1,19 @@
+7F3D77C8 FeathersAdd              # as in Feathers.c, as all the small ones
+7F3D7820 FeathersRemove
+7F3D7894 FeathersCount
+7F3D78BC FloorBounds
+7F3D7A30 FeathersUpdate
+7F3D85A0 RandomBetween
+7F3D8634 FeathersEnd
+7F3D877C FeathersInit
+7F3D8FBC RandomPart
+7F3D90A4 FeathersClear
+7F3D90E8 FeathersMessage
+7F3D9344 NewStreamFeathers
+7F3D9440 FeatherStreamUpdate      # does nothing
+7F3D9444 FeatherStreamEnd         # the same
+7F3D9448 FeatherStreamInit        # returns 0
+7F3D9450 FeatherStreamMessage
+7F3D94D0 NewFeatherStream         # called by a cutscene's thing
+805B0C38 sFirst
+805B0C3C sLast

@@ -1,0 +1,6 @@
+7F457B78 PuffSprayStart
+7F457F54 PuffSprayUpdate
+7F458340 PuffSprayEnd
+7F458364 PuffSprayMessage
+7F4584F8 PuffSprayInit
+7F45861C NewPuffSpray           # made by the cutscenes' fn_7F1BAD9C. The name is a guess at what it looks like

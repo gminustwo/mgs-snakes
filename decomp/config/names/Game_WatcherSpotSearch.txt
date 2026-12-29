@@ -1,0 +1,37 @@
+7F148778 ActDoor
+7F148868 ActOnce
+7F148968 Obey                  # WatcherActs.mObey; the steps by fn_7F14A928's switch
+7F148B98 GoalHasDoor
+7F148C14 SpotFind
+7F148C58 SeesSpot
+7F148D30 GoToSpot
+7F148D9C NextSpot
+7F148E54 SpotEnds
+7F148F68 BeginReport
+7F149088 StepRadioOut
+7F149108 StepCall              # speaks by radio
+7F14930C StepAlarm
+7F1493B0 StepRun
+7F149478 StepRunNear
+7F149534 StepRest
+7F149604 StepLeave
+7F14969C StepFind
+7F149780 StepTurnAgain
+7F149818 StepTurn
+7F1498B0 StepShrug
+7F149960 StepGoggles
+7F1499AC StepGo
+7F149BAC StepFollow
+7F149D6C StepNear
+7F149E44 StepGoNear
+7F149FAC StepToDoor
+7F14A028 StepAtDoor
+7F14A07C StepOpen
+7F14A10C StepNext
+7F14A280 StepThere
+7F14A3FC StepSign
+7F14A498 StepLook
+7F14A63C StepFollowFast
+7F14A728 StepFollowAlone
+7F14A82C StepStand
+7F14A890 StepGiveUp

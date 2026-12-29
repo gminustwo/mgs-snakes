@@ -1,0 +1,9 @@
+7F28CD0C SnakePoseAct
+7F28CF68 SnakePoseOrder
+7F28D0F4 SnakePoseCommand        # the script's command 0xF2F1BE (table at 7F46F298): from now on it can order this
+7F28D130 fabsf
+805806D8 sFlags
+805806DC sYawAfter
+805806E0 sYaw
+805806E4 sPose
+805806E8 sOrder

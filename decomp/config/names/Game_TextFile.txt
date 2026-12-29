@@ -1,0 +1,5 @@
+7F01EFB0 NewFontFile  # guess: in the table of actors' makers
+7F01EFF8 NewMenuFont  # guess: the same
+7F01F038 TextMovePage  # guess
+7F01F094 TextKindsRead  # guess
+7F01F0DC TextFileCommand  # guess: a script command

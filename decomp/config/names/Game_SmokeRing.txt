@@ -1,0 +1,9 @@
+7F25AA20 SmokeRingMove
+7F25AF28 SmokeRingUpdate
+7F25AF50 SmokeRingEnd
+7F25AF9C SmokeRingMakePrim
+7F25B480 SmokeRingInit
+7F25B564 SmokeRingNew
+7F25B698 NewSmokeRingBrown    # these three: by the color each gives its puffs
+7F25B6BC NewSmokeRingRed
+7F25B6E0 NewSmokeRingGreen

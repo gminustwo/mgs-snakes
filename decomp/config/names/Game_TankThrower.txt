@@ -1,0 +1,4 @@
+7F036648 TankHatchUpdate
+7F036A2C NewTankThrower         # (tank)
+7F036CD4 TankThrowerUpdate
+7F0371B4 TankThrowerEnd

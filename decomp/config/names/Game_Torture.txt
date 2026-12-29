@@ -1,0 +1,73 @@
+7F0A41C4 TortureCountSamples  # called whenever the pads were read
+7F0A41E4 TortureUpdate
+7F0A44C8 TortureEnd
+7F0A45F0 TortureReadViews
+7F0A4690 TortureReadPoints
+7F0A4704 TortureReset
+7F0A4878 TortureReadLines
+7F0A495C TortureInit
+7F0A4BD8 NewTorture           # (name, map), from a script: in the table at 7F46EE0C
+7F0A4C84 TortureMakeTarget
+7F0A4D70 TortureMakeControl
+7F0A4E38 TortureMakeBody
+7F0A4EE4 TortureMakeCamera
+7F0A4FB4 TortureSetAct
+7F0A4FCC TortureSetMotion     # the same code as MantisSetMotion
+7F0A5020 TortureMotionDone    # the same code as MantisMotionDone
+7F0A5034 TortureHas
+7F0A5048 TortureSet
+7F0A5058 TortureClear
+7F0A5068 TortureHas2
+7F0A507C TortureSet2
+7F0A508C TortureClear2
+7F0A509C TortureHideIn
+7F0A50A4 TortureNothing
+7F0A50A8 TortureRunAct
+7F0A5108 TortureRunPresses
+7F0A5154 TortureCheckPresses  # against controllers that press by themselves
+7F0A52CC TortureHideBody
+7F0A533C PadUsesStick
+7F0A5388 TortureTurnHead
+7F0A555C TortureFirstPersonOn
+7F0A55C4 TortureFirstPersonOff
+7F0A56A0 TortureChooseView
+7F0A5788 TortureGivesUp
+7F0A57F4 TortureTurnBed
+7F0A588C TortureTellTorturer
+7F0A58D4 TortureSetTime
+7F0A5958 TortureShowLife      # "LIFE"
+7F0A59E0 TortureShowTime      # "Time"
+7F0A5A58 TortureReadDone
+7F0A5AD4 TortureActLeave
+7F0A5B7C TortureTalk
+7F0A5E80 TortureHang
+7F0A5ED0 TortureWaitShort
+7F0A5F0C TortureListen
+7F0A5F2C TortureListenByKind
+7F0A5F60 TortureActGiveUp
+7F0A6178 TortureActCollapse
+7F0A6458 TortureActHang
+7F0A64E8 TortureActTurn
+7F0A6594 TortureActTurnBack
+7F0A66D0 TortureActListen
+7F0A6728 TortureActCurrent
+7F0A70D0 TortureActAfter
+7F0A7394 TortureActBetween
+7F0A7534 TortureActDie
+7F0A784C TorturePress
+7F0A78FC TortureMessages
+7F0A7A80 TorturePhaseWait
+7F0A7AFC TorturePhaseTurn
+7F0A7C64 TorturePhaseTurnBack
+7F0A7CE0 TorturePhaseEnd
+7F0A7D30 TorturePhaseTalk
+7F0A7DBC TorturePhaseCurrent
+7F0A7E40 TorturePhaseGiveUp
+7F0A7EEC TortureFrame
+7F477F00 sBump
+7F477F0C sBump2
+7F477F18 sDying
+7F477F24 sDying2
+805594B0 gTorture
+805594B4 gTortureKind
+8002F7B8 PADSetSamplingCallback  # saves the last one, SamplingHandler (8002F758) in or out of the polling handlers

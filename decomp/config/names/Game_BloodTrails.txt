@@ -1,0 +1,28 @@
+7F1E6694 BloodTrailsCheck       # given to MarkAdd
+7F1E66E0 BloodTrailsClean
+7F1E6828 BloodTrailsStep
+7F1E6884 BloodTrailsUpdate      # set by fn_7F1E8E44
+7F1E6C2C BloodTrailsEnd         # the same
+7F1E6C80 WallAngles
+7F1E6D88 FloorNormalAngles      # the way its normal points; FloorAngles of the other blood files looks the other way
+7F1E6DD0 WallSides
+7F1E6ECC FloorSides
+7F1E6FEC PointsOnFace
+7F1E71F8 SideOfLine
+7F1E7260 PlaneNormal
+7F1E72C8 FloorsApart
+7F1E773C VecSize
+7F1E775C SortVectors
+7F1E77A8 FloorIsLarge
+7F1E7944 WallIsLarge
+7F1E7AAC MoveOff
+7F1E7B24 BloodTrailsOnWall
+7F1E80D4 BloodTrailsOnFloor
+7F1E89DC BloodTrailsMakePrim
+7F1E8C58 BloodTrailsInit
+7F47EFB8 sReach
+8057EFC8 sTrails
+8057EFCC sSeed
+8057EFD0 sHasSeed
+8057EFD4 gIsCleaning
+8057EFD8 sWait

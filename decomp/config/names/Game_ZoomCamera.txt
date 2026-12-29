@@ -1,0 +1,5 @@
+7F27FBB8 ZoomCameraUpdate
+7F27FEA4 ZoomPressure
+7F27FEC0 ZoomCameraEnd
+7F27FF04 ZoomCameraInit
+805804A0 sZoomNow

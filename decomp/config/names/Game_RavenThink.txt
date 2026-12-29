@@ -1,0 +1,57 @@
+7F063F64 RavenNothing          # empty
+7F063F68 RavenDistance
+7F0640A4 AnglesFromTo
+7F06416C RavenForgetTurns
+7F0641B8 YawBetween
+7F0641F8 RavenChooseAim
+7F064308 RavenFindPoint        # the point of the grid he is at
+7F064404 RavenLookAround
+7F064470 TurnFromWay
+7F0644C4 RavenHitWarning
+7F064540 RavenHitSnake
+7F0645C0 RavenTurnToSnake
+7F064870 RavenSeesSnake
+7F064C38 RavenLightUp          # the flash of his gun
+7F064D7C RavenShoot
+7F0650D8 RavenArrive
+7F065304 RandomTurn            # 1 to 3
+7F06533C RavenTurnPatrol
+7F0654F0 RavenTurnToCorner
+7F065778 RavenTurnCircle
+7F06583C RavenTurnRound
+7F0659F0 RavenNextTurn
+7F065A6C RavenNextPoint
+7F065D88 RavenNextWay
+7F065F00 RavenTurnSide
+7F0662C8 RavenTurnBack
+7F066630 RavenAim
+7F0667EC RavenDrop             # empty, is told a random number
+7F0667F0 RavenBeginAim
+7F06694C RavenPlay
+7F06698C RavenPlayThen
+7F0669E0 RavenPlayNow
+7F066A04 RavenAct              # what mAction says
+7F066EE8 RavenWalk
+7F067400 RavenAimFrame
+7F0675B4 RavenHurtFrame
+7F0676F4 RavenTurnBones
+7F0679E0 RavenDecide
+7F067A98 RavenThink
+7F067E3C RavenInitThinking
+7F0680B4 RavenDamage           # by the kind of weapon
+7F068340 RavenBleed
+7F068390 RavenHitBy
+7F0685E0 RavenHitFunc          # what his target calls
+7F068650 RavenPackHitFunc      # what his pack's target calls
+7F06869C RavenPartHitFunc      # what the targets of his parts call
+7F0687A0 RavenCry
+7F471BE0 sMuzzle
+7F471BF0 sMuzzleAngles
+7F471BF8 sLiftArm
+7F471BFC sLiftArm2
+7F471C00 sLiftHead
+7F471C04 sLiftLegs
+7F471C84 sAimsWithChest
+7F471C88 sAimsUp
+7F471C8C sTiltStep
+80558E70 sTilt                 # changed with R1: left from a test

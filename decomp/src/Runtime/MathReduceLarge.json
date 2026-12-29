@@ -1,0 +1,5 @@
+{
+  "mwcc": ["-O4,p", "-inline", "auto", "-fp_contract", "on", "-use_lmw_stmw", "on"],
+  "args": {"ReduceLargeAngle": {"3": [-3, 1000], "4": [1, 3], "5": [0, 3]}},
+  "differs": {"ReduceLargeAngle": "the test runs give it doubles that are no whole pieces of 24 bits: the search for a digit other than 0 then leaves the array, and what lies there depends on the compiler's stack. Its one caller, ReduceAngle, always cuts a number up properly"}
+}

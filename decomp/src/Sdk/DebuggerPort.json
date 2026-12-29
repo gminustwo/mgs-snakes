@@ -1,0 +1,1 @@
+{"mwcc": ["-O4,p", "-d", "LONG_WORDS"], "flags": ["-DLONG_WORDS"]}

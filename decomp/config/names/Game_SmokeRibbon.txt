@@ -1,0 +1,5 @@
+7F182C44 SmokeRibbonIsStopped   # a message whose first word is 0
+7F182CB0 SmokeRibbonUpdate      # set by fn_7F183A90, which makes the actor
+7F1836A0 SmokeRibbonEnd         # the same
+7F1836F0 SmokeRibbonMakePrims   # their picture is "smoke_lp1_alp"
+7F183980 SmokeRibbonInit

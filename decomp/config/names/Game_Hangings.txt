@@ -1,0 +1,12 @@
+80581370 sHangings
+7F2F611C HangingsUpdate
+7F2F66F8 HangingsEnd
+7F2F680C HangingsInit
+7F2F68E0 NewHangings            # from the script: "s" is how many things there can be
+7F2F6968 HangingMakeObject
+7F2F69F0 HangingRemoveObject
+7F2F6A48 HangingWarm            # as warm things look through the goggles, or not
+7F2F6A84 HangingMakeRoom
+7F2F6CB8 HangingsRemoveFrom     # those of one body
+7F2F72C8 HangingsAddLater
+7F2F7490 HangingsAddLag

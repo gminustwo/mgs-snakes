@@ -1,0 +1,4 @@
+7F17D344 TagGlintUpdate         # set by fn_7F17D79C
+7F17D5BC TagGlintEnd
+7F17D5F8 TagGlintMakePrim
+7F17D6F4 TagGlintInit

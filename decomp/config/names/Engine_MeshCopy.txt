@@ -1,0 +1,11 @@
+7F3B6C80 MeshCopyInit           # (copy, part, flags, model, object): copies the model's arrays, twice
+7F3B6EE0 MeshCopyUse
+7F3B6F44 MeshCopyFree
+7F3B6F8C MeshCopyPutAll
+7F3B6FEC MeshWorkPositions
+7F3B705C MeshCopyPutPositions
+7F3B7114 MeshWorkNormals        # normalized, times 32767
+7F3B7208 MeshCopyPutNormals
+7F3B7290 MeshWorkTexCoords      # times 32767
+7F3B72F8 MeshCopyPutTexCoords
+7F3B7378 MeshCopySwap

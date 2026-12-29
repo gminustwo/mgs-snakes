@@ -1,0 +1,2 @@
+7F2F2ECC inflate_flush          # zlib 1.1.3
+7F487B30 inflate_mask

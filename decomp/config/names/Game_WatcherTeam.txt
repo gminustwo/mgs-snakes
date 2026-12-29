@@ -1,0 +1,5 @@
+7F15871C TeamUpdate  # empty
+7F158720 TeamEnd  # empty
+7F158724 TeamAddGroups  # a group for each script function that option 'e' names
+7F1587D4 TeamInit
+805710F0 gTeamActor  # the one that is being made

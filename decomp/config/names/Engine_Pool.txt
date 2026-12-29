@@ -1,0 +1,3 @@
+7F3C8A38 PoolInit
+7F3C8A74 PoolAlloc
+7F3C8B04 PoolFree

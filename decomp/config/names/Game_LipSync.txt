@@ -1,0 +1,15 @@
+7F1A15DC MouthSet
+7F1A1610 LipSyncMouth            # HeadSpeaks asks it with a name; the codec does too (7F19D6F0)
+7F1A1664 MouthsForget
+7F1A168C MouthSetName
+7F1A16A4 LipSyncShut
+7F1A16DC LipSyncUpdate
+7F1A1B24 ReadShort
+7F1A1B34 LipSyncEnd
+7F1A1B60 NewLipSync              # in a StreamKind, for blocks of the kind 7
+7F1A1C28 LipSyncEventCount
+7F1A1C38 LipSyncAddKind
+80574710 gLipSyncEvent
+80574714 sEventCount
+80574718 sMouths
+7F47E384 sKind

@@ -1,0 +1,1 @@
+7F275210 NewBoxLost             # called when the item in Snake's hand has been taken away: NewBoxFallen with that box's model

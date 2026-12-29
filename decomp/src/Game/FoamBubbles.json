@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "FoamBubblesSetPicture": "only with a made-up answer of RandomBelow(1): it is random % 1, always 0, the one entry there is. With the real one every run agrees"
+ }
+}

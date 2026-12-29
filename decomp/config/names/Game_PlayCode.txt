@@ -1,0 +1,10 @@
+7F2F8140 Checksum               # shifts and xors, 7 bits
+7F2F81A8 CopyBit
+7F2F81E0 NextKey                # another random generator
+7F2F8204 Scramble
+7F2F841C PlayCodeScramble4      # called by PlayResult's constructor
+7F2F84B8 PlayCodeScramble7      # called by 7F3114F8
+7F2F8584 PlayCodeToText         # base 26
+7F2F8648 PlayCodeNoVowels
+80581378 sKey
+7F4679D8 kPlaces                # where each bit goes

@@ -1,0 +1,14 @@
+7F0CB210 StingerSceneSwapButtons
+7F0CB27C StingerSceneSwapStick
+7F0CB2BC StingerSceneReadPad
+7F0CB468 StingerSceneUpdate
+7F0CB8D0 StingerSceneEnd
+7F0CB908 StingerSceneInit
+7F0CBB90 NewStingerScene          # in the script's table of actors, 7F46EC58, name 0x721E66; what the scene is, is a guess
+7F478C80 sPitchMost
+7F478C84 sPitchLeast
+7F478C88 sTurnMost
+7F478C8C sTurnLeast
+7F478C90 sSaysWithout
+7F478CA0 sSays
+7F478CB0 sSize

@@ -1,0 +1,2 @@
+7F1A6820 DemoLiquidCoatInit      # the models are the hashes of liq_coat_parts, liq_dogtag, liq_coat_hair, liq_hair
+7F1A6AEC NewDemoLiquidCoat       # called for an event of a cutscene (7F1AF54C)

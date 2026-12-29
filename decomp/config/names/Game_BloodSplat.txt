@@ -1,0 +1,7 @@
+7F40D998 BloodSplatUpdate
+7F40DB30 BloodSplatEnd
+7F40DB64 BloodSplatPlace
+7F40DC8C BloodSplatInit
+7F40DEF4 BloodSplatMakeVertices
+7F40E068 BloodSplatMakePrim
+7F40E144 NewBloodSplat          # BloodSourceMessage (Game/BloodSource.c) makes it with the spots of Game/BloodSpatter.c

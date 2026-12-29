@@ -1,0 +1,7 @@
+7F2B2614 SnakeHitAct
+7F2B2BFC SnakeHitHardAct
+7F2B2E50 SnakeHitLeaningAct
+7F2B2F74 SnakeHitLyingAct
+7F2B3090 SnakeThrownAct        # to the ground
+7F2B3970 SnakeGetUpAct
+7F2B3D30 SnakeDieAct

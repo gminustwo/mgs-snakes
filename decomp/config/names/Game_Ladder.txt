@@ -1,0 +1,26 @@
+7F283C20 LadderTakeRung
+7F283C50 LadderNextRung         # the reach from the hand that holds, the rung 500 up or down
+7F283D24 LadderKeepHeight
+7F283DB8 LadderKeepPlace
+7F283E7C LadderEaseHeight
+7F283EE8 LadderEasePlace
+7F283F84 LadderToPlace
+7F28406C LadderFollow           # what the camera follows
+7F28416C LadderGetOn            # the acts: set by fn_7F290920
+7F284370 LadderGetOff
+7F2844AC LadderHold
+7F284680 ItemFlagsBar
+7F284694 LadderUp
+7F284888 LadderDown
+7F284ADC LadderHurt
+7F284D5C LadderFall
+7F285234 LadderHit              # in 80580AC0
+7F285340 LadderUse              # his order number 7 (Game/SnakeOrder.h)
+7F2855E8 LadderAdd              # the script's command 0xC449FC (7F46F020)
+7F285634 LadderRead             # the script's command 0xC71401 (7F46F030)
+80580560 sSlide
+80580564 sUnused
+80580568 sLag
+80580578 sReach
+8058057C sRung
+80580580 sLadder

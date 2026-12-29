@@ -1,0 +1,42 @@
+# The console's serial interface to the controllers. The public names as in Red Two (Sdk/SI) where it has them; the message in
+# SISetSamplingRate shows that name, the other new ones say what they do.
+8001A648 SIBusy
+8001A668 SIIsChannelBusy
+8001A6A4 CompleteTransfer        # reads the answer of the last one
+8001A9A0 SIInterrupt
+8001ACE4 SetReadInterrupt
+8001AD7C SIRegisterPollingHandler
+8001AE48 SIUnregisterPollingHandler
+8001AF3C SIInit
+8001AFF0 Start                   # writes one transfer to the hardware
+8001B1FC SIGetStatus
+8001B278 SISetCommand
+8001B28C SITransferCommands
+8001B29C SISetXY
+8001B308 SIEnablePolling
+8001B3A4 SIDisablePolling
+8001B410 KeepResponse
+8001B4E4 SIGetResponse
+8001B5A8 SIAlarm
+8001B634 SITransfer
+8001B7A0 TypeKnown
+8001BA38 SIGetType
+8001BBFC SIGetTypeAsync
+8001BD38 SIDecodeType
+8001BE84 SIProbe
+801DF39C sSI
+801DF3B0 sTypes
+801EE260 sPackets
+801EE2E0 sAlarms
+801EE380 sTypeTimes
+801EE3A0 sTransferTimes
+801EE3C0 sTypeCallbacks
+801EE400 sPollingHandlers
+801EE410 sResponseIsNew
+801EE420 sResponses
+801EE440 sResponseLines
+801EE450 sFixCommands
+8027DDE8 sVersion
+8027DFE8 gSiFixChannels
+8027DFE0 sAskAgain
+8027DFE4 sAskType

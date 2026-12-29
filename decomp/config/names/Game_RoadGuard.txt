@@ -1,0 +1,12 @@
+7F0E40F8 RoadGuardHit
+7F0E41EC RoadGuardSetup
+7F0E424C RoadGuardInitAim
+7F0E428C RoadGuardInitMark
+7F0E4304 RoadGuardUpdate
+7F0E44B4 PlaceOnRoad
+7F0E4514 RoadGuardInit
+7F0E47C4 RoadGuardEnd
+7F0E481C NewRoadGuard              # in the table of actors as 2D06A2
+7F0E4940 RoadGuardFrame
+7F4799E0 sSize
+7F4799F0 sScale

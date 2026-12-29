@@ -1,0 +1,4 @@
+7F011EBC SoundPlayCommand      # script command 4A6188: sound "s", volume "v", place "p"
+7F011F34 SoundCodeCommand      # script command D7CB30: "c", a code for the sound driver
+7F011F74 SoundGroupCommand     # script command D7CB70: "g", "v" in percent
+7F011FD4 SoundVolumePercent    # (0-63, percent) -> percent

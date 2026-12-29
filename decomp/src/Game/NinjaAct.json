@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "NinjaMakeCorners": "the game's own mistake: the four places are locals it never sets, so the matrices and mCorners get what the stack held; clang leaves such copies out. It never runs: it is task 2, the one call of NinjaAddTask in the game (NinjaInit) starts task 1, and nothing reads mCorners",
+  "NinjaTaskCorners": "as in NinjaMakeCorners, which is all it calls"
+ }
+}

@@ -1,0 +1,10 @@
+7F17AD2C SinFolded
+7F17ADC4 FireBurn
+7F17B3F8 FireSmoke
+7F17B810 FireUpdate
+7F17B870 FireEnd
+7F17B8C0 FireMakeFlames         # "blood_2bw_msk", orange
+7F17BC20 FireMakeSmoke          # "bombpowder7_msk"
+7F17BE40 FireInit
+7F17BFA0 NewFire
+7F47C8F8 sCrackles              # guess: sounds that go with the flames

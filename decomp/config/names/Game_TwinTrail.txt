@@ -1,0 +1,5 @@
+7F207FFC TwinTrailUpdate
+7F20861C TwinTrailEnd
+7F208650 TwinTrailMakePrim
+7F2088B8 TwinTrailInit          # texture 0x6FFBF1
+7F208AA0 NewTwinTrail           # (first point, second, pieces that fade, color as four s16); called by 7F1DEF2C

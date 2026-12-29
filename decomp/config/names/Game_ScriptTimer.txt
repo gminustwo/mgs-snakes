@@ -1,0 +1,5 @@
+7F2DA460 ScriptTimerUpdate      # (self): counts down, then calls the script's function
+7F2DA520 ScriptTimerEnd         # empty
+7F2DA524 ScriptTimerMake        # (function, args or NULL, time)
+7F2DA600 NewScriptTimer         # in the script's table as BD685B
+7F2DA714 ForeachCommand         # "foreach": the hash fits

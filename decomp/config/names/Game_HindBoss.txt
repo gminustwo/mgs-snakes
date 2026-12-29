@@ -1,0 +1,15 @@
+7F0789DC HindBossAngles         # its parts' angles to radians
+7F078AB8 HindLineMake            # from two points
+7F078B48 HindLineMeets           # where a line goes through a plane
+7F078C9C HindMatrixStretch       # guess: by a vector, 4096 is 1
+7F078D5C fn_7F078D5C             # scales the first three rows
+7F078DB8 HindPlaceMissile
+7F078F94 HindBossMessages
+7F079050 HindBossUpdate         # NewHindBoss sets it
+7F07A014 HindBossEnd
+7F475198 gHindLight
+7F47519C sVolumeLeast
+7F4751A0 sVolumeMost
+7F4751A4 sVolumeNear
+7F4751A8 sVolumeFar
+7F4751AC sEndPlace

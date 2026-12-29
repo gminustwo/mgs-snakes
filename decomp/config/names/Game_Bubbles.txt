@@ -1,0 +1,32 @@
+7F1BBB94 BubbleSetBend
+7F1BBBBC BubbleSetParts
+7F1BBC0C BubbleMixPlace
+7F1BBDE4 BubbleMixShift
+7F1BBF20 BubblePlace
+7F1BC384 BubbleIfFree
+7F1BC398 BubblesMove
+7F1BC6AC BubblesUpdate
+7F1BCB10 BubblesEnd
+7F1BCBAC BubbleInit
+7F1BCD48 RandomBetween
+7F1BCDF0 BubblesFill
+7F1BD028 BubbleMakeLists
+7F1BD158 GXEnd
+7F1BD15C GXTexCoord1x16
+7F1BD168 GXPosition1x16
+7F1BD174 BubbleSetFormat
+7F1BD1AC BubblesDraw            # copies the screen, then draws every bubble with it
+7F1BD3D0 BubblesInit
+7F1BD6D8 NewBubbles             # (frames): called for a thing of a cutscene, 7F1BE538
+80575840 sBubbles
+80575844 sPart
+80575854 sMixed
+80575864 sMixed2
+80575874 sMixed1
+80575884 sCorner1
+80575894 sCorner2
+805758A4 sCorner3
+805758B4 sCorner4
+805758C4 sSize
+805758D4 sParts
+805758E4 sBend

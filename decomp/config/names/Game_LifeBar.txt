@@ -1,0 +1,21 @@
+7F27CD0C BarDrawFunc
+7F27CD48 BarNewDraw             # (bar): makes its DrawCall
+7F27CDC0 BarDraw                # (bar)
+7F27DA9C GXColor4u8
+7F27DAB4 GXEnd
+7F27DAB8 GXTexCoord2s16
+7F27DAC8 GXPosition2s16
+7F27DAD8 BarDrawSecond          # (bar, second): the copy of Snake's bar in the second view
+7F27DC9C LifeBarsUpdate
+7F27DF58 LifeBarsEnd
+7F27DFB0 LifeBarsInit
+7F27E284 TextWidth              # (text): in the small letters, and 4 more
+7F27E5FC BarSetStaminaColors    # (bar, three colors): left end, right end, what was lost
+7F484858 sScale
+805803E8 sBarCount
+805803EC sSlide                 # 0 to 20: how far the bars are out of the screen
+805803F0 sBarLists
+8058040C sStateBefore
+80580410 sBarY
+80580420 sSecondBar
+80580488 sBars

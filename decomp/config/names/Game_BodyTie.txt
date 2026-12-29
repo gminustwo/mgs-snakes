@@ -1,0 +1,3 @@
+7F2FDBAC BodyTieFree
+7F2FDBCC NewBodyTie                     # 0x48 bytes, cleared
+7F2FDC3C BodyTieSet

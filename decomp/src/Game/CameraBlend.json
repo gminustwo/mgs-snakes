@@ -1,0 +1,8 @@
+{
+ "differs": {
+  "BlendAround": "AnglesToVec sets no w: the game's mEye.w and mTarget.w take over what the stack held, mostly a pointer, next to 0 as a float; clang's get 0. Read are only the eye's, which ViewMove sets anew first, and the target's in Torture.c",
+  "BlendTurning": "as in BlendAround",
+  "BlendToEye": "as in BlendAround; the last line searched for walls (WallsBetween.c, sLine) keeps such a w as well, unread",
+  "BlendFromEye": "as in BlendToEye"
+ }
+}

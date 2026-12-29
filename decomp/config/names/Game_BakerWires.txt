@@ -1,0 +1,18 @@
+7F041C00 BakerWiresPlace
+7F041C50 BakerWiresMessages
+7F041D54 BakerWiresUpdate
+7F042158 BakerWiresEnd
+7F0421BC BakerWiresTouched     # what a wire's target calls
+7F042224 BakerWiresZoneHit     # what the target around all of them calls
+7F042348 BakerWiresInit
+7F04264C NewBakerWires         # (name, map), from a script; model 0xFE68F8
+7F0426D4 Random
+7F0426F8 ObjectUseTextures
+7F45D338 sSounds
+7F470E58 sBlasts
+7F470ED8 sFires
+7F470F18 sVibrateFirst
+7F470F1C sVibrate
+7F470F24 sVibrateLast
+7F470F34 sZoneOffset
+7F470F44 sZoneSize

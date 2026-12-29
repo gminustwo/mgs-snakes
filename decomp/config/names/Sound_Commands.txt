@@ -1,0 +1,8 @@
+7F3972F4 MusicSend          # puts a command on the list that MusicUpdate reads
+80581730 sSwaps             # a script's list: play this sound for that one
+80581740 sSwapCount
+8058174C sSpeechVolume      # percent; fn_7F39702C keeps it to 0-100, SquadMembers uses it for the radio
+80581750 sMainBank          # number of the bank that fn_8004F318 loaded; Main.c asks for 1
+80581754 sStageBank
+80581758 sOnlySound         # SoundStart leaves all others out
+8058175C sOnlyNumber

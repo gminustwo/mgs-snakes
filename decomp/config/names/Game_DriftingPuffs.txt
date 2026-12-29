@@ -1,0 +1,10 @@
+7F1F85E4 BoxHolds
+7F1F8680 DriftingPuffsUpdate
+7F1F8DA0 Random
+7F1F8DC4 Random01
+7F1F8E0C DriftingPuffsEnd
+7F1F8E40 DriftingPuffsMakePrim
+7F1F8F3C DriftingPuffsInit
+7F1F9008 NewDriftingPuffs         # ActorNew with these functions; in the table of all actors
+7F1F90B8 DriftingPuffsMessage     # 0: on, 1: off, 2: color
+8057F450 sWind

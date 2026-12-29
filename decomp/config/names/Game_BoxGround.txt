@@ -1,0 +1,8 @@
+7F33AF4C fn_7F33AF4C              # the box below a place
+7F33B008 fn_7F33B008              # whether it lies on another box than the one that stopped it
+7F33B0D0 fn_7F33B0D0              # puts a thing on the ground near a place
+7F33B20C MatrixMoveBy             # a copy of the header's
+7F33B24C MatrixTurnXY             # a copy of the header's
+7F33B330 Random                   # a copy of the header's
+7F33B354 RandomBothWays           # a copy of the header's
+7F33B3AC fn_7F33B3AC              # half the size of a turned object

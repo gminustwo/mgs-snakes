@@ -1,0 +1,3 @@
+7F0080EC main                 # no callers in the module: what the loader enters
+7F008174 GameThread           # the thread "MGS2MAIN": sets up, then ActorsRun forever
+7F008210 GameMain             # (count, arguments): starts it

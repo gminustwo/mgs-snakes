@@ -1,0 +1,2 @@
+7F3C5B1C LeftOutDraw           # empty
+7F3C5B20 LeftOutActorNew       # returns 0

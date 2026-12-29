@@ -1,0 +1,9 @@
+7F333104 Complain                 # a copy of the header's
+7F333158 KetchupSpreadEnd
+7F3331A0 KetchupSpreadUpdate
+7F333284 KetchupMakePrim
+7F333494 KetchupSpreadInit
+7F3337A8 Random
+7F3337CC RandomBothWays
+7F333824 NewKetchupSpread       # the game's name is NewKetchapSpread, in its message
+7F48E2B8 sTextures

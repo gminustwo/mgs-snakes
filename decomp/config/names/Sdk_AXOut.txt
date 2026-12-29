@@ -1,0 +1,25 @@
+80033064 AXOutNewFrame
+8003321C AXOutAiCallback
+800332D8 AXOutInitCallback
+800332E4 AXOutResumeCallback
+8003333C AXOutDoneCallback
+80033368 InitDsp                    # adds the DSP task
+80033434 AXOutInit
+800337D4 AXRegisterCallback
+801E36C0 gAxDspCode
+8027DED8 gAxDspCodeLength           # u16: 0x1EC0 bytes
+801F3220 sOutput
+801F39A0 sSurround
+801F3C20 sDspData
+801F7C20 sTask
+801F7C70 sProfile
+8027E328 sDspFrame
+8027E32C sAiFrame
+8027E330 sState
+8027E338 sLateTime
+8027E340 sCallback
+8027E344 sDspStarted
+8027E348 sDspDone
+8027E34C lbl_8027E34C
+8027E350 sDoneQueue
+8027E358 sMode

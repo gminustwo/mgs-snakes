@@ -1,0 +1,7 @@
+7F3CFC34 DownwashStart
+7F3CFED0 DownwashMoveRing
+7F3D0058 DownwashFadeAlpha
+7F3D0138 DownwashMessage
+7F3D039C DownwashUpdate
+7F3D0478 DownwashEnd
+7F3D047C NewDownwash            # called by 7F1AF4E4

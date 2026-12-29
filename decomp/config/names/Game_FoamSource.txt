@@ -1,0 +1,6 @@
+7F40EFC4 FoamSourceUpdate
+7F40EFDC FoamSourceEnd
+7F40EFE8 FoamSourceInit
+7F40F034 FoamSourceBegin
+7F40F058 FoamSourceMessage
+7F40F2A0 NewFoamSource          # fn_7F1AF038 (Game/SceneEffects.c) makes it

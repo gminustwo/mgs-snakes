@@ -1,0 +1,19 @@
+# The last picture of the game behind the codec's screen: src/Game/CodecZoom.c
+7F1938A0 ZoomAlloc
+7F1938E0 ZoomFindGoal           # where Snake's head is on the screen, and how much of the picture around it
+7F193E18 ZoomNothing
+7F193E1C ZoomMakeDrawCall
+7F193ED4 ZoomStart
+7F193F08 ZoomDraw               # a DrawCallFunc
+7F1941B0 GXEnd                  # empty; the three are the library's inline functions
+7F1941B4 GXTexCoord2s16
+7F1941C4 GXPosition2s16
+7F1941D4 ZoomUpdate
+7F194540 ZoomEnd
+7F1945B0 ZoomMessage
+7F1945D0 ZoomInit
+7F194698 NewCodecZoom           # (isBack, atOnce)
+7F19476C CodecZoomBack
+7F1947C0 CodecZoomIsIn
+7F1947F0 CodecZoomIsOut
+80573278 sZoom

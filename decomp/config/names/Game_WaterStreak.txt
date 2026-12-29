@@ -1,0 +1,5 @@
+7F1C955C WaterStreakUpdate
+7F1C97E4 WaterStreakEnd
+7F1C9818 WaterStreakMakePrim
+7F1C9A9C WaterStreakInit
+7F1C9BA4 NewWaterStreak

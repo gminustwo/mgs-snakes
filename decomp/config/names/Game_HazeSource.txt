@@ -1,0 +1,5 @@
+7F3DA4D8 HazeSourceStart
+7F3DA528 HazeSourceUpdate
+7F3DA6C0 HazeSourceEnd
+7F3DA6C4 HazeSourceMessage      # 0: starts, with the puffs' life, its time, rise, size; 1: stops; 0x8000: a matrix
+7F3DA7CC NewHazeSource          # called by 7F1C12C4

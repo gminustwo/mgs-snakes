@@ -1,0 +1,4 @@
+7F2676A0 GunFlashSlowUpdate     # set by NewGunFlashSlow
+7F267784 GunFlashSlowEnd        # the same
+7F2677D0 GunFlashSlowInit
+7F267BD4 NewGunFlashSlow        # its picture is "socom_f_msk"

@@ -1,0 +1,1 @@
+{"mwcc": ["-O4,p", "-opt", "nopeephole,noschedule", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"], "types": {"Vp3Bits": {"mLeft": [0, 31]}, "Vp3Node": {"mToken": [-1, 31]}}}

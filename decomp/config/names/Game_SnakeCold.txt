@@ -1,0 +1,9 @@
+7F28C3B8 SnakeSneezeAct
+7F28C584 SnakeSneezeAsk
+7F28C87C SnakeColdCommand        # script command 0x94D09E (table at 7F46EDD0)
+7F28C8CC SnakeCatchCold          # sets gState +0x12C, which the medicine in the item window clears again (7F28C97C)
+7F28C930 SnakeCatchColdCommand   # script command 0xB508B7
+805806B0 sSneezes
+805806B4 sTime
+805806B8 sMotion
+805806BC sTrigger

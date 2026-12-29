@@ -1,0 +1,1 @@
+7F2A4594 SlopeSound   # plays one of two sounds when an angle changes by more than 0x40

@@ -1,0 +1,9 @@
+7F277854 ScriptLayoutReadMessages
+7F27798C ScriptLayoutStart
+7F2779D0 ScriptLayoutClose
+7F277A40 ScriptLayoutRun
+7F277A84 ScriptLayoutOpen
+7F277B24 ScriptLayoutUpdate
+7F277BEC ScriptLayoutEnd
+7F277C18 ScriptLayoutInit
+7F277CB8 NewScriptLayout         # in gAllActors

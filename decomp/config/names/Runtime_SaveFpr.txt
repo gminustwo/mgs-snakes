@@ -1,0 +1,10 @@
+8000DC80 _savefpr_28            # the compiler's: saves f28 to f31, called by functions of -use_lmw_stmw
+8000DCCC _restfpr_28
+8000DC84 _savefpr_29
+8000DCD0 _restfpr_29
+8000DC7C _savefpr_27            # the same from f27
+8000DCC8 _restfpr_27
+8000DC78 _savefpr_26            # the same from f26
+8000DCC4 _restfpr_26
+8000DC74 _savefpr_25            # the same from f25
+8000DCC0 _restfpr_25

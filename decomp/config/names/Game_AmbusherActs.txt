@@ -1,0 +1,28 @@
+7F0DF2C4 AmbusherHear
+7F0DF2D0 AmbusherNotice
+7F0DF38C AmbusherLook
+7F0DF470 AmbusherAct
+7F0DF4D0 AmbusherMark
+7F0DF58C AmbusherHoldAim
+7F0DF59C AmbusherNothingNew
+7F0DF5A4 AmbusherIsReady        # guess: begins to aim when the orders say so
+7F0DF5E4 AmbusherStands
+7F0DF6E8 AmbusherWalk
+7F0DF868 AmbusherAims
+7F0DF9EC AmbusherShoots
+7F0DFAD4 AmbusherSprays         # turns to both sides while he shoots
+7F0DFC10 AmbusherKicks          # guess from the motions and sounds
+7F0DFD14 AmbusherRunActs
+7F0DFE88 AmbusherAttack         # by the motion: which part of his body hits
+7F0E0044 AmbusherLean
+7F0E0098 AmbusherFire
+7F0E020C AmbusherSetMotion
+7F479800 sMotions
+7F479860 sKicks
+7F479864 sAstray
+7F479868 sMuzzle
+7F479878 sBarrel
+7F479888 sKickPush
+7F479898 sKickSize
+7F4798A8 gAmbusherNoPoint
+7F4798B0 gAmbusherLookLength    # 4000: the length of his view on the radar

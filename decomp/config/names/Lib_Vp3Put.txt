@@ -1,0 +1,4 @@
+7F41D138 Vp3PutWhole
+7F41D290 Vp3PutChange
+7F41D41C Vp3PutBetween
+7F4950E8 kVp3HasVector

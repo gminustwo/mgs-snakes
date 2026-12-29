@@ -1,0 +1,57 @@
+7F01F1F0 MemoryReset  # guess
+7F01F224 FilesReset  # guess
+7F01F250 StageEnd  # guess
+7F01F27C StageInit  # guess
+7F01F31C PauseEnd  # guess
+7F01F364 PauseStart  # guess
+7F01F3B0 PauseToggle  # guess
+7F01F3F4 PadMotorSet  # guess
+7F01F408 PadMotor2Set  # guess
+7F01F41C PadMotorAdd  # guess
+7F01F438 PadMotor2Add  # guess
+7F01F454 PadMotorsClear  # guess
+7F01F4AC PlayEnd  # guess
+7F01F538 PlayEndAfter  # guess
+7F01F590 PlayHasStopped  # guess
+7F01F5E8 PlayOver  # guess
+7F01F644 PlayOverContinue  # guess
+7F01F67C PlayStopForLoad  # guess
+7F01F6E8 StageReload  # guess
+7F01F794 PlayRetry  # guess
+7F01FA10 GameScriptRun  # guess
+7F01FA30 GameScriptRunInPlay  # guess
+7F01FA68 GameScriptCall  # guess
+7F01FA88 GameScriptCallInPlay  # guess
+7F01FAC0 StageChange  # guess
+7F01FBE8 GameTaskUpdate  # guess
+7F01FD78 StageRun  # guess
+7F020168 StageStart  # guess
+7F020254 GameTaskInit  # guess
+7F020320 SaveVarCommand  # guess: a script command
+7F020368 SavedVarCommand  # guess: the same
+7F02038C ShowCommand  # guess: the same
+7F0205E8 PadOffCommand  # guess: the same
+7F020610 PadOnCommand  # guess: the same
+7F020638 Status22SetCommand  # guess: the same
+7F020660 Status22ClearCommand  # guess: the same
+7F020688 StatusGetCommand  # guess: the same
+7F0206DC GameOverCommand  # guess: the same
+7F02079C GameOverContinueCommand  # guess: the same
+7F0207C4 HasStoppedCommand  # guess: the same
+7F0207E4 PauseCommand  # guess: the same
+7F020838 PauseEndCommand  # guess: the same
+7F02088C ClockInit
+7F4701F8 gPadMotors  # guess
+7F470208 gPadMotors2  # guess
+7F470218 sMotorAdded  # guess
+7F470228 sMotor2Added  # guess
+80556CA0 sResetFrames  # guess
+80556CA4 sResetWasPressed  # guess
+80556CA8 gStageNow  # guess: Game/Situation.c clears it
+80556CC4 gPlayStopWait  # guess
+80556CC8 gPlayStop  # guess
+80556CCC gPauseWanted  # guess
+80556CD0 gPauseStays  # guess
+80556CD8 gClock              # its bytes have a decimal digit in each half (Game/TagNames.c)
+80556CE0 sGameTask  # guess
+80556D08 sMarks  # guess

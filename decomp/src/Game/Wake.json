@@ -1,0 +1,6 @@
+{
+ "types": {"Wake": {"mPieces": [1, 4]}},
+ "differs": {
+  "WakeUpdate": "WakeAdd never sets the w of the two directions, so the w of mSteps and of the prims' points is what the stack held, in the game too; only x, y, z of them are used"
+ }
+}

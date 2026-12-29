@@ -1,0 +1,4 @@
+8000B7B0 TrkCallFile            # TrkConsoleWrite and TrkConsoleRead call it
+8000B7B8 TrkCallOpen            # a guess, by the order of the numbers: nobody calls it
+8000B7C0 TrkCallClose
+8000B7C8 TrkCallPlace           # a guess like TrkCallOpen

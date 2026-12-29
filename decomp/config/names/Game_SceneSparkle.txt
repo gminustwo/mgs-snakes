@@ -1,0 +1,9 @@
+7F231AB8 SparklesMove
+7F231E2C SparklesMake
+7F232148 SceneSparkleUpdate
+7F2321DC SceneSparkleEnd
+7F232224 SparksChain
+7F23224C SparklesClear
+7F232324 SceneSparkleInit
+7F232514 SceneSparkleMessage
+7F23265C NewSceneSparkle            # cutscenes' table; color: alpha is the highest byte

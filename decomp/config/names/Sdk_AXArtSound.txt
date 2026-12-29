@@ -1,0 +1,8 @@
+8004E1D4 ArtSoundInit
+8004E210 ArtSoundAdd
+8004E514 ArtSoundRemove
+8004E594 Art3DInit
+8004E610 ArtPanningInit
+8004E62C ArtPitchInit
+8004E640 ArtVolumeAInit
+8004E654 ArtVolumeRampInit

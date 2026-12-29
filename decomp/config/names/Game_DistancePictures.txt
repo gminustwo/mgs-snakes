@@ -1,0 +1,7 @@
+7F1FAA58 DistancePicturesCorners     # four corners around a place, turned
+7F1FAAD4 DistancePicturesMakePrim    # called once for each of the two textures
+7F1FAC44 DistancePicturesMessages    # 0 hides, 1 shows
+7F1FACDC DistancePicturesUpdate      # set by NewDistancePictures
+7F1FAFA4 DistancePicturesEnd
+7F1FAFE4 DistancePicturesInit        # reads the options t, u, a, r, s, p
+7F1FB314 NewDistancePictures         # in a table of the stages' commands (7F46E9F4)

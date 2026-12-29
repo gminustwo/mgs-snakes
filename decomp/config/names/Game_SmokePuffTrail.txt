@@ -1,0 +1,6 @@
+7F4133FC SmokePuffTrailUpdate
+7F413624 SmokePuffTrailEnd
+7F413630 SmokePuffTrailSetCloud
+7F41375C SmokePuffTrailInit
+7F413858 SmokePuffTrailMessage
+7F413AF0 NewSmokePuffTrail       # the same in gray

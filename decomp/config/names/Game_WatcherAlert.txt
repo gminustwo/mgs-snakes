@@ -1,0 +1,16 @@
+7F146D0C ActOnce
+7F146E0C ActTwoSeconds
+7F146EFC Obey                  # WatcherActs.mObey; the steps by fn_7F1478BC's switch
+7F14705C GoThen
+7F147084 StepGo
+7F147208 StepToDoor
+7F147284 StepAtDoor
+7F1472D8 StepOpen
+7F147378 Reached               # given to GoThen
+7F1473F4 StepTurn
+7F1474FC StepReport            # speaks by radio
+7F1475BC StepShrug
+7F147630 StepGoggles
+7F1476AC StepNear
+7F147784 StepSign
+7F1477C0 StepLook

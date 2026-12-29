@@ -1,0 +1,7 @@
+7F1872A8 SmokeColumnMove
+7F187A08 SmokeColumnUpdate    # set by NewSmokeColumn
+7F187B00 SmokeColumnEnd
+7F187B3C SmokeColumnMakePrim
+7F187C98 SmokeColumnInit
+7F187DB4 NewSmokeColumn       # its picture is "bombgas6_alp"
+7F187210 SinFolded            # this file's copy

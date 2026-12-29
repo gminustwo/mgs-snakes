@@ -1,0 +1,2 @@
+7F113E80 TurnAbout              # (turn, axis in and turn out): projects the turn on the axis
+800184E0 acos

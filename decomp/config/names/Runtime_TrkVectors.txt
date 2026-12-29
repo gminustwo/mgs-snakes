@@ -1,0 +1,4 @@
+80003100 fn_80003100
+80003130 fn_80003130
+80003154 fn_80003154            # no function but the start of a block that the debugger copies over the processor's vectors
+80005088 fn_80005088

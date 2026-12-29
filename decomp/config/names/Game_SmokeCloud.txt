@@ -1,0 +1,5 @@
+7F180B9C SinFolded
+7F180C34 SmokeCloudUpdate       # set by fn_7F181458, which makes the actor
+7F180F1C SmokeCloudEnd          # the same
+7F180F58 SmokeCloudMakePrim
+7F1813CC SmokeCloudInit         # its picture is "bombgas1_alp"

@@ -1,0 +1,5 @@
+7F185850 GlintUpdate          # set by NewGlint
+7F1859CC GlintEnd
+7F185A08 GlintMakePrim
+7F185AE8 GlintInit
+7F185BA0 NewGlint             # its picture is "kirari_alp_ovl"

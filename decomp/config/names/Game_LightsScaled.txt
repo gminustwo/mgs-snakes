@@ -1,0 +1,3 @@
+7F33BF50 fn_7F33BF50              # LightsAtStill, scaled, with the map's own light
+7F33C120 fn_7F33C120              # colors an Instance by the light
+7F33C2B4 AbsF                     # a copy of the header's

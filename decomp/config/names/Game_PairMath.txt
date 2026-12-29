@@ -1,0 +1,7 @@
+7F44CA80 PairAdd
+7F44CAA4 PairSubtract
+7F44CAC8 PairApply
+7F44CB1C PairRandomBothWays
+7F44CB58 PairRandom               # Engine/Math.h's Random with another state
+7F44CB7C PairShowBall             # empty; 7F451300 gives it a matrix, a radius and a color
+805B1AA8 sRandom

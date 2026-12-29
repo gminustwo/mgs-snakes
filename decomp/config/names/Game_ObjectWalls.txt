@@ -1,0 +1,5 @@
+7F27F0D4 ObjectWallsMove        # turns the walls and floors by a matrix and puts them where it is
+7F27F1BC ObjectWallsUpdate      # empty
+7F27F1C0 ObjectWallsEnd
+7F27F240 ObjectWallsInit
+7F27F740 ObjectWallsNew

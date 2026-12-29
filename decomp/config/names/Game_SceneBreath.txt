@@ -1,0 +1,5 @@
+7F1C9368 SceneBreathMessage     # 0: now, 1: every so many frames, 2: the end
+7F1C93DC SceneBreathUpdate
+7F1C9460 SceneBreathEnd
+7F1C9464 SceneBreathInit
+7F47ED60 sPart

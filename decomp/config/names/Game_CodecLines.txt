@@ -1,0 +1,11 @@
+7F191E38 CodecLineFix
+7F191E7C CodecLineNothing
+7F191E80 CodecLinesGetTime
+7F191EEC CodecLinesTake
+7F191F54 CodecLinesNext
+7F191FB4 CodecLinesUpdate
+7F1920CC CodecLinesEnd
+7F1920E8 CodecIsSaid
+7F192134 NewCodecLines         # made by the stream for its blocks of kind 6
+7F1921F8 CodecLinesInit
+7F47CDE0 sKind

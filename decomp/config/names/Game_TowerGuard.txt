@@ -1,0 +1,14 @@
+7F0F4AF0 TowerGuardChangeMap     # guess: he is put on the map Snake has gone to, 32 meters lower or higher
+7F0F4C44 TowerGuardShowObjects
+7F0F4C98 TowerGuardUpdate
+7F0F4D04 TowerGuardInitMark
+7F0F4DA0 TowerGuardInitDoing
+7F0F4DDC TowerGuardInitName
+7F0F4E14 TowerGuardRelease
+7F0F4E60 TowerGuardEnd
+7F0F4E80 TowerGuardInitPoints
+7F0F4F28 TowerGuardInitWaits
+7F0F501C TowerGuardInit
+7F0F5484 NewTowerGuard          # (name, map), from a script: gAllActors has it under 0xA37130
+7F47A318 sKeepsAway
+7F47A360 sWaits

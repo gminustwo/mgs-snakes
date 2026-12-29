@@ -1,0 +1,12 @@
+7F3AD9B0 ObjectHasLists         # of its own or its model's
+7F3ADA54 ObjectModelIndex       # where its model stands in such a list, or -1
+7F3ADAF4 ObjectsDrawPass
+7F3AE128 ObjectPassBlended
+7F3AE1C4 ObjectPassAdded
+7F3AE274 ObjectDrawBlended
+7F3AE49C ObjectForget
+80585DFC gSkinModelCount
+80585E00 gModelCount
+8058A008 gModels
+8058A208 gModelOwners
+8058A408 gSkinModels

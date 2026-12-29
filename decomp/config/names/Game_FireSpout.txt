@@ -1,0 +1,6 @@
+7F419C6C FireSpoutUpdate
+7F419D18 FireSpoutEnd
+7F419D24 FireSpoutSetCloud
+7F419E5C FireSpoutInit
+7F419F2C FireSpoutMessage
+7F41A1E8 NewFireSpout           # as NewSmokeSpout

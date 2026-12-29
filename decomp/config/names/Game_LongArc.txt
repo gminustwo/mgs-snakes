@@ -1,0 +1,5 @@
+7F187E74 LongArcUpdate        # set by fn_7F188BE8
+7F1881C0 DotPlace
+7F188220 LongArcEnd
+7F18825C LongArcMakePrim
+7F188A08 LongArcInit          # its picture is "flare0_msk"

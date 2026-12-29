@@ -1,0 +1,5 @@
+7F1E2E14 FloorAngles
+7F1E2E60 BloodFallMove
+7F1E2F54 BloodFallUpdate        # set by fn_7F1E33AC
+7F1E3028 BloodFallEnd           # the same
+7F1E305C BloodFallInit

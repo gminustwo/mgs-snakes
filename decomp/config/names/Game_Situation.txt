@@ -1,0 +1,20 @@
+7F022090 NoiseMake              # (kind or strength, place, maps): only a higher one replaces the last; 51 callers, steps and shots (a guess)
+7F022130 NoiseMakeBy            # the same with 80556DF4 set
+7F0221D0 GameStatusPush         # two stacks of eight
+7F02221C GameStatusPop
+7F022260 HudFlagsPush
+7F0222AC HudFlagsPop            # the bits 0x300000 stay as they are
+7F022304 MapIsNormal
+7F022340 SituationInit          # at the start of a stage (7F01F27C)
+80556D30 gHudFlagsPushed
+80556D34 gHudFlags2Stack
+80556D54 gHudFlagsStack
+80556D74 gStatusPushed
+80556D78 gStatus2Stack
+80556D98 gStatusStack
+80556DF4 gNoiseBy
+80556DF8 gNoiseZone
+80556DFC gNoiseMap
+80556E00 gNoiseMaps
+80556E04 gNoisePlace
+80556E18 gNoiseStrength

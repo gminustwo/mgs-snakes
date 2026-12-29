@@ -1,0 +1,2 @@
+7F0F8370 PadSwitchOff           # in the table of actors
+7F0F83A4 PadSwitchOn

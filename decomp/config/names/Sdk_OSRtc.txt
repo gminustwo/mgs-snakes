@@ -1,0 +1,20 @@
+80022790 SramWritten            # from Red Two (Sdk/OSRtc)
+800227F0 SramWrite
+80022908 OSInitSram
+80022A44 OSLockSram
+80022AA0 OSLockSramEx
+80022AFC SramUnlock
+80022E38 OSUnlockSram
+80022E5C OSUnlockSramEx
+80022E80 OSSyncSram
+80022E90 OSReadRom              # another command to the same chip: no 0x20000000; the font comes from there
+80022FB4 OSGetSoundMode
+80023034 OSSetSoundMode
+800230D8 OSGetProgressiveMode
+80023148 OSSetProgressiveMode
+800231EC OSGetLanguage
+80023258 OSGetWirelessId        # called by SI
+800232DC OSSetWirelessId
+80023388 OSGetGbsMode           # a guess
+800233F8 OSSetGbsMode           # a guess
+801EE800 sSram

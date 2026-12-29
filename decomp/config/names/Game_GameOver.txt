@@ -1,0 +1,20 @@
+7F234764 PictureDarken
+7F234814 PictureCover
+7F234880 GameOverUpdate
+7F2349F8 Noise                     # the well-known one with 15731, 789221 and 1376312589
+7F234A64 LineMake
+7F234CA8 DotsMove
+7F2351A0 QuestionUpdate
+7F235624 GameOverEnd
+7F2356BC QuestionEnd
+7F235778 DotsDraw
+7F235830 GXEnd
+7F235834 GXPosition2s16
+7F235844 GXColor1u32
+7F235850 GXPosition3f32
+7F235864 DarkDraw
+7F235894 GameOverDraw
+7F2358C4 QuestionDraw
+7F2359F8 GameOverInit
+7F235D54 NewGameOver
+8057F91C sVoice

@@ -1,0 +1,4 @@
+80011634 tolower # as in Red Two (Sdk/CharCase)
+801DECD0 gCharKinds
+801DEDD0 gLowerCase
+801DEED0 gUpperCase

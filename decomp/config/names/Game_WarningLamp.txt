@@ -1,0 +1,21 @@
+7F00C5B4 SirenAt
+7F00C714 LampUpdate
+7F00CCB4 LampEnd
+7F00CD18 LampMessages
+7F00CDB4 LampFreeObject
+7F00CDEC LampShowObject
+7F00CE5C LampShowBeams
+7F00CEF0 LampHideBeams
+7F00CF1C LampOn
+7F00D050 LampOff
+7F00D148 BeamInit
+7F00D214 LampSetModel
+7F00D2B8 LampMakeBeams
+7F00D378 LampInit
+7F00D708 NewWarningLamp          # script command (table 7F46ED24)
+7F46F960 gSirenVolume
+7F46F964 gSirenIsSet
+80555F60 gSirenLoudest
+80555F64 gSiren
+80555F68 gSirenPlace
+80017CBC ceil                    # the library's

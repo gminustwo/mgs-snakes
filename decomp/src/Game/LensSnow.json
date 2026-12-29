@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "LensSnowInit": "the made-up option 'p' asks for more than the 3 textures and prims there is room for: more of them would overwrite the flakes in the game, too. With 1 to 3 every run agrees"
+ }
+}

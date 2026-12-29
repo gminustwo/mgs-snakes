@@ -1,0 +1,24 @@
+7F217DB8 SignSetFrame            # the 14 steps of a program, called through sSignOps
+7F217E58 SignWait
+7F217EA0 SignSetPlace
+7F217FCC SignMove
+7F218110 SignSetVelocity
+7F21823C SignPush
+7F218380 SignAddAlpha
+7F2183B0 SignAddColor
+7F218418 SignLight
+7F2184D0 SignGrow
+7F2185E0 SignLoop
+7F218654 SignLoopEnd
+7F2186C8 SignEnd
+7F218734 SignEndToo
+7F2187A0 HeadSignUpdate
+7F218C9C HeadSignEnd
+7F218CC8 HeadSignSetProgram
+7F218D4C HeadSignSet
+7F218DC4 HeadSignInit
+7F219198 NewHeadSign
+7F219258 NewHeadSignHit
+7F47F8B0 sSignOps
+7F219320 HeadSignKind
+7F21994C NewHeadSignLow

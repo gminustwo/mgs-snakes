@@ -1,0 +1,21 @@
+7F2224EC ViewInitPoints
+7F2228E0 ViewCheckCamera
+7F22298C ViewPass
+7F222C80 ViewMove
+7F222F0C ClampBetween
+7F222F2C ViewStay
+7F22315C ViewCopyPoints
+7F2232BC ViewMakeList
+7F2233CC GXEnd
+7F2233D0 GXTexCoord1x16
+7F2233DC GXColor1x16
+7F2233E8 GXPosition1x16
+7F2233F4 ViewUpdateDry
+7F223474 ViewUpdateDives
+7F223598 ViewUpdateUnder
+7F223688 UnderwaterViewUpdate
+7F223708 UnderwaterViewEnd
+7F223750 UnderwaterViewDraw
+7F223968 UnderwaterViewInit
+7F223B50 NewUnderwaterView       # in gAllActors: a script makes it; 80556DEC is the height of the water
+8057F7F0 sView

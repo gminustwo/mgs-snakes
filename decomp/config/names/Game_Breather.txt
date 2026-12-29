@@ -1,0 +1,3 @@
+7F2C5878 BreatherUpdate
+7F2C5B00 BreatherInit           # script: o: the part, s: the mouth, i: frames from puff to puff
+7F2C5BB0 NewBreather            # script command 0x246DC5; n: the name of who breathes

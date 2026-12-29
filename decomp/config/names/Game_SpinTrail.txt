@@ -1,0 +1,5 @@
+7F1DEE70 SpinTrailMove
+7F1DEF08 SpinTrailUpdate
+7F1DEF28 SpinTrailEnd
+7F1DEF2C SpinTrailInit
+7F1DEFA4 NewSpinTrail               # (place, color, radius); called by 7F3829CC, 7F384818

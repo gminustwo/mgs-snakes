@@ -1,0 +1,4 @@
+7F3DFC4C CurveAt                # (table of 21 floats or NULL, 0 to 1): between two neighbors in a straight line
+7F3DFCE8 BlendOf                # guess at the name: 0x44, 0x48, 0x42, which its callers put in Prim.mAlpha
+7F493B58 sUsualCurve
+7F493BAC sBlends

@@ -1,0 +1,21 @@
+7F3198D8 BriefingTell
+7F319934 BriefingFilm1          # (film, chosen, comes back, marks): numbers of the layout's movements
+7F3199EC BriefingFilm2
+7F319CD4 BriefingFilm3
+7F31A620 BriefingChoose
+7F31B708 BriefingUpdate
+7F31B8F0 BriefingDraw
+7F31B914 BriefingEnd
+7F31B98C BriefingReadOptions    # "Step %i Sub %i Watched %i"
+7F31BB4C BriefingLayoutStep
+7F31BD50 BriefingInit           # layouts 86D301 (language 7), 86D2FC
+7F31BEE4 NewBriefing            # a script's command: in the table at 7F46F09C. A guess by the number of films, 1, 2, 5 and 9, that can be watched
+7F468D00 sPictures
+7F468D50 sEnter
+7F468D64 sDown
+7F468D78 sUp
+7F468D90 sHidden1
+7F468DA8 sHidden2
+7F468DC0 sHiddenUntil
+7F489C28 sLineSteps
+80581488 sSeen

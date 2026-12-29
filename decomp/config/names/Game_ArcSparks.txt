@@ -1,0 +1,19 @@
+7F3FEAF0 ArcSparksUpdate
+7F3FEB2C ArcSparksEnd
+7F3FEB8C ArcSparksRun
+7F3FEBC8 ArcSparksShow          # message 0
+7F3FEC3C ArcSparksHide          # message 1
+7F3FECAC ArcSparksThrow         # message 2
+7F3FED28 ArcSparksChange        # message 3
+7F3FEDE0 ArcSparksPlace
+7F3FEE2C ArcSparksMakePrims
+7F3FF050 ArcSparksBegin         # phase 1 (sPhases)
+7F3FF0A8 ArcSparksFrame
+7F3FF470 ArcSparksClear         # all arcs
+7F3FF508 ArcSparksAdd           # a new arc; 0: all are in use
+7F3FF574 ArcSparksDraw          # moves and draws the arcs
+7F3FFEFC ArcSparksStop
+7F3FFF1C ArcSparksInit
+7F400034 ArcSparksMessage
+7F40012C NewArcSparks           # a cutscene makes it (Game/SceneThingsB.c)
+7F494A98 sPhases

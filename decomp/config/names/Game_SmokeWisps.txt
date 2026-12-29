@@ -1,0 +1,9 @@
+7F4075A0 SmokeWispsMove
+7F407744 SmokeWispsUpdate        # set by NewSmokeWisps
+7F4077F4 SmokeWispsEnd           # the same
+7F407828 SmokeWispsInit
+7F4079A4 SmokeWispsMakeVertices
+7F407CC0 Random01                # Engine/Math.h
+7F407D08 Random                  # Engine/Math.h
+7F407D2C SmokeWispsMakePrim
+7F407DBC NewSmokeWisps           # its picture is the film of smoke that Game/SmokePuffs.c has

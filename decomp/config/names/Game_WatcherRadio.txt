@@ -1,0 +1,7 @@
+7F147AF8 Obey                  # WatcherActs.mObey; the steps by fn_7F148018's switch
+7F147C10 StepRadioOut          # the motion that takes something in his hand
+7F147C90 StepCall              # speaks by radio
+7F147E00 StepAlarm
+7F147EA4 StepRun
+7F147F1C StepNear
+7F147F88 StepRest              # his wounds are gone after that

@@ -1,0 +1,19 @@
+7F0272AC TankMakeFloors
+7F027394 FloorMove
+7F027510 TankFloorsMove
+7F0275E8 BoxMakeWalls
+7F027724 BoxMakeFloors
+7F027824 TankHit
+7F027888 TankTrackHit
+7F027B68 NewTank                 # in the table of script commands at 7F46EA78, name 465A47
+7F02A5A8 AngleCos                 # 4096 is a turn and the result's 1 as well
+7F02A62C AngleSin
+7F02A6B0 YawOf                   # (x, z): Atan2F in 4096ths of a turn
+7F02A738 TargetAddFlags
+7F02A748 atanf                   # the compiler's math.h
+7F02A76C sqrt                    # the compiler's math.h
+80017AA4 atan                    # the compiler's library: thresholds 7/16 ... 2.4375, 2^66
+7F4704D0 sTurretPoints
+7F470750 sTurretFloors
+7F470794 sBodyPoints
+7F470934 sBodyFloors

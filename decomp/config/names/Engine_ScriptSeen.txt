@@ -1,0 +1,1 @@
+7F3BEC8C ScriptIsSeen           # in a table of script functions (7F46F1F4); options c, p, b

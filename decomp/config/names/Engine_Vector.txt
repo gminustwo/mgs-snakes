@@ -1,0 +1,34 @@
+7F0172FC Atan2F               # calls 80018520 with both arguments
+7F3CC28C WrapAngle
+7F3CC2B0 AnglesToRadians
+7F3CC398 IntsToFloats
+7F3CC3E0 FloatsToInts
+7F3CC414 MatrixGetPlace
+7F3CC430 MatrixSetPlace
+7F3CC44C ShortsLength
+7F3CC4F0 IntsLength
+7F3CC594 VecLength
+7F3CC608 VecDistance
+7F3CC634 ShortsSubtract
+7F3CC668 IntsSubtract
+7F3CC69C VecSubtract
+7F3CC6BC VecSetLength
+7F3CC708 VecYaw
+7F3CC764 VecPitch
+7F3CC7B4 YawTo
+7F3CC7EC VecToAngles
+7F3CC834 AnglesToVec
+7F3CC8FC AngleFromTo
+7F3CC908 AngleWay
+7F3CC924 AngleBetween
+7F3CC940 PointAt
+7F3CC990 ShortsToFloats
+7F3CC9E4 ShortToFloat
+7F3CCA14 LoadShort
+7F3CCA1C FloatsToShorts
+7F3CCA70 FloatToShort
+7F3CCAA4 ToShort
+7F3CCABC VecAdd
+7F3CCADC ShortsAdd
+80006668 SqrtAbs              # clears the sign first
+80018520 atan2                # guess: VecYaw makes an angle of x and z with it

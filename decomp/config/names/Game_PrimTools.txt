@@ -1,0 +1,2 @@
+7F350270 PrimEnd
+7F3502B0 ColorPack              # its callers give it four bytes and store the result as a vertex' color

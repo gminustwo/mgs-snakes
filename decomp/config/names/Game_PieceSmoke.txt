@@ -1,0 +1,6 @@
+7F26C1F0 PieceSmokeHideFar
+7F26C354 PieceSmokeUpdate
+7F26C72C PieceSmokeEnd
+7F26C760 PieceSmokeMakePrim
+7F26C928 PieceSmokeInit
+7F26C9B8 NewPieceSmoke              # its callers (7F2697BC, 7F269C88, 7F269E40) throw something with 7F26A04C and hand on its place and angles

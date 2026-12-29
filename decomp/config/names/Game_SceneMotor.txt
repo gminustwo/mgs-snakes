@@ -1,0 +1,4 @@
+7F230F80 SceneMotorUpdate
+7F230FF4 SceneMotorEnd
+7F230FF8 SceneMotorMessage
+7F23108C NewSceneMotor              # its parameter isn't used

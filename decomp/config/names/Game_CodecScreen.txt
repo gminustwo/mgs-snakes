@@ -1,0 +1,28 @@
+# What the codec shows around its two faces: src/Game/CodecScreen.c
+7F194820 CodecScreenPicture
+7F194864 CodecScreenShake       # (on, length, size)
+7F1948B0 ScreenShake
+7F194A20 CodecScreenButtons
+7F194AD8 CodecScreenOpen
+7F194B9C CodecScreenShowList
+7F194BBC CodecScreenChoose
+7F194C0C CodecScreenHideList
+7F194D64 CodecScreenSetFrequency
+7F194EAC CodecScreenClose
+7F194ED4 CodecScreenIsClosing
+7F194F24 CodecScreenSetShown
+7F194F54 ScreenShowDigit
+7F194FB0 ScreenShowFrequency
+7F195020 ScreenFlicker
+7F19511C ScreenUpdate
+7F1956C0 ScreenEnd
+7F195714 ScreenInit
+7F1957C0 NewCodecScreen
+80573280 sScreen
+80573284 sDigits
+80573288 sShakeX
+8057328C sShakeY
+7F47CF48 kArrows
+7F47CF54 kDigits
+7F47CF7C kPlaces
+7F47CF88 kColors

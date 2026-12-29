@@ -1,0 +1,19 @@
+7F2542F0 NightVisionMessage
+7F254348 NightVisionFindPictures
+7F2544B0 NightVisionMoveArrow
+7F2546A0 NightVisionMoveCross
+7F2549C0 NightVisionMoveFin0
+7F254B78 NightVisionMoveFin3
+7F254D30 NightVisionMoveFin2
+7F254E5C NightVisionMoveFin1
+7F254F70 NightVisionMoveFin4
+7F255074 NightVisionDrawNumber
+7F25528C NightVisionHide
+7F2552FC NightVisionRun
+7F2553A8 NightVisionOpen
+7F255448 NightVisionUpdate
+7F2554E8 SituationFlagsGet
+7F2554F8 NightVisionEnd
+7F255524 NightVisionInit
+7F2555B8 NightVisionSceneMessage # while a cutscene runs (lbl_805732DC)
+7F255688 NewNightVision          # 7F244530 makes it for the item 12 (N.V.G, gItemNames)

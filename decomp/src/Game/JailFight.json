@@ -1,0 +1,17 @@
+{
+ "types": {
+  "JailFight": {
+   "mCount": [
+    0,
+    8
+   ],
+   "mOrder": [
+    0,
+    7
+   ]
+  }
+ },
+ "differs": {
+  "FightSoldiers": "FightSort sorts by distances that it only sets for slots with a soldier. JailFightInit clears mSoldier and nothing in the game ever sets it, so the numbers are always what the stack held; the order they give (mOrder) is only used to give those soldiers their mRange"
+ }
+}

@@ -1,0 +1,36 @@
+7F091A30 RoadSquare
+7F091ADC RoadMix                 # a matrix with a vector of 4096ths
+7F091C60 RoadCurve
+7F091D74 RoadCurveAt             # Bezier: (1-t)2, 2t(1-t), t2
+7F091DE4 RoadNext
+7F091F10 RoadBegin
+7F091F80 RoadShow
+7F0922A8 RoadUpdate
+7F092704 RoadEnd
+7F0927E8 ScriptReadLines
+7F09287C JeepChaseSay
+7F09290C JeepChaseSpeaks
+7F092984 RoadInit
+7F092D48 NewJeepRoad             # from the stage's table of actors
+7F092DD0 PieceFileId
+7F092DDC RoadLoad
+7F092ED0 RoadObjectNew
+7F092F34 RoadObjectEnd
+7F092F70 RoadSetFloor
+7F093200 RoadSetWall
+7F0932C4 RoadFreeWalls
+7F093328 RoadFreeFloors
+7F09338C RoadMakeGround
+7F093A5C RoadPieceBegins
+7F093CD4 RoadPieceNear           # works out something nobody reads
+7F093D1C RoadClear
+7F093D48 RoadCross
+7F093E50 RoadUnit
+7F475668 sFileNames
+7F475694 sFirstWay
+7F475774 sSecondWay
+7F475894 sFirstWayAt
+7F475898 sSecondWayAt
+7F47589C sSlant
+80559280 sRoad
+80559078 gJeepChase

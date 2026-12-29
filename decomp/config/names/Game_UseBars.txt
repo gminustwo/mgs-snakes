@@ -1,0 +1,1 @@
+7F28F48C UseBarsCommand          # script command 0x8D0A1E

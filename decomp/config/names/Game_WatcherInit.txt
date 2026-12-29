@@ -1,0 +1,5 @@
+7F12FF28 WatcherPointClear     # no place, the map that is worked on; called by fn_7F131B48 only
+7F12FF6C WatcherStateClear
+7F130004 WatcherSetParts       # work's pointers to the rest of him
+7F131138 WatcherPose           # as GuardPose (Game/GuardWork.c)
+80570AB0 sMotions              # 393 numbers, 0, 1, 2 ..: for those without a list of their own

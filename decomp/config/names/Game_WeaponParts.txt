@@ -1,0 +1,9 @@
+7F270F68 PartsPistol            # these are the functions of gWeaponKinds (7F483DD0): kinds 1, 2, 5
+7F271178 PartsBolt              # kind 3
+7F271260 PartsShortBolt         # kind 8
+7F271720 PartsPlacedBolt        # kind 7
+7F271820 PartsLever             # kind 10
+7F27196C PartsHandPistol        # kind 4
+7F271BF0 PartsPistol2           # kind 9
+7F271DF8 PartsPump              # kind 6
+7F483E54 sCartridgeAt

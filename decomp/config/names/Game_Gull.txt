@@ -1,0 +1,18 @@
+7F36E5E4 GullDraw
+7F36E874 GullAct
+7F36E8B8 GullFrame              # its flock calls it (Gull.mFrame)
+7F36E9A4 GullEnd
+7F36EA18 GullInitBody
+7F36EA40 GullInitPlayer
+7F36EAB4 GullInitPlace
+7F36EB8C GullInitTarget
+7F36EC2C GullInitMarks
+7F36EC38 GullShowMarks          # the stars or the Zs above its head
+7F36ECF4 GullEndMarks
+7F36ED34 GullInitVictim
+7F36ED40 GullSetUp
+7F36EEEC GullInit
+7F36EF68 GullUpdate             # empty
+7F36EF6C NewGull                # its motions are the hash of "kamome", a sea gull
+7F492224 sSize
+7F492234 sOffset

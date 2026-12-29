@@ -1,0 +1,9 @@
+7F35B4A4 GradientBoxMessages
+7F35B560 GradientBoxUpdate      # set by NewGradientBox
+7F35B5F0 GradientBoxEnd         # the same
+7F35B624 GradientBoxMakeSides
+7F35B8F8 GradientBoxMakePrim
+7F35BAB0 GradientBoxInit
+7F35BD8C NewGradientBox         # in gAllActors: a script makes it
+7F491CA0 sU
+7F491CB0 sV

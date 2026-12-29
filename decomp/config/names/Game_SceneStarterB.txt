@@ -1,0 +1,8 @@
+7F3F4380 StarterUpdate
+7F3F43BC StarterEnd             # empty
+7F3F43C0 StarterRun             # returns 1
+7F3F43C8 StarterStart           # message 0
+7F3F4420 StarterStop            # message 1: empty
+7F3F4424 StarterInit
+7F3F4450 StarterMessage
+7F3F44E4 NewSceneStarterB       # guess. Called in Game/SceneThingsLight.c

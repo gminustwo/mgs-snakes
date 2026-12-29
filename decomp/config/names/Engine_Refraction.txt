@@ -1,0 +1,59 @@
+7F3B1348 RefractionSetAlpha
+7F3B1398 RefractionSetAdded
+7F3B13E8 RefractionSetMatrix
+7F3B147C RefractionSetXC
+7F3B14CC RefractionSetColor
+7F3B1520 RefractionSwitchMatrix
+7F3B1578 RefractionSwitchShadow
+7F3B15D0 RefractionFind
+7F3B1628 RefractionAdd
+7F3B16FC RefractionGet
+7F3B1800 RefractionGetAdded
+7F3B1878 RefractionInit         # called by ChannelsInit
+7F3B18FC RefractionDraw         # the hook's function
+7F3B191C RefractionPass
+7F3B1F94 RefractionRemove
+7F3B2044 RefractionTakeScreen
+7F3B2168 RefractionTakePicture  # the texture 0x56136F of the archive 0xF8991F
+7F3B22BC RefractionSetStages
+7F3B25DC RefractionBegin
+7F3B2650 ObjectSkinToScreen
+7F3B26E4 RefractionDrawObject
+7F3B2990 WavesMake
+7F3B2B88 WavesMove
+7F493148 gWaveSettings          # four values with their names: Frequency, Amplitude, Vector Angle, Rotation (F3)
+7F493168 gWaveOffsets
+7F4931E8 gFixedFrequency
+7F4931EC gFixedAmplitude
+7F4931F0 gFixedSpeed
+7F4931F4 gWaveFrequency
+7F4931F8 gWaveAmplitude
+7F4931FC gWaveFar
+7F493200 gFarSpeed
+7F493204 gNearSpeed
+8059A420 gRefractionReady
+8059A424 gWavePhase
+8059A42C gRefractModelCount
+8059A430 gRefractModels
+8059A630 gRefractOwners
+8059A840 gWavePicture
+8059B040 gWaveTexture
+8059B060 gScreenTexture
+8059B080 gRefractionHook
+8059B0A0 gRefractions
+7F02A76C sqrt                   # the library's, for doubles: four steps from frsqrte
+80017AA4 atan                   # the library's: 2 atan(1 / zoom) is the angle of view
+80025850 C_MTXLightPerspective  # (matrix, angle, aspect, scales, offsets)
+800451A8 GXSetTevIndirect       # ten arguments; GXSetTevDirect calls it with zeros (a guess)
+8004578C GXSetTevOp             # (stage, mode)
+80045B94 GXSetTevSwapMode       # (stage, color's table, texture's table)
+80045BDC GXSetTevSwapModeTable  # (table, four channels): 1, 0 1 2 3 puts them back in order
+7F3AAFD0 MatrixSlotsForget
+7F3A9FEC ChannelSetPlanes
+7F3A8E8C ObjectMakeLists
+7F3A96A4 ObjectDrawLists
+7F3ABF74 ObjectMakeSkin
+7F3AC188 ObjectSkin
+7F3AC438 ObjectFlushSkin
+7F3AC4B0 ObjectSetSkin
+7F3AC52C BumpSetScale

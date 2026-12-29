@@ -1,0 +1,3 @@
+80015114 AcosCore              # acos calls nothing else
+8027DDD0 __float_nan           # 0x7FFFFFFF
+8027DDD4 __float_huge          # 0x7F800000

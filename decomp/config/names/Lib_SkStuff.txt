@@ -1,0 +1,6 @@
+8005E880 OggGetFormat           # the names of this file are made up
+8005E8C4 OggReadComments
+8005E918 OggClose
+8005E93C OggRead
+8005E95C OggOpen
+8005E988 OggNew                 # its message has the file's name and the line

@@ -1,0 +1,19 @@
+7F013594 VibrationTrackNext
+7F013604 VibrationTrackLength
+7F01364C PadVibrationMeasure
+7F0136A4 PadVibrationControl
+7F0136C4 PadVibrationRestart
+7F0136FC PadVibrationUpdate
+7F01399C PadVibrationControlClear
+7F0139B8 PadVibrationControlSet
+7F0139CC PadVibrationEnd
+7F0139F8 PadVibrationCommand         # the script's actor 253D49
+7F013B6C NewPadVibration             # (table, motor | 0x100, 0x200): shots, hits, engines...
+7F013C98 NewPadVibrationNamed        # (resource, frames or 0, list)
+7F013E60 NewPadVibrationTimed
+7F013E84 NewPadVibrationInPause
+7F013EAC NewPadVibrationControlled   # (both tables, control word)
+7F013FFC PadVibrationsInit
+80556108 gPadVibrations
+80556148 gPadVibrationCount
+80573508 gFrameTicks           # a guess: added to 1 or 2 for the time that passed; the stage loader (7F197CE0) sets it to 0

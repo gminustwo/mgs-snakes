@@ -1,0 +1,10 @@
+7F384070 GrenadeBounce
+7F3841D8 GrenadeInitControl
+7F38425C GrenadeMove
+7F384310 GrenadeExplodeInWater
+7F3843AC GrenadeGoOff
+7F38457C ThrownGrenadeUpdate
+7F3847D0 ThrownGrenadeEnd
+7F384818 ThrownGrenadeInit
+7F384AF4 fn_7F384AF4             # makes it; called by ActThrow
+7F492770 sMiddle

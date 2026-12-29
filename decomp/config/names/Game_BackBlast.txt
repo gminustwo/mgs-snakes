@@ -1,0 +1,5 @@
+7F25C23C BackBlastUpdate
+7F25C5BC BackBlastEnd
+7F25C5F0 BackBlastMakePrim
+7F25C908 BackBlastInit
+7F25CA7C NewBackBlast         # made by a Stinger's missile when it starts (Game/StingerMissile.c)

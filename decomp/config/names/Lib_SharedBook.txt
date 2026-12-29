@@ -1,0 +1,14 @@
+8005D90C vorbis_book_init_decode
+8005DDC0 sort32a
+8005DDF0 bitreverse
+8005DE90 vorbis_book_clear
+8005DF54 vorbis_staticbook_destroy
+8005DF94 vorbis_staticbook_clear
+8005E004 _book_unquantize
+8005E404 VFLOAT_ADD
+8005E4D4 VFLOAT_MULTI
+8005E534 VFLOAT_MULT
+8005E568 _book_maptype1_quantvals
+8005E604 _make_words
+8005E818 _float32_unpack
+8005E860 _ilog

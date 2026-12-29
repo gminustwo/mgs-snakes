@@ -1,0 +1,11 @@
+7F3CE534 DownwashRingUpdate
+7F3CE584 DownwashRingEnd
+7F3CE5B8 RingPairUpright
+7F3CE708 RingPair
+7F3CE87C DownwashRingPairUpright
+7F3CE8F0 DownwashRingPair
+7F3CE9CC DownwashRingSetUp
+7F3CEBF4 DownwashRingInit       # texture "hind_snow_storm02_alp"
+7F3CECA0 DownwashRingMessage
+7F3CECF4 NewDownwashRing        # (?, ?, place, alpha)
+7F3CEDFC DownwashRingSet        # (ring, alpha, radius, width, height, angle)

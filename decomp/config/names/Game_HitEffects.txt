@@ -1,0 +1,17 @@
+7F01808C HudFlagsClear
+7F0180A0 HudFlagsSet
+7F0180B4 DataFilePlace            # (file, offset) -> where it is on the disk
+7F0180E0 HitEffectAdd
+7F018110 HitEffect                # (kind, place, direction)
+7F01817C HitSound
+7F01821C HitSplinters
+7F0182E4 HitSplintersCommand
+7F01831C HitSplintersSound
+7F018354 HitSplintersSoundCommand
+7F01838C HitEffect2Add
+7F0183BC HitEffect2
+7F018418 HudFlagsGet
+7F47A630 gDataFiles               # stage, codec, face, movie, vox, demo
+80556670 sEffects
+805566B0 gHitResult
+805566B4 sEffects2

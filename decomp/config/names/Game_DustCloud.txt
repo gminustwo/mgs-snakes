@@ -1,0 +1,7 @@
+7F41B33C DustCloudStep            # makes the three clouds, then counts down
+7F41B3DC DustCloudUpdate
+7F41B408 DustCloudEnd
+7F41B418 DustCloudSetKinds        # the numbers of the three clouds
+7F41B6D0 DustCloudInit
+7F41B774 DustCloudMessage
+7F41B794 NewDustCloud             # ActorNew with these functions; C4Wall and SceneDust make it

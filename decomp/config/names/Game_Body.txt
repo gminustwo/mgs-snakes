@@ -1,0 +1,2 @@
+7F042D1C ObjectUseTextures
+7F042C28 BodyNothing            # does nothing; its callers give it a body, a model and flags

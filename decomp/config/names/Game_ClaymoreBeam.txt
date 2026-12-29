@@ -1,0 +1,7 @@
+7F258CD4 ClaymoreBeamPlace      # with the same tilt as ClaymoreGetMatrix (Game/Claymore.c)
+7F258DE4 ClaymoreBeamScroll
+7F258F70 ClaymoreBeamUpdate
+7F258FE8 ClaymoreBeamEnd
+7F25900C ClaymoreBeamInit
+7F483300 sOffset
+7F483310 sPoints

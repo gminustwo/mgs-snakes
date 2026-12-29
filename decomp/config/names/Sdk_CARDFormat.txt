@@ -1,0 +1,1 @@
+8003D444 CardFormatStep          # erases the system blocks, then writes them; as in Red Two

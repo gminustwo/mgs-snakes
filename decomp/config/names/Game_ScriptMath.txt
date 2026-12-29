@@ -1,0 +1,7 @@
+7F2DA810 AngleSine              # (angle): 4096 is a full turn
+7F2DA88C CheckCommand           # in the script's table as F37129; reads a number and, if it is 0, a string
+7F2DA8BC SinCommand             # "sin": the hash fits
+7F2DA8F8 CosCommand             # "cos"
+7F2DA938 AtanCommand            # "atan"
+7F2DA9C8 AngleBetweenCommand    # 7EDB89
+7F2DAA1C AbsCommand             # "abs"

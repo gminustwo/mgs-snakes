@@ -1,0 +1,32 @@
+8001C0D0 OSInitFloats            # called by the start code
+8001C1F8 OSGetConsoleType        # from Red Two (Sdk/OSInit), like most of these
+8001C220 ClearArena
+8001C348 OnInquiry               # the drive has answered DVDInquiryAsync
+8001C384 OSInit
+8001C75C OSInitExceptions
+8001C9DC OSDebugIntegrator
+8001CA00 OSDebugJump
+8001CA04 OSSetExceptionHandler
+8001CA20 OSGetExceptionHandler
+8001CA34 OSExceptionVector
+8001CA8C OSExceptionVectorDebug
+8001CA9C OSExceptionVectorNumber
+8001CACC OSExceptionVectorEnd    # a nop in front of the next function
+8001CAD0 OSDefaultExceptionHandler
+8001CB28 OSInitPairedSingles
+8001CB7C OSGetDIConfig
+8001CB90 OSRegisterVersion
+8027DDF0 sVersion
+801DF62C sVectors
+801EE460 sDrive
+801EE480 sInquiry
+8027DFF8 sBoot
+8027DFFC sDebugLevel
+8027E000 sOldDebugLevel
+8027E008 sZero
+8027E010 sZeroPair
+8027E018 sInitialized
+8027E01C sHandlers
+8027E020 sKeptEnd
+8027E024 sKeptStart
+8027E030 gOSStartTime

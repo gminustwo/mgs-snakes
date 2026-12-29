@@ -1,0 +1,12 @@
+7F1F64E4 HungFlapsHit             # what its targets call
+7F1F68AC RandomBothWays
+7F1F6904 Random
+7F1F6928 Random01
+7F1F6970 MatrixInvertTo
+7F1F699C HungFlapsInitTargets
+7F1F6D50 HungFlapsUpdate
+7F1F725C HungFlapsEnd
+7F1F72E0 HungFlapsMakePrim        # the bullet holes
+7F1F7554 HungFlapsInit            # reads the options p, r, a
+7F1F79FC ObjectUseTextures
+7F1F7A30 NewHungFlaps             # ActorNew with these functions; in the table of all actors

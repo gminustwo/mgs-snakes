@@ -1,0 +1,14 @@
+7F18AF34 FlickerPanelWait
+7F18B320 FlickerPanelGlow
+7F18B5F4 FlickerPanelHide
+7F18B618 FlickerPanelReadMessages
+7F18B6BC FlickerPanelUpdate
+7F18B7DC FlickerPanelEnd
+7F18B82C FlickerPanelMakePlain
+7F18B9EC FlickerPanelMakeGlow
+7F18BBB8 FlickerPanelHit
+7F18BC04 FlickerPanelMakeTarget
+7F18BCBC FlickerPanelInit
+7F18C0F8 NewFlickerPanel        # (name, map) as the others that scripts make; only in the table at 7F46ED4C
+80573038 sTargetOffset
+80573048 sTargetSize

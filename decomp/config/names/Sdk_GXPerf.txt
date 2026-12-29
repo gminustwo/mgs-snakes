@@ -1,0 +1,2 @@
+80046F1C GXSetGPMetric           # as in the library, by what it does
+80047764 GXClearGPMetric

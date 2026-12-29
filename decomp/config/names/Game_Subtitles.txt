@@ -1,0 +1,11 @@
+7F0244AC SubtitleTextFix
+7F0244F0 SubtitlesTake          # (self, bytes of events before the font)
+7F0245B4 SubtitlesNext
+7F02460C SubtitlesGetTime       # the sound's milliseconds * 300 / 1000, or the stream's own time
+7F024678 SubtitlesUpdate
+7F02488C SubtitlesEnd
+7F0248F0 NewSubtitles           # made by the stream for its blocks of kind 4
+7F024A00 SubtitlesInit
+7F024A44 StreamIsOver
+7F4703E8 sKind
+80557600 gSubtitles

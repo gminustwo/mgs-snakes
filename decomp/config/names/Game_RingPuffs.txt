@@ -1,0 +1,5 @@
+7F44D34C RingPuffsUpdate
+7F44D538 PairScale                # Game/PairMath.h
+7F44D558 RingPuffsEnd
+7F44D584 RingPuffsInit
+7F44D980 NewRingPuffs

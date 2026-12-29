@@ -1,0 +1,13 @@
+7F18C548 CodecPressOff
+7F18C56C CodecPressOn
+7F18C590 CodecPressLeave
+7F18C5B4 CodecPressSetSounds    # (0: R2 or 1: L2, four sounds)
+7F18C5FC CodecPressSetAct
+7F18C60C CodecPressSpeak
+7F18C738 CodecPressWait
+7F18C930 CodecPressUpdate
+7F18C99C CodecPressEnd
+7F18C9B8 CodecPressInit
+7F18CA74 NewCodecPress
+80573068 sCodecPress
+7F47CC70 sLimits

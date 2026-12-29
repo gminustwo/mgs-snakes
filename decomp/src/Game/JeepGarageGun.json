@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "GunNext": "clang leaves out the read of mSafeTime, of which nothing comes (0 either way), so it doesn't fail for a made-up NULL; the game always has the object"
+ }
+}

@@ -1,0 +1,10 @@
+7F012070 RadarSetCenter        # Snake's place, from his actor (7F2B7CE4)
+7F012098 RadarCenter           # the radar's drawing asks for it
+7F0120A4 RadarLink
+7F0120B8 RadarUnlink
+7F0120F4 RadarAdd              # (part of an actor, position, flags, map): soldiers and cameras, when made
+7F012144 RadarRemove           # when they end
+7F012164 RadarClear
+7F012174 RadarFirst            # RadarUpdate's drawing goes through the list from here
+805560D8 gRadarCenter
+7F46FB18 sMarks

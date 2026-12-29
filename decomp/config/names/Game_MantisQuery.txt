@@ -1,0 +1,3 @@
+7F042D50 MantisIsFree          # a guess: his state is neither 4 nor 5
+7F042D70 MantisQuery           # in the table of script functions at 7F46E98C
+7F470F60 sAsked

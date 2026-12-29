@@ -1,0 +1,22 @@
+7F2E14B0 PictureHang            # takes it from its parent and gives it another one
+7F2E1584 PictureInit
+7F2E19F0 PictureLinesCount
+7F2E1AC4 PicturePointPlace
+7F2E1AF0 PicturePointColor
+7F2E1B8C PictureLinesPlace
+7F2E1C1C PictureLinesColor
+7F2E1D50 PictureTurnedSize
+7F2E1D74 PictureTurnedMiddle
+7F2E1DA0 PictureSixPlace
+7F2E1DDC PictureTurnedPlace
+7F2E1E88 PictureTrianglePlace
+7F2E1ED4 PictureTriangleColor
+7F2E1F08 PictureCopy            # with its children, on another parent
+7F2E2134 PictureFade            # multiplies the colors of a chain
+7F2E2758 PictureSetText
+7F2E28A0 PictureSetNumber
+7F2E298C PictureSetAlpha
+7F2E2A04 PictureSpreadAlpha
+7F2E2A58 PictureSetColor
+7F2E2AF0 PictureSpreadColor
+7F2E2B54 PictureShowChildren

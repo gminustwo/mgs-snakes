@@ -1,0 +1,7 @@
+7F3B0FD0 ObjectAddFlags
+7F3B1038 ObjectMarkPart         # (object, the part's name)
+7F3B10B0 ObjectMarkParts
+7F3B110C ChannelMarkObjects     # (channel, model's number, part, all, passes)
+7F3B11CC ObjectSetKind
+7F3B1218 ObjectMarkCommand      # in a table of script commands, 7F46E9BC
+7F3B12FC ObjectFlagCommand      # in a table of script commands, 7F46ECE4

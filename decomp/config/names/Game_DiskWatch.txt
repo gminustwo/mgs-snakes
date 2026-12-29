@@ -1,0 +1,27 @@
+80006A08 fn_80006A08
+80006A14 fn_80006A14
+80006A2C fn_80006A2C
+80006A44 AllThreads             # the system's list, in low memory
+80006A50 fn_80006A50
+80006A70 fn_80006A70
+80006A8C StopThreads
+80006B08 fn_80006B08
+80006B34 PictureLanguage        # English, German, French, Italian, Spanish, Japanese
+80006B98 Restart
+80006D08 ButtonResets
+80006D54 PadsReset
+80006E10 WantsReset
+80006E60 WatchThread
+800070E4 BootStartGame
+80007180 fn_80007180
+80007190 fn_80007190
+800071B8 StopMotors
+801DE6D0 sUnused
+801DE6D4 sPictures
+801E8030 sDisk
+801E8034 sIsStarted
+801E8038 sWatch
+801E8068 sIsWriting
+801E806C sGameThread
+801E8070 sStack
+801E9070 sThread

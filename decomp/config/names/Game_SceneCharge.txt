@@ -1,0 +1,28 @@
+7F3F2944 ChargeUpdate
+7F3F2980 ChargeEnd
+7F3F29A0 ChargeRun
+7F3F29DC ChargeStart            # message 0
+7F3F2AB8 ChargeStop             # message 1
+7F3F2B40 ChargeShoot            # message 2
+7F3F2C38 ChargeClearBalls       # message 3
+7F3F2C78 ChargePlace            # message 0x8000
+7F3F2D64 ChargeMake
+7F3F2F38 ChargeFree
+7F3F2FB0 GatherBegin            # phase 1 (sPhases), empty
+7F3F2FB4 GatherFrame
+7F3F3560 EndBegin               # phase 2, empty. Nobody here begins it
+7F3F3564 EndFrame
+7F3F35B0 ShootBegin             # phase 3, empty
+7F3F35B4 ShootFrame
+7F3F389C WaitBegin              # phase 4, empty
+7F3F38A0 WaitFrame
+7F3F38A8 ChargeInitBalls
+7F3F392C ChargeAddBall
+7F3F3A84 ChargeMoveBalls
+7F3F40F8 Vec4Add                # as AddTo in Game/SparkShower.c, but 7F400594 calls it as well
+7F3F412C ChargeInit
+7F3F4210 ChargeMessage
+7F3F42C0 NewSceneCharge         # guess at what it looks like. Made in Game/SceneThingsEffects.c
+7F494880 sPhases
+7F4948A8 sGlows
+7F4948D8 sStreaks

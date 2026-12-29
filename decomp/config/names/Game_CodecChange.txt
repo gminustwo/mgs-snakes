@@ -1,0 +1,12 @@
+# A face on the codec's screen whose picture changes by itself: src/Game/CodecChange.c
+7F195894 CodecChangeAdd
+7F195940 ChangePlaceFace
+7F195A68 ChangeUpdate
+7F195CC0 ChangeEnd
+7F195D4C ChangeMessage
+7F195DC0 CodecChangeFace
+7F195DC8 ChangeInit
+7F195FA4 NewCodecChange
+7F47D018 sPictures
+7F47D020 sPlaces
+7F47D050 sChanges

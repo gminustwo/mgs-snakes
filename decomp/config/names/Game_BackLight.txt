@@ -1,0 +1,10 @@
+7F1A1C68 BackLightUpdate
+7F1A1D3C ColorBetween
+7F1A1E3C BackLightEnd
+7F1A1E88 BackLightStart
+7F1A1EAC BackLightMessage        # 0, 1: its draw call on, off; 2: a new color and the time to it
+7F1A1FC0 ColorMix
+7F1A20C0 BackLightInit
+7F1A2140 NewBackLight            # 7F1AE428, a function of the cutscenes' table, calls it
+7F1A2218 BackLightSet            # 7F1AE404 the same
+80575730 sBackLight

@@ -1,0 +1,10 @@
+7F210508 RatFleesArrive
+7F2106CC RatFleesRun
+7F21085C RatFleesStartle
+7F21090C RatFleesSit
+7F210A14 RatFleesLie
+7F210BA4 RatFleesAct
+7F210C08 RatFleesUpdate
+7F210FA0 RatFleesEnd
+7F210FE8 RatFleesInit
+7F21127C NewRatFlees            # from gAllActors

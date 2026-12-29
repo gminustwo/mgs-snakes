@@ -1,0 +1,40 @@
+8004AC68 fn_8004AC68             # CR_System.c: the name of the file is in its calls for memory. Names that begin with fn_ are declared in shared headers
+8004B394 FifoStart
+8004B44C fn_8004B44C
+8004B460 fn_8004B460
+8004B498 CopySetClear
+8004B7D8 fn_8004B7D8
+8004B804 BufferTake
+8004B87C BuffersSwap
+8004BA74 NextFrame
+8004BCB0 fn_8004BCB0
+8004BCE8 SetQuantizers
+8004BD1C FaultWrite
+8004BD20 FaultRead
+8004BD24 FaultInstruction
+8004BD28 FaultProgram
+8004BD2C FaultOther
+8004BD30 FaultShow
+8004BD38 OnDsi                   # set as the handler for exception 2
+8004BDBC OnIsi                   # 3
+8004BE5C OnProgram               # 7 (a guess: the numbers in Red Two's Sdk/OSError)
+8004BEB8 OnProtection            # 15: memory protection
+8004BED8 GxFifoThread
+8004BEF0 GxFifoWork
+8004BFE4 BeforeRetrace
+8004C0A8 StartFrame
+8004C17C WatchChip
+8004C270 AfterRetrace
+8004C53C SetBlack
+8004C584 ChangePixelFormat
+8004C5DC BreakpointReached
+8004C624 FrameIsDone
+8004C700 DrawIsDone
+8004C7D4 WaitForFrames           # the same as 8004C788
+8004CA28 YuvToRgb
+8004CB44 XfbToTexture
+801E6E98 sModes
+8020BD48 gSystem
+8020E570 sFirstFifo
+8020E574 sPixelFormat
+8020E578 sBlack

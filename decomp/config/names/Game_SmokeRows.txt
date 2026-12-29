@@ -1,0 +1,6 @@
+7F3D3150 SmokeRowsPlace
+7F3D3308 SmokeRowsUpdate
+7F3D33AC SmokeRowsEnd
+7F3D33B0 SmokeRowsMessage
+7F3D34AC NewSmokeRows           # (matrix, color)
+805B0C30 sShift

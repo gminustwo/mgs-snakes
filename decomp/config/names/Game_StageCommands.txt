@@ -1,0 +1,22 @@
+7F018E7C StageTextCommand      # script command 8B3DF5: reads a string and does nothing with it
+7F018EA0 StageDisksFor
+7F018F0C StageLoadRead
+7F0190E0 StageLoadStart
+7F0192E0 StageLoadAgain
+7F019308 StageLoadForget
+7F019338 StageLoadAskDisk      # "disk%d"
+7F0193D0 DiskFor
+7F0193E8 DiskInDrive
+7F019474 StageLoadCommand      # 37C884 = NameHash("load")
+7F019524 ActorCommand          # 6592A7 = NameHash("chara")
+7F01959C CommandCommand       # 82BC9 = NameHash("command")
+7F019604 MessageCommand        # 3822C7 = NameHash("mesg")
+7F019670 MapCommand        # 1C090 = NameHash("map")
+7F019678 TrapCommand           # 3BD490 = NameHash("trap")
+7F019A5C RestartCommand        # 6BB005 = NameHash("restart")
+7F019AC4 StageCommandsInit
+7F46FBBC sCommands
+7F46FBFC sCommandList
+7F47A688 gButtonBits
+80556718 gStageLoads
+805567D0 gActorMap

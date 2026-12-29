@@ -1,0 +1,16 @@
+7F0688C8 LaserGunMessages       # to the name 0x1CEC7: the first word 0 makes it flash
+7F0689A8 LaserGunEnd
+7F0689F0 LaserGunUpdate
+7F068C90 LaserGunMakeTarget
+7F068D04 LaserGunInit
+7F068E34 NewLaserGun            # called for the part 6 of an actor with a body
+7F068EE4 LaserGunMakeLine
+7F069028 LaserGunMakeDot
+7F069114 LaserGunLook           # how far it gets: up to a wall
+7F0691FC LaserGunMovePicture
+7F0692E0 LaserGunPlace
+7F0694A8 LaserGunHit            # what its target calls
+7F0695F8 LaserGunShow
+7F069648 LaserGunAttach
+7F471CD0 sFlashAt
+7F471CE0 sMuzzle

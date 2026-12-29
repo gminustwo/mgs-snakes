@@ -1,0 +1,30 @@
+7F1FBDC8 StainMake
+7F1FBE88 HoleMake
+7F1FBFF8 HoleFree
+7F1FC044 StainFree
+7F1FC090 ShieldMarksUpdate       # set by NewShieldMarks
+7F1FC58C ObjectUseTextures
+7F1FC5C0 StainPlace              # which stain fits, and where on the bent plate it lies
+7F1FC788 Random
+7F1FC7AC HolePlace               # the same for a bullet's mark
+7F1FCB24 ShieldMarksClear        # the shield is NewShieldMarks' maker's "shl_acr" (7F383DE0)
+7F1FCD70 ShieldStain             # called when a guard with a shield is hit (Game/WatcherHeld.c)
+7F1FCF78 Random01
+7F1FCFC0 ShieldStainAll
+7F1FD004 ShieldHit
+7F1FD1A4 MatrixInvertTo
+7F1FD1D0 ShieldMarksEnd
+7F1FD23C ShieldMarksInit
+7F1FD430 NewShieldMarks
+8057F458 sMarks
+8057F45C sCrackSide
+8057F460 sCrackEnd
+8057F464 sStainSizes
+8057F46C sStainModels
+8057F480 sCrackSizes
+8057F48C sCracksBelow
+8057F498 sCracksAbove
+8057F4A4 sCracksLeft
+8057F4B0 sCracksRight
+8057F4BC sHoleSizes
+8057F4D4 sHoleModels

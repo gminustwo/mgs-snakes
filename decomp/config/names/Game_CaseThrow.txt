@@ -1,0 +1,14 @@
+7F2693D8 ThrowCase0             # hands 0 to CaseNew
+7F2694BC ThrowCase2             # hands 2 to CaseNew
+7F26957C ThrowCase13            # hands 13 to CaseNew
+7F26963C ThrowCase3             # hands 3 to CaseNew
+7F2696FC ThrowCase7             # hands 7 to CaseNew
+7F2697BC ThrowCase9             # hands 9 to CaseNew
+7F2698C8 ThrowCase4             # hands 4 to CaseNew
+7F269988 ThrowCase8             # hands 8 to CaseNew
+7F269A48 ThrowCase5             # hands 5 to CaseNew
+7F269B08 ThrowCase10            # hands 10 to CaseNew
+7F269BC8 ThrowCase6             # hands 6 to CaseNew
+7F269C88 ThrowCase12            # hands 12 to CaseNew
+7F269D80 ThrowCase11            # hands 11 to CaseNew
+7F269E40 ThrowCase14            # hands 14 to CaseNew

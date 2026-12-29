@@ -1,0 +1,8 @@
+7F18CB34 CodecMovieEnd
+7F18CB54 CodecMovieShow
+7F18CB8C CodecMovieMakeDraw
+7F18CBF4 CodecMovieUpdate
+7F18CCAC CodecMovieFree
+7F18CD0C CodecMovieMessage
+7F18CD50 CodecMovieInit
+7F18CDDC NewCodecMovie           # fn_7F2DE7C0 adds the stream's blocks of the kind 14, "mpeg"

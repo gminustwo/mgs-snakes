@@ -1,0 +1,3 @@
+7F0588FC WolfSetTouch          # every frame, after she has decided
+7F05898C WolfInitThink
+7F0589AC WolfAct

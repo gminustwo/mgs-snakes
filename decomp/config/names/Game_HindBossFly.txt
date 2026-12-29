@@ -1,0 +1,23 @@
+80026160 PSVECDistance
+7F0891A8 WayTo                  # (from, to, angles) -> distance
+7F089260 NoListener             # empty
+7F089264 HindSoundFrom          # (distance, way, sound): SoundPlay with pan and volume
+7F08945C MissileSplinters
+7F0894FC MissileAim             # mMissileTurn from mMissileFrom to mMissileEnd
+7F0895E4 HindBossSpeak          # a sound and its subtitles
+7F0896DC HindMissAim            # random numbers
+7F08974C NumberGlide
+7F0897DC HindGlide              # by the difficulty
+7F089958 AnglesGlide
+7F089A9C HindBurn               # explosions around it
+7F089C24 HindFlyHurt            # mEnding 1
+7F08A9DC HindFlyBeaten          # mEnding 2
+7F08BA94 HindFlyHit             # mode 4
+7F08BEFC HindFlyPast            # mode 2
+7F08C48C HindFlyMissiles        # mode 1; names of the modes are guesses
+7F08D058 HindGoAcross
+7F08D188 HindGoRound
+7F08D37C HindFlyRound           # mode 0
+7F08D65C HindBossFly
+7F475120 gHindSounds
+7F475198 gHindLight

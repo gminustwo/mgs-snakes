@@ -1,0 +1,9 @@
+7F479BC8 sNoPlaces
+7F479BE0 sTrunkPlaces          # the motion that a hit begins there, and the part of the body
+7F479BF8 sLimbPlaces
+7F479C38 sBeltPlaces
+7F479C40 sFalls
+7F479C68 sHitPlaces             # five counts, five lists
+7F479D24 sBlowPlace
+7F479D34 sBlowWay
+7F479D44 sBlowSize

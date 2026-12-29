@@ -1,0 +1,5 @@
+7F1A2E84 SceneGunUpdate
+7F1A2E88 SceneGunEnd
+7F1A2E8C SceneGunInit
+7F1A2E94 SceneGunMessage         # 2: shoots, 0x8000: a new matrix
+7F1A2F14 NewSceneGun

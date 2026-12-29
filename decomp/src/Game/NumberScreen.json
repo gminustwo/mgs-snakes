@@ -1,0 +1,10 @@
+{
+ "types": {
+  "NumberScreen": {
+   "mNumber": [
+    0,
+    9
+   ]
+  }
+ }
+}

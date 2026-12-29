@@ -1,0 +1,5 @@
+80046114 GXSetFogRangeAdj       # as in Red Two, these four
+8004644C GXSetDstAlpha
+80046488 GXSetFieldMask
+800464C0 GXSetFieldMode
+801E6CD8 sPixelKinds

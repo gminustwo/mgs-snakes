@@ -1,0 +1,10 @@
+7F09C1B4 JeepSnakeUpdate
+7F09C60C JeepSnakeHit
+7F09C670 JeepSnakeMakeTarget     # sMakesTarget is never set: he has none
+7F09C728 JeepSnakeInit
+7F09C928 JeepSnakeEnd
+7F475C38 sScale
+7F475C48 sSize
+805592C0 sMakesTarget
+805592C4 sFreesTarget
+805596B8 sSnake

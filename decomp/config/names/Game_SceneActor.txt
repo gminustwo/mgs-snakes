@@ -1,0 +1,13 @@
+7F19996C PoseClear              # (parts): no turns, no places in the scratchpad
+7F1999CC PoseNothing
+7F1999F8 PoseTake               # a pose's vectors to the scratchpad
+7F199B24 SceneActorMove
+7F199CEC ObjectUseTextures
+7F199D20 SceneModelIsLeftOut
+7F199E90 SceneActorUpdate
+7F19A048 SceneActorEnd
+7F19A080 SceneActorInit
+7F19A2E0 SceneActorAddThings
+7F19A450 SceneModelFlags
+7F19A6F4 SceneActorMessage
+7F19A85C NewSceneActor

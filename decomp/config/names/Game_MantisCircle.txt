@@ -1,0 +1,16 @@
+7F042E70 CircleTremble
+7F04300C CircleBob
+7F043130 CircleRise
+7F0431A4 CircleGoTo
+7F043254 CircleGoToHeight
+7F0432D0 CirclePlace
+7F0433AC CircleRises
+7F043568 CircleCircles
+7F043710 CircleReturns
+7F043858 CircleUpdate
+7F043920 CircleEnd
+7F0439DC CircleInit
+7F043AA4 NewMantisCircle       # called from 7F0492A0 and 7F04A3B0, Psycho Mantis's actor
+7F043B34 Sin4096
+7F470F68 sShrinks
+805577D8 gMantisCircle

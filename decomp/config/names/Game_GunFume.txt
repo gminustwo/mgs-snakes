@@ -1,0 +1,7 @@
+7F1E0C78 GunFumeStart
+7F1E0F88 GunFumeMove
+7F1E111C GunFumeUpdate          # set by NewGunFume
+7F1E1168 GunFumeEnd             # the same
+7F1E119C GunFumeMakePrim
+7F1E1344 GunFumeInit
+7F1E1410 NewGunFume             # guess

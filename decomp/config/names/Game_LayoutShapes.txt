@@ -1,0 +1,23 @@
+7F2E5988 ShapeSetFlags          # its picture's flags, blending and order from a state
+7F2E5A94 PointColor             # a point's color between the shape's own and a state's
+7F2E5C68 PointPlace             # and its place
+7F2E5D48 ShapeSetScale
+7F2E5D80 ShowPoint              # sShow: one for each kind of picture
+7F2E5E08 ShowDot
+7F2E5EBC ShowLine
+7F2E5FB0 ShowLines
+7F2E60A4 ShowBox
+7F2E6174 ShapeSetTexture
+7F2E63A4 ShowTexture
+7F2E64D8 ShowTextureBox
+7F2E65D4 ShowTurned
+7F2E67D4 ShowCorners
+7F2E68D8 ShowTriangle
+7F2E69DC ShapeClear
+7F2E6A44 ReadShapes             # fn_7F2E75B8 calls these three with the parts of the layout's file
+7F2E6CD4 ReadStates
+7F2E7380 ReadMoves
+7F2E7850 HalfToFloat
+7F467400 kPictureKinds
+7F467428 kPointCounts
+7F486638 sShow

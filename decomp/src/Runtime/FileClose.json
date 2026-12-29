@@ -1,0 +1,3 @@
+{"compiler": "2.6", "mwcc": ["-O4,p", "-inline", "auto,deferred", "-bool", "off", "-str", "reuse,pool,readonly", "-use_lmw_stmw", "on"],
+ "flags": ["-fno-inline-functions", "-fwrapv", "-fno-builtin", "-fno-delete-null-pointer-checks"],
+ "differs": {"fclose": "the game's compiler puts fflush into it, clang calls it: the registers and memory get the same"}}

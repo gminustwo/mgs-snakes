@@ -1,0 +1,8 @@
+7F2752C8 GunMagazinesUpdate
+7F275AD4 TransformSetObject     # the current matrix: the object's own, or that of the part it hangs on
+7F275B44 GunMagazinesEnd
+7F275BE0 GunMagazinesInit
+7F484120 sModels
+7F484160 sParts
+7F4841D0 sPlaces
+7F484510 sTurns

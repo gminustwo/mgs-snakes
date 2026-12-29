@@ -1,0 +1,4 @@
+80047828 TPLLoad                 # our names for these three
+800478A4 TPLUnpack
+800479E0 TPLFree
+8027E448 sKeepFiles              # 0 all the time: nothing in the program sets it

@@ -1,0 +1,16 @@
+7F189AA4 SinFolded
+7F189B3C SprayReadMessages
+7F189BE4 SprayReadHurtMessages
+7F189C64 SprayMoveDrops
+7F18A0E4 SprayMoveSmoke
+7F18A448 SprayPlaySound
+7F18A4C4 SprayFadeSmoke
+7F18A510 SprayFadeDrops
+7F18A55C SprayUpdate
+7F18A80C SprayEnd
+7F18A8AC SprayMakeDrops         # texture "blood_2bw_msk", nearly white here
+7F18AB5C SprayMakeSmoke         # texture "bombpowder7_msk"
+7F18AD68 SprayInit
+7F18AE7C NewSpray               # (place, frames, more frames for the smoke); from 7F34E6C8
+7F47CC30 sSounds
+80573030 sIsHurting

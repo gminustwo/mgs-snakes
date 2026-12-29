@@ -1,0 +1,14 @@
+7F1B9AE4 ScopeDrawScale
+7F1B9DA4 ScopeDrawZoom
+7F1B9F38 ScopeDrawPlace
+7F1B9FF0 ScopeDrawSeconds
+7F1BA098 ScopeMoveRight
+7F1BA294 ScopeMoveUpper
+7F1BA490 ScopeMoveCross
+7F1BA764 ScopeFindPictures
+7F1BA874 ScopeRun
+7F1BA8F8 ScopeOpen
+7F1BA9A0 ScopeUpdate
+7F1BAA1C ScopeEnd
+7F1BAA48 ScopeInit
+7F1BAB40 ScopeMessage

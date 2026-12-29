@@ -1,0 +1,7 @@
+7F455C54 FlowStripDarkEdges
+7F455CC0 FlowStripLightEdges
+7F455D58 FlowStripUpdate
+7F4561A0 FlowStripEnd
+7F4561C4 FlowStripMessage
+7F4562B4 FlowStripInit
+7F456734 NewFlowStrip           # made by the cutscenes' fn_7F1B8678. The name is a guess at what it looks like

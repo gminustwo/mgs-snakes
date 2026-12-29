@@ -1,0 +1,14 @@
+7F235E54 DizzyStarsMessage
+7F235EE8 DizzyStarsPlace
+7F235FFC DizzyStarsSpeed
+7F236080 DizzyStarsNone
+7F2361C4 DizzyStarsOne
+7F236344 DizzyStarsTwo
+7F2364E4 DizzyStarsThree
+7F236594 DizzyStarsUpdate
+7F236660 DizzyStarsEnd
+7F23668C DizzyStarsFill
+7F2367A8 DizzyStarsInit
+7F2368F4 NewDizzyStars          # guess: three sprites on a circle over the head of a Corpse; Corpse.c's option
+7F2369D8 NewDizzyStarsAbove
+7F236AB0 NewDizzyStarsAt        # in the stage's table of actors, name E75B25

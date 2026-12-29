@@ -1,0 +1,7 @@
+7F17EE68 ElectricFloorReadMessages      # 0: the current goes off
+7F17EED8 ElectricFloorStrike
+7F17F0C8 ElectricFloorStrikeThings
+7F17F354 ElectricFloorUpdate
+7F180770 ElectricFloorEnd
+7F1807B4 ElectricFloorInit              # the script's options a, b (x), c, d (z), e: the floor; m: models with the current on and off
+7F180B00 NewElectricFloor               # (name, map): in gAllActors as 381438; looks for the model "area11a"

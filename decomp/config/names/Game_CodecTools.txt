@@ -1,0 +1,9 @@
+# Shared by the files of the codec's screen: src/Game/CodecTools.c
+7F1935A0 CodecMemoryStart
+7F1935C4 CodecMemoryTake
+7F1935DC CodecMemoryUsed
+7F1935EC CodecActorNew          # (list, size, order): ActorNew with the flag 0x2000
+7F193618 CodecAlloc             # adds to the count, then GV_AllocMemory
+7F193648 CodecFree
+7F193668 CodecFreeLater
+805730F0 sUsed

@@ -1,0 +1,11 @@
+{
+ "mwcc": [
+  "-O4,p",
+  "-inline",
+  "auto"
+ ],
+ "differs": {
+  "TPLGetGXTexObjFromPalette": "clang calls TPLGet where the game's compiler expanded it; the same code runs",
+  "TPLGetGXTexObjFromPaletteCI": "clang calls TPLGet where the game's compiler expanded it; the same code runs"
+ }
+}

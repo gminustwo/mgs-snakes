@@ -1,0 +1,7 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OSReport": "two bytes of padding in the list of arguments, which clang leaves alone",
+  "OSPanic": "two bytes of padding in the list of arguments, which clang leaves alone"
+ }
+}

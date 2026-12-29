@@ -1,0 +1,49 @@
+7F192228 CodecSay
+7F19226C CodecVox
+7F1922B0 CodecMovie
+7F1922EC MovieCommand          # "movie"
+7F192330 VoxCommand            # "vox"
+7F192390 TalkCommand           # "talk"
+7F192480 BlockCommand          # "block"
+7F1924EC MotionCommand         # "motion"
+7F1925BC PoseCommand           # name not found
+7F1926E0 ObjectCommand         # "object"
+7F19276C NothingCommand        # name not found; reads three numbers
+7F192798 LightColorCommand     # name not found
+7F1927F8 AmbientCommand        # name not found
+7F192858 LightPlaceCommand     # name not found
+7F1928F0 TargetCommand         # name not found
+7F19294C PressSoundsCommand    # name not found
+7F1929AC RandCommand           # "rand"
+7F1929FC GetFrequencyCommand   # name not found
+7F192A2C SetFrequencyCommand   # "setfreq"
+7F192A70 CallCountCommand      # "callcount"
+7F192AA0 ShowCommand           # name not found
+7F192AE4 HideCommand           # name not found
+7F192B28 EmptyCommand          # name not found
+7F192B30 FaceCameraCommand     # "facecamera"
+7F192C7C FaceLimitCommand      # "facelimit"
+7F192DA8 FaceValuesCommand     # name not found
+7F192DF8 MemorySetCommand      # name not found
+7F192E48 MemoryGetCommand      # name not found
+7F192E7C PlayerCommand         # "player" (a guess: hashes can be the same by chance)
+7F192EC0 PressOffCommand       # name not found
+7F192F04 PressOnCommand        # name not found
+7F192F48 SelectCommand         # "selectmenu"
+7F193080 SaveModeCommand       # "savemode"
+7F1930B8 WaitCommand           # "wait"
+7F1930FC VibrationCommand      # "vibration"
+7F193170 ShakeCommand          # name not found
+7F193208 PictureCommand        # name not found
+7F193300 NoiseCommand          # "noise"
+7F193384 EyeCloseCommand       # "eyeclose"
+7F1933C8 VibPlayCommand        # "vibplay"
+7F19340C EyesCommand           # name not found
+7F193468 FaceFlagCommand       # name not found
+7F1934AC CodecScriptRun        # the thread
+7F193544 CodecScriptStart
+80573090 sNumbers
+805730B8 sAnswers
+805730E0 sOrder
+7F47CDF0 sCommandList
+7F47CF28 sCommands

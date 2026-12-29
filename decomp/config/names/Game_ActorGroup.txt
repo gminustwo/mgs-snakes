@@ -1,0 +1,5 @@
+7F41A294 ActorGroupUpdate
+7F41A2A0 ActorGroupEnd
+7F41A2AC ActorGroupInit
+7F41A2DC ActorGroupMessage
+7F41A370 NewActorGroup          # hands its messages on to its children

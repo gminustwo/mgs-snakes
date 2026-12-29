@@ -1,0 +1,2 @@
+7F2A52FC WatchfulSet        # sets or clears 0x8000000001000000 of his second status; SnakeStand asks for it before he stands at ease
+7F2A534C WatchfulCommand    # a script's command with the option 'o' that calls it

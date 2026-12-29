@@ -1,0 +1,42 @@
+80026470 DVDLowInitWA            # from Red Two (Sdk/DVDLow): the same code, for all without a note
+800264B0 DVDInterrupt
+80026790 DVDAlarmForWA
+80026814 DVDAlarmForTimeout
+80026884 DVDLowReadNow
+80026994 DVDLowSeekTwice
+80026A14 DVDLowRead
+80026CAC DVDLowSeek
+80026D40 DVDLowWaitCoverClose
+80026D6C DVDLowReadDiskID
+80026E10 DVDLowStopMotor         # sends 0xE3000000
+80026E9C DVDLowRequestError      # sends 0xE0000000
+80026F28 DVDLowInquiry
+80026FC4 DVDLowAudioStream
+8002705C DVDLowRequestAudioStatus
+800270E8 DVDLowAudioBufferConfig
+80027184 DVDLowReset
+80027240 DVDLowBreak
+80027254 DVDLowClearCallback
+80027270 DVDLowSetWAType
+800272B4 DVDLowIsOwnAlarm        # new here; our name
+801EF250 sCommands
+801EF290 sWaitAlarm
+801EF2B8 sTimeoutAlarm
+801EF2E0 sBreakAlarm
+801EF308 sLastRead
+801EF314 sThisRead
+8027DE38 sFirstRead
+8027E0E0 sStopAtNext
+8027E0E4 sReadLength
+8027E0E8 sDone
+8027E0EC sCoverDone
+8027E0F0 sResetTime
+8027E0F8 sWasReset
+8027E0FC sWaitsForCover
+8027E100 sBreaking
+8027E104 sSeekMode
+8027E108 sSeekPlace
+8027E110 sReadEnd
+8027E118 sReadStart
+8027E120 sReading
+8027E124 sNextCommand

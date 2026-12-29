@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "MantisDodge": "only for a made-up NULL: the game reads the field at the start even when it is not needed afterwards, clang only when it is; the game always has the object",
+  "MantisSceneMeryl2": "only the camera's mEye.w (and the w that sLine of WallsBetween.c keeps): fn_7F047588 copies a local there of which only x, y and z are set, so it is what the stack held. CameraWork.c sets mEye.w anew (the roll) before the view is made, and nobody reads the other"
+ }
+}

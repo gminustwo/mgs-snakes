@@ -1,0 +1,12 @@
+7F296570 SnakeAskTriggers      # until one answers
+7F296784 ItemAllow
+7F2967D8 ItemBar
+7F296824 WeaponBar
+7F296870 ItemKindsBar
+7F296884 WeaponKindsBar
+7F296898 SnakeQuickReload      # the button twice within 12 frames
+7F296B1C SnakeSetMotionByPose
+7F296C4C TargetIsAhead
+7F296D94 AnglesAreZero
+7F292CC4 AbsF                   # the copy of this file (Snake's)
+7F29620C SnakeInMapBox         # a box of the map with that name: its name, 0: he isn't in it

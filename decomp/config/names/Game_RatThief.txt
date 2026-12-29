@@ -1,0 +1,17 @@
+7F211304 RatThiefShowKey
+7F211478 RatThiefTell
+7F21151C RatThiefTurn
+7F211700 RatThiefRun
+7F2118B8 RatThiefStartle
+7F211B98 RatThiefFlee
+7F211C74 RatThiefSit
+7F211CD0 RatThiefWatch
+7F211D9C RatThiefSleep
+7F211E4C RatThiefLie
+7F211EC4 RatThiefAct
+7F211FA8 RatThiefUpdate
+7F2126E4 SituationFlagsSet
+7F2126F8 SituationFlagsClear
+7F21270C RatThiefEnd
+7F21275C RatThiefInit
+7F212BE0 NewRatThief            # called by 7F2130EC, a script's command that makes several

@@ -1,0 +1,46 @@
+7F36F05C GullFlockSense
+7F36F4B0 StartleKind1
+7F36F4F0 StartleKind2
+7F36F578 StartleKind3
+7F36F640 StartleKind4
+7F36F6B8 StartleKind0
+7F36F728 GullFlockStartle
+7F36F7BC GullFlockTell
+7F36F804 GullFlockAdd
+7F36F848 GullFlockRemove
+7F36F8B4 GullsNear
+7F36F9B8 GullsGoTo
+7F36FA98 Order1And2             # OrderN: called for messages whose first word is N
+7F36FAF4 Order3
+7F36FB48 Order4
+7F36FB9C Order5
+7F36FBF8 Order9
+7F36FC54 Order11
+7F36FD6C Order10
+7F36FF20 Order27
+7F370078 Order15
+7F3701E8 Order16
+7F3702F8 Order17
+7F370400 Order18
+7F3705A4 Order19
+7F370748 Order28
+7F370898 Order29
+7F3709F0 Order14
+7F370BC0 Order6
+7F370C14 Order7
+7F370C68 Order8
+7F370CBC Order12
+7F370E78 GullsSitOnBox          # guess: on the box that Snake hides in
+7F371018 GullsStartle           # guess: those that sit fly up
+7F371134 Order20
+7F371264 Order22
+7F371394 Order21
+7F37155C Order23
+7F371724 Order24
+7F371874 Order26
+7F3719B0 Order31
+7F371AA8 Order32
+7F371C04 Order33
+7F371D54 Order34
+7F371E18 Order35
+7F371F6C GullFlockReadOrders

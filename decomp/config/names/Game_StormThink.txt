@@ -1,0 +1,63 @@
+7F390000 Throw                    # acts 0x10 and 0x11 (x30c_ 0x40), goes to mGoTo
+7F390204 ThrowAtSnake             # act 0x45 (0x59)
+7F390300 LeanOut                  # 0x42: acts 0x31 to 0x36, by the side he went to
+7F3905A4 GoToSnake                # state 8, 0x2A
+7F390D84 Fight                    # state 9, 0x19
+7F39176C LookAround               # mAimYaw 0x100 to each side in turn
+7F3917CC FightOther               # Fight with x194_
+7F391948 GoToOther                # GoToSnake with x194_
+7F391AE4 Wait                     # 0x3A, x20_ frames
+7F391BDC Wait55                   # 0x55, the same
+7F391C80 AimAtNikita              # 0x57: gNikitaPlace
+7F391D68 OpenDoor                 # 0x4A: ZoneDoorAsk, act 0x2A or 0x3A (a guess)
+7F391F60 KeepPlace                # 0x46
+7F392074 KeepOtherPlace           # 0x47
+7F392160 Stand2B                  # 0x2B in both states
+7F392384 GoAbove                  # 0x3C: Snake is more than 500 mm below
+7F392798 ChooseWay                # 0x30 (a guess)
+7F3929FC GoAlongWall              # 0x36: one of four directions (a guess)
+7F392C50 Stand26                  # 0x26
+7F392DBC LoadAndLook              # 0x2E (a guess)
+7F392F74 Act2F                    # 0x2F: act 5
+7F393040 Act39                    # 0x39: act 0x23, clears mHasMagazine
+7F3930DC Act3F                    # 0x3F: act 0x29
+7F393144 GoSteps                  # state 8
+7F393274 FightSteps               # state 9
+7F3933AC ActE                     # state 7: 0xE and all others
+7F3934D8 ActF                     # 0xF
+7F3935A8 Act54                    # 0x54
+7F393678 Act5B                    # 0x5B
+7F3936E4 Act56                    # 0x56
+7F3937A8 Act43                    # 0x43
+7F39387C ActSteps                 # state 7
+7F393918 ShootThere               # state 14, 0x41
+7F394288 ThrowSteps               # state 14
+7F3942B8 Back44                   # state 15
+7F394448 Back2A                   # state 15
+7F3944C8 Back3A                   # state 15
+7F39459C BackSteps                # state 15
+7F3945F4 GoHidden3E               # sets state 16, step 0x3E
+7F394610 Hidden4C                 # state 16
+7F394760 Hidden38                 # state 16
+7F3948B4 Hidden3E                 # state 16
+7F394AD4 GoHidden19               # sets state 16, step 0x19
+7F394AF0 Hidden19                 # state 16
+7F394C58 Hidden4                  # state 16
+7F394D74 Hidden28                 # state 16: act 7 loads the gun
+7F394E78 HiddenSteps              # state 16
+7F394FA0 FindPost                 # mGoal is an end of StormSquad.mBoxEnds
+7F395050 GoToPost                 # state 17
+7F3950AC CheckPost                # begins and ends state 17
+7F39517C Post48                   # state 17
+7F3952F8 Post49                   # state 17
+7F395374 PostSteps                # state 17
+7F39542C Wake37                   # state 18
+7F3954DC Wake38                   # state 18
+7F395590 Wake4B                   # state 18: act 0x28 hits x1c4_
+7F39567C WakeSteps                # state 18
+7F395758 EndsHold                 # is state 19 over?
+7F3957C0 Hold19                   # state 19
+7F395888 Hold5A                   # state 19
+7F3958EC Hold28                   # state 19
+7F395960 HoldSteps                # state 19
+7F38CD30 Random                   # the copy of Engine/Math.h's in StormWork.c: both units are one file of the original

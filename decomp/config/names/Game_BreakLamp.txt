@@ -1,0 +1,17 @@
+7F247864 LampTell
+7F247914 LampCheckOwner
+7F247990 LampLeave
+7F2479D8 LampRest
+7F2479DC LampMessage
+7F247B78 LampHold
+7F247BEC LampLetGo
+7F247C1C LampHit
+7F247DB0 LampInitTarget
+7F247EF4 LampShine
+7F247F90 LampFindOwner
+7F248060 LampInit
+7F248240 LampBegin
+7F2482B4 LampUpdate
+7F248330 LampEnd
+7F2483A4 LampNew
+7F24848C NewBreakLamp           # made by scripts: in the table of actors at 7F46ED94

@@ -1,0 +1,5 @@
+7F33B838 PrimFillSprites
+7F33B934 fn_7F33B934              # sprites
+7F33B9F4 PrimFillSquares
+7F33BE50 fn_7F33BE50              # separate squares
+7F33BF18 fn_7F33BF18              # the same, kind 0x90002

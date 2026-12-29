@@ -1,0 +1,6 @@
+7F07A708 AllyGunUpdate
+7F07A888 AllyGunEnd
+7F07A8AC AllyGunInit
+7F07A914 NewMerylAllyGun
+7F4751C0 sMuzzle
+80558EC4 gAllyAim               # a guess; the fifth argument of the bullets, from the script's option x by difficulty

@@ -1,0 +1,3 @@
+800112A8 DecimalMultiply
+8000F770 DecimalFrom
+8000FB24 DecimalPowerOfTwo

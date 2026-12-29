@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "WalkerObey": "it ends by calling itself, and clang makes a loop of that"
+ }
+}

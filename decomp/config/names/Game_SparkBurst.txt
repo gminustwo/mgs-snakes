@@ -1,0 +1,5 @@
+7F3CD7D8 SparkBurstUpdate
+7F3CD9A4 SparkBurstEnd
+7F3CD9A8 SparkBurstMessage
+7F3CDC44 NewSparkBurst          # (matrix, color, size of the flash)
+7F3CDD2C NewSparkBurstYellow    # made by 7F1AFB68 from a list of things in a cutscene (a guess)

@@ -1,0 +1,9 @@
+7F33C5B0 FirstFigureMake
+7F33C62C SecondFigureMake
+7F33C6B4 Complain                 # a copy of the header's
+7F33C708 DemoAllChangeEnd
+7F33C734 DemoAllChangeUpdate
+7F33C758 DemoAllChangeInit
+7F33C8BC NewDemoAllChange       # by its own messages
+7F48E810 sFirstParts              # for 96 combinations: which part of the other model comes in a part's place
+7F490790 sSecondParts             # the same for 13

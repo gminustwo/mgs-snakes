@@ -1,0 +1,14 @@
+7F039FB4 CameraFollow
+7F03A0B8 CameraAlongX           # mEdge 1
+7F03A278 CameraAlongZ           # mEdge 2
+7F03A41C CameraMove
+7F03A7C8 CameraStay
+7F03A868 CameraChange           # with kCameraHasOther
+7F03A910 CameraActorUpdate
+7F03AA14 CameraActorEnd
+7F03AA38 CameraActorRead        # options c = view, l = priority, p = mStarted
+7F03AB00 NewCameraActor         # (name); in the table of commands at 7F46EA94
+7F03ABC8 CameraNew              # (name, view, priority, started): 23 callers, cameras of bosses and scenes
+7F4709E8 sFollowedInstead
+7F470A00 sPriorities
+80557728 gCameraHolder

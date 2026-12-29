@@ -1,0 +1,8 @@
+7F1D3CBC SparkLinesMove
+7F1D3ED0 SparkLinesUpdate
+7F1D4070 SparkLinesEnd
+7F1D40A4 SparkLinesMakeVertices
+7F1D4158 SparkLinesFromPlace
+7F1D43AC SparkLinesFromMatrix
+7F1D4590 SparkLinesFromMatrixWrapped
+7F1D4810 SparkLinesInit

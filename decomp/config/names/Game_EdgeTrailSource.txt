@@ -1,0 +1,6 @@
+7F4107D4 EdgeTrailSourceUpdate
+7F4107EC EdgeTrailSourceEnd
+7F4107F8 EdgeTrailSourceInit
+7F41087C EdgeTrailSourceBegin
+7F4108A0 EdgeTrailSourceMessage
+7F41092C NewEdgeTrailSource     # fn_7F1AF398 (Game/SceneEffects.c) makes it

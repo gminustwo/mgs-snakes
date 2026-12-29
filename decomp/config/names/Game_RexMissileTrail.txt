@@ -1,0 +1,5 @@
+7F2D37F0 RexMissileTrailUpdate
+7F2D40E8 RexMissileTrailEnd
+7F2D4120 RexMissileTrailMessage
+7F2D4168 RexMissileTrailInit
+7F2D44C0 NewRexMissileTrail

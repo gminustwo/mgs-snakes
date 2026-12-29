@@ -1,0 +1,8 @@
+7F22F964 SprayTargetHitBack
+7F22F9FC SprayTargetWasHit
+7F22FA88 SprayTargetHits
+7F22FB74 SprayTargetBegin
+7F22FC14 SprayTargetUpdate
+7F22FCF4 SprayTargetEnd
+7F22FD18 SprayTargetInit
+7F22FD8C NewSprayTarget           # (owner's target, place, size, wait, frames, kind)  fn_7F2199B8 links it to a spray

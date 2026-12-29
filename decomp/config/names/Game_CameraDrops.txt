@@ -1,0 +1,9 @@
+7F1A9B00 CameraDropsDraw
+7F1A9D7C GXEnd
+7F1A9D80 GXTexCoord2s16
+7F1A9D90 GXPosition2s16
+7F1A9DA0 CameraDropsUpdate
+7F1AA234 CameraDropsEnd
+7F1AA26C CameraDropsInit         # its message says SnowWaterDropsOnCamera
+7F1AA3A8 CameraDropsMessage
+7F1AA410 NewCameraDrops          # made by 7F1AFA44 from a list of things in a cutscene

@@ -1,0 +1,2 @@
+7F022908 StreamSkipUpdate       # Game/Subtitles.c gives it to an actor that is no longer wanted
+7F02298C NewStreamSkip          # (stream, kind of blocks)

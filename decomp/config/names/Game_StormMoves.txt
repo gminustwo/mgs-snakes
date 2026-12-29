@@ -1,0 +1,35 @@
+7F384BCC BoxStanding
+7F384C10 BoxLow
+7F384C5C ArmsBegin
+7F384CB8 ArmsRelease
+7F384CDC ActAim
+7F384E3C ActAimStill
+7F384F48 ActShoot
+7F385108 ActLow
+7F385240 ActLowShoot
+7F3853C4 ActAdvance
+7F3854D4 ActAdvanceShoot
+7F38562C ActLowAdvance
+7F38572C ActAimWait
+7F385860 ActLowAdvanceShoot
+7F385984 ActBlow
+7F385B70 ActLowPush
+7F385CD8 ActLowBlow
+7F385E6C ActSmash
+7F386040 ActBlowOne
+7F3861CC ActSign
+7F386300 ActLowSign
+7F38643C ActSignShort
+7F386598 ActOnce
+7F3866B8 ActJump
+7F3867C0 ActLowOnce
+7F3868D4 ActWalk
+7F3869FC ActLowWalk
+7F386B68 ActLowOnceMore
+7F386C80 ActLoad
+7F386EE0 ActKeep
+7F386FCC ActDropMagazine
+7F387110 StormObey  # mObey: an act for each order
+7F387BC8 StormObeyLow  # the same, other motions; given to those with trait 8
+7F3850E4 Random
+7F492780 sPushSize

@@ -1,0 +1,20 @@
+7F14BA6C AllAreAt
+7F14BAAC StepTurns
+7F14BAF0 StepLast
+7F14BB6C Step2
+7F14BBC8 Step3
+7F14BC24 Step4
+7F14BC80 Step5
+7F14BCEC Step6
+7F14BCFC OverStep1
+7F14BD58 OverStep2
+7F14BD68 Run
+7F14BDDC RunOver
+7F14BE20 CheckEnd
+7F14BE90 LeastStep
+7F14BED4 RunState
+7F14BF2C KeepNoticed
+7F14BFE0 WatcherRaidRun         # called by fn_7F3749E4 for each entry of its list
+7F14C03C AnyLacksFlags
+7F14C0A8 WatcherRaidInit
+805710E8 gWatcherRaid           # guess: guards that wait for each other, on a route for the place where a point is

@@ -1,0 +1,13 @@
+7F3D5208 PuffSetPicture           # a copy of the one in SmokePlume.c (7F3CCD5C)
+7F3D532C PuffStart
+7F3D53E0 PuffSet
+7F3D5478 PuffGrow
+7F3D551C PuffAge
+7F3D554C LineDistance             # its square
+7F3D55E0 GustSmokeUpdate
+7F3D5A20 GustSmokeEnd
+7F3D5A54 GustSmokeSetUp
+7F3D5DEC GustSmokeInit            # the texture F7C767 is NameHash("smoke_msk")
+7F3D5E74 GustSmokeMessage
+7F3D5F18 NewGustSmoke             # called by SceneGustMessage
+7F3D6114 GustSmokeRestart         # the same

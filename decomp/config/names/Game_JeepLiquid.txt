@@ -1,0 +1,46 @@
+7F097AAC LiquidLookForSnake
+7F097B1C LiquidThink
+7F097B58 LiquidLife
+7F097BD4 LiquidBleed
+7F097C78 LiquidHit
+7F097D84 LiquidIsThrown
+7F097DC4 LiquidFalls
+7F097E14 LiquidNext
+7F097EC4 LiquidEase
+7F097F0C LiquidTurn
+7F097F80 LiquidTurnRight
+7F097FF8 LiquidTurnLeft
+7F098070 LiquidFire
+7F09811C LiquidStand
+7F098188 LiquidAim
+7F098260 LiquidAimRight
+7F098360 LiquidAimLeft
+7F098438 LiquidShoot
+7F0984A4 LiquidShootRight
+7F098510 LiquidShootLeft
+7F09857C LiquidReload            # a guess: or he takes cover
+7F09860C LiquidReloadWait
+7F09869C LiquidReloadEnd
+7F098774 LiquidDuck
+7F0987D4 LiquidDucked
+7F098834 LiquidHurt
+7F0988D4 LiquidGrazed
+7F09894C LiquidThrown
+7F0989D4 LiquidRun
+7F098A74 LiquidSet
+7F098A8C LiquidMotion
+7F098AF0 JeepLiquidUpdate
+7F098C4C LiquidTurnBones
+7F098C94 LiquidMakeTarget
+7F098D64 LiquidMakeAim
+7F098DC0 JeepLiquidInit          # its name is the hash of "liquid"
+7F098FDC JeepLiquidEnd
+7F099068 NewJeepLiquid           # Liquid's jeep makes it (7F099D4C)
+7F475AC0 sMotionOnce
+7F475AC4 sShotSpread
+7F475ACC sMuzzle
+7F475AE0 sSeat
+7F475AF0 sSize
+7F475B00 sOffset
+805592BC sLiquid
+80559078 gJeepChase

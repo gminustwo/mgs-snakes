@@ -1,0 +1,16 @@
+7F2C7548 BoxesMeet
+7F2C75D0 BoxCorners
+7F2C78C0 BoxMove
+7F2C7A28 FigureMirrorHideParts
+7F2C7B90 MirrorImageNew
+7F2C7BC0 MirrorImageFree
+7F2C7C14 MirrorImageFind
+7F2C7C3C FigureMirrorControl
+7F2C7C98 MirrorObjectNew
+7F2C7D04 FigureMirrorAdd        # message 0: the name of who is seen from now on
+7F2C7EC8 FigureMirrorRemove     # message 1: no longer
+7F2C7F2C MirrorImageFollow
+7F2C80CC FigureMirrorUpdate
+7F2C87C8 FigureMirrorEnd
+7F2C8848 FigureMirrorInit       # script: p: a point of the plane, a: its axis, n: a box
+7F2C8A3C NewFigureMirror        # script command 0x1305FF

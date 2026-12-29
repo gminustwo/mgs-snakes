@@ -1,0 +1,42 @@
+7F27298C FlapMatrix
+7F272A00 FlapMeetsMap
+7F272AC4 FlapsProbe
+7F272CAC TellItem
+7F272D00 TellDisplay
+7F272D84 StainBox
+7F272FF0 MakeHole
+7F2730E0 Random                 # Engine/Math.h
+7F273104 MoveBody
+7F2731B4 TearPiece
+7F273234 fn_7F273234            # the parts to show for what is left of the box
+7F2732AC WornBoxWear
+7F2738F4 RandomBothWays         # Engine/Math.h
+7F27394C Random01               # Engine/Math.h
+7F273994 HideParts
+7F2739D0 WornBoxUpdate          # set by NewWornBox
+7F2740B0 ObjectUseTextures      # Engine/Object.h
+7F2740E4 WornBoxEnd             # set by NewWornBox
+7F274208 FlapsReset
+7F274260 WornBoxInit
+7F274840 NewWornBox
+7F274934 NewWornBoxA            # "cbx_a"
+7F27498C NewWornBoxB            # "cbx_b"
+7F2749E4 NewWornBoxC            # "cbx_c"
+7F274A3C fn_7F274A3C            # shows the parts with their bit set alone
+7F274A94 HeldBoxThrow
+7F274C10 HeldBoxUpdate          # set by fn_7F275108
+7F274DD4 MapSetCurrent          # Engine/Actor.h
+7F274DE0 HeldBoxEnd             # set by fn_7F275108
+7F274E54 HeldBoxInit
+7F275108 fn_7F275108            # the box in a guard's hand
+80580240 sBody
+80580244 sModel
+80580248 sHeld
+8058024C sItem
+80580250 sShown
+80580254 sHoles
+80580258 sStains
+80580390 sFree
+805803A0 sEased
+805803B0 sLimits
+7F483E80 sCorners

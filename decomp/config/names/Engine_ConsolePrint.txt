@@ -1,0 +1,10 @@
+8000D040 Remember
+8000D0D8 PrintPlain
+8000D108 PrintText
+801DE984 sLines
+801DE9C4 sNext
+801DE9C8 sPrint
+801EC0A0 sQuiet
+801EC0A4 sLineCount
+801EC0A8 sCall
+801EC0AC sRemembered

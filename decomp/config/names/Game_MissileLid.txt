@@ -1,0 +1,7 @@
+7F0E1280 MissileLidUpdate
+7F0E1438 MissileLidEnd
+7F0E145C MissileLidInit
+7F0E15EC MapSetCurrent
+7F479918 sGravity
+7F47991C sSlowest
+7F479920 sStart

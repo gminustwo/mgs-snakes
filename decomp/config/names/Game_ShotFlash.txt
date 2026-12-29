@@ -1,0 +1,7 @@
+7F456804 ShotFlashFire
+7F456BC0 ShotFlashUpdate
+7F456E54 ShotFlashEnd
+7F456E78 ShotFlashMessage
+7F456F74 ShotFlashInit
+7F457240 NewShotFlash           # made by the cutscenes' fn_7F1BACE0. The name is a guess at what it looks like
+7F497F10 kPictures

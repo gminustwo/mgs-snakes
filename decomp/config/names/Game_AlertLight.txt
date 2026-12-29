@@ -1,0 +1,5 @@
+7F433B40 LightUpdate            # gState->x13e_ 1 and 2 are taken for an alarm (a guess, as in Game/Watcher.c)
+7F433D90 LightEnd
+7F433DBC LightMakeCorners
+7F433F40 LightInit
+7F434024 NewAlertLight          # (name, map), from a script

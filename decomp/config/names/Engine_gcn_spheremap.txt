@@ -1,0 +1,41 @@
+7F3BD260 SphereMapPrepare       # allocates for "gcn_spheremap.c", line 160
+7F3BD34C SphereListMake         # (list, size, lines): a half ball seen from outside
+7F3BD858 GXEnd                  # the library's inline functions
+7F3BD85C GXNormal3f32
+7F3BD870 GXPosition3f32
+7F3BD884 SphereMapDrawSides
+7F3BDE1C GXSetTexCoordGen
+7F3BDE44 SphereMapTexture
+7F3BDE50 SphereMapDraw
+7F3BDEB0 SphereMapLoadSides
+7F3BDF44 SphereMapSidesCommand  # in a table of script commands, 7F46E9D4: r, f, l, b, t, O
+7F3BDFB8 SphereMapSideNames
+7F3BDFC4 ReflectionSetArchive
+7F3BDFFC ReflectionArchiveCommand       # in a table of script commands, 7F46EDEC
+7F3BE04C ReflectionArchive
+7F3BE05C SphereMapIsReady
+7F3BE06C ReflectionCount
+7F3BE07C ReflectionBrightness
+7F3BE088 ReflectionKinds
+7F3BE094 ReflectionNames
+7F3BE0A0 BrightnessFromPercent
+7F3BE0F0 ReflectionListClear
+7F3BE224 ReflectionListInit
+7F493440 sAxes
+7F493448 sAngles
+7F493460 sTurns
+7F493478 sSideEnd
+8059EF10 sList
+8059EF14 sListSize
+8059EF20 sCount
+8059EF24 sIsReady
+8059EF28 sImage
+8059EF2C sSideFirst
+8059EF30 sPercent
+8059EF34 sBrightness
+8059EF54 sNames
+8059EF74 sKinds
+8059EF94 sArchive
+8059EF98 sSideNames
+8059EFB0 sTexture
+8059EFD0 sSides

@@ -1,0 +1,2 @@
+7F1B54D0 SceneStealthStart        # calls NewSceneStealth
+7F1B5528 fn_7F1B5528

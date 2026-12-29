@@ -1,0 +1,5 @@
+7F017340 ScriptEventsClear
+7F017368 ScriptEventCall
+7F01738C ScriptEventCallWith
+7F0173C4 ScriptEventsCommand      # options l r g c i w e d a s q: one script function each
+80556608 sFunctions

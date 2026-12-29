@@ -1,0 +1,6 @@
+8003C984 CardIsKnown             # whether what a device says of itself is a memory card's
+8003CBCC CardMountStep           # as in Red Two
+8003CFDC CARDMountCallback
+801E64E0 sSectorSizes
+801E6500 sLatencies
+8027DF00 gCardAllowedDevice      # compared with a card's device number and its first 16 bits

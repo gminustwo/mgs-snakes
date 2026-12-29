@@ -1,0 +1,9 @@
+7F02F7F8 OwnArchiveTpl        # TextureArchiveTpl that skips shared archives
+7F02F854 ObjectWrapTextures   # pictures 512 wide get wrap mode 1 (repeat)
+7F02F95C TankTrackBend
+7F02FD34 TankTrackDust
+7F02FE28 TankTrackLittleDust
+7F02FE70 TankTracksUpdate
+7F0306EC TankTrackPoints
+7F4709B0 sFirstLink
+7F4709B4 sLastLink

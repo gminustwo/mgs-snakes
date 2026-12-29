@@ -1,0 +1,16 @@
+7F409B48 RandomBelow            # Random() & 0xFFFF, modulo the parameter
+7F409BB0 RandomDegrees          # RandomBelow(360)
+7F409BD8 SinDegrees             # a table with the sines of 0 to 359 degrees
+7F409C10 VectorCopy
+7F409C34 VectorNormalize
+7F409C60 VectorDistance
+7F409C80 VectorLength
+7F409CDC VectorScale
+7F409D08 VectorSubtract
+7F409D3C VectorAdd
+7F409D70 ToTexCoord             # times 4096
+7F409D94 EffectPrimEnd          # the same as PrimEnd of Game/PrimTools
+7F409DD4 SplineMake             # second derivatives of a natural cubic spline (maketable in C. Okumura's book of algorithms does it this way)
+7F409FA4 CurveMake
+7F40A114 SplineAt
+7F40A1E0 CurvePointAt

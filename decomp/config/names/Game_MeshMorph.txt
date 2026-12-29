@@ -1,0 +1,4 @@
+7F0FBE24 AddVertices                    # a * p + b * q for a list of vertices
+7F0FBEF4 NewMeshMorph                   # a MeshCopy (Engine/MeshCopy.h) with work space, shapes and weights behind it
+7F0FC038 MeshMorphFree
+7F0FC080 MeshMorphUpdate

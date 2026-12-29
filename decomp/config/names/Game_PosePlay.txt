@@ -1,0 +1,11 @@
+7F3502C8 PosePlayFind
+7F35033C PosePlayStart
+7F350394 TurnMix
+7F350424 PosePlayMix
+7F3504F8 PosePlayBend
+7F3505C8 PoseApply
+7F35070C PosePlaySetSpeed
+7F350714 PosePlayIsLast
+7F350728 PosePlayUpdate
+7F3508E0 PosePlaySkip
+7F3509AC PosePlayInit

@@ -1,0 +1,2 @@
+7F1B256C SceneGunSlingInit        # the sling is Game/Gear.h's, by the model of the body
+7F1B2630 NewSceneGunSling

@@ -1,0 +1,11 @@
+7F0DEAFC AmbusherShow
+7F0DEB50 AmbusherUpdate
+7F0DEBDC AmbusherInitMark
+7F0DEC54 AmbusherInitDoing
+7F0DEC98 AmbusherInitName
+7F0DECD4 AmbusherEnd
+7F0DED20 AmbusherInitPoints
+7F0DEDD8 ScriptReadBytes
+7F0DEE28 AmbusherInit
+7F0DF22C NewAmbusher            # a script's command of the stage that holds the ambush
+7F4797E0 sKeepsAway             # guess, by the number of the guard; goes to mKeepsAway

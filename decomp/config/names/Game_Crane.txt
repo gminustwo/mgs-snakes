@@ -1,0 +1,32 @@
+7F34D250 CraneSparks            # only the random numbers of an effect are left
+7F34D2D0 CraneDust              # the same
+7F34D304 CranePlaceWalls
+7F34DAD8 CraneReadPlaces
+7F34DB28 CraneMove
+7F34DCA0 CraneVolume
+7F34DD30 CraneSoundStop
+7F34DDEC CraneWait
+7F34DEAC CraneSoundRun
+7F34DF68 CraneSounds
+7F34E054 CraneRun
+7F34E15C CraneRunFast
+7F34E268 CraneStop
+7F34E33C CraneBreak
+7F34E6C8 CraneFall
+7F34E810 CraneSink
+7F34E94C CraneWork
+7F34EA9C CraneWreck
+7F34EB88 CraneAct
+7F34EBCC CraneTellHit
+7F34EC18 CraneUpdate
+7F34F350 CraneHits
+7F34F41C CraneIsHit
+7F34F654 CraneInitTargets
+7F34F7CC CraneRead
+7F34FB80 CraneInit
+7F34FC5C CraneEnd
+7F34FCD0 NewCrane               # in the table of actors that scripts make (7F46EAD4); its models are "area21a_crane", "area21a_crane_arm"
+7F491B28 sVibrate
+7F491B30 sVibrate2
+7F491B38 sVibrateEnd
+7F491B40 sVibrateEnd2

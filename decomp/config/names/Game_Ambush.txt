@@ -1,0 +1,29 @@
+7F0E025C AmbushAdd
+7F0E02B8 AmbushRemove
+7F0E02DC AmbushSetLeast
+7F0E02EC AmbushTellPlace
+7F0E032C AmbushTableFind
+7F0E038C ScriptReadShortList
+7F0E03DC AmbushChooseZone
+7F0E04BC AmbushSort
+7F0E05EC AmbushTalk
+7F0E069C AmbushSlotUpdate
+7F0E07B0 Max
+7F0E07C0 AmbushLowerAlarm
+7F0E0820 AmbushAlarmUpdate
+7F0E0980 AmbushSetShown
+7F0E0994 AmbushThink
+7F0E0A64 AmbushSeeSnake
+7F0E0B34 AmbushStateUpdate
+7F0E0FE0 AmbushUpdate
+7F0E105C AmbushEnd
+7F0E1060 AmbushInit
+7F0E1210 NewAmbush             # (name, maps), from a script: gAllActors has it under 0xDED4A3
+7F4798B4 sKeepsAway            # guess, by the number of the guard; goes to mKeepsAway
+80561958 gAmbushCall
+8056195C gAmbushSeenMap        # guesses, from Snake's place, map and point
+80561960 gAmbushSeenAt
+80561968 gAmbushSeenPlace
+8056196C gAmbush
+80561A9C gAmbushAlarm
+80561AA8 gAmbushState

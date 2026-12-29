@@ -1,0 +1,8 @@
+7F1D5B04 WaterBubblesReadMessages
+7F1D5B9C WaterBubblesUpdate
+7F1D60C8 WaterBubblesEnd
+7F1D60FC WaterBubblesMake
+7F1D6248 WaterBubblesInit
+7F1D64F4 NewWaterBubbles        # made by a script, see the table at 7F46E94C; guess: hidden when the camera is above 80556DEC, the height of the water
+7F1D65E4 WaterBubblesMessage
+7F1D663C WaterBubblesInitOfScene

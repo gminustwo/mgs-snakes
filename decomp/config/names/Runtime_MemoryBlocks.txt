@@ -1,0 +1,2 @@
+80012188 memrchr
+800121B4 memchr # as in Red Two (Sdk/MemoryBlocks)

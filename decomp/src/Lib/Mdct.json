@@ -1,0 +1,3 @@
+{"compiler": "2.5", "mwcc": ["-O4,s", "-use_lmw_stmw", "on", "-pool", "off", "-inline", "off,deferred", "-sdata", "0", "-sdata2", "0"],
+ "args": {"mdct_backward": {"1": [64, 64]}, "mdct_bitreverse": {"2": [64, 64], "3": [256, 256], "4": [7, 7]},
+          "mdct_butterfly_generic": {"2": [64, 64], "3": [256, 256]}, "mdct_butterflies": {"2": [64, 64], "3": [7, 7]}}}

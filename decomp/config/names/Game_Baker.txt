@@ -1,0 +1,22 @@
+7F03B05C BakerThink
+7F03B290 BakerMessages
+7F03B390 BakerUpdate
+7F03B41C BakerEnd
+7F03B474 BakerBleed
+7F03B4C0 BakerHitFunc           # what the target around him calls
+7F03B590 BakerDie
+7F03B704 BakerPartHit           # what the targets of his parts call
+7F03B9B4 BakerMakeControl
+7F03BA38 BakerReadOptions
+7F03BBC8 BakerMakeTargets
+7F03BDC0 BakerMakeBody
+7F03BE5C BakerMakeBar           # "BAKER"
+7F03BEE4 BakerMakeMark
+7F03BF54 BakerInit
+7F03C000 NewBaker               # (name, map), from a script; model and motions 0x313635
+7F03C0B4 BakerPlay
+7F03C120 BakerMoveTargets
+7F03C194 BakerShowLife
+7F470A18 sBloodAtEnd
+7F470A28 sBloodPlace
+7F470A38 sBakerParts

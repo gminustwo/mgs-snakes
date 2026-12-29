@@ -1,0 +1,7 @@
+7F1DD0C4 SparkShowerUpdate
+7F1DD51C AddTo                      # (to, a, b): x, y, z
+7F1DD550 MultiplyBy                 # (a, b): x, y, z
+7F1DD584 SparkShowerEnd
+7F1DD5B8 SparkShowerMakePrim
+7F1DD784 SparkShowerInit
+7F1DDC54 NewSparkShower             # (place); called by 7F213BC8, 7F34A400

@@ -1,0 +1,6 @@
+7F40FE10 BloodSourceUpdate
+7F40FE28 BloodSourceEnd
+7F40FE34 BloodSourceInit
+7F40FE88 BloodSourceMessage
+7F4103B8 NewBloodSource         # fn_7F1AEFD0 (Game/SceneEffects.c) makes it
+80018540 fmod                   # between atan2 and pow; BloodSourceMessage takes the part behind the point with it

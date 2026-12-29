@@ -1,0 +1,22 @@
+{
+ "types": {
+  "MantisThrow": {
+   "mGroup": [
+    1,
+    5
+   ],
+   "mCount": [
+    6,
+    8
+   ]
+  }
+ },
+ "args": {
+  "NewMantisThrow": {
+   "1": [
+    1,
+    5
+   ]
+  }
+ }
+}

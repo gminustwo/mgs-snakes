@@ -1,0 +1,6 @@
+7F4179CC SceneImpactUpdate
+7F4179D8 SceneImpactEnd
+7F4179E4 SceneImpactSetUp
+7F417BBC SceneImpactInit
+7F417BE0 SceneImpactMessage
+7F41820C NewSceneImpact         # actor of a cutscene: message 0 makes a CloudImpact

@@ -1,0 +1,6 @@
+7F23EA30 LaunchedRocketUpdate
+7F23EACC LaunchedRocketEnd
+7F23EB04 LaunchedRocketInitControl
+7F23EBF4 LaunchedRocketInitBody
+7F23ECC4 LaunchedRocketInit
+7F23EDA8 NewLaunchedRocket         # 7F33DC04 and 7F33DCE4 (weapons in others' hands) make it at a muzzle; it hits nothing

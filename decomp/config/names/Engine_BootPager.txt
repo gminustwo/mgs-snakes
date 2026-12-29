@@ -1,0 +1,17 @@
+800055E0 VMSetup                # like Red Two's (names/VM), with other parameters
+80005688 FrameMemory
+800056A0 VMGetFrameCount
+800056B0 VMGetAramSize
+800056C0 VMGetAramStart
+800056D0 MakePool               # from the start of the free memory
+80005708 PageIn                 # what VMBaseInit is given
+80005904 StorePage
+800059A0 VMStoreAll
+800059C8 VMFetchFault           # its context's mSrr0 goes to PageIn
+801E8000 sPoolSize
+801E8004 sPool
+801E8008 sAramSize
+801E800C sFrames
+801E8010 sWatch
+801E8014 sIsReady
+80066640 sAramStart

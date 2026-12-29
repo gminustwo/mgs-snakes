@@ -1,0 +1,6 @@
+7F14B200 WindSoundPlay
+7F14B854 CosOf
+7F14B8B0 WindSoundUpdate
+7F14B920 WindSoundEnd
+7F14B924 WindSoundInit
+7F14B98C NewWindSound          # in the table of the script's actors, 7F46EF5C

@@ -1,0 +1,16 @@
+7F20D8C0 SteamVentSetFrames
+7F20D978 SteamVentSetTargets
+7F20DB98 SteamVentMovePuffs
+7F20E2B0 SteamVentUpdate
+7F20E4C8 SteamVentEnd
+7F20E508 SteamVentMakePrim
+7F20E5B8 SteamVentMakeTargets
+7F20E734 SteamVentRead
+7F20E8B8 SteamVentInit
+7F20EDF0 NewSteamVent           # from gAllActors
+7F20EE88 SteamVentUpdateOnce
+7F20EF00 SteamVentEndOnce
+7F20EF40 fn_7F20EF40            # Game/RexUpdate.c calls it by this name
+7F20F008 fn_7F20F008            # Game/StageSound.c calls it by this name
+7F20F050 SteamVentCommand       # from the script's commands, name 0xDC8B45
+7F47F6A8 sLoudness

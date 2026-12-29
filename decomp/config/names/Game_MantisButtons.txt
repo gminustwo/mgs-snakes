@@ -1,0 +1,8 @@
+7F052588 ButtonsOffUpdate
+7F0525DC ButtonsOffEnd
+7F0525EC ButtonsOffInit
+7F052614 NewButtonsOff
+7F0526A4 ButtonsTake          # (buttons): these don't work any more
+7F052708 ButtonsGive          # (buttons): these work again
+80558DC0 sIsOn
+80558DC4 sButtons

@@ -1,0 +1,4 @@
+7F266844 GunFlashUpdate         # set by NewGunFlash
+7F266890 GunFlashEnd            # the same
+7F2668C4 GunFlashInit
+7F266B20 NewGunFlash            # its picture is "socom_f_msk"

@@ -1,0 +1,7 @@
+7F457308 ShotTracersFire
+7F457450 ShotTracersUpdate
+7F4576C4 ShotTracersEnd
+7F457710 ShotTracersMessage
+7F4577A0 ShotTracersInit
+7F457AC8 NewShotTracers         # made by ShotFlashInit
+7F497F50 kPictures

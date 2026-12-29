@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "AuroraFill": "the game reads the Prim's pointers before it looks whether there is anything to fill, clang after that; it is always there (AuroraInit)"
+ }
+}

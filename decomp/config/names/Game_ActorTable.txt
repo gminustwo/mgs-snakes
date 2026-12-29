@@ -1,0 +1,9 @@
+7F0243B8 ActorTableClear
+7F0243D8 ActorTableClearAgain
+7F0243F8 ActorTableLength
+7F024424 ActorTableInit
+7F02445C ActorTableFind         # (name): what the script's "chara" and "command" call
+7F46E640 gAllActors
+7F4703E0 sNoActors
+805575F8 gActorTableCount
+805575FC gActorTable

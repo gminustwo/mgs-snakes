@@ -1,0 +1,18 @@
+7F32DEEC MagazinesHit
+7F32DF6C MagazineTargetHit
+7F32E090 Complain                 # a copy of the header's
+7F32E0E4 MagazinesMakeSpot
+7F32E150 MagazinesScatterFirst
+7F32E194 BoxToTarget
+7F32E2C8 MagazineMakeTarget
+7F32E3BC MagazinesMakeTarget
+7F32E4B0 MagazinesFindBoxes
+7F32E514 MagazinesMakeDust
+7F32E668 MagazinesMakePages
+7F32E6A8 MagazinesMake
+7F32EC40 MatrixMoveBy             # a copy of the header's
+7F32EC80 MatrixTurnZY             # a copy of the header's
+7F32ED64 ObjectUseTextures
+7F32ED98 IntsToVec4
+7F32EDEC IntsToFloat
+7F32EE1C IntToFloat

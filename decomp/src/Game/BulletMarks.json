@@ -1,0 +1,6 @@
+{
+ "differs": {
+  "BulletMarksMakePrim": "a pointer is read before it is known whether it is needed: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. Its one caller has just looked whether the prim is there",
+  "BulletMarksHit": "a pointer is read before the function finds that it has nothing to do: the game reads it always, clang only where it is used, which shows only with a made-up pointer to nowhere. What it reads there is used only behind the same tests in both"
+ }
+}

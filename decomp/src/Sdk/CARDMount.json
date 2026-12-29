@@ -1,0 +1,4 @@
+{"mwcc": ["-O4,p", "-inline", "auto", "-d", "LONG_WORDS"], "flags": ["-DLONG_WORDS"],
+ "differs": {
+  "CARDUnmount": "clang calls CARDDoUnmount where the game's compiler expanded it; the same code runs"
+ }}

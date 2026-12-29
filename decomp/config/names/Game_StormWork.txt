@@ -1,0 +1,26 @@
+7F38A200 SnakeIsGone
+7F38A258 IsInBox
+7F38A2D4 PlaceOnMapOf             # a zone as a place on the map of another place; StormHunt.c and StormTools.c have copies (PlaceOfZone)
+7F38A420 MayRoll
+7F38A4A0 ClearFlag40
+7F38AC3C BeginStep15
+7F38ACF4 BeginStep5B
+7F38AE14 BeginStepE
+7F38AE4C BeginDodge
+7F38AEE0 BeginStep3D
+7F38AF70 GoesToWait
+7F38AFC8 KeepStep
+7F38B3A0 WallIsThere
+7F38B7FC SnakeIsRight
+7F38B83C PlaceIsTaken
+7F38BD64 DangerFor
+7F38BF14 IsBroken  # returns 0
+7F38C03C ComesRound
+7F38C468 SnakeLooksAway
+7F38C848 LetsFirstShoot
+7F38CD30 Random
+7F38D048 IsInWay
+7F38D0D0 NextIsInWay
+7F38D1B8 IsNearSnake
+7F38D6F4 GoesDown
+7F38D784 AimInRow

@@ -1,0 +1,4 @@
+801EDEA0 sErrorBuffer
+801EDFA0 sOutBuffer
+801EE0A0 sInBuffer
+801DEA68 gStdFiles              # defined here with its contents

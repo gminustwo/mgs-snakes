@@ -1,0 +1,32 @@
+7F09EFAC GenomeListen
+7F09F00C GenomeHear
+7F09F034 GenomeNotice
+7F09F0F0 GenomeLook
+7F09F1D0 GenomeAct
+7F09F230 GenomeMark
+7F09F294 AngleSideAny
+7F09F2D4 GenomeHoldAim
+7F09F2EC GenomeIsReady          # guess: begins to aim when the orders say so
+7F09F32C GenomeStands
+7F09F430 GenomeWalks
+7F09F5B0 GenomeAims
+7F09F758 GenomeShoots
+7F09F834 GenomeSprays           # turns to both sides while he shoots
+7F09F93C GenomeKicks            # these two: guesses from the motions and sounds
+7F09FA68 GenomeHits
+7F09FB74 GenomeShootsOnce
+7F09FC10 GenomeRunActs
+7F09FE88 GenomeAttack           # by the motion: which part of his body hits
+7F0A005C GenomeLean
+7F0A00B0 GenomeFire
+7F0A0224 GenomeSetMotion
+7F475E98 sMotions
+7F475EF8 sKicks
+7F475EFC sHits
+7F475F00 sAstray
+7F475F04 sMuzzle
+7F475F14 sBarrel
+7F475F24 sKickPush
+7F475F34 sKickSize
+7F475F44 sKickSizeWide
+7F475F58 gGenomeLookLength      # 4000: the length of his view on the radar

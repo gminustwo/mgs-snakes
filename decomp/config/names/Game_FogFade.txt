@@ -1,0 +1,9 @@
+7F1DE85C FogFadeUpdate
+7F1DEA58 FogFadeEnd
+7F1DEA68 FogFadeInit
+7F1DEAB4 FogFadeSet                 # (actor, red, green, blue, time, start, end)
+7F1DEBB0 FogFadeBegin
+7F1DEC28 NewFogFade                 # (red, green, blue, time, start, end); called by FogCommandSet
+8057EF90 sFade
+8057EF94 gFogIsOn
+8057EF98 gFogIsOff

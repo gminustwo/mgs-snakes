@@ -1,0 +1,11 @@
+# Who answers at a frequency of the codec: src/Game/CodecCalls.c
+7F193688 CodecCallsClear
+7F1936C0 CodecCallsReset
+7F1936E0 CallFind
+7F19373C CallSet
+7F1937B0 CodecCallSet
+7F1937E8 CodecCallSetFirst
+7F193820 CodecCallFind          # looks into sFirst, then sUsual
+805730F8 sFirst
+805731B8 sUsual
+7F47CF40 sLists

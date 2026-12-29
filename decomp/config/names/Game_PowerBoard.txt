@@ -1,0 +1,10 @@
+7F34BDA8 PowerBoardSmoke
+7F34BFC4 PowerBoardShow
+7F34C3E0 PowerBoardMessages       # 0: the show starts
+7F34C458 PowerBoardHit            # what its target calls
+7F34C51C PowerBoardUpdate
+7F34C5F4 PowerBoardEnd
+7F34C634 PowerBoardInitTarget
+7F34C758 PowerBoardInit
+7F34C938 NewPowerBoard            # guess; in the table of all actors, 98DA67
+7F469D98 kPath

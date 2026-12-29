@@ -1,0 +1,8 @@
+7F406998 StarFlashUpdate         # set by NewStarFlash
+7F406B58 StarFlashEnd            # the same
+7F406B8C StarFlashInit
+7F406FA8 Random01                # Engine/Math.h
+7F406FF0 Random                  # Engine/Math.h
+7F407014 StarFlashMakeVertices
+7F407438 StarFlashMakePrim
+7F4074C8 NewStarFlash            # its picture is Game/ShotStreaks.c's

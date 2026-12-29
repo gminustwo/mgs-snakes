@@ -1,0 +1,38 @@
+7F0ACF64 FightPlaceGuard
+7F0ACF9C FightNextState          # the script's command 0xD4717C
+7F0ACFEC FightSetLeast
+7F0ACFFC FightPlaceSnake
+7F0AD2B8 FightTell
+7F0AD304 FightShake
+7F0AD370 FightFindZone
+7F0AD450 FightSort
+7F0AD580 FightRefill
+7F0AD6A4 FightLowerAlarm
+7F0AD704 FightAlarmStep
+7F0AD850 FightSoldiers
+7F0AD920 FightWatchSnake
+7F0AD98C FightSetAlert
+7F0AD9A0 FightRunState
+7F0ADF90 JailFightUpdate
+7F0ADFF8 JailFightEnd
+7F0AE048 JailFightInit
+7F0AE258 FightMakeSoldiers
+7F0AE2BC NewJailFight            # the script's actor 0x38E51B
+7F0AE32C FightReadVoices
+7F0AE3AC FightSpeak
+7F0AE54C FightReadScripts
+7F4780D8 sGuardAt
+7F4780E8 sShake
+7F4780EC sShake2
+7F4780F0 sRanges
+805594D0 sWork
+805594D4 sWordWait
+805594D8 sSnakeMap
+805594DC sSnakeAt
+805594E4 sSnakePlace
+805594E8 sFight
+80559648 sAlarm
+80559654 sWork2
+80559658 sShakes
+7F0AE45C ScriptReadTexts       # both the same code as ScriptReadInts (Engine/Script.h): the texts' numbers here and in JeepGarage,
+7F0AE4AC ScriptReadVoices      # the voices'

@@ -1,0 +1,2 @@
+7F25664C SnakeHandsUpdate
+80580008 sFired                 # fn_7F2568E4 sets it

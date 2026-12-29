@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "TakePacked": "for a figure without bones clang leaves out reading the first bone's head, whose value is not used then; it shows only with a made-up block at NULL: SceneReadPackedPoses, the only caller, gives a place inside the block it reads"
+ }
+}

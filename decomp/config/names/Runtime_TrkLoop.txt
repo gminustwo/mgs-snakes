@@ -1,0 +1,2 @@
+800072CC TrkMainLoop            # from Red Two (Sdk/TrkLoop): the same order of the same calls
+8027DF80 gTrkInputPending       # where the driver notes that the other side sent something

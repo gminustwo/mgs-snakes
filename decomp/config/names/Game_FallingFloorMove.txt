@@ -1,0 +1,18 @@
+7F339B3C FloorPlace
+7F339CA4 FloorHingeAt
+7F339D24 FloorLift
+7F339DB0 FloorMove                # by the state
+7F339E40 FloorLand
+7F339EF0 TurnToFlat
+7F339F90 FloorLandStart
+7F339FD4 FloorFall
+7F33A10C FloorFallStart
+7F33A1A8 Random                   # a copy of the header's
+7F33A1CC FloorHang
+7F33A2CC Halve
+7F33A2F4 FloorHangStart
+7F33A45C FloorSink
+7F33A6D4 RandomBothWays           # a copy of the header's
+7F33A72C FloorSinkStart
+7F33A7B8 FloorReset
+7F48E6D0 sHangTurns

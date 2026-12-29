@@ -1,0 +1,12 @@
+7F1B7D88 VtrMessage
+7F1B7EE4 VtrDrawTime
+7F1B8030 VtrDrawCamera
+7F1B8190 VtrDrawPlay
+7F1B8224 VtrDrawStop
+7F1B82B8 VtrDrawEject
+7F1B834C VtrUpdate
+7F1B8398 VtrEnd
+7F1B83C4 VtrInit
+7F1B84C0 NewViewVTRDisplay      # its own name, in the message "NewViewVTRDisplay print"
+7F47E668 sTape
+80575830 sEye

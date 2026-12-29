@@ -1,0 +1,7 @@
+# A matrix that sways and trembles, for the codec's faces: src/Game/CodecSway.c
+7F196078 SinFolded
+7F196110 SwayMakeMatrix
+7F19615C SwayUpdate
+7F196440 SwayEnd
+7F196444 SwayInit
+7F196534 NewCodecSway

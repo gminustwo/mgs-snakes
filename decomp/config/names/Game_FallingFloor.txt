@@ -1,0 +1,8 @@
+7F3395C0 Complain                 # a copy of the header's
+7F339614 FallingFloorEnd
+7F33967C FallingFloorUpdate
+7F339738 FallingFloorInit
+7F3399A4 ObjectUseTextures        # a copy of the header's
+7F3399D8 Random                   # a copy of the header's
+7F3399FC FallingFloorMessage
+7F339A6C NewFallingFloor        # by its own messages

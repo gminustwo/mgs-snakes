@@ -1,0 +1,7 @@
+7F3ED994 FlareJetUpdate
+7F3EDCA8 FlareJetEnd
+7F3EDCE4 FlareJetMakePrim
+7F3EDFF8 FlareJetInit
+7F3EE0A0 FlareJetMessage
+7F3EE168 NewFlareJet
+7F494238 sSizes

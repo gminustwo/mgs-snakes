@@ -1,0 +1,1 @@
+{"mwcc": ["-O4,p", "-opt", "nopeephole,noschedule", "-fp_contract", "on", "-pool", "off", "-inline", "off", "-sdata", "0", "-sdata2", "0"], "args": {"CopyPlane": {"3": [0, 100], "4": [0, 12], "5": [0, 64]}}}

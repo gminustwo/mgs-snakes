@@ -1,0 +1,4 @@
+7F1A8B0C StutterUpdate
+7F1A8BB8 StutterEnd
+7F1A8BC8 StutterInit
+7F1A8BF0 NewStutter              # made by 7F1AF460 from a list of things in a cutscene; what lbl_7F4932E0 does is a guess

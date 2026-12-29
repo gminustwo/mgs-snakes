@@ -1,0 +1,10 @@
+7F11CC58 StageSoundReset
+7F11CC74 StageSoundVolume      # read where voices get their volume (7F34DCA0)
+7F11CCA4 StageSoundReadMessages
+7F11CD84 StageSoundFollowSnake
+7F11CED8 StageSoundUpdate
+7F11CF0C StageSoundEnd
+7F11CF60 StageSoundInit
+7F11CFE0 NewStageSound         # in a table of what scripts can make
+80570A58 sLevel
+80570A5C sMode

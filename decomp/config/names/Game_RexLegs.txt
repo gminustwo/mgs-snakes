@@ -1,0 +1,17 @@
+7F0846C4 RexTaskInit
+7F084734 RexTaskWant
+7F08476C RexTaskRun
+7F084844 PoseToParents         # a guess: from the motion's turns to those seen from each part's parent
+7F08491C PoseToWorld           # the other way round
+7F0849C8 PosePlaceParts
+7F084AFC RexBend
+7F084E84 RexLegsEnd
+7F084EBC RexLegsInit
+7F08562C LegTurnJoint
+7F0858CC RexBendLeg
+7F4752C8 sNothing
+7F4752D0 sLegParts
+7F4752F0 sLegParts2
+7F475310 sTries
+7F475314 sTries2
+7F475318 sHasLimits

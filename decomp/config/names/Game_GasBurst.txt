@@ -1,0 +1,5 @@
+7F1D0784 GasBurstUpdate         # set by NewGasBurst
+7F1D0950 GasBurstEnd            # the same
+7F1D0984 GasBurstFill
+7F1D0DC8 GasBurstInit
+7F1D0E4C NewGasBurst            # its picture is "bombgas6_alp"

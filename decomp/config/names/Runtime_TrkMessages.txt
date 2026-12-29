@@ -1,0 +1,16 @@
+80007784 TrkSend                # from Red Two (Sdk/TrkMessages), as the others
+800077C8 TrkReadU32s
+800078B8 TrkReadU8s
+80007950 TrkReadU64
+80007A38 TrkAppendU32s
+80007B34 TrkAppendU8s
+80007B9C TrkAppendU64
+80007C98 TrkRead
+80007D24 TrkAppend
+80007DC8 TrkSeek
+80007DF8 TrkClear
+80007E38 TrkFreeBuffer
+80007E9C TrkGetBuffer
+80007EC8 TrkTakeBuffer
+80007F90 TrkInitBuffers
+801E93F0 gTrkBuffers

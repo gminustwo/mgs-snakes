@@ -1,0 +1,6 @@
+7F35A690 FoamPatchesAdd
+7F35AAB0 FoamPatchesUpdate      # set by NewFoamPatches
+7F35B060 FoamPatchesEnd         # the same
+7F35B0A0 FoamPatchesMakePrim
+7F35B280 FoamPatchesInit
+7F35B368 NewFoamPatches         # guess: flat patches at the height of the water (80556DEC); called at 7F42EBA0, where something hits it

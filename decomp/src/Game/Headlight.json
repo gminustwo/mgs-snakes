@@ -1,0 +1,5 @@
+{
+ "differs": {
+  "HeadlightMakeVertices": "only for a made-up NULL: the game reads the Prim's pointers before it looks whether there is anything to fill, clang after that; its one caller has made sure of the Prim"
+ }
+}

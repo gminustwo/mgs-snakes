@@ -1,0 +1,4 @@
+80017AA4 atan
+80062FF0 kArc
+80063010 kArcRest
+80063030 kFactors

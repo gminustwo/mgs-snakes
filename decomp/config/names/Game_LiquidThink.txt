@@ -1,0 +1,59 @@
+# What Liquid decides in the fist fight on Rex: src/Game/LiquidThink.c. All names are guesses from what the code does.
+7F0D63C4 LiquidTakeGoal       # mGoal = the next place of his path
+7F0D640C LiquidTakeCorner     # mGoal = one of eight places
+7F0D6448 LiquidAtGoal         # (self, range) -> 1: there; else sets mWay
+7F0D64E8 QuarterOf            # (place) -> 0 to 3, -1
+7F0D6590 AreaOf               # (place) -> 0 to 4
+7F0D6600 CornerSide           # (corner, Snake's direction) -> 0, 1
+7F0D66CC CornerFrom0
+7F0D6740 CornerFrom1
+7F0D67B4 CornerFrom2
+7F0D6828 CornerFrom3
+7F0D689C CornerFrom4
+7F0D68C4 LiquidChooseCorner
+7F0D6984 PathNear
+7F0D6A08 IsAtEdge
+7F0D6A70 LiquidTaunt          # (self, 0 or 1): the next line of a list
+7F0D6BC8 LiquidTalkHurt
+7F0D6FC8 LiquidTalkWeak
+7F0D71C0 LiquidHitHurt        # 1: he was hit
+7F0D7288 LiquidHitStrong
+7F0D7310 LiquidHitWeak
+7F0D9668 LiquidWatchHurt      # mState 1
+7F0D96D4 LiquidWatchStrong
+7F0D9740 LiquidWatchWeak
+7F0D97C0 LiquidEndHurt        # mState 6
+7F0D9804 LiquidEndStrong
+7F0D9848 LiquidEndWeak
+7F0D988C LiquidWalkHurt       # mState 3
+7F0D9910 LiquidWalkStrong
+7F0D9954 LiquidWalkWeak
+7F0D99C0 LiquidNearHurt       # mState 2
+7F0D9A58 LiquidNearStrong
+7F0D9AF4 LiquidNearWeak
+7F0D9B60 LiquidDownHurt       # mState 4
+7F0D9B90 LiquidDownStrong
+7F0D9BC0 LiquidDownWeak
+7F0D9BF0 LiquidAttackHurt     # mState 5
+7F0D9CA8 LiquidAttackStrong
+7F0D9D60 LiquidAttackWeak
+7F0D9E18 LiquidPhaseHurt      # mPhase 2, the second one
+7F0D9EB4 LiquidPhaseStrong    # mPhase 3, the first one
+7F0D9F3C LiquidPhaseWeak      # mPhase 4, the last one
+7F0D9FD8 LiquidThink
+7F0DA1F4 LiquidCameraSet
+7F4791E8 sPaths
+7F479268 sPathsBack
+7F4792E8 sCorners
+7F479368 sTauntLines
+7F479378 sWatchLines
+80561910 sTaunt
+80561914 sWatch
+80561918 sTalkTime
+8056191C sSaidFirst
+80561920 sSaidHang
+80561924 sSaidFell
+80561928 sTalkHits
+8056192C sSnakeStood
+80561930 sSnakeStood2
+80561934 sSnakeStood3

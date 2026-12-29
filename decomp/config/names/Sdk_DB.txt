@@ -1,0 +1,7 @@
+80024F44 DBInit
+80024F6C DBExceptionDestinationAux
+80024FB4 DBExceptionDestination     # from Red Two (Sdk/DB)
+80024FC4 DBIsExceptionMarked
+80024FE0 DBPrintf
+8027E0D8 sInterface
+8027E0DC sVerbose

@@ -1,0 +1,3 @@
+7F1B2A38 fn_7F1B2A38
+7F1B2DF0 SceneBodyFadeStart       # calls NewSceneBodyFade
+7F1B2EAC fn_7F1B2EAC

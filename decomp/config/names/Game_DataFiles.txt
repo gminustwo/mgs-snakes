@@ -1,0 +1,2 @@
+7F0FEDBC DiscCloseAll                   # DiscClose for a list as DiscOpenAll has it
+7F0FEE10 DataFilesInit                  # DiscReaderStart, DiscOpenAll, the list of the stages, the streams' semaphore

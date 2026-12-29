@@ -1,0 +1,5 @@
+7F1D1F40 BloodMistGoBy
+7F1D2020 BloodMistUpdate        # set by fn_7F1D2598
+7F1D2284 BloodMistEnd           # the same
+7F1D22B8 BloodMistFill
+7F1D249C BloodMistInit          # its picture is "chi01_alp"

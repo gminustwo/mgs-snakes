@@ -1,0 +1,7 @@
+7F0E9B3C GuardSetFunc
+7F0E9B4C GuardSetFuncStop
+7F0EAB94 GuardActsRun
+7F479C90 sHeldAt                # 34, 65, 223: seen from who holds him
+7F479CA0 sBehind                # 0, 0, 1000
+7F479CCC sJerks                 # angles by GuardActs.mJerk
+7F479CD8 sFarAway               # a million millimeters

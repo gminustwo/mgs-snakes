@@ -1,0 +1,5 @@
+7F25A384 SparkSplashUpdate
+7F25A564 SparkSplashEnd
+7F25A598 SparkSplashMakePrim
+7F25A894 SparkSplashInit
+7F25A968 NewSparkSplash       # made by a missile's explosion and a piece that flies off: orange lines, whatever its texture's name says

@@ -1,0 +1,5 @@
+8001EFA4 DrawText                # letters from OSGetFontTexel into the screen's memory
+8001F380 SetUpPicture            # VIConfigure
+8001F47C OSFatal                 # shows a text and never returns
+8001F5D0 ShowFatal               # on a stack of its own
+801EE4F8 sFatal

@@ -1,0 +1,27 @@
+7F025AC4 IsFar                   # any of x, y, z differs by more than 64
+7F025B5C BlendStep               # counts the blend's frames, ends it when it is there
+7F025BD4 BlendCut                # kind 0
+7F025C1C BlendBy4                # kind 1
+7F025C9C BlendBy8                # kind 2
+7F025D1C BlendBy16               # kind 3
+7F025D9C BlendIn                 # kind 4: there after the frames given
+7F025E7C BlendAround             # kind 8
+7F026010 BlendTurning            # kind 9
+7F026180 BlendToEye              # kind 5 of the way in; which one is the first person's is a guess
+7F026430 BlendFromEye            # kind 6 of the way out
+7F026AC0 CameraSet
+7F026B70 ViewGoOn                # clears the bit that keeps CameraUpdate from handling the view
+7F026BB8 ViewStop
+7F026BE4 VecClamp                # x, y, z
+7F026C50 ClampF
+7F026C6C VecClampAround
+7F026E24 CameraPlaceTarget       # from eye, angles and distance
+7F026EBC CameraSetKind           # mHeld and mFlags
+7F026EC8 CameraSetEyeBounds
+7F026EFC CameraSetTargetBounds
+7F026F30 CameraSetAngles
+7F026F4C CameraSetDistance
+7F026F54 CameraSetZoom
+7F026FF8 CameraCopyPose
+805576F0 gBlendDistance
+805576F4 gBlendAngles

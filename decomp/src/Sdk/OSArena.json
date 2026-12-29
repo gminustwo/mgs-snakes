@@ -1,0 +1,6 @@
+{
+ "mwcc": ["-O4,p", "-inline", "auto"],
+ "differs": {
+  "OSAllocFromArenaLo": "the game's compiler put OSGetArenaLo and OSSetArenaLo into it, clang calls them; the same code runs"
+ }
+}

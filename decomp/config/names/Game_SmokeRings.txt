@@ -1,0 +1,6 @@
+7F25B704 SmokeRingsGo
+7F25B724 SmokeRingsUpdate
+7F25B74C SmokeRingsEnd
+7F25B750 SmokeRingsInit
+7F25B8C0 SmokeRingsNew
+7F25B9FC NewSmokeRings        # the exhaust of a Nikita missile (Game/Nikita.c)

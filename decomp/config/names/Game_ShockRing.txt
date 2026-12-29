@@ -1,0 +1,7 @@
+7F0CA924 ShockRingPlace         # the band's corners around 0, 0, 0
+7F0CAC00 ShockRingMakeVertices
+7F0CAD74 ShockRingSetAlpha
+7F0CADA8 ShockRingMoveTo        # adds the place to all points
+7F0CAE7C ShockRingUpdate
+7F0CAF94 ShockRingEnd
+7F0CAFB8 ShockRingInit

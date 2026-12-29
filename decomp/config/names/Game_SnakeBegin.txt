@@ -1,0 +1,2 @@
+7F29AE08 SnakeTakeButtons      # begins what the player's buttons ask for: the weapon, a blow, a grip
+7F29B1E0 SnakeRefuseSound

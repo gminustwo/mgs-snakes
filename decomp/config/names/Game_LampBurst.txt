@@ -1,0 +1,11 @@
+7F32B594 LampBurstEnd
+7F32B5DC LampBurstMoveLines
+7F32B6C0 LampBurstMoveSplinters
+7F32B91C LampBurstUpdate
+7F32B96C LampBurstColor
+7F32B9D0 LampBurstInit
+7F32BE28 Random
+7F32BE4C RandomBothWays
+7F32BEA4 NewLampBurst        # Game/ShotLamps.c makes it when a lamp is hit
+7F48DB40 sLargeSplinter
+7F48DB70 sSmallSplinter

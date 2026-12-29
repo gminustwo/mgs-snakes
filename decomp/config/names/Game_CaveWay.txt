@@ -1,0 +1,6 @@
+7F43D3B8 CaveWayBegin           # the same as fn_7F056DE8 in Game/AllyWay.c
+7F43D454 CaveWaySetGoal
+7F43D4BC CaveWaySetGoalSnake
+7F43D4F4 CaveWayLeft
+7F43D560 CaveWayIsNear
+7F43D5A0 CaveWayTurn

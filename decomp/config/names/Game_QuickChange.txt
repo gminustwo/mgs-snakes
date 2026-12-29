@@ -1,0 +1,16 @@
+7F1A0ED8 WeaponQuickChange       # no direct caller; swaps gState->mWeapon and +0x13A
+7F1A10A0 ItemQuickChange
+7F1A11E0 WeaponSelect
+7F1A1248 ItemSelect
+7F1A12B0 WeaponCheck
+7F1A1410 ItemCheck
+7F1A152C ItemShowHelp            # TextGet's kind 2
+7F1A1584 WeaponShowHelp          # kind 1
+8058092C gWeaponChanged
+80580930 gItemChanged
+80580978 gWeaponsBarred          # with 80580988 what 7F28F1FC tests before a weapon may be taken
+80580980 gItemsBarred
+80580988 gWeaponFlagsBarred
+8058098C gItemFlagsBarred
+80580990 gWeaponsBarred2
+80580998 gItemsBarred2

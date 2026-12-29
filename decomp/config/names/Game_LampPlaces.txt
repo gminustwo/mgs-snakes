@@ -1,0 +1,1 @@
+7F1F8534 LampPlaceAdd             # (place): the lamps of Game/FarLamps.c and Game/ShotLamps.c call it for each of theirs
