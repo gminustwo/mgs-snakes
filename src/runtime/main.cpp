@@ -519,15 +519,12 @@ static std::string moduleOffset(const void* a) {
     return text;
 }
 
-// The host call stack, symbolized from the PDB if it is there, else as module + offset (fatal errors only).
-void printHostStack(FILE* f, int skip) {
-    void* frames[48];
-    const USHORT n = CaptureStackBackTrace(DWORD(skip + 1), 48, frames, nullptr);
+// Return addresses, symbolized from the PDB if it is there, else as module + offset (fatal errors only).
+static void printFrames(FILE* f, void* const* frames, int n) {
     const HANDLE proc = GetCurrentProcess();
     SymSetOptions(SYMOPT_UNDNAME | SYMOPT_DEFERRED_LOADS);
     SymInitialize(proc, nullptr, TRUE);  // fails harmlessly if the profiler already did it
-    fprintf(f, "host call stack (thread %lu):\n", GetCurrentThreadId());
-    for (USHORT i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         alignas(SYMBOL_INFO) char buf[sizeof(SYMBOL_INFO) + 256];
         auto* si = reinterpret_cast<SYMBOL_INFO*>(buf);
         si->SizeOfStruct = sizeof(SYMBOL_INFO);
@@ -549,9 +546,60 @@ void printHostStack(FILE* f, int skip) {
     }
 }
 
+// The host call stack.
+void printHostStack(FILE* f, int skip) {
+    void* frames[48];
+    const int n = CaptureStackBackTrace(DWORD(skip + 1), 48, frames, nullptr);
+    fprintf(f, "host call stack (thread %lu):\n", GetCurrentThreadId());
+    printFrames(f, frames, n);
+}
+
+// The place of an exception and its callers, from the registers it left. A frame that does not look like one ends the walk.
+static int crashStack(const CONTEXT& at, void** frames, int most) {
+    CONTEXT c = at;
+    int n = 0;
+    __try {
+        while (n < most && c.Rip) {
+            frames[n++] = reinterpret_cast<void*>(c.Rip);
+            DWORD64 image = 0;
+            if (PRUNTIME_FUNCTION fn = RtlLookupFunctionEntry(c.Rip, &image, nullptr)) {
+                void* data = nullptr;
+                DWORD64 establisher = 0;
+                RtlVirtualUnwind(UNW_FLAG_NHANDLER, image, c.Rip, fn, &c, &data, &establisher, nullptr);
+            } else {  // a leaf: the return address is on top of the stack
+                c.Rip = *reinterpret_cast<const DWORD64*>(c.Rsp);
+                c.Rsp += 8;
+            }
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    return n;
+}
+
 static LONG WINAPI onHostCrash(EXCEPTION_POINTERS* ep) {
-    fprintf(stderr, "\nFATAL: host exception %08lX at %p (%s)\n", ep->ExceptionRecord->ExceptionCode,
-            ep->ExceptionRecord->ExceptionAddress, moduleOffset(ep->ExceptionRecord->ExceptionAddress).c_str());
+    static volatile LONG reporting = 0;  // (another thread's crash while this one is written: only the first)
+    if (InterlockedExchange(&reporting, 1)) Sleep(INFINITE);
+    const EXCEPTION_RECORD& r = *ep->ExceptionRecord;
+    fprintf(stderr, "\nFATAL: host exception %08lX at %p (%s)\n", r.ExceptionCode, r.ExceptionAddress,
+            moduleOffset(r.ExceptionAddress).c_str());
+    if (r.ExceptionCode == EXCEPTION_ACCESS_VIOLATION && r.NumberParameters >= 2)
+        fprintf(stderr, "%s address %016llX\n",
+                r.ExceptionInformation[0] == 1 ? "writing" : r.ExceptionInformation[0] == 8 ? "running" : "reading",
+                (unsigned long long)r.ExceptionInformation[1]);
+    PWSTR name = nullptr;
+    const bool named = SUCCEEDED(GetThreadDescription(GetCurrentThread(), &name)) && name && *name;
+    fprintf(stderr, "thread %lu%s%ls\n", GetCurrentThreadId(), named ? ": " : "", named ? name : L"");
+#ifdef _M_X64
+    const CONTEXT& c = *ep->ContextRecord;
+    fprintf(stderr,
+            "  rax=%016llX rbx=%016llX rcx=%016llX rdx=%016llX\n  rsi=%016llX rdi=%016llX rbp=%016llX rsp=%016llX\n"
+            "  r8 =%016llX r9 =%016llX r10=%016llX r11=%016llX\n  r12=%016llX r13=%016llX r14=%016llX r15=%016llX\n",
+            c.Rax, c.Rbx, c.Rcx, c.Rdx, c.Rsi, c.Rdi, c.Rbp, c.Rsp, c.R8, c.R9, c.R10, c.R11, c.R12, c.R13, c.R14, c.R15);
+    void* frames[48];
+    const int n = crashStack(c, frames, 48);
+    fprintf(stderr, "host call stack:\n");
+    printFrames(stderr, frames, n);
+#endif
     if (g_trace) printTraceRing(stderr, 40);
     quit(3);
     return EXCEPTION_EXECUTE_HANDLER;
