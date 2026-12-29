@@ -93,11 +93,14 @@ def work(root, scratch, unit, conf, runs, seconds, part, parts, plain=False, onl
             e.engNative(0, 0)
             for our, game in self.mine.items():
                 e.engNative(our, game)
+            room = self.obj.room        # how long our constants are isn't known here: an empty text is compared as one
+            self.obj.room = lambda v: 1 if v >= bench.OURS + at and not self.clean[v - bench.OURS] else room(v)
         bench.Bench.set_ours = set_ours
         run = bench.Bench.run
 
         def fresh(self, *args):
             self.e.e.engNativeStart()
+            self.e.put(0x800000F8, (162000000).to_bytes(4, 'big'))      # the console's clock: never 0 (64-bit divisions by 0 differ)
             return run(self, *args)
         bench.Bench.run = fresh
     if plain:       # the decompilation's own build of them for the console, in the interpreter
