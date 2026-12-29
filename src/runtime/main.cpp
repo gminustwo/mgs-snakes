@@ -1199,13 +1199,14 @@ int main(int argc, char** argv) {
         if (!strcmp(c, "host")) *static_cast<volatile int*>(nullptr) = 1;
     }
     discFindSecond();
-    // Disc at start (setting start_disc, GAME > GAMEPLAY; R2_BOOT_DISC2 in tests): disc 2 when its
-    // image is found. The game asks for the other disc when it needs it (a save from disc 1, the story
-    // moving on) and the drive gets it by itself (hle DVDChangeDiskAsync).
-    if (envFlag("R2_BOOT_DISC2") || settings::get().startDisc == 2) {
-        if (discInsert(1)) logf("disc", "starting from disc 2 (%s)", envFlag("R2_BOOT_DISC2") ? "R2_BOOT_DISC2" : "the setting Disc at start");
-        else if (envFlag("R2_BOOT_DISC2")) fatal("R2_BOOT_DISC2: no disc 2 image");
-        else logf("disc", "Disc at start is disc 2, but no disc 2 image was found: starting from disc 1");
+    // Both discs found: one disc that holds all of the game, which never changes discs then. Only disc 1:
+    // the game asks for disc 2 near the middle of the story and the drive gets it by itself, once it is
+    // chosen (hle DVDChangeDiskAsync). R2_TWO_DISCS=1, R2_BOOT_DISC2=1 (tests): the discs one at a time.
+    if (envFlag("R2_BOOT_DISC2")) {
+        if (!discInsert(1)) fatal("R2_BOOT_DISC2: no disc 2 image");
+        logf("disc", "starting from disc 2 (R2_BOOT_DISC2)");
+    } else if (!envFlag("R2_TWO_DISCS")) {
+        discInsertBoth();
     }
     loadFst();
     Ctx* boot = nullptr;

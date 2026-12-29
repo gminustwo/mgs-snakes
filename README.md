@@ -32,8 +32,7 @@ updates itself from the compat downloads.
 > Status: playable on Windows, Linux (also as an AppImage for the Steam Deck) and macOS, with
 > sound, widescreen and ultrawide, the port's menu, cheats, save states, texture packs, Discord
 > Rich Presence and RetroAchievements; the Android build is experimental (see below). Played
-> through disc 1 and into disc 2 (the change of discs works in play); disc 2 has had less
-> testing.
+> through disc 1 and into disc 2; disc 2 has had less testing.
 
 ## What's in it
 
@@ -41,8 +40,9 @@ The port's menu opens with F1, or Back + Start on a controller in play (Back alo
 play the game holds still while it is open (GAME > "Pause in this menu"), and its first rows are
 the quick ones: resume, the save state slot, save and load.
 
-- **Both discs.** The game changes to disc 2 by itself when the story gets there: no swapping, no
-  menus. GAME > "Disc at start" boots straight from disc 2.
+- **No disc changes.** The game has both of your discs as one: it never asks for a disc, and the
+  "insert disc 2" screen is gone. (With only disc 1 chosen it plays up to where the original asks
+  for disc 2, and goes on once you choose it.)
 - **Languages.** GAME > "Language" shows the game's text and subtitles in English, French,
   German, Italian, Spanish or Japanese on any release (the discs all carry them; the USA release
   hides its others). The voices are English.

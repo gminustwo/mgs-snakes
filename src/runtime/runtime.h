@@ -178,6 +178,11 @@ bool discReadFileData(const std::string& path, std::string& out, std::string& er
 int discNumber();                  // the disc in the drive (0 = disc 1, 1 = disc 2)
 std::string discPath(int number);  // that disc's image, "" if not known
 bool discInsert(int number);       // that disc into the drive (false: no image for it)
+// Both discs as one in the drive (boot.cpp, src/common/disc_merge.h): the game never changes discs
+bool discInsertBoth();             // (false: an image is missing or damaged)
+bool discBoth();                   // it is in the drive
+u32 discDemoShift();               // sectors from disc 1's demo.dat to disc 2's in it (0: not that disc)
+const std::vector<std::string>& discSecondStages();  // the stages only disc 2 has
 std::string discSecondProblem(const std::string& path);  // "" if the image is disc 2, else why not
 // the other disc of the set next to the image at path (number 0 = disc 1): the same name with the
 // digit changed, else any image of that disc in the folder; "" if none

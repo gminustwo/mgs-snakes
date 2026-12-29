@@ -3,10 +3,11 @@
 // The game finds its files through the disc's FST (file system table: each file's offset on the
 // disc and its length), which it reads from the disc like any other data - at boot, and again
 // when the disc changes. A replaced file's FST entry is rewritten as the FST is read: its offset
-// moves past the end of the disc (from kVirtualBase, where no disc has data) and its length becomes
+// moves past the end of the disc (from Overlay::base, where the disc has no data) and its length becomes
 // the replacement's, and reads there are served from the mod's file. The rest of the disc is read
 // as it is. So the game, the SDK's DVD library and the port's fast loading all see one disc with
-// the mods' files in it, of any size.
+// the mods' files in it, of any size. With both discs as one (src/common/disc_merge.h) the mods' stage.dat
+// and demo.dat are in that already (fileOfMods): the discs have files of their own there.
 #include "file_mods.h"
 
 #include <algorithm>
@@ -17,6 +18,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <set>
 
 #include "../common/disc_image.h"
 #include "mods.h"
@@ -28,7 +30,7 @@ namespace {
 
 namespace fs = std::filesystem;
 
-constexpr u64 kVirtualBase = 0x60000000ull;  // 1.5 GiB: past the end of any GameCube disc (1.36 GiB)
+constexpr u64 kVirtualBase = 0x60000000ull;  // 1.5 GiB: past the end of any GameCube disc (1.36 GiB); both as one end later
 constexpr u32 kAlign = 0x8000;
 
 struct ModFolder {
@@ -51,6 +53,7 @@ struct Replaced {
 struct Overlay {
     const disc::Image* img = nullptr;  // the image it was built for
     u64 imgSize = 0;
+    u64 base = kVirtualBase;          // where the mods' files start
     bool built = false;
     u32 fstOff = 0;
     std::vector<u8> fst;              // the FST as the game gets it
@@ -140,6 +143,7 @@ void build(Overlay& o, disc::Image& img, int number) {
     o = {};
     o.img = &img;
     o.imgSize = img.size();
+    o.base = std::max(kVirtualBase, (o.imgSize + kAlign - 1) / kAlign * kAlign);
     o.built = true;
     if (!anyOn()) return;
     u8 hdr[0x440];
@@ -175,7 +179,9 @@ void build(Overlay& o, disc::Image& img, int number) {
         else entries[lower(path)] = i, paths[i] = path;
     }
     // each disc file the first mod (by name) has
-    u64 voff = kVirtualBase;
+    u64 voff = o.base;
+    size_t joined = 0;
+    std::set<std::string> taken;
     size_t left = 0;
     std::vector<std::string> leftNames;
     std::vector<size_t> perMod(s_mods.size(), 0);
@@ -192,6 +198,11 @@ void build(Overlay& o, disc::Image& img, int number) {
             if (o.byPath.count(rel)) {
                 logf("mods", "%s in %s is also in %s: %s's is used", rel.c_str(), m.name.c_str(),
                      s_mods[o.files[o.byPath[rel]].mod].name.c_str(), s_mods[o.files[o.byPath[rel]].mod].name.c_str());
+                continue;
+            }
+            if (img.both() && (rel == "stage.dat" || rel == "demo.dat")) {
+                if (!taken.insert(rel).second) logf("mods", "%s in %s is also in another mod, whose file is used", rel.c_str(), m.name.c_str());
+                else joined++, perMod[k]++;
                 continue;
             }
             std::error_code ec;
@@ -212,12 +223,13 @@ void build(Overlay& o, disc::Image& img, int number) {
     std::string per;
     for (size_t k = 0; k < s_mods.size(); k++)
         if (perMod[k]) per += (per.empty() ? "" : ", ") + s_mods[k].name + " " + std::to_string(perMod[k]);
-    logf("mods", "disc %d: %zu files replaced by mods%s%s%s", number + 1, o.files.size(), per.empty() ? "" : " (",
+    const std::string disc = img.both() ? std::string("both discs") : "disc " + std::to_string(number + 1);
+    logf("mods", "%s: %zu files replaced by mods%s%s%s", disc.c_str(), o.files.size() + joined, per.empty() ? "" : " (",
          per.c_str(), per.empty() ? "" : ")");
     if (left) {
         std::string l;
         for (const auto& s : leftNames) l += (l.empty() ? "" : ", ") + s;
-        logf("mods", "disc %d: %zu files in mods are not on this disc and were left out (%s%s)", number + 1, left, l.c_str(),
+        logf("mods", "%s: %zu files in mods are not there and were left out (%s%s)", disc.c_str(), left, l.c_str(),
              left > leftNames.size() ? ", ..." : "");
     }
     s_replacing = perMod;
@@ -332,7 +344,7 @@ bool read(disc::Image& img, int number, u64 off, void* dst, u32 len) {
     bool ok = true;
     while (off < end) {
         u32 n;
-        if (off >= kVirtualBase) {
+        if (off >= o.base) {
             // the replaced file there (by offset), or zeros up to the next one
             auto it = std::upper_bound(o.files.begin(), o.files.end(), off, [](u64 a, const Replaced& r) { return a < r.voff; });
             const Replaced* r = it == o.files.begin() ? nullptr : &*(it - 1);
@@ -348,7 +360,7 @@ bool read(disc::Image& img, int number, u64 off, void* dst, u32 len) {
             n = u32(std::min<u64>(end, o.fstOff + o.fst.size()) - off);
             memcpy(d, o.fst.data() + (off - o.fstOff), n);
         } else {
-            u64 stop = std::min<u64>(end, kVirtualBase);
+            u64 stop = std::min<u64>(end, o.base);
             if (off < o.fstOff) stop = std::min<u64>(stop, o.fstOff);
             n = u32(stop - off);
             ok &= img.read(off, d, n);
@@ -357,6 +369,14 @@ bool read(disc::Image& img, int number, u64 off, void* dst, u32 len) {
         d += n;
     }
     return ok;
+}
+
+std::string fileOfMods(const std::string& path) {
+    std::lock_guard lk(s_mutex);
+    for (const ModFolder& m : s_mods)
+        if (m.on)
+            if (const auto it = m.files.find(lower(path)); it != m.files.end()) return u8str(it->second);
+    return {};
 }
 
 bool replacement(int number, const std::string& path, std::string& out) {
