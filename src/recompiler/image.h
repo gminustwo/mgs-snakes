@@ -178,6 +178,27 @@ struct Image {
         return true;
     }
 
+    // The program with its modules linked, as one DOL (tools/decomp.py reads the game's code and data from it).
+    // main.dol's sections keep their slots, a module's take the free ones.
+    std::vector<uint8_t> linkedDol() const {
+        std::vector<uint8_t> out = file;
+        auto put = [&](size_t o, uint32_t v) {
+            for (int k = 0; k < 4; k++) out[o + size_t(k)] = uint8_t(v >> (24 - 8 * k));
+        };
+        for (const auto& s : sections) {
+            if (s.name[0] != 'R') continue;
+            for (int i = s.text ? 0 : 7; i < (s.text ? 7 : 18); i++) {
+                const size_t sz = size_t(0x90 + i * 4);
+                if (out[sz] | out[sz + 1] | out[sz + 2] | out[sz + 3]) continue;
+                put(size_t(i) * 4, s.fileOff);
+                put(size_t(0x48 + i * 4), s.addr);
+                put(sz, s.size);
+                break;
+            }
+        }
+        return out;
+    }
+
     const Section* find(uint32_t a) const {
         for (auto& s : sections)
             if (a >= s.addr && a < s.end()) return &s;
