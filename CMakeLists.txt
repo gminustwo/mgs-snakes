@@ -339,6 +339,10 @@ set(R2_RUNTIME_SOURCES
     src/runtime/region.cpp
     src/common/disc_image.cpp
     src/common/disc_merge.cpp
+    src/common/cast_model.cpp
+    src/common/cast_files.cpp
+    src/common/cast_mgs2.cpp
+    src/common/cast_draw.cpp
     src/runtime/hw/musyx_dsp.cpp
     src/runtime/hw/ax_dsp.cpp
     src/runtime/log_writer.cpp
@@ -359,6 +363,7 @@ set(R2_RUNTIME_SOURCES
     src/runtime/hle_game.cpp
     src/runtime/game_text.cpp
     src/runtime/character_swap.cpp
+    src/runtime/characters.cpp
     src/runtime/fps_mode.cpp
     src/runtime/mods.cpp
     src/runtime/codes.cpp

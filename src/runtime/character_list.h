@@ -1,8 +1,11 @@
 // Play as another character (setting play_as; character_swap.cpp): the characters, each one of the
 // game's own gameplay models (21 bones, as Snake's: his moves fit them) and the stage.dat group it is
-// read from. The model's own header names its texture archive, which is read from the same group.
+// read from. The model's own header names its texture archive, which is read from the same group. After them those of Metal
+// Gear Solid 2 and 3, read from the player's own copy of those games (characters.cpp) and made into the same two files.
 #pragma once
 #include <cstdint>
+
+#include "../common/cast_mgs2.h"
 
 namespace rt::chars {
 
@@ -28,12 +31,16 @@ struct Character {
     const char* gear = nullptr;
     bool gearLinks = false;
     uint32_t gearModels[2] = {};
+    // another game's (kNone: this one's): what it is put together from there
+    cast::Game from = cast::Game::kNone;
+    cast::Wear wear[6] = {};
 };
 
 // (Disc 1's groups where there is a choice, as disc 1 is always there; area05a, area07a, area09a and area11a
 // are on disc 1 only, read from its image when disc 2 is in the drive. Not offered: the indoor soldier (in_door, 0x0A23E574) breaks the game's drawing
 // as the stealth camouflage comes off; the tuxedo (r_tux) has the very ids of Snake's own files. Wolf's parka is also there
 // bloodstained, 0x0A5292DF: the game's for her after the fight.)
+inline constexpr cast::Game kMgs2 = cast::Game::kMgs2;
 inline constexpr Character kList[] = {
     {"snake", "SOLID SNAKE", "", 0},
     {"meryl", "MERYL SILVERBURGH", "mrl_def", 0x0AF13930, {{0x79F80D, 0xF6172D, 0x03BF8E, 0x0E, 1.5f}}, "MerylGear", false, {0x595CEA}},
@@ -52,6 +59,45 @@ inline constexpr Character kList[] = {
     {"soldier_parka", "GENOME SOLDIER (PARKA)", "area08a", 0x0ADC0276},
     {"soldier_armor", "GENOME SOLDIER (HEAVY ARMOR)", "area07a", 0x0A914575, {}, "ArmorGear", true, {0xB12CDE, 0xB130DE}},
     {"soldier_hazmat", "GENOME SOLDIER (HAZMAT)", "area09a", 0x0A112BEC, {}, "HazmatGear", true, {0xB12CDE, 0x845C91}},
+    // Metal Gear Solid 2: the bodies of play where there is one, else those of its cutscenes ('e')
+    {.key = "mgs2_raiden", .label = "RAIDEN", .from = kMgs2, .wear = {{"rai_def_sh_mt"}, {"rai_hair_mh_mt", 'e'}}},
+    {.key = "mgs2_raiden_uniform", .label = "RAIDEN (GURLUKOVICH UNIFORM)", .from = kMgs2, .wear = {{"rai_gbs_sh_mt"}, {"rai_hair_mh_mt", 'e'}}},
+    {.key = "mgs2_raiden_ninja", .label = "RAIDEN (NINJA)", .from = kMgs2, .wear = {{"rai_nin_sh_mt"}, {"rai_nin_face_close"}}},
+    {.key = "mgs2_snake", .label = "SOLID SNAKE", .from = kMgs2, .wear = {{"sna_def_sh"}}},
+    {.key = "mgs2_snake_raincoat", .label = "SOLID SNAKE (RAINCOAT)", .from = kMgs2, .wear = {{"sna_coat_mh_mt", 'e'}}},
+    {.key = "mgs2_snake_tuxedo", .label = "SOLID SNAKE (TUXEDO)", .from = kMgs2,
+     .wear = {{"sna_txd_sh_mt"}, {"txd_oss_nin_sh_mt_stage_r_plt6_r", 't'}}},
+    {.key = "mgs2_snake_mgs1", .label = "SOLID SNAKE (1998)", .from = kMgs2, .wear = {{"sna_mgs1"}}},
+    {.key = "mgs2_pliskin", .label = "IROQUOIS PLISKIN", .from = kMgs2, .wear = {{"iro_def_sh_mt"}}},
+    {.key = "mgs2_otacon", .label = "OTACON", .from = kMgs2, .wear = {{"otc_def_sh_mt"}, {"otc_hair_mh", 'e'}, {"otc_glasses_mt"}}},
+    {.key = "mgs2_olga", .label = "OLGA GURLUKOVICH", .from = kMgs2, .wear = {{"org_def_sh_mt"}}},
+    {.key = "mgs2_olga_plant", .label = "OLGA GURLUKOVICH (BIG SHELL)", .from = kMgs2, .wear = {{"org_plant_sh_mt"}, {"org_plant_hair_mh", 'e'}}},
+    {.key = "mgs2_mr_x", .label = "MR. X", .from = kMgs2, .wear = {{"org_tng_sh_mt"}, {"org_tng_sld_mt"}}},
+    {.key = "mgs2_solidus", .label = "SOLIDUS SNAKE", .from = kMgs2, .wear = {{"sol_def_sh_mt"}, {"sol_mh_mt", 't'}}},
+    {.key = "mgs2_fortune", .label = "FORTUNE", .from = kMgs2, .wear = {{"for_def_sh_mt"}, {"for_hair_def_mh", 'e'}}},
+    {.key = "mgs2_fortune_coat", .label = "FORTUNE (COAT)", .from = kMgs2,
+     .wear = {{"for_coat_mh_mt", 'e'}, {"for_parts_coat_mh", 'e'}, {"for_parts_lsode_mh", 'e'}, {"for_parts_rsode_mh", 'e'}, {"for_hair_coat_mh", 'e'}}},
+    {.key = "mgs2_vamp", .label = "VAMP", .from = kMgs2, .wear = {{"vmp_naked_sh"}}},
+    {.key = "mgs2_vamp_coat", .label = "VAMP (COAT)", .from = kMgs2,
+     .wear = {{"vmp_coat_mh_mt", 'e'}, {"vmp_parts_coat_mh", 'e'}, {"vmp_hair_coat_mh_mt", 'e'}, {"vmp_hair_naked_mh_mt", 't'}}},
+    {.key = "mgs2_fatman", .label = "FATMAN", .from = kMgs2, .wear = {{"fat_def_sh_mt"}}},
+    {.key = "mgs2_ocelot", .label = "REVOLVER OCELOT", .from = kMgs2, .wear = {{"rev_plant_sh_mt"}}},
+    {.key = "mgs2_ocelot_tanker", .label = "REVOLVER OCELOT (TANKER)", .from = kMgs2, .wear = {{"rev_def_mh_mt", 'e'}}},
+    {.key = "mgs2_emma", .label = "EMMA EMMERICH", .from = kMgs2, .wear = {{"ema_def_sh_mt"}, {"ema_hair_mh", 'e'}, {"ema_glasses_sh_mt"}}},
+    {.key = "mgs2_rose", .label = "ROSEMARY", .from = kMgs2, .wear = {{"ros_def_mh_mt", 'e'}, {"ros_hair_b_mh_mt", 'e'}, {"ros_hair_fd_mh_mt", 'e'}}},
+    {.key = "mgs2_stillman", .label = "PETER STILLMAN", .from = kMgs2, .wear = {{"ptr_def_mh_mt", 'e'}}},
+    {.key = "mgs2_president", .label = "PRESIDENT JOHNSON", .from = kMgs2, .wear = {{"jam_def_sh_mt"}}},
+    {.key = "mgs2_ames", .label = "RICHARD AMES", .from = kMgs2, .wear = {{"ric_def_sh"}}},
+    {.key = "mgs2_dolph", .label = "SCOTT DOLPH", .from = kMgs2, .wear = {{"sco_def_light"}}},
+    {.key = "mgs2_sergei", .label = "SERGEI GURLUKOVICH", .from = kMgs2, .wear = {{"crg_def_mh_mt", 'e'}}},
+    {.key = "mgs2_meryl", .label = "MERYL SILVERBURGH", .from = kMgs2, .wear = {{"mrl_def_sh_mt"}, {"mrl_def_hair_mh", 'e'}}},
+    {.key = "mgs2_gurlukovich", .label = "GURLUKOVICH SOLDIER", .from = kMgs2, .wear = {{"gbs_def_mt"}}},
+    {.key = "mgs2_gurlukovich_tanker", .label = "GURLUKOVICH SOLDIER (TANKER)", .from = kMgs2, .wear = {{"gps_def_mt"}}},
+    {.key = "mgs2_tengu", .label = "ARSENAL TENGU", .from = kMgs2, .wear = {{"tng_high"}}},
+    {.key = "mgs2_heavy", .label = "HIGH-TECH SOLDIER", .from = kMgs2, .wear = {{"htc_def_mt"}}},
+    {.key = "mgs2_seal", .label = "NAVY SEAL", .from = kMgs2, .wear = {{"sel_def"}}},
+    {.key = "mgs2_marine", .label = "MARINE", .from = kMgs2, .wear = {{"us_def_1"}}},
+    {.key = "mgs2_genome", .label = "GENOME SOLDIER (VR)", .from = kMgs2, .wear = {{"gno_def"}}},
 };
 inline constexpr int kCount = int(sizeof kList / sizeof kList[0]);
 

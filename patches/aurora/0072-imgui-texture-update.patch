@@ -1,0 +1,64 @@
+diff --git a/include/aurora/imgui.h b/include/aurora/imgui.h
+index 77eba9a..3679643 100644
+--- a/include/aurora/imgui.h
++++ b/include/aurora/imgui.h
+@@ -12,6 +12,8 @@ extern "C" {
+ #endif
+ 
+ ImTextureID aurora_imgui_add_texture(uint32_t width, uint32_t height, const void* rgba8);
++// New pixels for a texture of aurora_imgui_add_texture's, of the same size
++void aurora_imgui_update_texture(ImTextureID texture, uint32_t width, uint32_t height, const void* rgba8);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/lib/imgui.cpp b/lib/imgui.cpp
+index b85e001..24f7575 100644
+--- a/lib/imgui.cpp
++++ b/lib/imgui.cpp
+@@ -36,7 +36,7 @@ uint64_t g_lastFrameTime = 0;
+ std::mutex g_rendererMutex;
+ 
+ std::vector<SDL_Texture*> g_sdlTextures;
+-std::vector<wgpu::Texture> g_wgpuTextures;
++std::vector<std::pair<ImTextureID, wgpu::Texture>> g_wgpuTextures;
+ 
+ wgpu::Buffer create_texture_upload_buffer(uint32_t width, uint32_t height, const uint8_t* data,
+                                           uint32_t copyBytesPerRow) {
+@@ -310,8 +310,27 @@ ImTextureID add_texture(uint32_t width, uint32_t height, const uint8_t* data) no
+     enqueue_texture_upload(create_texture_upload_buffer(width, height, data, copyBytesPerRow), dstView, dataLayout,
+                            size);
+   }
+-  g_wgpuTextures.push_back(texture);
+-  return reinterpret_cast<ImTextureID>(textureView.MoveToCHandle());
++  const auto id = reinterpret_cast<ImTextureID>(textureView.MoveToCHandle());
++  g_wgpuTextures.emplace_back(id, texture);
++  return id;
++}
++
++void update_texture(ImTextureID id, uint32_t width, uint32_t height, const uint8_t* data) noexcept {
++  if (window::get_sdl_renderer() != nullptr) {
++    SDL_UpdateTexture(reinterpret_cast<SDL_Texture*>(id), nullptr, data, width * 4);
++    return;
++  }
++  for (const auto& [known, texture] : g_wgpuTextures) {
++    if (known != id || texture.GetWidth() != width || texture.GetHeight() != height) {
++      continue;
++    }
++    const uint32_t copyBytesPerRow = AURORA_ALIGN(width * 4, 256);
++    enqueue_texture_upload(create_texture_upload_buffer(width, height, data, copyBytesPerRow),
++                           wgpu::TexelCopyTextureInfo{.texture = texture},
++                           wgpu::TexelCopyBufferLayout{.bytesPerRow = copyBytesPerRow, .rowsPerImage = height},
++                           wgpu::Extent3D{.width = width, .height = height, .depthOrArrayLayers = 1});
++    return;
++  }
+ }
+ } // namespace aurora::imgui
+ 
+@@ -320,4 +339,7 @@ extern "C" {
+ ImTextureID aurora_imgui_add_texture(uint32_t width, uint32_t height, const void* rgba8) {
+   return aurora::imgui::add_texture(width, height, static_cast<const uint8_t*>(rgba8));
+ }
++void aurora_imgui_update_texture(ImTextureID texture, uint32_t width, uint32_t height, const void* rgba8) {
++  aurora::imgui::update_texture(texture, width, height, static_cast<const uint8_t*>(rgba8));
++}
+ }

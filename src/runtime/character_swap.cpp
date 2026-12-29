@@ -37,6 +37,9 @@
 // files of both are read with the body, after it in its slot, and go through LoadFile with it. The bandana put on as
 // an item (BandanaItem) is not drawn on another character, its effect stays.
 //
+// The characters of Metal Gear Solid 2 and 3 go the same way: characters.cpp makes the same two files of theirs (hair, coat
+// and glasses in the body itself, moved with the head and the back), which only have to be put into the slots.
+//
 // Tests: R2_PLAY_AS_TEST=<character's key>|<group>:<model id>[@<seconds>|@p] (hex id) plays as a character, or as any
 // model of any group (from then on).
 #include <algorithm>
@@ -51,7 +54,7 @@
 
 #include "../common/disc_image.h"
 #include "boot.h"
-#include "character_list.h"
+#include "characters.h"
 #include "runtime.h"
 #include "settings.h"
 
@@ -90,7 +93,12 @@ struct Source {
     u32 model = 0;
     const chars::Part* parts = nullptr;  // (three, or none)
     const u32* gear = nullptr;           // (two models, or none)
+    int who = -1;                        // chars::kList's, -1: none of them (a test)
 };
+Source sourceOf(int who) {
+    const chars::Character& ch = chars::kList[who];
+    return Source{ch.group ? ch.group : "", chars::modelId(who), ch.parts, ch.gearModels, who};
+}
 
 struct Files {
     u32 triId = 0, tri2Id = 0;
@@ -239,31 +247,38 @@ Source wanted(std::string& name) {
             s_test = true;
             if (const size_t colon = t.find(':'); colon != std::string::npos)
                 s.group = t.substr(0, colon), s.model = u32(strtoul(t.c_str() + colon + 1, nullptr, 16));
-            for (const auto& ch : chars::kList)
-                if (t.substr(0, t.find('@')) == ch.key) s = Source{ch.group, ch.model, ch.parts, ch.gearModels};
+            for (int i = 0; i < chars::kCount; i++)
+                if (t.substr(0, t.find('@')) == chars::kList[i].key) s = sourceOf(i);
             if (const size_t at = t.find('@'); at != std::string::npos) s_from = t[at + 1] == 'p' ? -1 : atof(t.c_str() + at + 1);
         }
         return s;
     }();
     if (s_test && (s_from < 0 ? s_sawMode3 : double(tbNow() - startTb()) / double(kTbClock) >= s_from)) {
-        name = test.model ? "test model" : chars::kList[0].label;
+        name = test.who >= 0 ? chars::kList[test.who].label : test.model ? "test model" : chars::kList[0].label;
         return test;
     }
     const int i = std::clamp(settings::get().playAs, 0, chars::kCount - 1);
     name = chars::kList[i].label;
-    return Source{chars::kList[i].group, chars::kList[i].model, chars::kList[i].parts, chars::kList[i].gearModels};
+    return sourceOf(i);
 }
 
 // Read once per character (a page of an area group is several MiB unpacked)
 const Files* filesFor(const Source& src, const std::string& name) {
     static std::map<std::pair<std::string, u32>, std::unique_ptr<Files>> s_cache;
     static std::map<std::pair<std::string, u32>, std::string> s_failed;
+    const bool guest = src.who >= 0 && chars::kList[src.who].from != cast::Game::kNone;
+    static u32 s_generation = 0;
+    if (s_generation != chars::generation()) s_generation = chars::generation(), s_failed.clear();  // (another copy chosen)
     const auto key = std::make_pair(src.group, src.model);
     if (auto it = s_cache.find(key); it != s_cache.end()) return it->second.get();
     if (s_failed.count(key)) return nullptr;
     auto f = std::make_unique<Files>();
     std::string err;
-    if (!readCharacter(src, *f, err)) {
+    if (guest) {
+        cast::GameFiles g;
+        if (chars::guestFiles(src.who, g, f->where, err)) f->triId = g.triId, f->tri = std::move(g.tri), f->model = std::move(g.model);
+    }
+    if (guest ? f->model.empty() : !readCharacter(src, *f, err)) {
         logf("game", "play as %s: not possible (%s); Snake as he is", name.c_str(), err.c_str());
         s_failed[key] = err;
         return nullptr;
@@ -276,7 +291,11 @@ const Files* filesFor(const Source& src, const std::string& name) {
         s_failed[key] = "too big";
         return nullptr;
     }
-    logf("game", "play as %s: model %08X (%zu KB), %zu files of hair, gear and the like, and textures %08X (%zu KB) from stage.dat's group %s, %s",
+    if (guest)
+        logf("game", "play as %s: model %08X (%zu KB) and textures (%zu KB) made from %s", name.c_str(), src.model, f->model.size() >> 10,
+             f->tri.size() >> 10, f->where.c_str());
+    else
+        logf("game", "play as %s: model %08X (%zu KB), %zu files of hair, gear and the like, and textures %08X (%zu KB) from stage.dat's group %s, %s",
          name.c_str(), src.model, f->model.size() >> 10, f->parts.size(), f->triId, f->tri.size() >> 10, src.group.c_str(),
          f->where.c_str());
     return s_cache.emplace(key, std::move(f)).first->second.get();
@@ -345,6 +364,25 @@ void loadParts(Ctx& c, GuestFn orig, u32 mode) {
 bool s_triDone = false;  // the character's textures registered already in this mode-3 pass (a change: before Snake's)
 u32 s_bodyLater = 0;     // Snake's own body, its first pass held back to after his textures in this mode-3 pass
 }  // namespace
+
+bool chars::readOwn(disc::Image& img, int who, cast::Body& out, std::string& err) {
+    Source src = sourceOf(who);
+    if (!who) src.group = "r_sna", src.model = kSnakeBody;
+    Files f;
+    if (!readFromImage(img, src, f, err) || !cast::readGameFiles(f.model, f.tri, out, err)) return false;
+    // the hair: on these bones of the body, by its kind (the game's own table: Game/Hair.c)
+    static const std::vector<int> kRoots[] = {{0, 13, 14, 17, 18}, {19, 20}, {15, 16}, {2}, {0, 13, 14, 17, 18}, {7, 8}, {3, 4}, {12}, {12}, {12},
+                                              {11, 12}, {12}, {2}, {2}, {12}, {12}, {11, 12}, {12}, {11, 12}, {0, 13, 17}};
+    for (int i = 0; src.parts && i < 3 && src.parts[i].model; i++)
+        for (const auto& [id, file] : f.parts) {
+            std::string e;
+            if (id != (0x0A000000 | src.parts[i].model)) continue;
+            const u32 tid = 0x13000000 | (be32(&file[0x0C]) & 0xFFFFFF);
+            if (!cast::addGameFiles(file, tid == f.triId ? f.tri : f.tri2, kRoots[src.parts[i].kind], out, e))
+                logf("menu", "no picture of %s's part %08X: %s", kList[who].label, id, e.c_str());
+        }
+    return true;
+}
 
 void hle_LoadFile(Ctx& c) {
     static const GuestFn orig = lookupOrig(gameSym("LoadFile"));
@@ -462,8 +500,8 @@ void hle_SnakeGear(Ctx& c) {
     }
     wr32(actor + 0xF88, 0);  // (his gear: the actor ends it with itself)
     const chars::Character* who = nullptr;
-    for (const auto& ch : chars::kList)
-        if (ch.model && ch.model == st(kStModel)) who = &ch;
+    for (int i = 0; i < chars::kCount; i++)
+        if (st(kStModel) && chars::modelId(i) == st(kStModel)) who = &chars::kList[i];
     for (u32 i = 0; i < 3; i++) wr32(kZeros + i * 4, 0);
     int made = 0, wanted = 0;
     for (int i = 0; who && i < 3 && who->parts[i].model; i++) {

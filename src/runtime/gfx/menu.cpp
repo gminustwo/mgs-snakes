@@ -65,7 +65,7 @@
 #include "../file_mods.h"
 #include "../mods.h"
 #include "../achievements.h"
-#include "../character_list.h"
+#include "../characters.h"
 #include "../cpu_speed.h"
 #include "../discord.h"
 #include "../update.h"
@@ -253,9 +253,10 @@ bool padTest() {
 // GAME first (the user, 2026-11-26): start / reset, the discs, updates, Buy Me a Coffee (in the
 // launcher), quit - the top of DISPLAY
 // before - and the gameplay settings (the GAMEPLAY tab before). DISPLAY keeps the screen and
-// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, MODS 6.
-enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Mods, SectionCount };
-const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "MODS"};
+// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, MODS 7
+// (with R2_MENU=1, or the launcher's first page with R2_LAUNCHER=1).
+enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Mods, SectionCount };
+const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "MODS"};
 int s_section = 0;
 int s_rowSel[SectionCount] = {};    // each page's selected row
 int s_rowCount[SectionCount] = {};  // the rows each page had when it was last drawn
@@ -1561,22 +1562,6 @@ void pageGame(settings::Settings& s) {
         quitToDesktop();
     }
     heading("GAMEPLAY");
-    {
-        // Play as another character (character_swap.cpp): Snake's body is theirs from the next stage load
-        const bool sel = rowBegin("Play as",
-                                  s_launcher ? "Snake's body is another character's, moving with Snake's own moves: the "
-                                               "game's own models, read from your disc. Cutscenes keep Snake."
-                                             : "Snake's body is another character's, moving with Snake's own moves: the "
-                                               "game's own models, read from your disc. It changes at the next area "
-                                               "(a door, an elevator, a cutscene) or loaded save. Cutscenes keep Snake.");
-        const int n = chars::kCount;
-        const int cur = std::clamp(s.playAs, 0, n - 1);
-        const int next = choiceStep(cur, n, selector("playas", chars::kList[cur].label, cur > 0, cur < n - 1, sel), sel);
-        if (next != cur) {
-            s.playAs = next;
-            s_changed = true;
-        }
-    }
     {  // the camera in play (fps_mode.cpp): the game's, first person, over the shoulder
         const bool sel = rowBegin("Camera",
                                   "HIGHLY EXPERIMENTAL: FIRST PERSON plays from Snake's eyes, OVER THE SHOULDER from behind "
@@ -2644,8 +2629,10 @@ struct BrowseEntry {
     int disc = -1;  // (ok: 0 disc 1, 1 disc 2)
     std::string help;
 };
-// what the browser picks: a texture pack folder (MODS) or a game disc image (DISPLAY's disc page)
-enum class BrowseMode { Textures, Disc };
+// what the browser picks: a texture pack folder (MODS), a game disc image (the disc page) or a copy of another game for its
+// characters (CHARACTERS)
+enum class BrowseMode { Textures, Disc, Cast };
+cast::Game s_browseCast = cast::Game::kMgs2;
 BrowseMode s_browseMode = BrowseMode::Textures;
 int s_browseDisc = 0;  // the disc browser: opened from disc 1's rows (0) or disc 2's (1)
 int s_browseSection = 0;                 // the page it is shown on (Mods / Display)
@@ -2727,9 +2714,20 @@ void browseOpen(const std::string& dir) {
         const std::string path = u8str(it->path());
         if (!it->is_directory(e2)) {  // (links to folders count)
             // the disc browser: image files, each looked at (its header: which game it is)
-            if (s_browseMode != BrowseMode::Disc || !it->is_regular_file(e2)) continue;
+            if (s_browseMode == BrowseMode::Textures || !it->is_regular_file(e2)) continue;
             std::string ext = u8str(it->path().extension());
             for (auto& ch : ext) ch = char(tolower(static_cast<unsigned char>(ch)));
+            if (s_browseMode == BrowseMode::Cast) {
+                if (ext != ".iso" && ext != ".bin") continue;
+                BrowseEntry e{name, path};
+                e.file = true;
+                cast::Game g;
+                chars::identify(path, g, e.help);
+                e.ok = g == s_browseCast;
+                e.disc = g == cast::Game::kMgs2 ? 2 : g == cast::Game::kMgs3 ? 3 : -1;
+                s_browseList.push_back(std::move(e));
+                continue;
+            }
             if (ext != ".iso" && ext != ".gcm" && ext != ".rvz" && ext != ".wia" && ext != ".gcz") continue;
             BrowseEntry e{name, path};
             e.file = true;
@@ -2740,8 +2738,9 @@ void browseOpen(const std::string& dir) {
             s_browseList.push_back(std::move(e));
             continue;
         }
-        if (s_browseMode == BrowseMode::Disc) {
-            s_browseList.push_back({name, path});
+        if (s_browseMode != BrowseMode::Textures) {
+            const bool collection = s_browseMode == BrowseMode::Cast && s_browseCast == cast::Game::kMgs2 && chars::isCollection(path);
+            s_browseList.push_back({name, path, collection});
             continue;
         }
         const auto kind = mods::textureFolderKind(path);
@@ -2757,7 +2756,7 @@ void browseOpen(const std::string& dir) {
     });
     s_rowSel[s_browseSection] = 0;
     s_scrollToSel = true;
-    if (s_browseMode == BrowseMode::Disc) return;
+    if (s_browseMode != BrowseMode::Textures) return;
     std::string pack;
     switch (mods::textureFolderKind(s_browseDir, &pack)) {
     case mods::FolderKind::Pack: s_browseNote = "This is a texture pack folder: its textures load."; break;
@@ -2966,6 +2965,8 @@ bool s_dialogOpen = false, s_dialogDone = false, s_dialogFailed = false;
 int s_dialogDisc = 0;  // the disc whose rows opened it
 std::string s_dialogFile, s_dialogErrorText;
 
+bool castChoose(cast::Game g, const std::string& path);  // (below)
+
 void discDialogOpen(int slot) {
     if (s_dialogOpen) return;
 #ifdef __ANDROID__
@@ -2984,19 +2985,22 @@ void discDialogOpen(int slot) {
     }).detach();
     return;
 #endif
-    static const SDL_DialogFileFilter filters[] = {{"GameCube disc images (.iso, .gcm, .rvz, .wia, .gcz)", "iso;gcm;rvz;wia;gcz"},
-                                                   {"All files", "*"}};
-    // (in that disc's folder, else the other disc's, else Downloads)
-    std::string start = discFolder(slot);
-    if (start.empty()) start = discFolder(1 - slot);
+    static const SDL_DialogFileFilter discs[] = {{"GameCube disc images (.iso, .gcm, .rvz, .wia, .gcz)", "iso;gcm;rvz;wia;gcz"},
+                                                 {"All files", "*"}};
+    static const SDL_DialogFileFilter ps2[] = {{"PlayStation 2 disc images (.iso, .bin)", "iso;bin"}, {"All files", "*"}};
+    const SDL_DialogFileFilter* filters = slot < 2 ? discs : ps2;
+    // (in that disc's folder, else the other disc's, else Downloads; slots 2 and 3: Metal Gear Solid 2 and 3)
+    std::string start = slot < 2 ? discFolder(slot) : std::string();
+    if (start.empty()) start = discFolder(slot ? 0 : 1);
     if (start.empty()) {
         const char* dl = SDL_GetUserFolder(SDL_FOLDER_DOWNLOADS);
         start = dl ? dl : "";
     }
     s_dialogOpen = true;
     s_dialogDisc = slot;
-    logf("menu", "disc %d: file dialog", slot + 1);
-    const std::string title = "Choose disc " + std::to_string(slot + 1) + " of Metal Gear Solid: The Twin Snakes";
+    logf("menu", slot < 2 ? "disc %d: file dialog" : "characters: file dialog (%d)", slot + 1);
+    const std::string title = slot < 2 ? "Choose disc " + std::to_string(slot + 1) + " of Metal Gear Solid: The Twin Snakes"
+                                       : "Choose your disc image of Metal Gear Solid " + std::to_string(slot);
     const SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetPointerProperty(props, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, const_cast<SDL_DialogFileFilter*>(filters));
     SDL_SetNumberProperty(props, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, 2);
@@ -3030,6 +3034,10 @@ void discDialogPoll() {
         file = s_dialogFile;
     }
     if (file.empty()) return;  // (canceled)
+    if (s_dialogDisc >= 2) {  // (another game's, for its characters)
+        castChoose(s_dialogDisc == 3 ? cast::Game::kMgs3 : cast::Game::kMgs2, file);
+        return;
+    }
 #ifdef __ANDROID__
     // a document: read through a descriptor ("fd:<n>"); kept as the disc it turned out to be
     const std::string path = android::openDocument(file);
@@ -3163,6 +3171,137 @@ void pageDisc() {
 bool discPageShown() { return s_discPage; }
 bool discBrowserShown() { return s_browsing && s_browseMode == BrowseMode::Disc; }
 
+// --- the characters (character_list.h; characters.cpp, character_swap.cpp) ------------------
+std::string s_castError;    // why the last file chosen is not one
+int s_castShown = -1;       // the character in the picture
+bool s_castToPlayed = true; // the page just opened: on the character played as
+float s_castYaw = 0.5f;     // how far the picture is turned
+
+bool castChoose(cast::Game g, const std::string& path) {
+    s_castError.clear();
+    if (!chars::chooseGame(g, path, s_castError)) {
+        logf("menu", "characters: %s: %s", path.c_str(), s_castError.c_str());
+        return false;
+    }
+    settings::save();
+    browseClose();
+    return true;
+}
+
+// The list, a game after the other (the picture beside it: characterPicture)
+void pageCharacters(settings::Settings& s) {
+    chars::lookForGames();
+    if (s_browsing && s_browseMode == BrowseMode::Cast) {
+        pageBrowse(s);
+        return;
+    }
+    const std::string later = s_launcher ? "" : " Snake changes at the next area (a door, an elevator, a cutscene) or loaded save.";
+    struct From {
+        cast::Game game;
+        const char* title;
+        const char* name;
+    };
+    static const From kFrom[] = {{cast::Game::kNone, "THE TWIN SNAKES", ""},
+                                 {cast::Game::kMgs2, "METAL GEAR SOLID 2", "Metal Gear Solid 2"},
+                                 {cast::Game::kMgs3, "METAL GEAR SOLID 3", "Metal Gear Solid 3"}};
+    for (const From& from : kFrom) {
+        const bool own = from.game == cast::Game::kNone;
+        if (!own && std::none_of(std::begin(chars::kList), std::end(chars::kList), [&](auto& ch) { return ch.from == from.game; })) continue;
+        ImGui::PushID(from.title);
+        heading(from.title);
+        const chars::GameState state = own ? chars::GameState{} : chars::gameState(from.game);
+        if (!own) {
+            const bool second = from.game == cast::Game::kMgs2;
+            const char* tag = state.looking ? "LOOKING..." : !state.found ? "CHOOSE" : state.collection ? "MASTER COLLECTION" : "DISC";
+            const std::string help =
+                state.found ? "Its characters are read from " + state.where + ". Press to choose another copy."
+                            : std::string("Its characters are read from your own copy: ") +
+                                  (second ? "the Master Collection's folder (found by itself in Steam), or a PlayStation 2 disc image (.iso)."
+                                          : "a PlayStation 2 disc image (.iso).");
+            if (folderRow((std::string("Your copy of ") + from.name).c_str(), tag, help.c_str(), state.found ? kHolo : kAmber) && !state.looking) {
+                s_browseCast = from.game;
+                s_castError.clear();
+                std::error_code ec;
+                const std::filesystem::path at = u8path(state.where);
+                browseBegin(BrowseMode::Cast, Characters, state.where.empty() ? std::string() : u8str(at.parent_path()));
+                ImGui::PopID();
+                return;
+            }
+            if (!state.problem.empty() && !state.found) {
+                ImGui::PushStyleColor(ImGuiCol_Text, vec(kAmber));
+                ImGui::TextWrapped("%s", state.problem.c_str());
+                ImGui::PopStyleColor();
+            }
+        }
+        for (int i = 0; i < chars::kCount; i++) {
+            const chars::Character& ch = chars::kList[i];
+            if (ch.from != from.game) continue;
+            const bool played = std::clamp(s.playAs, 0, chars::kCount - 1) == i;
+            if (!own && !state.found && !played) continue;
+            const bool there = chars::available(i);
+            if (played && s_castToPlayed) s_rowSel[Characters] = s_row, s_scrollToSel = i > 0, s_castToPlayed = false;
+            if (s_row == s_rowSel[Characters]) s_castShown = i;
+            const std::string help = !there ? (own || state.found ? "Not in this copy of the game (the Master Collection has more of them)."
+                                                                  : "Your copy of that game is not found: Snake is played as himself.")
+                                     : i ? "Play as this character, with Snake's own moves and weapons. Cutscenes keep Snake." + later
+                                         : "Snake as he is." + later;
+            ImGui::PushID(i);
+            if (folderRow(ch.label, played ? "PLAYED AS" : there ? "" : "NOT IN THIS COPY", help.c_str(), played ? kAmber : kDim) && !played && there) {
+                s.playAs = i;
+                s_changed = true;
+                logf("menu", "play as: %s", ch.label);
+            }
+            ImGui::PopID();
+        }
+        ImGui::PopID();
+    }
+    s_castToPlayed = false;
+    ImGui::Dummy(ImVec2(0, 8.f * s_ui));
+    ImGui::PushStyleColor(ImGuiCol_Text, vec(kDim));
+    ImGui::TextWrapped("Nothing of the other games comes with Twin Snakes Recomp: their characters are read from your own copies.");
+    ImGui::PopStyleColor();
+}
+
+// The character of the selected row, turning (the mouse turns it too)
+void characterPicture(const settings::Settings& s, ImVec2 a, ImVec2 b) {
+    const int who = s_castShown >= 0 ? s_castShown : std::clamp(s.playAs, 0, chars::kCount - 1);
+    const chars::Character& ch = chars::kList[who];
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    panel(dl, a, b, 18.f * s_ui, IM_COL32(6, 20, 13, 235), IM_COL32(2, 8, 5, 235), alpha(kGold, 90), 1.f * s_ui);
+    brackets(dl, a, b, 24.f * s_ui, alpha(kAmber, 160), 1.5f * s_ui);
+    // a floor under the feet
+    const float cx = (a.x + b.x) * 0.5f, textH = 74.f * s_ui, floorY = b.y - textH - 14.f * s_ui, reach = (b.x - a.x) * 0.34f;
+    for (int i = 1; i <= 3; i++) dl->AddEllipse(ImVec2(cx, floorY), ImVec2(reach * i / 3.f, reach * i / 3.f * 0.16f), alpha(kHolo, 90 - i * 20), 0.f, 64, 1.f * s_ui);
+
+    ImGui::SetCursorScreenPos(a);
+    ImGui::InvisibleButton("##turn", ImVec2(b.x - a.x, b.y - a.y));
+    if (ImGui::IsItemActive()) s_castYaw += ImGui::GetIO().MouseDelta.x * 0.01f / s_ui;
+    else s_castYaw += std::min(ImGui::GetIO().DeltaTime, 0.1f) * 0.55f;
+    s_castYaw = std::fmod(s_castYaw, 6.2831853f);
+
+    const ImVec2 pa(a.x + 10.f * s_ui, a.y + 12.f * s_ui), pb(b.x - 10.f * s_ui, floorY + 8.f * s_ui);
+    const float pw = pb.x - pa.x, ph = pb.y - pa.y;
+    if (pw < 32 || ph < 32) return;
+    chars::previewDiscs(s_discPath, discSecond().path);
+    const float small = std::min(1.f, 800.f / ph);
+    const int w = std::max(32, int(pw * small) / 16 * 16), h = std::max(32, int(ph * small) / 16 * 16);
+    const chars::Preview p = chars::preview(who, w, h, s_castYaw);
+    if (p.texture) dl->AddImage(ImTextureID(uintptr_t(p.texture)), pa, pb);
+    const char* note = !p.problem.empty() ? p.problem.c_str() : p.loading ? "READING..." : "";
+    if (*note) {
+        const float px = 17.f * s_ui, wrap = pw - 30.f * s_ui;
+        const ImVec2 ts = s_font->CalcTextSizeA(px, FLT_MAX, wrap, note);
+        dl->AddText(s_font, px, ImVec2(cx - ts.x * 0.5f, (pa.y + pb.y - ts.y) * 0.5f), p.problem.empty() ? kDim : kAmber, note, nullptr, wrap);
+    }
+    // its name and the game it is from
+    float px = 25.f * s_ui, tr = 2.f * s_ui;
+    const float full = textWidth(s_font, px, ch.label, tr), fit = b.x - a.x - 30.f * s_ui;
+    if (full > fit) px *= fit / full, tr *= fit / full;
+    drawText(dl, s_font, px, ImVec2(cx - textWidth(s_font, px, ch.label, tr) * 0.5f, b.y - textH + 8.f * s_ui), kGold, ch.label, tr);
+    const char* game = ch.from == cast::Game::kMgs2 ? "METAL GEAR SOLID 2" : ch.from == cast::Game::kMgs3 ? "METAL GEAR SOLID 3" : "THE TWIN SNAKES";
+    drawText(dl, s_font, 15.f * s_ui, ImVec2(cx - textWidth(s_font, 15.f * s_ui, game, 3.f * s_ui) * 0.5f, b.y - 30.f * s_ui), kHolo, game, 3.f * s_ui);
+}
+
 // the Game discs row's value: which are ready (or what is wrong)
 std::string discRowText() {
     if (s_discPath.empty()) return "CHOOSE";
@@ -3193,8 +3332,10 @@ bool menuStepBack() {
 }
 
 void pageBrowse(settings::Settings& s) {
-    const bool disc = s_browseMode == BrowseMode::Disc;
-    heading(!disc ? "CHOOSE A TEXTURE PACK FOLDER" : s_browseDisc ? "FIND DISC 2" : "FIND DISC 1");
+    const bool other = s_browseMode == BrowseMode::Cast, disc = s_browseMode == BrowseMode::Disc || other;
+    const bool third = s_browseCast == cast::Game::kMgs3;
+    heading(other ? (third ? "FIND METAL GEAR SOLID 3" : "FIND METAL GEAR SOLID 2")
+            : !disc ? "CHOOSE A TEXTURE PACK FOLDER" : s_browseDisc ? "FIND DISC 2" : "FIND DISC 1");
     ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
     ImGui::TextWrapped("%s", s_browseDir.c_str());
     ImGui::PopStyleColor();
@@ -3203,15 +3344,24 @@ void pageBrowse(settings::Settings& s) {
         browseChoose(s);
         return;
     }
+#ifndef __ANDROID__
+    if (other && folderRow("Choose it in your system's file dialog", s_dialogOpen ? "OPEN..." : "BROWSE",
+                           "On a Steam Deck in Game Mode, find it in the folders below instead.", kAmber))
+        discDialogOpen(third ? 3 : 2);
+#endif
+    if (other) {
+        discDialogPoll();
+        if (!s_browsing) return;  // (chosen there)
+    }
     if (!s_browseParent.empty() && folderRow(".. (parent folder)", "UP", "Back up one folder (X / Backspace too).")) go = s_browseParent;
     size_t images = 0;
     for (const BrowseEntry& e : s_browseList) images += e.file;
     if (disc) {
         heading("DISC IMAGES");
-        if (!images) ImGui::TextDisabled("No .iso, .gcm, .rvz, .wia or .gcz files here.");
-        if (!s_discError.empty()) {
+        if (!images) ImGui::TextDisabled("%s", other ? "No .iso or .bin files here." : "No .iso, .gcm, .rvz, .wia or .gcz files here.");
+        if (const std::string& error = other ? s_castError : s_discError; !error.empty()) {
             ImGui::PushStyleColor(ImGuiCol_Text, vec(kAmber));
-            ImGui::TextWrapped("%s", s_discError.c_str());
+            ImGui::TextWrapped("%s", error.c_str());
             ImGui::PopStyleColor();
         }
     }
@@ -3220,9 +3370,14 @@ void pageBrowse(settings::Settings& s) {
         if (!e.file) continue;
         ImGui::PushID(int(i));
         // (the disc looked for in amber, the other disc of the set in green: it is taken as itself)
-        const bool picked = folderRow(e.name.c_str(), !e.ok ? "NOT THIS ONE" : e.disc ? "DISC 2" : "DISC 1",
-                                      e.help.c_str(), !e.ok ? kDim : e.disc == s_browseDisc ? kAmber : kHolo);
+        const bool picked = folderRow(e.name.c_str(), other ? (e.disc == 2 ? "METAL GEAR SOLID 2" : e.disc == 3 ? "METAL GEAR SOLID 3" : "NOT THIS ONE")
+                                                      : !e.ok ? "NOT THIS ONE" : e.disc ? "DISC 2" : "DISC 1",
+                                      e.help.c_str(), !e.ok ? kDim : other || e.disc == s_browseDisc ? kAmber : kHolo);
         ImGui::PopID();
+        if (other) {
+            if (picked && castChoose(s_browseCast, e.path)) return;
+            continue;
+        }
         if (picked && discPick(e.path, s_browseDisc)) {
             browseClose();
             return;
@@ -3235,7 +3390,13 @@ void pageBrowse(settings::Settings& s) {
         const BrowseEntry& e = s_browseList[i];
         if (e.file) continue;
         ImGui::PushID(int(i));
-        if (folderRow(e.name.c_str(), e.pack ? "TEXTURE PACK" : "OPEN",
+        if (other && e.pack) {
+            if (folderRow(e.name.c_str(), "MASTER COLLECTION", "Metal Gear Solid 2 of the Master Collection: its characters are taken from this folder.",
+                          kAmber) && castChoose(s_browseCast, e.path)) {
+                ImGui::PopID();
+                return;
+            }
+        } else if (folderRow(e.name.c_str(), e.pack ? "TEXTURE PACK" : "OPEN",
                       e.pack ? "A Twin Snakes texture pack (GGSEA4, GGSPA4, GGSJA4 or GGS): open it, then Use this folder." : "Open this folder.",
                       e.pack ? kAmber : kDim))
             go = e.path;
@@ -3955,6 +4116,7 @@ void switchSection(int i) {
     if (i == s_section) return;
     browseClose();
     s_section = i;
+    s_castToPlayed = i == Characters;
     s_scrollToSel = true;
     s_confirmQuit = false;
     s_confirmReset = false;
@@ -4138,7 +4300,11 @@ bool drawMenu(settings::Settings& s, float t) {
 
         tabBar();
 
-        ImGui::BeginChild("##page", ImVec2(0.f, 0.f), ImGuiChildFlags_None);
+        // (CHARACTERS: the list, and beside it the picture, which stays as the list scrolls)
+        const bool pictured = s_section == Characters && !s_browsing;
+        const ImVec2 pageAt = ImGui::GetCursorScreenPos(), pageSize = ImGui::GetContentRegionAvail();
+        const float pictureW = pictured ? std::min(pageSize.x * 0.42f, pageSize.y * 0.78f) : 0.f;
+        ImGui::BeginChild("##page", ImVec2(pictured ? pageSize.x - pictureW - 26.f * s_ui : 0.f, 0.f), ImGuiChildFlags_None);
         bodyFont(23.f * s_ui);
         s_valueX = std::min(380.f * s_ui, ImGui::GetContentRegionAvail().x * 0.42f);
         s_changed = s_display = false;
@@ -4150,6 +4316,7 @@ bool drawMenu(settings::Settings& s, float t) {
         case Controls: pageControls(); break;
         case Cheats: pageCheats(s); break;
         case Achievements: pageAchievements(s); break;
+        case Characters: pageCharacters(s); break;
         case Mods: pageMods(s); break;
         }
         ImGui::Dummy(ImVec2(0, 8.f * s_ui));
@@ -4163,6 +4330,9 @@ bool drawMenu(settings::Settings& s, float t) {
             s_touchScroll = 0.f;
         }
         ImGui::EndChild();
+        if (pictured && !s_browsing)
+            characterPicture(s, ImVec2(pageAt.x + pageSize.x - pictureW, pageAt.y + 6.f * s_ui),
+                             ImVec2(pageAt.x + pageSize.x, pageAt.y + pageSize.y - 6.f * s_ui));
 
         ImGui::PopStyleVar(2);
         if (s_font) ImGui::PopFont();
@@ -4460,6 +4630,8 @@ void launcherOpen() {
     s_padDevice = s_usingPad && aurora::pad::port_controller(0) != 0;  // (the Controls page's device)
     setOpen(true);
     if (!discReady() || !discSecondFound()) discPageOpen();  // (a disc missing: that first; Start game on top)
+    if (const char* sec = getenv("R2_MENU_SECTION")) switchSection(std::clamp(atoi(sec), 0, int(SectionCount) - 1));
+    if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row)), s_castToPlayed = false;
 }
 
 void launcherSetDisc(const std::string& path, const std::string& note) { discSet(path, note); }
@@ -4854,7 +5026,7 @@ void menuDraw() {
         testOpen = false;
         setOpen(true);
         if (const char* sec = getenv("R2_MENU_SECTION")) s_section = std::clamp(atoi(sec), 0, int(SectionCount) - 1);
-        if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row));
+        if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row)), s_castToPlayed = false;
         s_usingPad = envFlag("R2_MENU_PAD");
         s_padDevice = envFlag("R2_MENU_PAD");  // (the Controls page shows the controller)
         // R2_MENU_PAD=ps: a PlayStation controller's button names in the hints (automated runs
