@@ -688,6 +688,22 @@ static void testPlace(Ctx& c, u32 actor) {
     logf("fps", "test: Snake stands at %.0f %.0f %.0f, facing %d", at[0], at[1], at[2], facing);
 }
 
+// The world's camera jumped (its eye by more than a meter, or its look by more than 25 degrees, from one frame to the
+// next): a cut to another camera, for the log's [slow] lines.
+static u32 s_cutAt = 0;
+static void noteCameraCut(u32 state, u32 now) {
+    using namespace fps;
+    static float last[6] = {};
+    float v[6];
+    for (u32 i = 0; i < 3; i++) v[i] = rdf(state + i * 4), v[3 + i] = rdf(state + 0x10 + i * 4) - v[i];
+    const auto dot = [](const float* a, const float* b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+    const float moved[3] = {v[0] - last[0], v[1] - last[1], v[2] - last[2]};
+    const float lengths = std::sqrt(dot(v + 3, v + 3) * dot(last + 3, last + 3));
+    if (dot(moved, moved) > 1000.f * 1000.f || dot(v + 3, last + 3) < 0.906f * lengths) s_cutAt = now;
+    std::copy(v, v + 6, last);
+}
+bool cameraCutLately() { return s_cutAt && viRetraceCount() - s_cutAt <= 4; }
+
 void hle_CameraApply(Ctx& c) {
     using namespace fps;
     static const GuestFn orig = lookupOrig(gameSym("CameraApply"));
@@ -699,6 +715,7 @@ void hle_CameraApply(Ctx& c) {
     }
     const u32 actor = snakeActor();
     const u32 now = viRetraceCount();
+    if (isMem1(state) && isMem1(state + 0x18)) noteCameraCut(state, now);
     // R2_FPS_SET=<seconds>:<0|1>[,...] (tests): the setting switched then, as the menu does
     if (static const char* sw = getenv("R2_FPS_SET"); sw) {
         static const u64 t0 = tbNow();

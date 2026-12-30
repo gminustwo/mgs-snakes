@@ -558,4 +558,51 @@ void hle_TextLayout(Ctx& c) {
     orig(c);
 }
 
+// Japanese text: characters of 24 x 24 pixels (kanji, kana), drawn into a picture that keeps the left one of two pixels in
+// the byte's low half (the PlayStation 2's order; TextPictureTile turns them over at the end, for the GameCube). The game
+// draws a character at an odd column pixel by pixel, and right; at an even column it writes whole bytes, with the left
+// pixel in the high half: each pair comes out the wrong way round, and the character looks combed. Subtitles are centered,
+// so that was half of their lines, and all of the codec's text (discussion 84; it is the game's own code that does it).
+// Here the game draws each such character into a picture of its own on the stack, and its pixels go from there where they
+// belong.
+void hle_TextDrawWide(Ctx& c) {
+    static const GuestFn orig = lookupOrig(gameSym("TextDrawWide"));
+    if (!orig) fatal("hle_TextDrawWide: TextDrawWide is not hooked at its symbols.txt address");
+    constexpr u32 kSize = 24, kPitch = kSize / 2, kPictureSize = 0x44;
+    constexpr u32 kSpaceY = 0x03, kPitchAt = 0x08, kPixels = 0x10;
+    const u32 picture = c.r[3], sp = c.r[1];
+    const s32 x = s32(c.r[4]), y = s32(c.r[5]);
+    if (x < 0) {
+        orig(c);
+        return;
+    }
+    const u32 cell = (sp - 0x100 - kSize * kPitch) & ~31u, own = (cell - kPictureSize) & ~31u;
+    const u32 pixels = rd32(picture + kPixels), underlined = c.r[7];
+    const s32 pitch = s16(rd16(picture + kPitchAt));
+    for (u32 i = 0; i < kPictureSize; i += 4) wr32(own + i, rd32(picture + i));
+    for (u32 i = 0; i < kSize * kPitch; i += 4) wr32(cell + i, 0);
+    wr32(own + kPixels, cell);
+    wr16(own + kPitchAt, u16(kPitch));
+    c.r[1] = (own - 0x40) & ~31u;
+    c.r[3] = own, c.r[4] = 0, c.r[5] = 0, c.r[7] = 0;
+    orig(c);
+    c.r[1] = sp;
+    const auto put = [&](s32 px, s32 py, u8 v) {  // (px: the column; its half of the byte)
+        const u32 at = pixels + u32(py * pitch + px / 2);
+        const u8 old = rd8(at);
+        wr8(at, px & 1 ? u8((old & 0x0F) | v << 4) : u8((old & 0xF0) | v));
+    };
+    for (u32 row = 0; row < kSize; row++)
+        for (u32 i = 0; i < kPitch; i++) {
+            const u8 two = rd8(cell + row * kPitch + i);
+            put(x + s32(i * 2), y + s32(row), two >> 4);
+            put(x + s32(i * 2) + 1, y + s32(row), two & 15);
+        }
+    // (the dot over an emphasized character, 4 x 4, as the game draws it)
+    if (const s32 up = rd8(picture + kSpaceY) / 2 + 2; underlined && up > 4)
+        for (s32 i = 0; i < 4; i++)
+            for (s32 k = 0; k < 4; k++) put(x + 10 + k, y - up + i, 15);
+    c.r[3] = kSize;
+}
+
 }  // namespace rt

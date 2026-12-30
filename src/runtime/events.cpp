@@ -161,7 +161,11 @@ void eventsInit() {
     if (!s_timer) s_timer = CreateWaitableTimerW(nullptr, FALSE, nullptr);  // before Windows 10 1803
     s_wakeEv = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     s_guestEv = CreateEventW(nullptr, FALSE, FALSE, nullptr);
-    HostThread(timerThread).detach();
+    HostThread([] {
+        // (before other programs' ordinary work, as the threads it wakes: Aurora's thread.cpp)
+        if (!getenv("AURORA_NORMAL_PRIORITY")) SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+        timerThread();
+    }).detach();
 }
 #else
 u64 tbNow() {
