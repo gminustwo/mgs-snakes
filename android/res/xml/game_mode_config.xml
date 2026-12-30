@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's Game Mode (Android 12+): the player picks Performance or Battery for the game in the Game
+     Dashboard (Samsung: Game Booster). Battery caps the internal resolution at 480p while it is chosen
+     (gx_bridge.cpp powerTick); Android itself is not let downscale or cap the frame rate. -->
+<game-mode-config xmlns:android="http://schemas.android.com/apk/res/android"
+    android:supportsBatteryGameMode="true"
+    android:supportsPerformanceGameMode="true"
+    android:allowGameDownscaling="false"
+    android:allowGameFpsOverride="false" />

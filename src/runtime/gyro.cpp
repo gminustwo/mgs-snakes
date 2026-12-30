@@ -32,6 +32,9 @@
 // given back with the dead zone in front (an anti-dead zone, or slow turns of the controller would
 // do nothing), fractions of a unit carried into the next retrace. Only in first-person view:
 // walking, menus, the codec and cutscenes read the stick too.
+#ifdef __ANDROID__
+#include "../../extern/aurora/lib/device.hpp"
+#endif
 #include "gyro.h"
 
 #include <SDL3/SDL_gamepad.h>
@@ -518,12 +521,40 @@ void apply(PADStatus& st, bool joy) {
     padTestResult(st);
 }
 
+#ifdef __ANDROID__
+// CONTROLS > "Aim with the phone's gyro": with no controller that has one, the phone's own gyro and
+// accelerometer (Aurora's device sensors, turned with the screen's orientation) feed the same samples,
+// one per poll, in first-person view only; a touch player has no gyro button, so it is on there.
+bool s_phone = false;  // the phone's sensors are what aims now
+void phoneSample() {
+    if (!aurora::device::gyro_available()) return;
+    float w[3], a[3];
+    if (!aurora::device::gyro(w, 3)) return;
+    if (aurora::device::accel(a, 3)) {
+        memcpy(s_accel, a, sizeof s_accel);
+        s_haveAccel = true;
+    }
+    gyroSample(w, SDL_GetTicksNS(), 0);
+}
+#endif
+
 void applyGyro(PADStatus& st, bool joy) {
     const settings::Settings& s = settings::get();
     float turn = 0.f, pitch = 0.f;
     const bool test = testRate(turn, pitch);
     const settings::GyroMode mode = s.gyroMode;
     if (joy) selectSource(mode != settings::GyroMode::Off);
+#ifdef __ANDROID__
+    {
+        const bool phone = !s_source && s.phoneGyro && s_flight;
+        if (phone != s_phone) {
+            s_phone = phone;
+            resetSamples();
+            if (phone) logf("gyro", "first person: aiming with the phone's gyro%s", aurora::device::gyro_available() ? "" : " (it has none)");
+        }
+        if (phone) phoneSample();
+    }
+#endif
     bool held = s_buttonWas;
     if (joy) {
         updateButton(s.gyroButton, s_buttonSetting.empty());
@@ -546,6 +577,9 @@ void applyGyro(PADStatus& st, bool joy) {
              s_up[2], s_bias[0], s_bias[1], s_bias[2]);
     bool on = mode == settings::GyroMode::Always || (mode == settings::GyroMode::Held && held) ||
               (mode == settings::GyroMode::Toggle && s_toggle) || (mode == settings::GyroMode::Paused && !held);
+#ifdef __ANDROID__
+    if (s_phone) on = true;  // (the phone's: in first person, whatever the controller's gyro mode)
+#endif
     if (!test) on = on && rate(turn, pitch);
     // (first-person mode, fps_mode.cpp: the gyro turns its view, outside the game's own first-person view)
     const bool fpsLook = !s_flight && fps::active();

@@ -46,6 +46,8 @@
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
             </intent-filter>
         </activity>
+        <!-- Android's Game Mode: Performance and Battery offered in the Game Dashboard (res/xml) -->
+        <meta-data android:name="android.game_mode_config" android:resource="@xml/game_mode_config" />
         <!-- the session logs for the share sheet (the menu's Logs row): read-only, by permission grant -->
         <provider android:name=".LogProvider"
             android:authorities="io.github.gminustwo.mgssnakes.logs"

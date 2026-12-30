@@ -215,6 +215,8 @@ template <class F> void onThreadStack(F&& f) { f(); }
 // it off the render thread): the document's address, "" if canceled. openDocument: that document as
 // a disc path, "" if it cannot be opened. rememberDisc: the document is that disc (0 = disc 1) from
 // the next start on (its permission kept).
+// Android (main.cpp): the home screen shortcut this run was started from ("", "resume", "state")
+std::string launchAction();
 // The session logs (main.cpp): this session's, the one before's (empty: none), and whether that one
 // ended in a crash (a FATAL line in it).
 std::string sessionLogPath();
@@ -223,6 +225,7 @@ bool previousSessionCrashed();
 namespace android {
 // Android's share sheet with these logs (the menu's Logs row): Discord, mail, a drive...
 void shareLogs(const std::vector<std::string>& paths);
+void saveLogs(const std::vector<std::string>& paths);  // ... or into a .zip where the player picks
 // The menu's Saves rows: the memory card and save states to a .zip the player places, or back from one
 // (staged; the game restarts and the next start moves them in)
 void exportSaves();
@@ -231,6 +234,7 @@ std::string pickDocument();
 std::string openDocument(const std::string& uri);
 void rememberDisc(int number, const std::string& uri);
 std::string callString(const char* name);  // a static method of the activity that returns a String
+void callVoidWithString(const char* name, const std::string& arg);  // one that takes a String
 }  // namespace android
 #endif
 // --- releases of the game (region.cpp) --------------------------------------------------------
@@ -304,6 +308,7 @@ bool tortureRunning();                        // hle_game.cpp: in play, a sessio
 // hle_game.cpp: in play, the item window is open (-1, at the left), the weapon window (1, right), 0 neither;
 // *opening: that window is still opening (the usual HUD drawn with it)
 int hudWindowSide(bool* opening = nullptr);
+void touchAfterLoad();  // gfx/touch.cpp: a state was loaded (first person tapped in, a swipe under way: let go)
 void setGameAspect(double aspect);  // hle_game.cpp: the game's camera aspect (widescreen)
 // hw.cpp: a display copy to dest lands at this line of the VI's (front or back) frame buffer
 bool viLocateCopy(u32 dest, u32 strideBytes, u32& line, u32& lines);
@@ -340,6 +345,11 @@ bool launcherShowing();  // gfx/menu.cpp: the launcher is up (the game has not s
 void toast(const std::string& text, double seconds = 2.5);  // gfx/menu.cpp: a short message on screen
 void requestPause();  // gfx/gx_bridge.cpp: hold the whole game until a touch, a button or a key (the touch PAUSE)
 void offerResume();   // gfx/menu.cpp: Android: open the menu on "Where you left off" when a suspend state is there
+// gx_bridge.cpp (Android): the internal resolution's cap - Game Mode Battery, a hot phone - as a frame
+// buffer scale (0: none), and the GPU's recommended resolution (first start, the DISPLAY page)
+float resolutionCapScale();
+std::string gpuName();
+int recommendedResolution();  // a settings::Resolution
 // gfx/touch.cpp: on-screen touch controls (Android): every SDL event, drawn inside a frame,
 // merged into port 1's PADStatus (false: not in use)
 void touchEvent(const void* sdlEvent);
