@@ -283,7 +283,10 @@ the memory card, save states and logs are). Both are remembered for the next sta
 works, and so does touch: the launcher and the menu take taps (drag a page to scroll it), and in
 the game on-screen controls are named for what they do (WEAPON, PUNCH, CROUCH, ACTION, ITEMS,
 WEAPONS, FIRST PERSON, CODEC), with SAVE and LOAD state buttons that take a short hold; START opens
-the game's pause screen and PAUSE holds the whole game until the next touch. A touch on no button
+the game's pause screen, and PAUSE holds the whole game with a card to go on, or to save or load any
+of the eight states. Sliding the thumb on ITEMS or WEAPONS steps through their window, a tap on FIRST
+PERSON stays in that view until the next tap, and only the buttons that apply are shown (each of
+these can be turned off under CONTROLS > TOUCH CONTROLS). A touch on no button
 in the left half of the screen is the control stick, in the right half the C-stick (the corner
 view), each where the thumb lands. On a phone the menu is drawn larger, across the whole screen.
 CONTROLS > TOUCH CONTROLS sets their size and opacity, and "Arrange controls" moves, sizes or hides
@@ -296,7 +299,13 @@ offers to go on from there: "Where you left off" at the top of the GAME tab ("Su
 background" turns this off). It works until an update, like every save state. Android deletes the
 saves with the app, so the GAME tab can back them up: "Back up saves" writes the memory card and the
 save states into one .zip where you choose, and "Restore saves" brings them back. "Logs" shares the
-session logs with another app, for a bug report.
+session logs with another app, for a bug report; "Save logs" writes them into a .zip on the phone.
+Long-pressing the app's icon offers to resume where you left off or from the newest save state.
+
+DISPLAY > THIS PHONE: the first start picks the internal resolution that suits the phone's graphics
+chip, the screen is asked for a refresh rate that matches the game's, and the resolution steps down
+for a while when the phone gets hot or Android's Game Mode for the app is set to Battery. Without a
+controller that has a gyro, the phone's own aims in first person (CONTROLS).
 
 Updates: the menu says when a new version is out and opens its page; install the new APK over the
 old one.

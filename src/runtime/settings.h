@@ -180,6 +180,15 @@ struct Settings {
     // Android: leaving the app in play saves a state of its own (the suspend slot); the next start
     // offers to resume it (savestate.cpp, gfx/menu.cpp)
     bool autoSuspend = true;
+    // Android comforts (gx_bridge.cpp, gyro.cpp, gfx/touch.cpp, TwinSnakesRecompActivity.java):
+    bool matchRefresh = true;     // tell Android the game's frame rate (a 120 Hz screen runs at 60 for it)
+    bool homeShortcuts = true;    // the app icon's long-press shortcuts: resume, a save state
+    bool followGameMode = true;   // Android's Game Mode: Battery caps the internal resolution at 480p
+    bool coolDown = true;         // a hot phone (Android's thermal status): the resolution steps down a while
+    bool phoneGyro = true;        // first-person aiming with the phone's own gyro (no controller with one)
+    bool touchContext = true;     // touch controls: only the buttons that apply (cutscene, codec, menus, play)
+    bool touchFpToggle = true;    // touch controls: a tap on FIRST PERSON stays in it until the next tap
+    bool touchSwipe = true;       // touch controls: slide on ITEMS / WEAPONS to step through the window; a flick swaps
     // The staff roll at the end ends as it starts (issue #64; hle_StaffRollUpdate): the game goes on to the
     // scenes after it and the results
     bool skipCredits = false;
@@ -337,6 +346,7 @@ Settings& get();
 void load();  // once at startup, before anything reads the settings
 bool save();  // after a change in the menu (no-op for automated runs); false: the file could not be written
 inline bool fullscreenNow() { return get().fullscreen || get().fullscreenSession; }
+bool firstStart();  // this start had no settings file (the first start's defaults were applied)
 std::string summary();  // every setting on one line (the session log)
 
 const char* resolutionName(Resolution r);
