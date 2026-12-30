@@ -253,6 +253,27 @@ bool scriptShows(u32 cam, bool newStage) {
 }
 
 // Whether view 0's camera is the player's eyes this frame
+// His head and his root as an area's first pictures find them: not posed yet, they are no place to look from (the
+// Heliport's searchlights take their beams' length from the view's distance: from such a place the game counted without end)
+bool posed(u32 actor) {
+    float far = 0.f, most = 0.f;
+    bool good = true;
+    float v[6];
+    for (u32 i = 0; i < 3; i++) {
+        v[i] = rdf(actor + kRoot + i * 4), v[3 + i] = rdf(actor + kEye + i * 4);
+        good = good && std::isfinite(v[i]) && std::isfinite(v[3 + i]);
+        far = std::max(far, std::fabs(v[3 + i] - v[i]));
+        most = std::max(most, std::fabs(v[3 + i]));
+    }
+    good = good && far > 1.f && far < 4000.f && most < 1e7f;
+    static bool was = true;
+    if (good != was)
+        logf("fps", "Snake's pose %s: root %.0f %.0f %.0f, head %.0f %.0f %.0f", good ? "is there" : "is not there yet: the game's view", v[0], v[1],
+             v[2], v[3], v[4], v[5]);
+    was = good;
+    return good;
+}
+
 bool wanted(u32 actor, u32 cam, bool newStage) {
     const bool script = scriptShows(cam, newStage);
     if (!settings::get().fpsMode || !actor || !gameInPlay() || codecOpen() || gamePaused()) return false;
@@ -268,7 +289,7 @@ bool wanted(u32 actor, u32 cam, bool newStage) {
         }
         return false;
     }
-    return true;
+    return posed(actor);
 }
 
 // --- the world's walls (the game's own line test, what its cameras and its bullets ask) ---
