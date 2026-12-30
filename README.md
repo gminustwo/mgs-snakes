@@ -222,7 +222,8 @@ code out.
 
 **Online co-op.** Its network libraries (libdatachannel, libjuice, usrsctp and Mbed TLS) are built once,
 before CMake is configured: `powershell -ExecutionPolicy Bypass -File tools\build_netdeps.ps1` (Linux and
-macOS: `tools/build_netdeps.sh`). Without them the port builds without co-op.
+macOS: `tools/build_netdeps.sh`; Android: `tools/build_netdeps.sh --android`, on Windows from Git Bash).
+Without them the port builds without co-op.
 
 The code generated from your disc ends up in `build/` and is yours alone: never share it.
 `tools\rvz.py` (Python + libzstd) can extract a disc or convert it to ISO.
@@ -322,7 +323,7 @@ requests go to [Discussions > Feature Requests](../../discussions/categories/fea
 where others can upvote them. What to have at hand for a bug report:
 
 - **The version**: under the menu's title (F1, or the controller's Back / Select), e.g.
-  "VERSION 1.2.0". Newer versions may already fix it: the menu offers updates at the top of its
+  "VERSION 2.0.0". Newer versions may already fix it: the menu offers updates at the top of its
   first page.
 - **What happened and where**: the area (or menu, cutscene, codec call) and the moment, whether
   it happens every time, and how to get there.
@@ -337,8 +338,8 @@ where others can upvote them. What to have at hand for a bug report:
     older: `Android/data/io.github.gminustwo.mgssnakes/files/logs`, over USB from a PC)
   - Started from RecompLauncher: the **Log folder** button on the game's page there
 
-  It lists your settings, the frame rate and memory use every 30 seconds, and what the game was doing in a
-  freeze or a crash. It also shows folder paths, which can include your user name: edit those
+  It lists your settings, the frame rate and memory use every 30 seconds, why single pictures came late, and
+  what the game was doing in a freeze or a crash. It also shows folder paths, which can include your user name: edit those
   out if you like.
 - **Your setup**: the controller (and whether Steam starts the game), your display and aspect
   ratio, a texture pack if you use one, your CPU and graphics card.
