@@ -253,6 +253,27 @@ bool scriptShows(u32 cam, bool newStage) {
 }
 
 // Whether view 0's camera is the player's eyes this frame
+// His head and his root as an area's first pictures find them: not posed yet, they are no place to look from (the
+// Heliport's searchlights take their beams' length from the view's distance: from such a place the game counted without end)
+bool posed(u32 actor) {
+    float apart = 0.f, most = 0.f;
+    bool good = true;
+    float v[6];
+    for (u32 i = 0; i < 3; i++) {
+        v[i] = rdf(actor + kRoot + i * 4), v[3 + i] = rdf(actor + kEye + i * 4);
+        good = good && std::isfinite(v[i]) && std::isfinite(v[3 + i]);
+        apart = std::max(apart, std::fabs(v[3 + i] - v[i]));
+        most = std::max(most, std::fabs(v[3 + i]));
+    }
+    good = good && apart > 1.f && apart < 4000.f && most < 1e7f;
+    static bool was = true;
+    if (good != was)
+        logf("fps", "Snake's pose %s: root %.0f %.0f %.0f, head %.0f %.0f %.0f", good ? "is there" : "is not there yet: the game's view", v[0], v[1],
+             v[2], v[3], v[4], v[5]);
+    was = good;
+    return good;
+}
+
 bool wanted(u32 actor, u32 cam, bool newStage) {
     const bool script = scriptShows(cam, newStage);
     if (!settings::get().fpsMode || !actor || !gameInPlay() || codecOpen() || gamePaused()) return false;
@@ -268,7 +289,7 @@ bool wanted(u32 actor, u32 cam, bool newStage) {
         }
         return false;
     }
-    return true;
+    return posed(actor);
 }
 
 // --- the world's walls (the game's own line test, what its cameras and its bullets ask) ---
@@ -657,7 +678,7 @@ static void testPlace(Ctx& c, u32 actor) {
             at[1] = rdf(actor + 0x44);
             facing = int(std::lround(std::atan2(-rdf(m + 0x20), -rdf(m + 0x28)) / fps::kUnit));
         }
-    } else if (int n = 0, far = 700; sscanf(what, "target%d/%d", &n, &far) >= 1) {
+    } else if (int n = 0, apart = 700; sscanf(what, "target%d/%d", &n, &apart) >= 1) {
         for (int i = 0; i < 24; i++)
             if (const u32 t = testTarget(i))
                 logf("fps", "test: target %d: %08X at %.0f %.0f %.0f, control %08X", i, t, rdf(rd32(t) + 0x30), rdf(rd32(t) + 0x34), rdf(rd32(t) + 0x38),
@@ -666,8 +687,8 @@ static void testPlace(Ctx& c, u32 actor) {
         if (isMem1(control)) {
             facing = s16(rd16(control + 0x22));
             const float y = float(facing) * fps::kUnit;
-            at[0] = rdf(control) - std::sin(y) * float(far), at[1] = rdf(control + 4), at[2] = rdf(control + 8) - std::cos(y) * float(far);
-            if (far < 0) facing += 2048;
+            at[0] = rdf(control) - std::sin(y) * float(apart), at[1] = rdf(control + 4), at[2] = rdf(control + 8) - std::cos(y) * float(apart);
+            if (apart < 0) facing += 2048;
             static const GuestFn maps = lookupFn(gameSym("ControlSetMaps"));
             fps::Aside aside(c);
             callGame(c, maps, {actor + 0x40, rd32(control + 0xA0)});

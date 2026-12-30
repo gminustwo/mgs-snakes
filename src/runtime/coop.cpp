@@ -177,9 +177,9 @@ Quat mix(const Quat& a, const Quat& b, float t) {
 }
 Pose mix(const Pose& a, const Pose& b, float t) {
     Pose o;
-    float far = 0;
-    for (int i = 0; i < 3; i++) far += (b.root[i] - a.root[i]) * (b.root[i] - a.root[i]);
-    if (far > 3000.f * 3000.f) t = 1;  // (put somewhere else, not walked there)
+    float apart = 0;
+    for (int i = 0; i < 3; i++) apart += (b.root[i] - a.root[i]) * (b.root[i] - a.root[i]);
+    if (apart > 3000.f * 3000.f) t = 1;  // (put somewhere else, not walked there)
     for (int i = 0; i < 3; i++) o.root[i] = a.root[i] + (b.root[i] - a.root[i]) * t;
     o.turn = mix(a.turn, b.turn, t);
     for (int i = 0; i < kBones; i++) o.bone[i] = mix(a.bone[i], b.bone[i], t);
