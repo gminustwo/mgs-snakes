@@ -1,0 +1,204 @@
+diff --git a/lib/gfx/pipeline_cache.cpp b/lib/gfx/pipeline_cache.cpp
+index 47b2aab..a7ee6f2 100644
+--- a/lib/gfx/pipeline_cache.cpp
++++ b/lib/gfx/pipeline_cache.cpp
+@@ -24,6 +24,7 @@
+ #include <optional>
+ #include <ranges>
+ #include <variant>
++#include <vector>
+ #include <thread>
+ 
+ #include <SDL3/SDL_iostream.h>
+@@ -569,6 +570,7 @@ static void pipeline_cache_abort() {
+ }
+ 
+ static bool write_pipeline_cache_record(const PipelineCacheWrite& write);
++static bool pipeline_row_intact(ShaderType type, const void* config, size_t size, PipelineRef hash);
+ 
+ static std::string pipeline_cache_seed_path() {
+   if (g_config.resourcesPath == nullptr || g_config.resourcesPath[0] == '\0') {
+@@ -671,7 +673,9 @@ static void seed_pipeline_cache() {
+       constexpr auto MaxShaderTypeValue = std::numeric_limits<std::underlying_type_t<ShaderType>>::max();
+       if (typeValue < 0 || typeValue > MaxShaderTypeValue || configVersionValue < 0 || configSizeValue < 0 ||
+           configSizeValue != configBlobSize || (configBlobSize > 0 && configBlob == nullptr) ||
+-          firstFrameUsedValue < 0 || firstFrameUsedValue > std::numeric_limits<uint32_t>::max()) {
++          firstFrameUsedValue < 0 || firstFrameUsedValue > std::numeric_limits<uint32_t>::max() ||
++          !pipeline_row_intact(static_cast<ShaderType>(typeValue), configBlob, static_cast<size_t>(configBlobSize),
++                               static_cast<PipelineRef>(hashValue))) {
+         ++skippedRows;
+         continue;
+       }
+@@ -799,7 +803,7 @@ INSERT INTO aurora_schema VALUES ({});)",
+   }
+ 
+   ret = sqlite3_prepare_v3(g_pipelineCacheDb,
+-                           "SELECT config, first_frame_used FROM pipeline_cache "
++                           "SELECT config, first_frame_used, hash FROM pipeline_cache "
+                            "WHERE type = ? AND config_version = ? "
+                            "ORDER BY first_frame_used ASC, rowid ASC",
+                            -1, SQLITE_PREPARE_PERSISTENT, &g_pipelineCacheLoadStmt, nullptr);
+@@ -998,6 +1002,23 @@ static void pipeline_worker() {
+   }
+ }
+ 
++// A row's key is the hash of its config: a config that no longer gives it was damaged after it was made (a bad
++// sector, memory errors, a program killed by the power). One such row used to end the program at every start.
++static bool pipeline_row_intact(ShaderType type, const void* config, size_t size, PipelineRef hash) {
++  return xxh3_hash_s(config, size, static_cast<HashType>(type)) == hash;
++}
++
++static void delete_pipeline_rows(ShaderType type, const std::vector<PipelineRef>& hashes) {
++  for (const auto hash : hashes) {
++    const auto query = fmt::format("DELETE FROM pipeline_cache WHERE type = {} AND hash = {}", underlying(type),
++                                   static_cast<int64_t>(hash));
++    if (sqlite::exec(g_pipelineCacheDb, query.c_str()) != SQLITE_OK) {
++      Log.warn("pipeline cache: a damaged row could not be removed: {}", sqlite3_errmsg(g_pipelineCacheDb));
++      return;
++    }
++  }
++}
++
+ template <typename PipelineConfig>
+ static size_t load_pipeline_cache_entries(ShaderType type, uint32_t configVersion) {
+   if (!prepare_pipeline_cache_db()) {
+@@ -1018,26 +1039,29 @@ static size_t load_pipeline_cache_entries(ShaderType type, uint32_t configVersio
+   }
+ 
+   size_t acceptedRows = 0;
++  std::vector<PipelineRef> damaged;
+   while ((ret = sqlite3_step(g_pipelineCacheLoadStmt)) == SQLITE_ROW) {
+     const auto* configBlob = static_cast<const uint8_t*>(sqlite3_column_blob(g_pipelineCacheLoadStmt, 0));
+     const auto configSize = sqlite3_column_bytes(g_pipelineCacheLoadStmt, 0);
+     const auto firstFrameUsed = static_cast<uint32_t>(sqlite3_column_int64(g_pipelineCacheLoadStmt, 1));
++    const auto rowHash = static_cast<PipelineRef>(sqlite3_column_int64(g_pipelineCacheLoadStmt, 2));
+     if (configSize != static_cast<int>(sizeof(PipelineConfig)) || (configSize != 0 && configBlob == nullptr)) {
++      damaged.push_back(rowHash);
+       continue;
+     }
+ 
+     PipelineConfig config;
++    if (!pipeline_row_intact(type, configBlob, sizeof(config), rowHash)) {
++      damaged.push_back(rowHash);
++      continue;
++    }
+     std::memcpy(&config, configBlob, sizeof(config));
+     if (config.version != configVersion) {
+       continue;
+     }
+     if constexpr (std::is_same_v<PipelineConfig, gx::PipelineConfig>) {
+       if (!gx::pipeline_config_valid(config)) {
+-        static bool warned = false;
+-        if (!warned) {
+-          warned = true;
+-          Log.warn("pipeline cache: skipping invalid GX pipeline rows");
+-        }
++        damaged.push_back(rowHash);
+         continue;
+       }
+       // rows stored before normalization: the same shaders under the keys draws now use
+@@ -1065,6 +1089,10 @@ static size_t load_pipeline_cache_entries(ShaderType type, uint32_t configVersio
+ 
+   sqlite3_reset(g_pipelineCacheLoadStmt);
+   sqlite3_clear_bindings(g_pipelineCacheLoadStmt);
++  if (!damaged.empty() && !g_pipelineCacheBroken) {
++    Log.warn("pipeline cache: {} damaged rows removed, {} good ones kept", damaged.size(), acceptedRows);
++    delete_pipeline_rows(type, damaged);
++  }
+   return acceptedRows;
+ }
+ 
+diff --git a/lib/gx/gx.cpp b/lib/gx/gx.cpp
+index a25fd2a..5ee9e8c 100644
+--- a/lib/gx/gx.cpp
++++ b/lib/gx/gx.cpp
+@@ -442,12 +442,86 @@ void normalize_pipeline_config(PipelineConfig& config) noexcept {
+   }
+ }
+ 
++// Every field a shader or a pipeline is made from: a value none of them can have (a damaged file, garbage
++// memory) ends the program in one of the switches that turn them into WGSL and WebGPU states.
+ bool pipeline_config_valid(const PipelineConfig& config) noexcept {
+   const auto& sc = config.shaderConfig;
++  const auto upTo = [](auto value, auto last) { return static_cast<u32>(value) <= static_cast<u32>(last); };
++  const auto orNull = [](auto value, u32 count) { return static_cast<u32>(value) < count || static_cast<u32>(value) == 0xFF; };
++  // (a bool that holds anything but 0 or 1 is not one)
++  const auto flag = [](const bool& value) { return *reinterpret_cast<const u8*>(&value) <= 1; };
++
++  if (!upTo(config.depthFunc, GX_ALWAYS) || !upTo(config.cullMode, GX_CULL_ALL) || !upTo(config.blendMode, GX_BM_SUBTRACT) ||
++      !upTo(config.blendFacSrc, GX_BL_INVDSTALPHA) || !upTo(config.blendFacDst, GX_BL_INVDSTALPHA) ||
++      !upTo(config.blendOp, GX_LO_SET) || !flag(config.depthCompare) || !flag(config.depthUpdate) ||
++      !flag(config.alphaUpdate) || !flag(config.colorUpdate)) {
++    return false;
++  }
++  constexpr u32 fogTypes = 1u << GX_FOG_NONE | 1u << GX_FOG_PERSP_LIN | 1u << GX_FOG_PERSP_EXP | 1u << GX_FOG_PERSP_EXP2 |
++                           1u << GX_FOG_PERSP_REVEXP | 1u << GX_FOG_PERSP_REVEXP2 | 1u << GX_FOG_ORTHO_LIN |
++                           1u << GX_FOG_ORTHO_EXP | 1u << GX_FOG_ORTHO_EXP2 | 1u << GX_FOG_ORTHO_REVEXP |
++                           1u << GX_FOG_ORTHO_REVEXP2;
++  if (sc.fogType > 31 || (fogTypes >> sc.fogType & 1) == 0 || sc.tevStageCount > MaxTevStages ||
++      sc.numIndStages > MaxIndStages) {
++    return false;
++  }
++  for (const auto& attr : sc.attrs) {
++    if (attr.attrType == GX_NONE) {
++      continue;
++    }
++    if (attr.attrType > GX_INDEX16 || attr.compType > GX_RGBA8 ||
++        (attr.cnt != 1 && attr.cnt != 2 && attr.cnt != 3 && attr.cnt != 9) || !flag(attr.le) || !flag(attr.nbt3)) {
++      return false;
++    }
++  }
++  for (const auto& swap : sc.tevSwapTable) {
++    if (!upTo(swap.red, GX_CH_ALPHA) || !upTo(swap.green, GX_CH_ALPHA) || !upTo(swap.blue, GX_CH_ALPHA) ||
++        !upTo(swap.alpha, GX_CH_ALPHA)) {
++      return false;
++    }
++  }
++  const auto opValid = [&](const TevOp& op) {
++    return (upTo(op.op, GX_TEV_SUB) || (upTo(op.op, GX_TEV_COMP_RGB8_EQ) && static_cast<u32>(op.op) >= GX_TEV_COMP_R8_GT)) &&
++           upTo(op.bias, GX_MAX_TEVBIAS) && upTo(op.scale, GX_CS_DIVIDE_2) && upTo(op.outReg, GX_TEVREG2) && flag(op.clamp);
++  };
++  for (u32 i = 0; i < sc.tevStageCount; ++i) {
++    const auto& st = sc.tevStages[i];
++    const auto& c = st.colorPass;
++    const auto& a = st.alphaPass;
++    if (!upTo(c.a, GX_CC_ZERO) || !upTo(c.b, GX_CC_ZERO) || !upTo(c.c, GX_CC_ZERO) || !upTo(c.d, GX_CC_ZERO) ||
++        !upTo(a.a, GX_CA_ZERO) || !upTo(a.b, GX_CA_ZERO) || !upTo(a.c, GX_CA_ZERO) || !upTo(a.d, GX_CA_ZERO) ||
++        !opValid(st.colorOp) || !opValid(st.alphaOp) || !upTo(st.kcSel, GX_TEV_KCSEL_K3_A) ||
++        !upTo(st.kaSel, GX_TEV_KASEL_K3_A) || !orNull(st.texCoordId, MaxTexCoord) || !orNull(st.texMapId, MaxTextures) ||
++        !orNull(st.channelId, GX_ALPHA_BUMPN + 1) || !upTo(st.tevSwapRas, GX_TEV_SWAP3) ||
++        !upTo(st.tevSwapTex, GX_TEV_SWAP3) || !upTo(st.indTexStage, GX_INDTEXSTAGE3) || !upTo(st.indTexFormat, GX_ITF_3) ||
++        !upTo(st.indTexBiasSel, GX_ITB_STU) || !upTo(st.indTexAlphaSel, GX_ITBA_U) || !upTo(st.indTexMtxId, GX_ITM_T2) ||
++        !upTo(st.indTexWrapS, GX_ITW_0) || !upTo(st.indTexWrapT, GX_ITW_0) || !flag(st.indTexUseOrigLOD) ||
++        !flag(st.indTexAddPrev)) {
++      return false;
++    }
++  }
++  for (const auto& cc : sc.colorChannels) {
++    if (!upTo(cc.matSrc, GX_SRC_VTX) || !upTo(cc.ambSrc, GX_SRC_VTX) || !upTo(cc.diffFn, GX_DF_CLAMP) ||
++        !upTo(cc.attnFn, GX_AF_NONE) || !flag(cc.lightingEnabled)) {
++      return false;
++    }
++  }
++  for (const auto& tcg : sc.tcgs) {
++    if (!upTo(tcg.type, GX_TG_SRTG) || !upTo(tcg.src, GX_MAX_TEXGENSRC) || !upTo(tcg.mtx, GX_IDENTITY) ||
++        !upTo(tcg.postMtx, GX_PTIDENTITY) || static_cast<u32>(tcg.postMtx) < GX_PTTEXMTX0 || !flag(tcg.normalize) ||
++        tcg.embossSrc >= MaxTexCoord) {
++      return false;
++    }
++  }
++  for (u32 i = 0; i < sc.numIndStages; ++i) {
++    const auto& ind = sc.indStages[i];
++    if (!upTo(ind.texCoordId, GX_TEXCOORD7) || !upTo(ind.texMapId, GX_TEXMAP7) || !upTo(ind.scaleS, GX_ITS_256) ||
++        !upTo(ind.scaleT, GX_ITS_256)) {
++      return false;
++    }
++  }
+   const auto& ac = sc.alphaCompare;
+-  return static_cast<u32>(ac.comp0) <= GX_ALWAYS && static_cast<u32>(ac.comp1) <= GX_ALWAYS &&
+-         static_cast<u32>(ac.op) <= GX_AOP_XNOR && sc.tevStageCount <= MaxTevStages &&
+-         sc.numIndStages <= MaxIndStages;
++  return upTo(ac.comp0, GX_ALWAYS) && upTo(ac.comp1, GX_ALWAYS) && upTo(ac.op, GX_AOP_XNOR) && ac.ref0 <= 0xFF && ac.ref1 <= 0xFF;
+ }
+ 
+ void populate_pipeline_config(PipelineConfig& config, GXPrimitive primitive, GXVtxFmt fmt) noexcept {

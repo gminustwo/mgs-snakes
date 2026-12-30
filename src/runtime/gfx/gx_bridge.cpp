@@ -22,6 +22,7 @@
 #include <aurora/gfx.hpp>
 #include <dolphin/gx/GXStruct.h>
 #include <aurora/texture.hpp>
+#include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_keyboard.h>
@@ -200,6 +201,8 @@ void pollEvents() {
     }
 }
 
+void cacheCheckFrame();  // (below: the shader cache check)
+
 // Every pipeline in the cache - each one the game has drawn with on this PC - is built before
 // the game starts (the player's choice: nothing seen before pops in while its shader compiles;
 // Aurora skips a draw until its pipeline exists). Aurora queues them all when it initializes
@@ -232,6 +235,7 @@ void precompileShaders() {
         if (aurora_begin_frame()) {
             drawShaderProgress(done, total, tex.done, tex.total, tex.bytes);
             aurora_end_frame();
+            cacheCheckFrame();
         }
         SDL_Delay(16);
     }
@@ -272,6 +276,7 @@ void runLauncher() {
         if (aurora_begin_frame()) {
             start = launcherFrame();
             aurora_end_frame();
+            cacheCheckFrame();
         }
         if (start) break;
         SDL_Delay(8);
@@ -443,6 +448,7 @@ void pauseLoop() {
             menuDraw();
             if (!menuOpen()) pausedCard();  // (no touch controls over it: they rest meanwhile)
             aurora_end_frame();
+            cacheCheckFrame();
         }
         // about 60 frames a second (with V-Sync off a frame presents at once)
         const u64 frame = kTbClock / 60, now = tbNow();
@@ -469,6 +475,7 @@ void endFrame(bool repeat = false) {
     const u64 endStart = tbNow();
     mods::textureFrame(false);  // (Aurora's replacement counters reset at the end of a frame)
     aurora_end_frame();
+    cacheCheckFrame();
     mods::textureFrame(true);
     const u64 endDone = tbNow();
     frameLog(endStart, endDone);
@@ -2260,6 +2267,54 @@ void msaaCheckEnd() {
     s_msaaMarker.clear();
 }
 
+// --- the shader cache check (issue #102) ---
+// Aurora builds every shader of the last sessions as the program starts. Were one of them to end the program, it would
+// do so at every start (a damaged file did: "invalid depth fn"; Aurora checks each stored shader since, patch 0074).
+// So a start leaves a marker until they are built, or the program ends cleanly; a start that finds it builds without
+// the stored ones: the cache files go, and the shaders are made again as the game needs them.
+// Automated runs only with R2_CACHE_CHECK=1; R2_CACHE_CHECK=fail ends the run while the marker is there.
+std::string s_cacheMarker;  // while the check runs
+bool s_cacheDropped = false;
+
+void cacheCheckBegin(const std::string& dir) {
+    static const char* const test = getenv("R2_CACHE_CHECK");
+    if (dir.empty() || (!test && (envFlag("R2_BACKGROUND") || envFlag("R2_HEADLESS") || getenv("R2_INPUT")))) return;
+    const std::filesystem::path base(std::u8string(dir.begin(), dir.end()));
+    const auto marker = base / "shader_cache_check.txt";
+    std::error_code ec;
+    if (std::filesystem::exists(marker, ec)) {
+        bool left = false;
+        for (const char* name : {"pipeline_cache.db", "dawn_cache.db"})
+            for (const char* end : {"", "-wal", "-shm", "-journal"}) {
+                const auto file = base / (std::string(name) + end);
+                // (the program that died may still hold them for a moment)
+                for (int i = 0; i < 40 && (std::filesystem::remove(file, ec), ec); i++) SDL_Delay(50);
+                if (ec) left = true, logf("gfx", "warning: %s%s could not be removed: %s", name, end, ec.message().c_str());
+            }
+        s_cacheDropped = !left;
+        logf("gfx", "the last start ended while it built the stored shaders: the shader cache %s",
+             left ? "stays, its files are in use" : "is emptied (they are made again in play)");
+    }
+#ifdef _WIN32
+    FILE* f = _wfopen(marker.c_str(), L"w");
+#else
+    FILE* f = fopen(marker.c_str(), "w");
+#endif
+    if (!f) return;
+    fprintf(f, "Twin Snakes Recomp: a start has not built its stored shaders yet. If this file is still here at the next\n"
+               "start, that start empties the shader cache (pipeline_cache.db, dawn_cache.db).\n");
+    fclose(f);
+    const std::u8string p = marker.u8string();
+    s_cacheMarker.assign(p.begin(), p.end());
+}
+
+void cacheCheckEnd() {
+    if (s_cacheMarker.empty()) return;
+    std::error_code ec;
+    std::filesystem::remove(std::filesystem::path(std::u8string(s_cacheMarker.begin(), s_cacheMarker.end())), ec);
+    s_cacheMarker.clear();
+}
+
 void logCallback(AuroraLogLevel level, const char* module, const char* message, unsigned int len);
 
 void msaaCheckFrame(u64 frames) {
@@ -2297,9 +2352,29 @@ void logCallback(AuroraLogLevel level, const char* module, const char* message, 
     }
 }
 
+// each picture shown, the launcher's too: 60 of them and nothing left to build
+void cacheCheckFrame() {
+    if (s_cacheMarker.empty()) return;
+    static int s_shown = 0;
+    static const char* const test = getenv("R2_CACHE_CHECK");
+    if (test && !strcmp(test, "fail") && s_shown == 5) {
+        const char* m = "R2_CACHE_CHECK: ending as a stored shader that cannot be built would";
+        logCallback(LOG_FATAL, "aurora::gx", m, unsigned(strlen(m)));
+    }
+    if (++s_shown < 60) return;
+    const AuroraStats* st = aurora_get_stats();
+    if (st && st->queuedPipelines) return;
+    cacheCheckEnd();
+    if (s_cacheDropped) logf("gfx", "shader cache: this start works without the old one");
+}
+
 }  // namespace
 
-void msaaCheckCleanExit() { msaaCheckEnd(); }
+void msaaCheckCleanExit() {
+    msaaCheckEnd();
+    cacheCheckEnd();
+}
+
 
 bool init(int argc, char** argv, std::string& disc, const std::string& discNote) {
     AuroraConfig cfg{};
@@ -2320,6 +2395,15 @@ bool init(int argc, char** argv, std::string& disc, const std::string& discNote)
         std::filesystem::create_directories(std::filesystem::path(std::u8string(cacheDir.begin(), cacheDir.end())), ec);
         cfg.cachePath = cacheDir.c_str();
         cfg.userPath = userPath.empty() ? cacheDir.c_str() : userPath.c_str();  // controller/keyboard bindings (input.json) too
+    }
+    {   // (a start that died on its stored shaders: without them; no folder given: where Aurora puts them itself)
+        std::string dir = cacheDir;
+        if (dir.empty())
+            if (char* p = SDL_GetPrefPath(nullptr, cfg.appName)) {
+                dir = p;
+                SDL_free(p);
+            }
+        cacheCheckBegin(dir);
     }
     cfg.desiredBackend = BACKEND_AUTO;
     // R2_BACKEND=vulkan|d3d12|d3d11|metal (tests: Vulkan on Windows tries the Linux / Steam Deck HDR path)
