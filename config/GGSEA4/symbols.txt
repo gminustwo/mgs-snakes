@@ -113,6 +113,7 @@
 8055774E FirstPersonYaw          # (bss) s16: stick right lowers it; at most ~38 a frame (200 deg/s), linear in the clamped stick to ~58 of 72; runs free (not kept within a turn)
 80556D20 FontGlyphTable          # (bss) -> the text font's glyph entries, one u32 per character from 32: y offset << 26 | (width - 1) << 20 | bitmap offset (7F020B6C)
 80556D24 FontBitmaps             # (bss) -> the glyph bitmaps: 24 rows x width, 2 bits a pixel, packed (7F020C54; drawn by 7F020EE0..)
+7F020CFC TextDrawWide            # (text picture r3, x r4, y r5, character r6, underlined r7): a 24 x 24 character (kanji, kana) into the picture, two pixels a byte, the left one in the low half until TextPictureTile
 7F0218D4 TextLayout              # (text object r3, string r4): lays a string out into the text object, byte by byte through 7F02095C, reading GameLanguage; item / weapon help from 7F19B814 when the window's selection changes
 7F292570 FirstPersonView         # (view object r3, every frame from 7F2B9354): pitch = 7F3C9D3C(pitch, obj+0xAE0); the yaw copies obj+0x62 (Snake's facing) - or, when 7F29011C(0, 8), 7F3C9D3C(yaw, obj+0xAE2)
 # The alert phase (the status record + 0x13E: 0 sneaking, 1 alert, 2 evasion, 3 caution), run every frame by

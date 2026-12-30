@@ -105,6 +105,9 @@ hle     FirstPersonView
 # The game's English texts name the GameCube's buttons ("Press A Button to use"): with another controller or the keyboard and mouse they name the player's own (src/runtime/game_text.cpp, issue #60)
 hle     TextLayout
 
+# Kanji and kana: at an even column the game writes each two of their pixels the wrong way round (src/runtime/game_text.cpp, discussion 84)
+hle     TextDrawWide
+
 # Skip credits: the staff roll's text taken to its end, so the roll ends as it starts (src/runtime/hle_game.cpp, issue #64)
 hle     StaffRollUpdate
 

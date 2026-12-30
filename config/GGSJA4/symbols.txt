@@ -116,6 +116,7 @@
 8055774E FirstPersonYaw          # USA 8055774E: data exact (11 of 11 votes)
 80556D20 FontGlyphTable          # USA 80556D20: data exact (7 of 7 votes)
 80556D24 FontBitmaps             # USA 80556D24: data exact (5 of 5 votes)
+7F020CFC TextDrawWide            # USA 7F020CFC: code 7F020CFC+0 -> 7F020CFC+0 (unique, same)
 7F0218D4 TextLayout              # USA 7F0218D4: code 7F0218D4+0 -> 7F0218D4+0 (unique, same)
 7F2926C8 FirstPersonView         # USA 7F292570: code 7F292570+0 -> 7F2926C8+0 (unique, same)
 # The alert phase (the status record + 0x13E: 0 sneaking, 1 alert, 2 evasion, 3 caution), run every frame by
