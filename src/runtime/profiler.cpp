@@ -523,6 +523,39 @@ std::string clockText(const PerfWindow& w) {
     return s;
 }
 
+// A late picture (its interval over one and a half retraces): where its time went. The game thread's own work, what
+// it waited for, and what Aurora's command thread did meanwhile - the textures it made are what a new camera view
+// costs the first time it is seen. At most 12 a minute.
+struct FrameCounts {
+    u64 idle = 0, aurora = 0, fifoNs = 0, textures = 0, textureNs = 0;
+    u32 pipelines = 0;
+};
+FrameCounts frameCounts() {
+    FrameCounts f;
+    f.idle = g_idleTb, f.aurora = g_auroraWaitTb;
+    aurora_get_fifo_timing(&f.fifoNs, &f.textures, &f.textureNs);
+    if (const AuroraStats* st = aurora_get_stats()) f.pipelines = st->createdPipelines;
+    return f;
+}
+void slowFrameLog(const FrameCounts& a, const FrameCounts& b, u64 now, u64 interval, u32 draws, u64 presentTb) {
+    static u64 minute = 0, last = 0;
+    static int lines = 0;
+    const bool inARow = now - last < 3 * interval / 2;  // (the picture before was late too)
+    last = now;
+    if (interval > u64(kTbClock) / 4 || draws < 100) return;  // (the watchdog's [stall] lines; loads and boot)
+    // Some scenes run at half the rate: the game's own pace, with nothing late in it
+    if (inARow && interval - std::min(interval, b.idle - a.idle) < u64(double(kTbClock) / viRate())) return;
+    if (now - minute > 60 * u64(kTbClock)) minute = now, lines = 0;
+    if (++lines > 12) return;
+    const auto ms = [](u64 tb) { return double(tb) * 1000.0 / double(kTbClock); };
+    logf("slow", "a picture after %.1f ms: the game's own work %.1f ms (%.1f of it waiting for the renderer, %.1f presenting), "
+                 "%u draws; the renderer's commands %.1f ms, %llu textures made in %.1f ms, %u shaders%s%s",
+         ms(interval), ms(interval - std::min(interval, b.idle - a.idle)), ms(b.aurora - a.aurora), ms(presentTb), draws,
+         double(b.fifoNs - a.fifoNs) / 1e6, (unsigned long long)(b.textures - a.textures),
+         double(b.textureNs - a.textureNs) / 1e6, b.pipelines - a.pipelines, cameraCutLately() ? "; the camera changed" : "",
+         lines == 12 ? " (no more of these lines this minute)" : "");
+}
+
 void perfWindowStart(PerfWindow& w, u64 now) {
     w = PerfWindow{};
     w.start = w.last = now;
@@ -644,17 +677,23 @@ __attribute__((noinline)) void stallTestPause() {
 // R2_FRAME_TIMES=<file> (tests): a line per presented frame, buffered - seconds, the time since the last one, the game
 // thread's work in it (not idle: what must fit in a retrace), its waits on the renderer and the end of the
 // frame, draws, whether a trigger was held (an item / weapon key), the shaders waiting to compile and compiled so far,
-// and the core's clock in GHz (measured every frame: ~0.1 ms more)
+// and the core's clock in GHz (measured every frame: ~0.1 ms more), Aurora's command thread's work, the textures it made
+// and the time for them, whether the camera cut in the last frames
 void frameTimes(u64 now, u32 draws, u64 presentTb) {
     static FILE* const f = getenv("R2_FRAME_TIMES") ? fopen(getenv("R2_FRAME_TIMES"), "w") : nullptr;
     if (!f) return;
     static u64 first = now, last = now, idle = g_idleTb, aurora = g_auroraWaitTb;
     const auto ms = [](u64 tb) { return double(tb) * 1000.0 / double(kTbClock); };
     const AuroraStats* st = aurora_get_stats();
-    fprintf(f, "%.4f %.2f %.2f %.2f %.2f %u %d %u %u %.2f\n", double(now - first) / double(kTbClock), ms(now - last),
+    static u64 fifoNs = 0, made = 0, makeNs = 0;
+    u64 fifoNow = 0, madeNow = 0, makeNow = 0;
+    aurora_get_fifo_timing(&fifoNow, &madeNow, &makeNow);
+    fprintf(f, "%.4f %.2f %.2f %.2f %.2f %u %d %u %u %.2f %.2f %llu %.2f %d\n", double(now - first) / double(kTbClock), ms(now - last),
             ms(now - last - std::min(now - last, g_idleTb - idle)), ms(g_auroraWaitTb - aurora), ms(presentTb), draws,
             int(padState(0).triggerL > 30) - int(padState(0).triggerR > 30), st ? st->queuedPipelines : 0,
-            st ? st->createdPipelines : 0, coreGhz());
+            st ? st->createdPipelines : 0, coreGhz(), double(fifoNow - fifoNs) / 1e6, (unsigned long long)(madeNow - made),
+            double(makeNow - makeNs) / 1e6, int(cameraCutLately()));
+    fifoNs = fifoNow, made = madeNow, makeNs = makeNow;
     last = now, idle = g_idleTb, aurora = g_auroraWaitTb;
     static int n = 0;
     if (++n % 300 == 0) fflush(f);
@@ -685,6 +724,10 @@ void diagFramePresented(u32 draws, u64 presentTb) {
     w.frames++;
     const bool slowFrame = interval > period + period / 2;
     if (slowFrame) w.slow++;
+    static FrameCounts last;
+    const FrameCounts counts = frameCounts();
+    if (slowFrame) slowFrameLog(last, counts, now, interval, draws, presentTb);
+    last = counts;
     w.longest = std::max(w.longest, interval);
     w.draws += draws;
     w.present += presentTb;

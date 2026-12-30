@@ -1,0 +1,162 @@
+diff --git a/include/aurora/gfx.h b/include/aurora/gfx.h
+index 645f6ae..0b8b270 100644
+--- a/include/aurora/gfx.h
++++ b/include/aurora/gfx.h
+@@ -39,6 +39,9 @@ void aurora_enable_vsync(bool enabled);
+ // waiting for a surface texture (acquireNs) and in Present (presentNs). With V-Sync, or a driver
+ // that forces it, the waits for the display show up here.
+ void aurora_get_present_timing(uint64_t* presents, uint64_t* acquireNs, uint64_t* presentNs);
++// The FIFO processor's time spent on commands since startup, the textures it made from the game's data
++// (converted and uploaded: the first sight of one, or again after it left the cache) and the time that took.
++void aurora_get_fifo_timing(uint64_t* busyNs, uint64_t* textures, uint64_t* textureNs);
+ // The present mode the primary target is configured with (WGPUPresentMode; 0 before the first)
+ uint32_t aurora_get_present_mode();
+ 
+diff --git a/lib/gx/fifo.cpp b/lib/gx/fifo.cpp
+index 0e7644d..75c95ff 100644
+--- a/lib/gx/fifo.cpp
++++ b/lib/gx/fifo.cpp
+@@ -2,9 +2,11 @@
+ 
+ #include "../thread.hpp"
+ #include "command_processor.hpp"
++#include "texture.hpp"
+ 
+ #include <algorithm>
+ #include <atomic>
++#include <chrono>
+ #include <cstring>
+ #include <limits>
+ #include <mutex>
+@@ -50,7 +52,19 @@ void wake_worker() noexcept {
+   sWorkerWake.notify_all();
+ }
+ 
++std::atomic<uint64_t> sBusyNs{0}; // aurora_get_fifo_timing
++struct BusyTimer {
++  std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
++  ~BusyTimer() {
++    sBusyNs.fetch_add(static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
++                                                std::chrono::steady_clock::now() - start)
++                                                .count()),
++                      std::memory_order_relaxed);
++  }
++};
++
+ void process_to(uint64_t target, std::memory_order order) noexcept {
++  const BusyTimer timer;
+   uint64_t processed = sProcessed.load(std::memory_order_relaxed);
+   while (processed < target) {
+     ProcessResult result{};
+@@ -291,3 +305,10 @@ void clear_buffer() {
+ }
+ 
+ } // namespace aurora::gx::fifo
++
++void aurora_get_fifo_timing(uint64_t* busyNs, uint64_t* textures, uint64_t* textureNs) {
++  if (busyNs) {
++    *busyNs = aurora::gx::fifo::sBusyNs.load(std::memory_order_relaxed);
++  }
++  aurora::gx::texture_make_timing(textures, textureNs);
++}
+diff --git a/lib/gx/texture.cpp b/lib/gx/texture.cpp
+index 2bb1a36..602fec5 100644
+--- a/lib/gx/texture.cpp
++++ b/lib/gx/texture.cpp
+@@ -15,6 +15,7 @@
+ 
+ #include <algorithm>
+ #include <atomic>
++#include <chrono>
+ #include <cstddef>
+ #include <cstdint>
+ #include <cstring>
+@@ -116,6 +117,18 @@ absl::flat_hash_map<u32, TlutObjectCache> s_tlutObjectCaches;
+ absl::flat_hash_map<SourceKeyCacheKey, SourceKeyCacheEntry> s_sourceKeyCache;
+ absl::flat_hash_map<uint64_t, absl::flat_hash_set<u32>> s_replacementUsers;
+ TextureStats s_stats;
++// Since startup: textures made from the game's data and the time spent on them (texture_make_timing)
++std::atomic<uint64_t> s_texturesMade{0}, s_textureMakeNs{0};
++struct MakeTimer {
++  std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
++  ~MakeTimer() {
++    s_texturesMade.fetch_add(1, std::memory_order_relaxed);
++    s_textureMakeNs.fetch_add(static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
++                                                        std::chrono::steady_clock::now() - start)
++                                                        .count()),
++                              std::memory_order_relaxed);
++  }
++};
+ gfx::LruCache<TextureContentKey, gfx::TextureHandle> s_contentCache{
+     {.bytes = texture::ContentCacheBudgetBytes},
+     [](const gfx::TextureHandle&) { ++s_stats.evictions; },
+@@ -508,6 +521,15 @@ bool use_replacement(std::optional<gfx::texture_replacement::ReplacementResult>
+ 
+ const TextureStats& texture_stats() noexcept { return s_stats; }
+ 
++void texture_make_timing(uint64_t* made, uint64_t* ns) noexcept {
++  if (made) {
++    *made = s_texturesMade.load(std::memory_order_relaxed);
++  }
++  if (ns) {
++    *ns = s_textureMakeNs.load(std::memory_order_relaxed);
++  }
++}
++
+ namespace texture {
+ GXState::CopyTextureRef resolve_copy_texture(const GXState::CopyTextureKey& key) noexcept {
+   ZoneScoped;
+@@ -689,6 +711,7 @@ gfx::TextureHandle resolve_static_texture(const GXTexObj_& obj) {
+     }
+     handle = find_content_texture(keys->contentKey);
+     if (!handle) {
++      const MakeTimer timer;
+ #if DEBUG
+       const auto name = gfx::texture_replacement::build_texture_replacement_name(*keys->sourceKey);
+       const auto nameStr = name.c_str();
+@@ -742,6 +765,7 @@ gfx::TextureHandle resolve_static_palette_texture(const GXTexObj_& obj, const GX
+     }
+     handle = find_content_texture(keys->contentKey);
+     if (!handle) {
++      const MakeTimer timer;
+       const size_t textureBytes = texture_source_size(obj.format(), obj.width(), obj.height(), obj.mip_count());
+       const size_t tlutBytes = tlut_source_size(tlut.numEntries);
+       auto converted = gfx::convert_texture_palette(obj.format(), obj.width(), obj.height(), obj.mip_count(),
+diff --git a/lib/gx/texture.hpp b/lib/gx/texture.hpp
+index 28457d9..96c2922 100644
+--- a/lib/gx/texture.hpp
++++ b/lib/gx/texture.hpp
+@@ -28,6 +28,7 @@ struct TextureStats {
+ };
+ 
+ const TextureStats& texture_stats() noexcept;
++void texture_make_timing(uint64_t* made, uint64_t* ns) noexcept;
+ 
+ namespace texture {
+ constexpr uint64_t ContentCacheBudgetBytes = 128ull * 1024ull * 1024ull;
+diff --git a/lib/thread.cpp b/lib/thread.cpp
+index 348b0ec..302db07 100644
+--- a/lib/thread.cpp
++++ b/lib/thread.cpp
+@@ -6,6 +6,7 @@
+ #include <algorithm>
+ #include <charconv>
+ #include <cstdint>
++#include <cstdlib>
+ #include <fstream>
+ #include <mutex>
+ #include <optional>
+@@ -290,6 +291,13 @@ void set_current(const Options& options) noexcept {
+   }
+ 
+   SDL_SetCurrentThreadPriority(to_sdl_priority(options.priority));
++#ifdef _WIN32
++  // The threads a picture waits for (the game's, the FIFO processor, the render worker) go before the ordinary work of
++  // other programs: on a busy PC each interruption is a late picture. AURORA_NORMAL_PRIORITY=1 (tests) leaves them.
++  if (options.affinity == Affinity::SharedCache && getenv("AURORA_NORMAL_PRIORITY") == nullptr) {
++    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
++  }
++#endif
+   if (options.affinity == Affinity::SharedCache) {
+     pin_shared_cache();
+   }
