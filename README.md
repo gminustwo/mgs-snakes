@@ -37,10 +37,10 @@ updates itself from the compat downloads.
 ## What's in it
 
 The port's menu opens with F1, or Back + Start on a controller in play (Back alone elsewhere). It
-fills the screen, with its pages in tabs across the top (LB / RB, Q / E or the mouse): GAME, DISPLAY,
-AUDIO, CONTROLS, CHEATS, ACHIEVEMENTS, CHARACTERS, MODS and CO-OP. In play the game holds still while
-it is open (GAME > "Pause in this menu"), and its first rows are the quick ones: resume, the save
-state slot, save and load.
+fills the screen, with its pages in tabs across the top (LB / RB, Q / E or the mouse): GAME, GAMEPLAY,
+DISPLAY, AUDIO, CONTROLS, CHEATS, ACHIEVEMENTS, CHARACTERS, MODS and CO-OP. In play the game holds
+still while it is open (GAMEPLAY > "Pause in this menu"), and GAME starts with the quick rows: resume,
+the save state slot, save and load.
 
 - **No disc changes.** The game has both of your discs as one: it never asks for a disc, and the
   "insert disc 2" screen is gone. (With only disc 1 chosen it plays up to where the original asks
@@ -94,30 +94,30 @@ state slot, save and load.
   "B Button = EXIT" show the button or key that confirms and goes back. With a texture pack, a help text
   changed this way gets an HD picture of its own, as the pack's are. Vibration goes from off to 200% (100% is
   the usual strength), and with the keyboard and mouse the pointer stays inside the game's window
-  in play (GAME > "Keep mouse in window").
+  in play (GAMEPLAY > "Keep mouse in window").
 - **First-person and over-the-shoulder cameras (highly experimental).** The game was not made for
-  them, so expect rough edges; the game's own cameras are the default. GAME > "Camera" set to FIRST
+  them, so expect rough edges; the game's own cameras are the default. GAMEPLAY > "Camera" set to FIRST
   PERSON plays the whole game from Snake's eyes; OVER THE SHOULDER plays it from behind him, over
-  his right shoulder, as far back as GAME > "Shoulder distance" says (up to 4 m) and nearer where a
+  his right shoulder, as far back as GAMEPLAY > "Shoulder distance" says (up to 4 m) and nearer where a
   wall is in the way. View and the right stick pressed in, or F2, changes the camera at any moment.
   The right stick, the mouse or the gyro looks around, the left stick moves him where you look, and
   his punches and actions go where you look. Shots go where the middle of the view points: the dot
-  there marks it (GAME > "Reticle": always, only while aiming, or off), and the game's auto-aim does
+  there marks it (GAMEPLAY > "Reticle": always, only while aiming, or off), and the game's auto-aim does
   not pull your aim. Aiming over the shoulder brings the view in closer, and in both views you can
   move while aiming, ahead, back or to the sides (he holds still for the moment a shot goes).
 
-  On a controller the controls are a shooter's (GAME > "Camera controls", SHOOTER by default): L2
+  On a controller the controls are a shooter's (GAMEPLAY > "Camera controls", SHOOTER by default): L2
   aims and R2 fires (alone, from the hip), also with the FAMAS (it fires as long as R2 is held), the
   Nikita (either stick steers the missile; letting go of L2 puts it down unfired), the PSG1 and the
   Stinger; R2 lays a Claymore or C4 and, with bare hands, grabs a guard and chokes him. L1 and R1 are
   the items and weapons (a tap changes, held opens the window; the weapon window moves with the right
-  stick), and R3 is the game's own first-person view, held or switched on and off by presses (GAME >
+  stick), and R3 is the game's own first-person view, held or switched on and off by presses (GAMEPLAY >
   "First-person view: switch"); the right stick looks around in that view too, with every kind of
   controls. The face buttons, Start and View stay. On the keyboard and mouse the right button aims
   and the left one fires. The right stick turns like a modern shooter's: fine near the middle, a turn
   that speeds up when held at the edge, and a quick, smooth stop.
 
-  GAME > "Snake's body" draws his own body in first person too (off by default: his animations were
+  GAMEPLAY > "Snake's body" draws his own body in first person too (off by default: his animations were
   not made for it). Cutscenes, the codec, lockers, ducts and the game's other first-person views keep
   the game's own camera, and so do the moments when the game takes the controls to show you something.
 - **Play as another character.** The CHARACTERS page shows every character turning in front of you
@@ -165,8 +165,8 @@ state slot, save and load.
 - **Save states, fast loading and skipped intro logos.** The game starts straight at its title
   screen.
 - **For speedruns** (all off by default). The game's own play time on the screen, the one its saves
-  and the results show (GAME, "In-game time"); an input display of the controls as the game gets
-  them (CONTROLS, "Input display"); and "Skip credits" (GAME), which ends the staff roll at once and
+  and the results show (GAMEPLAY, "In-game time"); an input display of the controls as the game gets
+  them (CONTROLS, "Input display"); and "Skip credits" (GAMEPLAY), which ends the staff roll at once and
   goes on to the scenes after it and the results.
 - **RetroAchievements** (sign in through your browser, so a password manager can fill it in) and
   **Discord Rich Presence**.
@@ -298,8 +298,8 @@ can drive; with any other one the phone or tablet vibrates instead, if it can (t
 line says which). The back button or gesture, or the menu button at the left, opens the menu.
 
 Leaving the app during the game (Home, a call, the screen off) saves it as it is, and the next start
-offers to go on from there: "Where you left off" at the top of the GAME tab ("Suspend in the
-background" turns this off). It works until an update, like every save state. Android deletes the
+offers to go on from there: "Where you left off" at the top of the GAME tab (GAMEPLAY > "Suspend in
+the background" turns this off). It works until an update, like every save state. Android deletes the
 saves with the app, so the GAME tab can back them up: "Back up saves" writes the memory card and the
 save states into one .zip where you choose, and "Restore saves" brings them back. "Logs" shares the
 session logs with another app, for a bug report; "Save logs" writes them into a .zip on the phone.

@@ -58,7 +58,7 @@
       "defaults": { "language": "game" }
     },
     {
-      "id": "fps_mode", "label": "Camera", "group": "Game",
+      "id": "fps_mode", "label": "Camera", "group": "Gameplay",
       "help": "First person and Over the shoulder are highly experimental: the game was not made for them, so expect rough edges. First person: play from Snake's eyes - the right stick or the mouse looks around and he moves where you look. Over the shoulder: the same from behind him, over his right shoulder. The codec, cutscenes and the game's own first-person view keep the game's camera.",
       "choices": [
         { "label": "The game's", "set": { "fps_mode": "0" } },
@@ -68,7 +68,7 @@
       "defaults": { "fps_mode": "0" }
     },
     {
-      "id": "fps_controls", "label": "Camera controls", "group": "Game",
+      "id": "fps_controls", "label": "Camera controls", "group": "Gameplay",
       "help": "First-person mode's controls on a controller. Shooter: L2 aims (the shot goes where the middle of the view points), R2 fires and grabs with bare hands, L1 items, R1 weapons, R3 the game's own first-person view; on the keyboard and mouse the right button aims and the left one fires. The game's: the usual controls.",
       "choices": [
         { "label": "Shooter", "set": { "fps_controls": "shooter" } },
@@ -77,13 +77,13 @@
       "defaults": { "fps_controls": "shooter" }
     },
     {
-      "id": "shoulder_distance", "label": "Shoulder distance", "group": "Game",
+      "id": "shoulder_distance", "label": "Shoulder distance", "group": "Gameplay",
       "help": "Centimeters. How far behind Snake the over-the-shoulder view sits (nearer where a wall is in the way).",
       "slider": { "key": "shoulder_distance", "min": 40, "max": 400, "step": 5, "format": "%d" },
       "defaults": { "shoulder_distance": "90" }
     },
     {
-      "id": "fps_reticle", "label": "Reticle", "group": "Game",
+      "id": "fps_reticle", "label": "Reticle", "group": "Gameplay",
       "help": "First person and Over the shoulder: the dot in the picture's middle, where Snake looks and shoots.",
       "choices": [
         { "label": "Always", "set": { "fps_reticle": "always" } },
@@ -93,7 +93,7 @@
       "defaults": { "fps_reticle": "always" }
     },
     {
-      "id": "first_person_toggle", "label": "First-person view: switch", "group": "Game",
+      "id": "first_person_toggle", "label": "First-person view: switch", "group": "Gameplay",
       "help": "The button for the game's first-person view turns it on, and off again with the next press. Off: the view lasts while the button is held, as in the game.",
       "choices": [
         { "label": "Off", "set": { "first_person_toggle": "0" } },
@@ -102,7 +102,7 @@
       "defaults": { "first_person_toggle": "0" }
     },
     {
-      "id": "fps_body", "label": "Snake's body (first person)", "group": "Game",
+      "id": "fps_body", "label": "Snake's body (first person)", "group": "Gameplay",
       "help": "Draw Snake's own body in first-person mode, so looking down shows him. The game's animations were not made for a first-person view: his arms and head can cross the view.",
       "choices": [
         { "label": "Off", "set": { "fps_body": "0" } },
@@ -111,7 +111,7 @@
       "defaults": { "fps_body": "0" }
     },
     {
-      "id": "play_as", "label": "Play as", "group": "Game",
+      "id": "play_as", "label": "Play as", "group": "Gameplay",
       "help": "Snake's body is another character's, moving with Snake's own moves: the game's own models, read from your disc. MGS2 and MGS3: characters of Metal Gear Solid 2 and 3, read from your own copy of those games (the CHARACTERS page in the game's menu shows them and takes the copy; without one Snake is himself). Cutscenes keep Snake.",
       "choices": [
         { "label": "Solid Snake", "set": { "play_as": "snake" } },
@@ -205,7 +205,7 @@
       "defaults": { "play_as": "snake" }
     },
     {
-      "id": "skip_logos", "label": "Skip intro logos", "group": "Game",
+      "id": "skip_logos", "label": "Skip intro logos", "group": "Gameplay",
       "help": "The game starts on the title screen: the logos and the intro movie are skipped. Start skips cutscenes in the game itself.",
       "choices": [
         { "label": "Off", "set": { "skip_logos": "0" } },
@@ -214,7 +214,7 @@
       "defaults": { "skip_logos": "0" }
     },
     {
-      "id": "skip_credits", "label": "Skip credits", "group": "Game",
+      "id": "skip_credits", "label": "Skip credits", "group": "Gameplay",
       "help": "The staff roll at the end of the game is skipped: the game goes straight on to the scenes after it and the results.",
       "choices": [
         { "label": "Off", "set": { "skip_credits": "0" } },
@@ -223,7 +223,7 @@
       "defaults": { "skip_credits": "0" }
     },
     {
-      "id": "skip_mission_log", "label": "Skip the mission log", "group": "Game",
+      "id": "skip_mission_log", "label": "Skip the mission log", "group": "Gameplay",
       "help": "After a save loads, the game does not ask \"Read Mission Log?\": it goes straight on to where you saved.",
       "choices": [
         { "label": "Off", "set": { "skip_mission_log": "0" } },
@@ -232,7 +232,7 @@
       "defaults": { "skip_mission_log": "0" }
     },
     {
-      "id": "show_game_time", "label": "In-game time", "group": "Game",
+      "id": "show_game_time", "label": "In-game time", "group": "Gameplay",
       "help": "The game's own play time over the game, the one its saves and the results screen show.",
       "choices": [
         { "label": "Off", "set": { "show_game_time": "off" } },
@@ -246,7 +246,7 @@
       "defaults": { "show_game_time": "off" }
     },
     {
-      "id": "fast_disc", "label": "Fast loading", "group": "Game",
+      "id": "fast_disc", "label": "Fast loading", "group": "Gameplay",
       "help": "Disc reads at SSD speed instead of the GameCube drive's 3 MB/s: areas load sooner. Cutscenes, music and voices still stream at the drive's speed.",
       "choices": [
         { "label": "Off", "set": { "fast_disc": "0" } },
@@ -255,7 +255,7 @@
       "defaults": { "fast_disc": "1" }
     },
     {
-      "id": "crawl_shade", "label": "Vent silhouette", "group": "Game",
+      "id": "crawl_shade", "label": "Vent silhouette", "group": "Gameplay",
       "help": "The dark ring around the first-person view when Snake crawls into a vent or under a wall. Off: the view stays clear.",
       "choices": [
         { "label": "Off", "set": { "crawl_shade": "0" } },
@@ -264,7 +264,7 @@
       "defaults": { "crawl_shade": "1" }
     },
     {
-      "id": "no_letterbox", "label": "Letterbox", "group": "Game",
+      "id": "no_letterbox", "label": "Letterbox", "group": "Gameplay",
       "help": "The black bars of cutscenes and event cameras. Remove: the whole picture shows, also what the bars hid. Fill: in widescreen the picture between them is zoomed to the screen's height and opens up at the sides (at 4:3 the bars stay).",
       "choices": [
         { "label": "Keep", "set": { "no_letterbox": "0" } },
@@ -274,7 +274,7 @@
       "defaults": { "no_letterbox": "0" }
     },
     {
-      "id": "mantis_card", "label": "Card Mantis reads", "group": "Game",
+      "id": "mantis_card", "label": "Card Mantis reads", "group": "Gameplay",
       "help": "The games Psycho Mantis finds saves of on your memory card, or no memory card at all. As on the card: what the port's memory card holds.",
       "choices": [
         { "label": "As on the card", "set": { "mantis_card": "card" } },
@@ -288,7 +288,7 @@
       "defaults": { "mantis_card": "card" }
     },
     {
-      "id": "mantis_saves", "label": "Saves Mantis counts", "group": "Game",
+      "id": "mantis_saves", "label": "Saves Mantis counts", "group": "Gameplay",
       "help": "Psycho Mantis also says how often you save. As played: the game's own count. The end-of-game rank keeps its count.",
       "choices": [
         { "label": "As played", "set": { "mantis_saves": "game" } },
@@ -473,7 +473,7 @@
       "defaults": { "show_fps": "0" }
     },
     {
-      "id": "pause_in_menu", "label": "Pause in the menu", "group": "Game",
+      "id": "pause_in_menu", "label": "Pause in the menu", "group": "Gameplay",
       "help": "The game holds still while the port's menu is open in play. Off: it keeps running behind the menu.",
       "choices": [
         { "label": "Off", "set": { "pause_in_menu": "0" } },
@@ -482,7 +482,7 @@
       "defaults": { "pause_in_menu": "1" }
     },
     {
-      "id": "confine_mouse", "label": "Keep mouse in window", "group": "Game",
+      "id": "confine_mouse", "label": "Keep mouse in window", "group": "Gameplay",
       "help": "Playing with the keyboard and mouse, the pointer stays inside the game's window (not onto another monitor or a window behind the game). Menus, Alt + Tab and a controller let it go.",
       "choices": [
         { "label": "Off", "set": { "confine_mouse": "0" } },

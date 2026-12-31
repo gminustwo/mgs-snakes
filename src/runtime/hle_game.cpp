@@ -867,7 +867,7 @@ void hle_PADClampCircle(Ctx& c) {
 // games' file counts. MantisReadCard (7F04E08C; r3 his actor, r4 0 at its first call) is what he
 // says about them: no card is a line of its own, and each game found is another; then the saves
 // the game has counted (the record + 0x15E, the rank's figure): more than 8 is another line than 8
-// or fewer. Settings mantis_card / mantis_saves (GAME > GAMEPLAY): the scan's results as chosen,
+// or fewer. Settings mantis_card / mantis_saves (the GAMEPLAY tab): the scan's results as chosen,
 // written before his first read; the save count as chosen only while his reading runs (the rank
 // keeps the real one).
 static const char* const kMantisGames[] = {"Super Smash Bros. Melee", "Super Mario Sunshine", "The Wind Waker",
