@@ -1,9 +1,9 @@
-# Builds Twin Snakes Recomp for Android (arm64-v8a) and packs a signed APK, without Gradle: the NDK's CMake
+# Builds Twin Snakes Decomp for Android (arm64-v8a) and packs a signed APK, without Gradle: the NDK's CMake
 # toolchain compiles libmain.so (the program with SDL and Dawn linked in), the SDK's build tools
 # do the rest (javac + d8 for SDL's, Aurora's and the port's Java classes, aapt2 for the manifest
 # and icons, zipalign, apksigner).
 #   powershell -ExecutionPolicy Bypass -File tools\build_android.ps1 [-Disc <rvz|iso>] [-HostRecomp <mgsrecomp.exe>]
-#       [-VersionName 1.0.0] [-VersionCode 1] [-Out build\TwinSnakesRecomp-android-arm64.apk] [-Keystore <jks>] [-Configure]
+#       [-VersionName 1.0.0] [-VersionCode 1] [-Out build\TwinSnakesDecomp-android-arm64.apk] [-Keystore <jks>] [-Configure]
 # Needs: the Android SDK (ANDROID_HOME, else %LOCALAPPDATA%\Android\Sdk) with an NDK, build-tools,
 # platforms;android-35 and its CMake; a JDK 17+ (JAVA_HOME, else Android Studio's); Python 3 (zip
 # and notices). The recompiler runs on this machine: tools\build.ps1 builds one (mgsrecomp.exe).
@@ -26,7 +26,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $build = if ($BuildDir) { $BuildDir } else { Join-Path $root "build\android" }
-if (-not $Out) { $Out = Join-Path $root "build\TwinSnakesRecomp-android-arm64.apk" }
+if (-not $Out) { $Out = Join-Path $root "build\TwinSnakesDecomp-android-arm64.apk" }
 $minSdk = 29      # Android 10
 $targetSdk = 35
 

@@ -2,7 +2,7 @@
 # Configure and build on macOS (Apple Silicon: Xcode's clang, CMake, Ninja), like build_linux.sh.
 #   tools/build_macos.sh [--disc <game.rvz|.iso|main.dol>] [--build-dir <dir>] [--configure] [-D<cmake option>...]
 # --disc: your own disc 1 image (or main.dol) to recompile; CMake remembers it (R2_DOL).
-# Result: build/macos/Twin Snakes Recomp.app (Dawn and SDL3 linked in statically: nothing else to
+# Result: build/macos/Twin Snakes Decomp.app (Dawn and SDL3 linked in statically: nothing else to
 # install). Needs: Xcode command line tools, cmake (3.25+), ninja (brew install cmake ninja).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument $1" >&2; exit 2 ;;
     esac
 done
-app="$build/Twin Snakes Recomp.app"
+app="$build/Twin Snakes Decomp.app"
 
 if [ ! -f "$root/extern/aurora/CMakeLists.txt" ] || [ ! -f "$root/extern/rcheevos/include/rc_client.h" ]; then
     git -C "$root" submodule update --init --recursive

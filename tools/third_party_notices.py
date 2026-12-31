@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Writes THIRD_PARTY_NOTICES.txt for a package: Twin Snakes Recomp's own license, then the license of
+# Writes THIRD_PARTY_NOTICES.txt for a package: Twin Snakes Decomp's own license, then the license of
 # everything a build links - Aurora and rcheevos (extern/), and what CMake fetched into
 # <build>/_deps (SDL, Dawn, ImGui, FreeType, libpng, zlib, zstd, xxHash, fmt, abseil, ...).
 # Prebuilt packages that ship no license file get the text from tools/licenses/.
@@ -29,8 +29,8 @@ def texts(directory):
         yield ftl.read_text(encoding="utf-8", errors="replace").strip()
 
 parts = [
-    "Twin Snakes Recomp\n" + (root / "LICENSE").read_text(encoding="utf-8").strip(),
-    "Twin Snakes Recomp includes the following software. Their licenses follow.",
+    "Twin Snakes Decomp\n" + (root / "LICENSE").read_text(encoding="utf-8").strip(),
+    "Twin Snakes Decomp includes the following software. Their licenses follow.",
 ]
 entries = [("Aurora", root / "extern" / "aurora"), ("rcheevos", root / "extern" / "rcheevos")]
 deps = build / "_deps"
@@ -75,7 +75,7 @@ if net and (net / "include" / "rtc" / "rtc.hpp").is_file():
         ("Mbed TLS 3.6.8 (Apache-2.0)", "mbedtls-LICENSE.txt", "github.com/Mbed-TLS/mbedtls, release 3.6.8"),
     ):
         t = (net / "licenses" / f).read_text(encoding="utf-8", errors="replace").strip()
-        parts.append(f"{'=' * 78}\n{name}\nSource: {where}; built and changed as in Twin Snakes Recomp's tools/build_netdeps.*\n{'=' * 78}\n{t}")
+        parts.append(f"{'=' * 78}\n{name}\nSource: {where}; built and changed as in Twin Snakes Decomp's tools/build_netdeps.*\n{'=' * 78}\n{t}")
 # (open() rather than write_text(newline=...), which needs Python 3.10: macOS's own python3 is 3.9)
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     f.write("\n\n".join(parts) + "\n")

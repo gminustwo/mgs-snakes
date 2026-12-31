@@ -1,4 +1,4 @@
-# Twin Snakes Recomp
+# Twin Snakes Decomp
 
 [![release](https://img.shields.io/github/v/release/gminustwo/mgs-snakes?filter=v%2A&sort=semver&display_name=tag&label=release&color=orange)](https://github.com/gminustwo/mgs-snakes/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/gminustwo/mgs-snakes/total?label=downloads&color=brightgreen)](https://github.com/gminustwo/mgs-snakes/releases)
@@ -11,7 +11,7 @@ The game's code is in [`decomp/`](decomp) as C, written from the original functi
 native runtime that stands in for the console's hardware. That is the USA release; the European and Japanese
 releases' code is still recompiled: translated from the disc's machine code when the port is built.
 
-**Twin Snakes Recomp does not include any copyrighted assets.** You need your own copy of the game: disc images of
+**Twin Snakes Decomp does not include any copyrighted assets.** You need your own copy of the game: disc images of
 discs 1 and 2 of the same release - USA (`GGSEA4`), Europe (`GGSPA4`) or Japan (`GGSJA4`), revision 0; RVZ,
 ISO/GCM (NKit ISOs too), WIA or GCZ - for the downloads as for your own build. The disc you start decides which one
 runs; each has its own saves. The European release runs at 50 frames a second, as on a PAL console: its game timing
@@ -36,9 +36,11 @@ updates itself from the compat downloads.
 
 ## What's in it
 
-The port's menu opens with F1, or Back + Start on a controller in play (Back alone elsewhere). In
-play the game holds still while it is open (GAME > "Pause in this menu"), and its first rows are
-the quick ones: resume, the save state slot, save and load.
+The port's menu opens with F1, or Back + Start on a controller in play (Back alone elsewhere). It
+fills the screen, with its pages in tabs across the top (LB / RB, Q / E or the mouse): GAME, DISPLAY,
+AUDIO, CONTROLS, CHEATS, ACHIEVEMENTS, CHARACTERS, MODS and CO-OP. In play the game holds still while
+it is open (GAME > "Pause in this menu"), and its first rows are the quick ones: resume, the save
+state slot, save and load.
 
 - **No disc changes.** The game has both of your discs as one: it never asks for a disc, and the
   "insert disc 2" screen is gone. (With only disc 1 chosen it plays up to where the original asks
@@ -174,7 +176,7 @@ the quick ones: resume, the save state slot, save and load.
 - **Session logs.** Every start writes one, for bug reports (see Reporting a problem).
 
 **RecompLauncher.** The Windows zip, the Linux AppImages and the macOS zip carry a
-`recomplauncher.json`, so [RecompLauncher](https://recomplauncher.com) can set Twin Snakes Recomp
+`recomplauncher.json`, so [RecompLauncher](https://recomplauncher.com) can set Twin Snakes Decomp
 up: it asks for your disc 1 and disc 2 images, checks them (a disc of another region or revision,
 or the discs the wrong way round or of two releases, is named as such), and Play goes straight
 into the game. Its
@@ -256,10 +258,10 @@ Requirements: the Xcode command line tools (`xcode-select --install`), CMake 3.2
 in statically: the app needs nothing installed to run.
 
 ```bash
-tools/build_macos.sh --disc "<your Twin Snakes disc 1.rvz>"     # -> build/macos/Twin Snakes Recomp.app
+tools/build_macos.sh --disc "<your Twin Snakes disc 1.rvz>"     # -> build/macos/Twin Snakes Decomp.app
 ```
 
-Copy `Twin Snakes Recomp.app` anywhere; disc images in the same folder as the app are found by
+Copy `Twin Snakes Decomp.app` anywhere; disc images in the same folder as the app are found by
 themselves. Settings, saves, states and logs live in
 `~/Library/Application Support/Twin Snakes Recomp/`. The arm64 loader allows only
 position-independent programs, so a save state loads only into the session that
@@ -269,12 +271,12 @@ If the app or the discs are in Downloads, Desktop or Documents, macOS asks once 
 may use that folder: allow it (System Settings > Privacy & Security > Files and Folders changes it
 later). The app is signed ad hoc. A downloaded copy is quarantined: open it once, then choose
 Open Anyway in System Settings > Privacy & Security (or run
-`xattr -dr com.apple.quarantine "Twin Snakes Recomp.app"`). Updates: the menu says when a new
+`xattr -dr com.apple.quarantine "Twin Snakes Decomp.app"`). Updates: the menu says when a new
 version is out and opens its page.
 
 ## Android (experimental)
 
-The APK (`TwinSnakesRecomp-v<version>-android-arm64.apk`) is for 64-bit ARM phones and handhelds
+The APK (`TwinSnakesDecomp-v<version>-android-arm64.apk`) is for 64-bit ARM phones and handhelds
 with Vulkan 1.1 (Android 10 or newer). It is new and has had little testing on real devices:
 reports are welcome. Install it, start it and choose your disc 1 image in the system's file
 picker. For disc 2, open "Game discs" on the launcher's first page and use DISC 2's "Choose the
@@ -322,9 +324,9 @@ for what helps. Please check the open issues first, and report one problem per i
 requests go to [Discussions > Feature Requests](../../discussions/categories/feature-requests),
 where others can upvote them. What to have at hand for a bug report:
 
-- **The version**: under the menu's title (F1, or the controller's Back / Select), e.g.
-  "VERSION 2.0.0". Newer versions may already fix it: the menu offers updates at the top of its
-  first page.
+- **The version**: at the bottom right of the menu (F1, or the controller's Back / Select), e.g.
+  "TWIN SNAKES DECOMP 2.0.0" (up to 2.0.0 under its title). Newer versions may already fix it: the
+  menu offers updates at the top of its first page.
 - **What happened and where**: the area (or menu, cutscene, codec call) and the moment, whether
   it happens every time, and how to get there.
 - **The session log (required)**: a bug report needs the log of the play session where the
@@ -367,7 +369,7 @@ Bousendorfer. Rendering is [Aurora](https://github.com/encounter/aurora)'s.
 
 ## Legal
 
-Twin Snakes Recomp is not affiliated with or endorsed by Konami, Silicon Knights or Nintendo.
+Twin Snakes Decomp is not affiliated with or endorsed by Konami, Silicon Knights or Nintendo.
 This repository contains no assets from the game, and we do not condone piracy: play with your own
 copy. Licensed under the MIT license (see `LICENSE`), which covers the port's own code only, not the game's:
 neither the decompiled source in [`decomp/`](decomp) nor the game code that a build (and the prebuilt

@@ -1,7 +1,7 @@
 # The Twin Snakes decompilation
 
 C that does what the code of *Metal Gear Solid: The Twin Snakes* (GameCube, USA, GGSEA4) does, written from the game's own
-instructions and checked against them. [Twin Snakes Recomp](../README.md), the PC port, runs it.
+instructions and checked against them. [Twin Snakes Decomp](../README.md), the PC port, runs it.
 
 It includes no assets from the game: checking it, as building the port, takes your own discs. The port's MIT license covers
 the port, not this folder: the game is Konami's and Silicon Knights'. Two libraries the game was built with are published
@@ -37,7 +37,7 @@ the code, come out word for word with the game's own compiler and are proven. 13
 places and do the same in every test run, 11 (0.22%) differ in a last bit of a number. 65 (1.20%) agree as long as the functions
 they call are stand-ins. 20 (0.85%) are reached only in part or not at all by the test runs, and were read.
 
-Twin Snakes Recomp runs 18,349 of its 18,643 functions from here (`../tools/decomp.py`; most of the rest are only labels inside
+Twin Snakes Decomp runs 18,349 of its 18,643 functions from here (`../tools/decomp.py`; most of the rest are only labels inside
 functions, and the 20 above stay recompiled). It takes what clang makes of the source, so what only the game's compiler sees is
 missing there: see "For the port" in `GUIDE.md`.
 

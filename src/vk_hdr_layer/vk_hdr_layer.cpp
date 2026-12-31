@@ -1,4 +1,4 @@
-// VK_LAYER_TSR_hdr: a Vulkan layer of Twin Snakes Recomp's own, loaded only into the game (main.cpp
+// VK_LAYER_TSR_hdr: a Vulkan layer of Twin Snakes Decomp's own, loaded only into the game (main.cpp
 // points the Vulkan loader at it: an implicit layer enabled by TSR_HDR_LAYER=1, found before - so
 // above - gamescope's WSI layer). Dawn's Vulkan swap chains always use the sRGB color space and Dawn
 // has no setting for another, so for HDR output
@@ -8,7 +8,7 @@
 //     with HDR10 - also under the sRGB color space Dawn looks for, and notes which it saw, and
 //   - creates a swap chain of such a format in the HDR color space while the game asked for HDR
 //     (tsr_hdr_layer_set_mode), so what Aurora writes (scRGB, or PQ in BT.2020) is shown as HDR.
-// Everything else passes through. MIT, as the rest of Twin Snakes Recomp.
+// Everything else passes through. MIT, as the rest of Twin Snakes Decomp.
 #include <vulkan/vk_layer.h>
 #include <vulkan/vulkan.h>
 

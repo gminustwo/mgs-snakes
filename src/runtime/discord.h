@@ -1,6 +1,6 @@
 #pragma once
 // Discord Rich Presence (discord.cpp): the player's Discord profile shows that they are playing
-// Twin Snakes Recomp, where Snake is ("Tank Hangar", "Sneaking"), and for how long. Only the
+// Twin Snakes Decomp, where Snake is ("Tank Hangar", "Sneaking"), and for how long. Only the
 // Discord app on this computer is talked to (its local IPC endpoint), and only while the setting
 // discord_presence is on. Not on Android, nor in automated runs (R2_DISCORD=1 allows it there).
 #include <string>

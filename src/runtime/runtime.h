@@ -168,7 +168,7 @@ void deliverExceptionTo(Ctx& c, u32 exc, u32 pc, u32 handlerFn, u32 arg, u32 sp 
 // --- devices --------------------------------------------------------------------------
 bool discOpen(const std::string& path);
 bool discRead(u64 off, void* dst, u32 len);
-// main.cpp: whether an image is the disc Twin Snakes Recomp needs (Twin Snakes, USA, GGSEA4 revision 0):
+// main.cpp: whether an image is the disc Twin Snakes Decomp needs (Twin Snakes, USA, GGSEA4 revision 0):
 // "" if so, else why not in a sentence; *what: what it is ("Metal Gear Solid: The Twin Snakes (GGSEA4),
 // RVZ image, 1.4 GiB") when it could be read; *number: 0 / 1 for disc 1 / disc 2 of that release (disc 2
 // is a "problem" here: the game starts from disc 1), -1 for anything else

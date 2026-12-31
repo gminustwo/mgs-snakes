@@ -79,7 +79,7 @@ std::string text(const fs::path& p) {
     return std::string(s.begin(), s.end());
 }
 
-std::string userAgent() { return std::string("TwinSnakesRecomp/") + version(); }
+std::string userAgent() { return std::string("TwinSnakesDecomp/") + version(); }
 
 // "v1.2.3-rc" -> {1, 2, 3}
 std::vector<int> parseVersion(std::string v) {
@@ -225,7 +225,7 @@ struct Entry {
     u64 compSize, size, localOffset;
 };
 
-// the zip's files, relative to its top folder ("Twin Snakes Recomp/"), without the user folder
+// the zip's files, relative to its top folder ("Twin Snakes Decomp/"), without the user folder
 bool listZip(FILE* f, std::vector<Entry>& out, std::string& err) {
     if (_fseeki64(f, 0, SEEK_END) != 0) return false;
     const s64 fileSize = _ftelli64(f);
@@ -268,7 +268,7 @@ bool listZip(FILE* f, std::vector<Entry>& out, std::string& err) {
         p += 46 + nameLen + extraLen + commentLen;
         all.push_back(std::move(en));
     }
-    // the top folder ("Twin Snakes Recomp/") they all share
+    // the top folder ("Twin Snakes Decomp/") they all share
     std::string top;
     if (!all.empty()) {
         const size_t slash = all[0].name.find('/');
@@ -285,7 +285,7 @@ bool listZip(FILE* f, std::vector<Entry>& out, std::string& err) {
             return false;
         }
         if (en.method != 0 && en.method != 8) {
-            err = "the zip uses a compression Twin Snakes Recomp cannot unpack";
+            err = "the zip uses a compression Twin Snakes Decomp cannot unpack";
             return false;
         }
         out.push_back(std::move(en));
@@ -542,10 +542,10 @@ void installWorker() {
     FILE* f = openWrite(part);
     if (!f) {
 #ifdef _WIN32
-        fail("Twin Snakes Recomp cannot write to its folder (" + text(dir) +
-             "). Download the update from the release page, or move Twin Snakes Recomp to a folder you can write to.");
+        fail("Twin Snakes Decomp cannot write to its folder (" + text(dir) +
+             "). Download the update from the release page, or move Twin Snakes Decomp to a folder you can write to.");
 #else
-        fail("Twin Snakes Recomp cannot write next to its AppImage (" + text(dest.parent_path()) +
+        fail("Twin Snakes Decomp cannot write next to its AppImage (" + text(dest.parent_path()) +
              "). Download the update from the release page.");
 #endif
         return;

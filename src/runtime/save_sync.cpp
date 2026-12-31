@@ -135,7 +135,7 @@ void init() {
     s.game = kGame;
     s.set = "saves";
     s.userDir = user;
-    s.portVersion = std::string("Twin Snakes Recomp ") + update::version();
+    s.portVersion = std::string("Twin Snakes Decomp ") + update::version();
     s.readLocal = readCard;
     s.install = installCard;
     s.note = [] {

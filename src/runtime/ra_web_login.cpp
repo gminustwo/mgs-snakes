@@ -1,7 +1,7 @@
 // RetroAchievements sign-in in the player's browser (the menu's ACHIEVEMENTS > "Log in in your
 // browser"). RetroAchievements has no web sign-in for programs (no OAuth or device codes: a
 // program logs in with the user name and password and keeps the token the server answers with),
-// so this page comes from Twin Snakes Recomp itself (carried over from the Rogue Leader port): a
+// so this page comes from Twin Snakes Decomp itself (carried over from the Rogue Leader port): a
 // small HTTP server on 127.0.0.1, under a random path, serving one form. The browser posts the name
 // and password to it; the game's thread (ra::frame / ra::idle -> webLoginPoll) logs in with them exactly as the menu's own Log in
 // row does, and only the token is kept. The page asks for the result and shows it.
@@ -125,7 +125,7 @@ std::string formValue(const std::string& body, const std::string& key) {
 
 const char* const kPage = R"html(<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Twin Snakes Recomp - RetroAchievements sign-in</title>
+<title>Twin Snakes Decomp - RetroAchievements sign-in</title>
 <style>
 :root{color-scheme:dark}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
@@ -153,12 +153,12 @@ button:disabled{opacity:.5;cursor:default}
 <label for="p">PASSWORD</label><input id="p" name="password" type="password" autocomplete="current-password" required>
 <button id="b" type="submit">LOG IN</button></form>
 <div id="m" class="msg"></div>
-<div class="note">Your password manager or browser can fill this in, and can save it for next time: the page is always at this address on your computer.<br><br>Twin Snakes Recomp sends your user name and password to retroachievements.org once and keeps only the login token it gets back. This page comes from Twin Snakes Recomp on your own computer and closes down after you sign in.</div>
+<div class="note">Your password manager or browser can fill this in, and can save it for next time: the page is always at this address on your computer.<br><br>Twin Snakes Decomp sends your user name and password to retroachievements.org once and keeps only the login token it gets back. This page comes from Twin Snakes Decomp on your own computer and closes down after you sign in.</div>
 </div><script>
 const base=location.pathname.replace(/\/$/,'');
 const f=document.getElementById('f'),m=document.getElementById('m'),b=document.getElementById('b');
 function show(t,c){m.textContent=t;m.className='msg '+(c||'');}
-const gone='Twin Snakes Recomp is not answering. Is it still running? Open this page again from its ACHIEVEMENTS tab.';
+const gone='Twin Snakes Decomp is not answering. Is it still running? Open this page again from its ACHIEVEMENTS tab.';
 async function poll(){
  try{const r=await fetch(base+'/status',{cache:'no-store'});const s=await r.json();
   if(s.state==='busy'){b.disabled=true;show('Signing in...');setTimeout(poll,500);return;}

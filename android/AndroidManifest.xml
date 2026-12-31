@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Twin Snakes Recomp for Android (tools/build_android.ps1 packs it; version numbers come from there). -->
+<!-- Twin Snakes Decomp for Android (tools/build_android.ps1 packs it; version numbers come from there). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.gminustwo.mgssnakes"
     android:installLocation="auto">

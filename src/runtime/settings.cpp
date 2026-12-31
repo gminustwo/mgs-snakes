@@ -384,8 +384,8 @@ bool save() {
         logf("config", "cannot write %s", s_path.c_str());
         return false;
     }
-    fprintf(f, "# Twin Snakes Recomp settings (also editable in game: F1 or the controller's Back/Select button)\n");
-    fprintf(f, "# your Twin Snakes disc 1 image (chosen in the launcher); empty: one next to Twin Snakes Recomp, else it asks\n");
+    fprintf(f, "# Twin Snakes Decomp settings (also editable in game: F1 or the controller's Back/Select button)\n");
+    fprintf(f, "# your Twin Snakes disc 1 image (chosen in the launcher); empty: one next to Twin Snakes Decomp, else it asks\n");
     const auto kept = [](const std::string& p) { return p.rfind("fd:", 0) == 0 ? std::string() : p; };
     fprintf(f, "disc_path=%s\n", kept(s.discPath).c_str());
     fprintf(f, "# your disc 2 image (chosen in the launcher; any folder); empty: the one next to disc 1\n");

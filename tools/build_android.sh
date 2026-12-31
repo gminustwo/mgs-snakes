@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Twin Snakes Recomp for Android (arm64-v8a) on Linux and packs a signed APK, without Gradle,
+# Builds Twin Snakes Decomp for Android (arm64-v8a) on Linux and packs a signed APK, without Gradle,
 # as tools/build_android.ps1 does on Windows: the NDK's CMake toolchain compiles libmain.so (the
 # program with SDL and Dawn linked in), the SDK's build tools do the rest (javac + d8 for SDL's,
 # Aurora's and the port's Java classes, aapt2 for the manifest and icons, zipalign, apksigner).
@@ -42,7 +42,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument $1" >&2; exit 2 ;;
     esac
 done
-[ -n "$out" ] || out="$root/build/TwinSnakesRecomp-android-arm64.apk"
+[ -n "$out" ] || out="$root/build/TwinSnakesDecomp-android-arm64.apk"
 min_sdk=29      # Android 10
 target_sdk=35
 die() { echo "error: $*" >&2; exit 1; }

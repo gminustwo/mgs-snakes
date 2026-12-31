@@ -2294,7 +2294,7 @@ void msaaCheckBegin() {
     }
     if (settings::get().msaa < 4) return;
     if (FILE* f = fopen(path.c_str(), "w")) {
-        fprintf(f, "Twin Snakes Recomp: a start with 4x MSAA has not shown the game's first pictures yet. If this file\n"
+        fprintf(f, "Twin Snakes Decomp: a start with 4x MSAA has not shown the game's first pictures yet. If this file\n"
                    "is still here at the next start, that start turns anti-aliasing off.\n");
         fclose(f);
         s_msaaMarker = path;
@@ -2342,7 +2342,7 @@ void cacheCheckBegin(const std::string& dir) {
     FILE* f = fopen(marker.c_str(), "w");
 #endif
     if (!f) return;
-    fprintf(f, "Twin Snakes Recomp: a start has not built its stored shaders yet. If this file is still here at the next\n"
+    fprintf(f, "Twin Snakes Decomp: a start has not built its stored shaders yet. If this file is still here at the next\n"
                "start, that start empties the shader cache (pipeline_cache.db, dawn_cache.db).\n");
     fclose(f);
     const std::u8string p = marker.u8string();
@@ -2419,7 +2419,7 @@ void msaaCheckCleanExit() {
 
 bool init(int argc, char** argv, std::string& disc, const std::string& discNote) {
     AuroraConfig cfg{};
-    cfg.appName = "Twin Snakes Recomp";
+    cfg.appName = "Twin Snakes Decomp";  // (the window's title)
     // Pipeline cache and other Aurora files: %APPDATA%\Twin Snakes Recomp for the player. Automated runs
     // (R2_BACKGROUND, R2_HEADLESS or R2_INPUT) keep their own in build/test_cache, so debugging
     // overrides never leave pipelines in the player's cache (Aurora warms the whole cache at
@@ -2430,22 +2430,18 @@ bool init(int argc, char** argv, std::string& disc, const std::string& discNote)
     if (const char* dir = getenv("R2_CACHE_DIR")) cacheDir = dir;
     else if (envFlag("R2_BACKGROUND") || envFlag("R2_HEADLESS") || getenv("R2_INPUT")) cacheDir = "build/test_cache/";
     else if (mods::dataDirGiven()) cacheDir = mods::userDir() + "cache/", userPath = mods::userDir();
-    else if (mods::portable()) cacheDir = mods::userDir();  // (else Aurora's own: %APPDATA%\Twin Snakes Recomp, the same)
+    else if (mods::portable()) cacheDir = mods::userDir();
+    else if (char* p = SDL_GetPrefPath(nullptr, "Twin Snakes Recomp")) {  // (the folder keeps the port's first name)
+        cacheDir = p;
+        SDL_free(p);
+    }
     if (!cacheDir.empty()) {
         std::error_code ec;
         std::filesystem::create_directories(std::filesystem::path(std::u8string(cacheDir.begin(), cacheDir.end())), ec);
         cfg.cachePath = cacheDir.c_str();
         cfg.userPath = userPath.empty() ? cacheDir.c_str() : userPath.c_str();  // controller/keyboard bindings (input.json) too
     }
-    {   // (a start that died on its stored shaders: without them; no folder given: where Aurora puts them itself)
-        std::string dir = cacheDir;
-        if (dir.empty())
-            if (char* p = SDL_GetPrefPath(nullptr, cfg.appName)) {
-                dir = p;
-                SDL_free(p);
-            }
-        cacheCheckBegin(dir);
-    }
+    cacheCheckBegin(cacheDir);  // (a start that died on its stored shaders: without them)
     cfg.desiredBackend = BACKEND_AUTO;
     // R2_BACKEND=vulkan|d3d12|d3d11|metal (tests: Vulkan on Windows tries the Linux / Steam Deck HDR path)
     if (const char* be = getenv("R2_BACKEND")) {
@@ -2479,16 +2475,18 @@ bool init(int argc, char** argv, std::string& disc, const std::string& discNote)
     s_xfb = !envFlag("R2_NO_XFB");
     s_copyLog = envFlag("R2_COPY_LOG");
     cfg.emulateXfb = s_xfb;
-    cfg.windowWidth = 1280;
-    cfg.windowHeight = 960;
+    cfg.windowWidth = 1600;
+    cfg.windowHeight = 900;
     // (Linux desktops match the window to mgs-snakes.desktop - the AppImage's - by this id)
     SDL_SetHint(SDL_HINT_APP_ID, "mgs-snakes");
-    // smaller screens (the Steam Deck's 1280x800 desktop): a 4:3 window that fits its usable area
+    // the window: 16:9, three quarters of the desktop's height and at least 900 lines, but never more than
+    // its usable area takes (the Steam Deck's 1280x800 desktop)
     if (SDL_InitSubSystem(SDL_INIT_VIDEO)) {
         SDL_Rect usable{};
-        if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable) && usable.h > 0 && usable.h < 1000) {
-            const int h = std::max(480, usable.h - 60), w = h * 4 / 3;
-            cfg.windowWidth = u32(std::min(w, std::max(640, usable.w)));
+        if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable) && usable.w > 0 && usable.h > 0) {
+            int h = std::min(std::max(900, usable.h * 3 / 4), usable.h - 60);  // (60: its title bar)
+            h = std::max(480, std::min(h, (usable.w - 20) * 9 / 16)) & ~1;
+            cfg.windowWidth = u32((h * 16 / 9 + 1) & ~1);
             cfg.windowHeight = u32(h);
         }
     }

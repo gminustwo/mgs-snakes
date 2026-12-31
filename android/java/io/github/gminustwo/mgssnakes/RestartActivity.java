@@ -1,4 +1,4 @@
-// Restarts Twin Snakes Recomp: runs in a process of its own (AndroidManifest.xml), ends the game's process
+// Restarts Twin Snakes Decomp: runs in a process of its own (AndroidManifest.xml), ends the game's process
 // (whose card and save state writes are done) and starts the game's activity again.
 package io.github.gminustwo.mgssnakes;
 

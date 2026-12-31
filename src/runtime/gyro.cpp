@@ -5,7 +5,7 @@
 // accelerometer at 250 Hz; the Deck's firmware already reads 0 at rest), or any controller SDL
 // reads a gyro from (DualSense, DualShock 4, Switch Pro Controller, Joy-Cons, ...; Xbox
 // controllers have none). With Steam Input on, Steam hides the controller behind a virtual pad
-// without sensors: Twin Snakes Recomp needs it off. The gyro button is one the controller has (updateButton). The samples
+// without sensors: Twin Snakes Decomp needs it off. The gyro button is one the controller has (updateButton). The samples
 // arrive as Aurora input events (a passive layer: SensorChanged with the sensor's timestamps)
 // from the game thread's event pump; input::poll asks for the mean rate of the last 16 ms once
 // per retrace, so neither the pump's nor the game's timing shows.
@@ -254,7 +254,7 @@ void selectSource(bool want) {  // JoystickAccess held
     static bool s_missingLogged = false;
     if (want && !src && !s_source && !s_missingLogged) {
         s_missingLogged = true;
-        logf("gyro", "no controller with a gyro (Xbox controllers have none; Steam Input hides one: turn it off for Twin Snakes Recomp)");
+        logf("gyro", "no controller with a gyro (Xbox controllers have none; Steam Input hides one: turn it off for Twin Snakes Decomp)");
     }
     if (src != s_source) {
         if (s_source && s_sensorsOn) enableSensors(s_source, false);
@@ -373,7 +373,7 @@ void padTestUpdate() {  // JoystickAccess held; before the gyro is applied
         desc.nsensors = 2;
         desc.sensors = sensors;
         desc.SetSensorsEnabled = padTestSensors;
-        desc.name = "Twin Snakes Recomp gyro test pad";
+        desc.name = "Twin Snakes Decomp gyro test pad";
         const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
         t.joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("gyro", "pad test: virtual controller %s", t.joy ? "attached" : SDL_GetError());

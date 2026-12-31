@@ -101,7 +101,7 @@ void unload() {
 
 void load() {
     unload();
-    // Twin Snakes Recomp's own textures folder (Dolphin's rules), then the folder chosen in the menu
+    // Twin Snakes Decomp's own textures folder (Dolphin's rules), then the folder chosen in the menu
     std::vector<std::pair<std::string, bool>> dirs;  // pack folder, chosen
     if (const std::string root = texturesRoot(); !root.empty())
         for (const std::string& dir : packFolders(root)) dirs.emplace_back(dir, false);
@@ -112,7 +112,7 @@ void load() {
     }
     for (size_t i = 0; i < dirs.size(); i++) {
         const auto& [dir, chosen] = dirs[i];
-        bool seen = false;  // (the chosen folder may be Twin Snakes Recomp's own pack)
+        bool seen = false;  // (the chosen folder may be Twin Snakes Decomp's own pack)
         for (size_t j = 0; j < i; j++) seen |= ieq(dirs[j].first, dir.c_str());
         if (seen) continue;
         auto group = aurora::texture::load_replacement_directory(u8(dir));

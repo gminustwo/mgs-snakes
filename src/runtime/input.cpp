@@ -447,7 +447,7 @@ void triggerTest(const PADStatus& p1) {  // JoystickAccess held
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
-        desc.name = "Twin Snakes Recomp trigger test pad";
+        desc.name = "Twin Snakes Decomp trigger test pad";
         id = SDL_AttachVirtualJoystick(&desc);
         joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("input", "trigger test: virtual gamepad %s", joy ? "attached" : SDL_GetError());
@@ -497,7 +497,7 @@ void stickTest(const PADStatus& p1) {  // JoystickAccess held
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
-        desc.name = "Twin Snakes Recomp stick test pad";
+        desc.name = "Twin Snakes Decomp stick test pad";
         const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
         joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("input", "stick test: virtual gamepad %s", joy ? "attached" : SDL_GetError());

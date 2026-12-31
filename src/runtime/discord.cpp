@@ -41,7 +41,7 @@
 #include "settings.h"
 #include "update.h"
 
-// Twin Snakes Recomp's application on Discord (discord.com/developers/applications): its name is
+// Twin Snakes Decomp's application on Discord (discord.com/developers/applications): its name is
 // what the profile says is being played, its Rich Presence art asset "icon" the picture (CMake
 // R2_DISCORD_APP_ID; empty: no Rich Presence). R2_DISCORD_PROJECT_URL: the project's page, and
 // R2_DISCORD_INVITE: a server's invite (a button each; empty: none).
@@ -323,9 +323,9 @@ std::string activity(std::string& said) {
     std::string a = "{\"details\":" + json(details);
     if (!state.empty()) a += ",\"state\":" + json(state);
     if (const std::int64_t t = s_gameStart.load(); !launcher && t) a += ",\"timestamps\":{\"start\":" + std::to_string(t) + "}";
-    a += ",\"assets\":{\"large_image\":\"icon\",\"large_text\":" + json(std::string("Twin Snakes Recomp ") + update::version()) + "}";
+    a += ",\"assets\":{\"large_image\":\"icon\",\"large_text\":" + json(std::string("Twin Snakes Decomp ") + update::version()) + "}";
     std::string buttons;
-    if (*R2_DISCORD_PROJECT_URL) buttons += "{\"label\":\"Get Twin Snakes Recomp\",\"url\":" + json(R2_DISCORD_PROJECT_URL) + "}";
+    if (*R2_DISCORD_PROJECT_URL) buttons += "{\"label\":\"Get Twin Snakes Decomp\",\"url\":" + json(R2_DISCORD_PROJECT_URL) + "}";
     if (*R2_DISCORD_INVITE) buttons += std::string(buttons.empty() ? "" : ",") + "{\"label\":\"Join the Discord\",\"url\":" + json(R2_DISCORD_INVITE) + "}";
     if (!buttons.empty()) a += ",\"buttons\":[" + buttons + "]";
     a += "}";
@@ -536,7 +536,7 @@ std::string statusText() {
     case Status::Unavailable: return "Not available in this build.";
     case Status::TestRun: return "Off in automated test runs.";
     case Status::Off: return "Off: nothing goes to Discord.";
-    case Status::Looking: return "The Discord app is not running on this PC (Twin Snakes Recomp looks again every 20 s).";
+    case Status::Looking: return "The Discord app is not running on this PC (Twin Snakes Decomp looks again every 20 s).";
     case Status::Connecting: return "Connecting to the Discord app...";
     case Status::Shown: return "Shown on your Discord profile.";
     case Status::Refused: return "The Discord app did not take the connection (the log says why).";

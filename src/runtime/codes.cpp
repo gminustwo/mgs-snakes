@@ -592,7 +592,7 @@ void runGecko(const Code& c) {
     }
 }
 
-const char* kChangesCode = "It changes the game's code at %08X: the functions it changes run in Twin Snakes Recomp's "
+const char* kChangesCode = "It changes the game's code at %08X: the functions it changes run in Twin Snakes Decomp's "
                            "interpreter, which is slower than the recompiled code.";
 std::string changesCodeNote(u32 a) {
     char b[200];
@@ -634,11 +634,11 @@ std::string geckoProblem(const std::vector<std::pair<u32, u32>>& L, std::string&
             if (note.empty()) note = changesCodeNote((baKnown ? ba : 0x80000000u) + (w0 & 0x01FFFFFFu));
             break;
         case 0xC0:
-            if (note.empty()) note = "It runs PowerPC code of its own every frame (in Twin Snakes Recomp's interpreter).";
+            if (note.empty()) note = "It runs PowerPC code of its own every frame (in Twin Snakes Decomp's interpreter).";
             break;
         default: {
             char b[96];
-            snprintf(b, sizeof b, "It uses Gecko code type %02X, which Twin Snakes Recomp does not support.", w0 >> 24);
+            snprintf(b, sizeof b, "It uses Gecko code type %02X, which Twin Snakes Decomp does not support.", w0 >> 24);
             return b;
         }
         }
@@ -652,7 +652,7 @@ std::string arProblem(const std::vector<std::pair<u32, u32>>& L, std::string& no
         const u32 w = L[i].first, v = L[i].second;
         if (w == 0) {
             const u32 z = v >> 29;
-            if (z == 3 || z > 4) return "It uses an Action Replay zero code Twin Snakes Recomp does not support.";
+            if (z == 3 || z > 4) return "It uses an Action Replay zero code Twin Snakes Decomp does not support.";
             if (z == 4) i++;  // its data line
             continue;
         }
@@ -784,10 +784,10 @@ namespace {
 
 std::string serialize(const std::vector<Code>& list) {
     std::string s =
-        "# Twin Snakes Recomp cheat codes, in Dolphin's GameSettings format: Gecko codes under [Gecko], decrypted\n"
+        "# Twin Snakes Decomp cheat codes, in Dolphin's GameSettings format: Gecko codes under [Gecko], decrypted\n"
         "# Action Replay codes under [ActionReplay], patches (0x80001234:dword:0x12345678) under\n"
         "# [OnFrame]; each enabled code's $name under the matching _Enabled section. The in-game menu\n"
-        "# (F1, MODS) switches them; Twin Snakes Recomp applies the enabled ones every frame.\n";
+        "# (F1, MODS) switches them; Twin Snakes Decomp applies the enabled ones every frame.\n";
     for (int k = 0; k < 3; k++) {
         bool any = false;
         for (const auto& c : list) any |= int(c.kind) == k;

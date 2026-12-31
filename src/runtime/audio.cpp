@@ -46,6 +46,8 @@ namespace {
 SDL_AudioStream* s_stream = nullptr;
 u32 s_rate = 0;
 float s_gain = 1.f;
+std::atomic<int> s_levelPeak[2];    // the menu's meter (levels)
+std::atomic<float> s_levelRms[2];
 int s_channels = 2;  // the stream's: 2, 6 (5.1) or 8 (7.1)
 int s_speakers = 0;  // settings::Speakers
 bool s_sdlAudio = false;
@@ -273,6 +275,15 @@ void setGain(float gain) {
     if (s_stream) SDL_SetAudioStreamGain(s_stream, gain);
 }
 
+// How loud the left and the right channel were since the last call, as heard (after the volume): the
+// largest sample and the loudest 5 ms block's average (RMS), 0 to 1.
+void levels(float peak[2], float rms[2]) {
+    for (int c = 0; c < 2; c++) {
+        peak[c] = float(s_levelPeak[c].exchange(0)) / 32768.f * s_gain;
+        rms[c] = s_levelRms[c].exchange(0.f) / 32768.f * s_gain;
+    }
+}
+
 // one block as `channels` interleaved channels (SDL's order: FL FR FC LFE BL BR SL SR); the
 // discrete channels from the DSP when it wrote the block, else the stereo on the front pair
 void compose(const u8* data, u32 frames, int channels, const s16* discrete, std::vector<s16>& out) {
@@ -300,6 +311,18 @@ void push(const u8* data, u32 frames, u32 rate) {
     for (u32 i = 0; i < frames * 2; i++) peak = std::max(peak, std::abs(int(s16(data[2 * i] << 8 | data[2 * i + 1]))));
     s_perfBlocks++;
     if (peak > s_perfPeak.load(std::memory_order_relaxed)) s_perfPeak.store(peak, std::memory_order_relaxed);
+    for (u32 c = 0; c < 2 && frames; c++) {  // the menu's meter (levels)
+        int top = 0;
+        double sum = 0.0;
+        for (u32 i = 0; i < frames; i++) {
+            const int v = s16(data[4 * i + 2 * c] << 8 | data[4 * i + 2 * c + 1]);
+            top = std::max(top, std::abs(v));
+            sum += double(v) * double(v);
+        }
+        if (top > s_levelPeak[c].load(std::memory_order_relaxed)) s_levelPeak[c].store(top, std::memory_order_relaxed);
+        const float rms = float(std::sqrt(sum / double(frames)));
+        if (rms > s_levelRms[c].load(std::memory_order_relaxed)) s_levelRms[c].store(rms, std::memory_order_relaxed);
+    }
     if (s_dump && !s_dumpChannels) s_dumpChannels = outputChannels();
     const s16* discrete = (s_stream && s_channels > 2) || s_dumpChannels > 2
                               ? (axDspActive() ? axDiscreteBlock(data, frames) : musyxDiscreteBlock(data, frames))

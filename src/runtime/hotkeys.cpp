@@ -262,7 +262,7 @@ void selfTest() {
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
-        desc.name = "Twin Snakes Recomp hotkey test pad";
+        desc.name = "Twin Snakes Decomp hotkey test pad";
         const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
         joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("hotkey", "test: virtual gamepad %s", joy ? "attached" : SDL_GetError());
