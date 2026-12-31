@@ -1,4 +1,4 @@
-// First-person mode (setting fps_mode, GAME > GAMEPLAY): the whole game played from Snake's eyes.
+// First-person mode (setting fps_mode, the GAMEPLAY tab): the whole game played from Snake's eyes.
 //
 // The game's camera: every frame the camera actor's update (CameraUpdate, 7F0250A0) picks the camera for each
 // of its two views and hands the result to CameraApply (7F025224: index r3, the camera's state r4 - eye x, y, z,

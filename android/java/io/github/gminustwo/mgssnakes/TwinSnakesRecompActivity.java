@@ -384,7 +384,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
         return mode + "," + thermal;
     }
 
-    // --- the app icon's shortcuts (GAME > "Home screen shortcuts") ------------------------------
+    // --- the app icon's shortcuts (GAMEPLAY > "Home screen shortcuts") ------------------------------
     // Long-press the icon: Resume where you left off (when a suspend state is there), Continue from a
     // save state (when one is there). A shortcut starts the activity with EXTRA_LAUNCH; the native
     // side reads it once (launchAction) and acts at the title.

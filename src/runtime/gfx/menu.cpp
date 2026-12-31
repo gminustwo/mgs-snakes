@@ -269,13 +269,13 @@ bool padTest() {
     return on;
 }
 
-// GAME first (the user, 2026-11-26): start / reset, the discs, updates, Buy Me a Coffee (in the
-// launcher), quit - the top of DISPLAY
-// before - and the gameplay settings (the GAMEPLAY tab before). DISPLAY keeps the screen and
-// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, MODS 7, CO-OP 8
+// GAME first: in play the quick rows (resume, save states), then start / reset, the discs, updates, Buy
+// Me a Coffee (in the launcher), quit - one plain list. GAMEPLAY (a tab of its own since 2026-12-30): how
+// the game plays, and its cinematics. DISPLAY keeps the screen and performance. R2_MENU_SECTION: GAME 0,
+// GAMEPLAY 1, DISPLAY 2, AUDIO 3, CONTROLS 4, CHEATS 5, ACHIEVEMENTS 6, CHARACTERS 7, MODS 8, CO-OP 9
 // (with R2_MENU=1, or the launcher's first page with R2_LAUNCHER=1).
-enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Mods, Coop, SectionCount };
-const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "MODS", "CO-OP"};
+enum Section { Game, Gameplay, Display, Audio, Controls, Cheats, Achievements, Characters, Mods, Coop, SectionCount };
+const char* const kSectionNames[SectionCount] = {"GAME", "GAMEPLAY", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "MODS", "CO-OP"};
 int s_section = 0;
 int s_rowSel[SectionCount] = {};    // each page's selected row
 int s_rowCount[SectionCount] = {};  // the rows each page had when it was last drawn
@@ -1346,7 +1346,6 @@ void updateSection() {
     if (u.phase != P::Available && u.phase != P::Downloading && u.phase != P::Installing && u.phase != P::Ready &&
         u.phase != P::Failed && u.phase != P::Updated)
         return;
-    heading("UPDATE");
     char buf[192];
     switch (u.phase) {
     case P::Available:
@@ -1489,7 +1488,6 @@ void pageGame(settings::Settings& s) {
     }
     updateSection();
     if (!s_launcher) {  // in play: what is wanted most, first (issue #27)
-        heading("QUICK");
 #ifdef __ANDROID__
         if (state::hasSuspend()) {  // (the app was left in play last time: its suspend state)
             const std::string when = state::slotInfo(state::kSuspendSlot);
@@ -1526,8 +1524,15 @@ void pageGame(settings::Settings& s) {
             setOpen(false);
         }
     }
-    saveSyncSection();  // (the launcher: right after the update; in play: after QUICK)
-    heading("GAME");
+    {   // (the launcher: right after the update; in play: after the quick rows; a line under it, where it shows)
+        const float y = ImGui::GetCursorPosY();
+        saveSyncSection();
+        if (ImGui::GetCursorPosY() > y) {
+            const ImVec2 p = ImGui::GetCursorScreenPos();
+            ImGui::GetWindowDrawList()->AddLine(ImVec2(p.x, p.y + 4.f * s_ui), ImVec2(p.x + ImGui::GetContentRegionAvail().x, p.y + 4.f * s_ui), alpha(kGold, 70), 1.f);
+            ImGui::Dummy(ImVec2(0.f, 8.f * s_ui));
+        }
+    }
     if (s_launcher) {
         if (buttonRow("Start game", discReady() ? "LAUNCH" : "CHOOSE THE DISC FIRST",
                       "Start Twin Snakes with these settings. The controller's START button does this from any page.",
@@ -1656,7 +1661,9 @@ void pageGame(settings::Settings& s) {
 #endif
         quitToDesktop();
     }
-    heading("GAMEPLAY");
+}
+
+void pageGameplay(settings::Settings& s) {
     {  // the camera in play (fps_mode.cpp): the game's, first person, over the shoulder
         const bool sel = rowBegin("Camera",
                                   "HIGHLY EXPERIMENTAL: FIRST PERSON plays from Snake's eyes, OVER THE SHOULDER from behind "
@@ -1785,7 +1792,7 @@ void pageGame(settings::Settings& s) {
                   "Leaving the app during the game - in play, a cutscene or the codec (Home, another app, a call, the "
                   "screen off) - saves the game as it is, and the "
                   "next start offers to resume it, also after Android closed the app. A save state of its own: the "
-                  "slots above are left alone."))
+                  "slots on the GAME tab are left alone."))
         s_changed = true;
     if (toggleRow("Home screen shortcuts", s.homeShortcuts,
                   "Long-press the app's icon for Resume where you left off and Continue from the newest save state.")) {
@@ -4815,6 +4822,7 @@ bool drawMenu(settings::Settings& s, float t) {
         s_row = 0;
         switch (s_section) {
         case Game: pageGame(s); break;
+        case Gameplay: pageGameplay(s); break;
         case Display: pageDisplay(s); break;
         case Audio: pageAudio(s); break;
         case Controls: pageControls(); break;
@@ -4890,7 +4898,7 @@ void drawToast(ImDrawList* fg, ImVec2 size) {
     drawText(fg, s_font, px, ImVec2(c.x - tw * 0.5f, c.y - px * 0.55f), alpha(kGold, int(255 * a)), s_toast.c_str(), 3.f * ui);
 }
 
-// R2_MENU_BIND_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=3, automated runs only: their bindings
+// R2_MENU_BIND_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=4, automated runs only: their bindings
 // live in build/test_cache): rebinds A and STICK UP on the keyboard through synthetic key
 // presses, logs the results, then resets the keyboard profile.
 void pushKey(SDL_Scancode sc) {
@@ -4905,7 +4913,7 @@ void pushKey(SDL_Scancode sc) {
         SDL_PushEvent(&e);
     }
 }
-// R2_MENU_TEXT_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=5 R2_MENU_ROW=1 and R2_INPUT set): types
+// R2_MENU_TEXT_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=6 R2_MENU_ROW=1 and R2_INPUT set): types
 // into the achievements page's user name row through synthetic key and text events
 void pushText(const char* text) {
     SDL_Event e{};
@@ -4931,7 +4939,7 @@ void textSelfTest() {
     }
 }
 
-// R2_MENU_CHEAT_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=4 R2_MENU_ROW=11, the PSG1, and R2_INPUT set):
+// R2_MENU_CHEAT_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=5 R2_MENU_ROW=11, the PSG1, and R2_INPUT set):
 // the softlock warning's second press - Enter once (warned, not given), again (given), again (off);
 // then Every weapon: Enter (warned), down and back up (canceled), Enter (warned), Enter (all given)
 void cheatSelfTest() {
@@ -4983,7 +4991,7 @@ void bindSelfTest() {
     }
 }
 
-// R2_MENU_PADBIND_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=3 R2_MENU_PAD=1 R2_BG_PADS=1, automated runs): a virtual
+// R2_MENU_PADBIND_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=4 R2_MENU_PAD=1 R2_BG_PADS=1, automated runs): a virtual
 // gamepad as port 1's controller; at 2 s the MGS2 layout's Weapon row listens (as after A on it), at
 // 2.5 s LB goes down: Weapon takes LB and "Move with the weapon up" loses it; the log says so
 void padBindSelfTest() {
@@ -5066,7 +5074,8 @@ void padSelfTest() {
         if (k == at + 4) SDL_SetJoystickVirtualAxis(joy, a, 0);
     };
     k++;
-    press(40, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);   // Game -> Display
+    press(20, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);   // Game -> Gameplay
+    press(40, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);   // -> Display
     press(60, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);   // -> Audio
     press(80, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER);    // -> Display
     press(100, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);  // -> Audio

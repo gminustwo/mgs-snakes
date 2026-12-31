@@ -2150,7 +2150,7 @@ void poll() {
         fpsButtonsWas = st[0].err == PAD_ERR_NONE ? st[0].button : 0;
         if (!(gameView && firstPersonAim() && fps::freeAct())) s_look = {};
     }
-    // The controller port (settings controller_port, GAME > GAMEPLAY): the player's controller and
+    // The controller port (settings controller_port, the GAMEPLAY tab): the player's controller and
     // keyboard reach the game on that port and port 1 is left empty. Psycho Mantis reads the mind of
     // a player on port 1; the game's own hint is to plug the controller into port 2.
     const int port = playerPort();
