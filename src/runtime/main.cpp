@@ -1,4 +1,4 @@
-// Twin Snakes Recomp: boots the recompiled game.
+// Twin Snakes Decomp: boots the recompiled game.
 //
 //   mgs_snakes.exe [--disc <GGSEA4.iso>] [--trace] [--import-dolphin[=saves,textures,codes]]
 //
@@ -80,7 +80,7 @@ static long gettid() {  // (macOS has no gettid: the thread's system-wide id)
 #include "boot.h"
 
 #if !defined(_WIN32)
-// This program's file (Linux: /proc/self/exe; macOS: the loader's, inside Twin Snakes Recomp.app;
+// This program's file (Linux: /proc/self/exe; macOS: the loader's, inside Twin Snakes Decomp.app;
 // Android: libmain.so, the process itself being the system's app_process)
 static std::string selfExe() {
 #if defined(__ANDROID__)
@@ -478,7 +478,7 @@ void printHostStack(FILE* f, int skip) {
     for (int i = skip + 1; i < n; i++) {
         std::string line = names ? names[i] : "?";
 #ifdef __APPLE__
-        // "3   Twin Snakes Recomp   0x0000000100c0f5e4 _ZN2rt3fooEv + 52": the name between the address and " + "
+        // "3   Twin Snakes Decomp   0x0000000100c0f5e4 _ZN2rt3fooEv + 52": the name between the address and " + "
         const size_t addr = line.find(" 0x"), open = addr == std::string::npos ? addr : line.find(' ', addr + 1),
                      plus = line.rfind(" + ");
 #else
@@ -787,7 +787,7 @@ static void logSessionHeader(int argc, char** argv) {
     for (int i = 1; i < argc; i++) args += std::string(" ") + argv[i];
     char cwd[PATH_MAX] = "";
     if (!getcwd(cwd, sizeof cwd)) cwd[0] = 0;
-    logf("session", "Twin Snakes Recomp %s started %s; exe %s (file written %s)%s", rt::update::version(), now, exe, built.c_str(), args.c_str());
+    logf("session", "Twin Snakes Decomp %s started %s; exe %s (file written %s)%s", rt::update::version(), now, exe, built.c_str(), args.c_str());
     logf("session", "working directory %s%s%s%s%s", cwd, s_sessionLog.empty() ? "" : "; log ", s_sessionLog.c_str(),
          getenv("APPIMAGE") ? "; AppImage " : "", getenv("APPIMAGE") ? getenv("APPIMAGE") : "");
     if (rt::previousSessionCrashed()) logf("session", "the session before ended in a crash: %s", s_prevLog.c_str());
@@ -860,7 +860,7 @@ static void logSessionHeader(int argc, char** argv) {
     for (int i = 1; i < argc; i++) args += std::string(" ") + argv[i];
     char cwd[MAX_PATH] = "";
     GetCurrentDirectoryA(sizeof cwd, cwd);
-    logf("session", "Twin Snakes Recomp %s started %04u-%02u-%02u %02u:%02u:%02u; exe %s (file written %s)%s", rt::update::version(), now.wYear,
+    logf("session", "Twin Snakes Decomp %s started %04u-%02u-%02u %02u:%02u:%02u; exe %s (file written %s)%s", rt::update::version(), now.wYear,
          now.wMonth, now.wDay, now.wHour, now.wMinute, now.wSecond, exe, built.c_str(), args.c_str());
     logf("session", "working directory %s%s%s", cwd, s_sessionLog.empty() ? "" : "; log ", s_sessionLog.c_str());
 }
@@ -883,7 +883,7 @@ std::string rt::findDisc(int number, const std::string& gameId) {
     if (const char* base = SDL_GetBasePath()) dirs.push_back(fs::path(std::u8string(base, base + strlen(base))));
     if (const char* ai = getenv("APPIMAGE")) dirs.push_back(fs::path(ai).parent_path());
 #ifdef __APPLE__
-    // macOS: the folder holding Twin Snakes Recomp.app (the base path is its Contents/Resources/)
+    // macOS: the folder holding Twin Snakes Decomp.app (the base path is its Contents/Resources/)
     if (const char* base = SDL_GetBasePath()) dirs.push_back(fs::path(base).parent_path().parent_path().parent_path().parent_path());
 #endif
     // the user folder (the portable one; Android/data/<package>/files, reachable over USB)
@@ -940,7 +940,7 @@ static std::string androidDisc() {
                 logf("disc", "%s is not Twin Snakes (%s; revision 0)%s%s", uri.c_str(), rt::regionList().c_str(), err.empty() ? "" : ": ",
                      err.c_str());
                 if (asked)
-                    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Twin Snakes Recomp",
+                    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Twin Snakes Decomp",
                                              ("That file is not Metal Gear Solid: The Twin Snakes (" + rt::regionList() +
                                               ", revision 0). Choose your disc image (.iso, .gcm, .rvz, .wia or .gcz).")
                                                  .c_str(),
@@ -950,10 +950,10 @@ static std::string androidDisc() {
             }
         }
         if (!asked)
-            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Twin Snakes Recomp",
-                                     ("Twin Snakes Recomp needs your own disc image of Metal Gear Solid: The Twin Snakes (" +
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Twin Snakes Decomp",
+                                     ("Twin Snakes Decomp needs your own disc image of Metal Gear Solid: The Twin Snakes (" +
                                       rt::regionList() +
-                                      ") as .iso, .gcm, .rvz, .wia or .gcz.\n\nChoose it on the next screen; Twin Snakes Recomp remembers it.")
+                                      ") as .iso, .gcm, .rvz, .wia or .gcz.\n\nChoose it on the next screen; Twin Snakes Decomp remembers it.")
                                          .c_str(),
                                      nullptr);
         asked = true;

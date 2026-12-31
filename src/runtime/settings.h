@@ -93,7 +93,7 @@ struct Settings {
     // (and saves the player's choice). fullscreenNow() is what the window does.
     bool fullscreenSession = false;
     Resolution resolution = Resolution::Window;
-    Aspect aspect = Aspect::R4_3;
+    Aspect aspect = Aspect::Window;  // (4:3 up to 2.0.0, whose settings files keep it: the window is 16:9 now)
     bool hudEdges = true;  // widescreen: the flight HUD at the screen edges
     // A controller's buttons (input.cpp): 0 as in Metal Gear Solid 2 (Master Collection) - in play A
     // crouches, X uses the weapon, Menu pauses, View opens the codec; menus A confirm, B cancel - read
@@ -275,7 +275,7 @@ struct Settings {
     bool customTextures = true;  // texture packs in the textures folder (Dolphin's format; mods.cpp)
     bool prefetchTextures = false;  // the packs loaded into memory up front (Dolphin's prefetch; off by default, the port rules)
     // A folder anywhere (picked in the MODS page's folder browser) whose texture packs load too,
-    // besides Twin Snakes Recomp's own textures folder: e.g. a pack unpacked in ~/Downloads. Empty: none.
+    // besides Twin Snakes Decomp's own textures folder: e.g. a pack unpacked in ~/Downloads. Empty: none.
     std::string texturesFolder;
     // file mods (folders in user/mods, file_mods.cpp) switched off in the menu, '|' between names;
     // every other folder there is on

@@ -5,14 +5,18 @@
 // it is open the game sees idle controllers (input.cpp, which also keeps buttons held when it
 // closes from the game).
 //
-// Tabs run along the top: LB / RB (Q / E, Tab) switch them. The d-pad or the left stick (arrow
-// keys) moves through a page's rows and left / right changes the selected value; A (Enter)
-// toggles or picks, X (Delete) clears a binding. The mouse works everywhere too.
+// It fills the screen (2026-12-30; a panel in its middle before): the tabs in a bar across the top
+// between LB / RB (Q / E, Tab), which switch them, the page under it, the buttons in a bar at the
+// bottom. A page is a list of rows, a plate each: its label at the left, its value in the column at
+// the right. Beside the list a panel tells what the selected row does (a narrow window: a box under
+// the list); on CHARACTERS the picture stands there. The d-pad or the left stick (arrow keys) moves
+// through the rows and left / right changes the selected value; A (Enter) toggles or picks, X
+// (Delete) clears a binding. The mouse works everywhere too.
 //
 // The look: a tactical terminal in the spirit of the series (an original design, nothing drawn
-// from the game): green phosphor type and frame lines on a near-black chamfered panel with
-// scanlines, alert red for the active tab, markers and the status lamp, a cyan marker on the
-// selected row, a radar grid with a slow sweep behind the panel, Bahnschrift (Windows'
+// from the game): green phosphor type and frame lines on near-black with scanlines, the selected
+// value in inverse video, alert red for the active tab, markers and the status lamp, a cyan marker
+// on the selected row, a radar grid with a slow sweep behind it all, Bahnschrift (Windows'
 // DIN-style face) for type. The palette's names stayed from Red Two (kGold is the primary
 // green, kAmber the selection cyan, kHolo the secondary green) so its drawing code carries over.
 #include "../coop.h"
@@ -95,6 +99,10 @@ constexpr ImU32 kDim = IM_COL32(112, 146, 124, 255);
 constexpr ImU32 kPanelTop = IM_COL32(8, 18, 12, 240);
 constexpr ImU32 kPanelBottom = IM_COL32(2, 6, 4, 248);
 constexpr ImU32 kFrame = IM_COL32(10, 26, 17, 235);
+constexpr ImU32 kInk = IM_COL32(3, 20, 11, 255);        // type on the selected value (inverse video)
+constexpr ImU32 kRow = IM_COL32(11, 38, 24, 205);       // a row's plate, and its value's part
+constexpr ImU32 kCell = IM_COL32(3, 15, 9, 215);
+constexpr ImU32 kTrack = IM_COL32(24, 60, 40, 255);     // the empty part of a bar
 
 ImU32 alpha(ImU32 c, int a) { return (c & ~IM_COL32_A_MASK) | (ImU32(std::clamp(a, 0, 255)) << IM_COL32_A_SHIFT); }
 ImVec4 vec(ImU32 c, float a = -1.f) {
@@ -195,7 +203,20 @@ void brackets(ImDrawList* dl, ImVec2 a, ImVec2 b, float len, ImU32 col, float th
 }
 
 // behind the panel: a faint tactical grid, a radar ring with a slow sweep and blips it lights
-void radarBackdrop(ImDrawList* dl, ImVec2 size, float t) {
+// A fan of triangles behind a sweep's leading edge, fading (no smoothed edges: they would show as rays)
+void sweepWedge(ImDrawList* dl, ImVec2 c, float r, float ang, float step, int slices, int strongest) {
+    const ImDrawListFlags flags = dl->Flags;
+    dl->Flags &= ~ImDrawListFlags_AntiAliasedFill;
+    for (int k = 0; k < slices; k++) {
+        const float a0 = ang - float(k) * step, a1 = a0 - step;
+        dl->AddTriangleFilled(c, ImVec2(c.x + std::cos(a0) * r, c.y + std::sin(a0) * r), ImVec2(c.x + std::cos(a1) * r, c.y + std::sin(a1) * r),
+                              alpha(kGold, strongest * (slices - k) / slices));
+    }
+    dl->Flags = flags;
+}
+
+// (sweep: not where the page has a radar scope of its own)
+void radarBackdrop(ImDrawList* dl, ImVec2 size, float t, bool sweep) {
     const float cell = std::max(24.f, size.y / 18.f);
     for (float x = std::fmod(size.x * 0.5f, cell); x < size.x; x += cell)
         dl->AddLine(ImVec2(x, 0), ImVec2(x, size.y), alpha(kHolo, 14), 1.f);
@@ -205,11 +226,7 @@ void radarBackdrop(ImDrawList* dl, ImVec2 size, float t) {
     const float r = std::hypot(size.x, size.y) * 0.5f;
     for (int k = 1; k <= 4; k++) dl->AddCircle(c, r * float(k) / 4.f, alpha(kHolo, 18), 96, 1.f);
     const float ang = std::fmod(t * 0.6f, 6.2831853f);
-    for (int k = 0; k < 24; k++) {  // the sweep: a fading wedge behind its leading edge
-        const float a0 = ang - float(k) * 0.02f, a1 = a0 - 0.02f;
-        const ImVec2 p0(c.x + std::cos(a0) * r, c.y + std::sin(a0) * r), p1(c.x + std::cos(a1) * r, c.y + std::sin(a1) * r);
-        dl->AddTriangleFilled(c, p0, p1, alpha(kGold, int(34.f * (1.f - float(k) / 24.f))));
-    }
+    if (sweep) sweepWedge(dl, c, r, ang, 0.02f, 24, 34);
     struct Blip {
         float x, y;
     };
@@ -255,10 +272,10 @@ bool padTest() {
 // GAME first (the user, 2026-11-26): start / reset, the discs, updates, Buy Me a Coffee (in the
 // launcher), quit - the top of DISPLAY
 // before - and the gameplay settings (the GAMEPLAY tab before). DISPLAY keeps the screen and
-// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, CO-OP 7, MODS 8
+// performance. R2_MENU_SECTION: GAME 0, DISPLAY 1, AUDIO 2, CONTROLS 3, CHEATS 4, ACHIEVEMENTS 5, CHARACTERS 6, MODS 7, CO-OP 8
 // (with R2_MENU=1, or the launcher's first page with R2_LAUNCHER=1).
-enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Coop, Mods, SectionCount };
-const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "CO-OP", "MODS"};
+enum Section { Game, Display, Audio, Controls, Cheats, Achievements, Characters, Mods, Coop, SectionCount };
+const char* const kSectionNames[SectionCount] = {"GAME", "DISPLAY", "AUDIO", "CONTROLS", "CHEATS", "ACHIEVEMENTS", "CHARACTERS", "MODS", "CO-OP"};
 int s_section = 0;
 int s_rowSel[SectionCount] = {};    // each page's selected row
 int s_rowCount[SectionCount] = {};  // the rows each page had when it was last drawn
@@ -721,7 +738,7 @@ bool rebindingNow() {
 float s_ui = 1.f;      // size of the UI: the display's height / 1080
 // On a phone the display's height is a few centimeters: the UI made for a 1080-line monitor was too
 // small to read and to hit (issue #27). A touch screen under 4 inches tall (its pixels over Android's
-// density) gets a UI up to 1.6 times bigger, and the panel takes the whole screen.
+// density) gets a UI up to 1.6 times bigger.
 float touchUiBoost(ImVec2 disp) {
 #ifdef __ANDROID__
     static float boost = 0.f;
@@ -745,7 +762,11 @@ float touchUiBoost(ImVec2 disp) {
     return 1.f;
 #endif
 }
-float s_valueX = 0.f;  // where values start in a row
+// (made for 1080 lines at 4:3 and up: a narrower window goes by its width)
+float uiScale(ImVec2 disp) { return std::clamp(std::min(disp.y / 1080.f, disp.x / 1440.f), 0.6f, 3.f) * touchUiBoost(disp); }
+float s_valueX = 0.f;  // where values start in a row, and how wide they are: to the row's end
+float s_valueW = 0.f;
+float s_time = 0.f;    // seconds, for what moves by itself
 struct RowInput {
     int dx = 0;       // left -1 / right +1 (repeating while held)
     int dxFirst = 0;  // the same, new presses only
@@ -754,16 +775,15 @@ struct RowInput {
 int s_row = 0;               // rows drawn so far on this page
 bool s_scrollToSel = false;  // the selection moved: bring it into view
 const char* s_help = nullptr;  // the selected row's description
+std::string s_helpTitle;       // and its label, whole
+ImVec2 s_plateA, s_plateB;     // the last row's plate, and where its label ends
+float s_labelEnd = 0.f;
+bool s_alertCell = false;      // the next value waits for its second press: in red
 
 void bodyFont(float px) { ImGui::SetWindowFontScale(px / kFontPx); }
 
 // The room a row's label has before the value column (rows draw their labels 20 px in).
 float labelRoom() { return s_valueX - (ImGui::GetCursorPosX() + 20.f * s_ui) - 14.f * s_ui; }
-bool labelTooLong(const char* text) {
-    const float room = labelRoom();
-    return room > 0.f && ImGui::CalcTextSize(text).x > room;
-}
-
 // A label too long for its column ends in "..." at the column's edge instead of running under the
 // value (RetroAchievements' long names: "We're on an Express Elevator to Hell, Going Down!"). Whole
 // UTF-8 characters are dropped.
@@ -781,24 +801,45 @@ const char* fitLabel(const char* text, std::string& buf) {
     return buf.c_str();
 }
 
-bool rowBegin(const char* text, const char* help) {
+// how far a plate reaches above and below its row's line
+float platePad() { return 3.f * s_ui; }
+
+// Starts a row: its plate, the marker of the selected one, its label; the cursor is then at the value.
+// cell: the value has the column at the right (else the row draws it where it likes). title: the
+// label for the description, of rows that draw their own.
+bool rowBegin(const char* text, const char* help, bool cell = true, const char* title = nullptr) {
     const int idx = s_row++;
     int& selRow = s_rowSel[s_section];
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 p = ImGui::GetCursorScreenPos();
-    const float h = ImGui::GetFrameHeight(), padY = ImGui::GetStyle().ItemSpacing.y * 0.5f;
-    const ImVec2 a(p.x, p.y - padY), b(p.x + ImGui::GetContentRegionAvail().x, p.y + h + padY);
+    const float h = ImGui::GetFrameHeight(), padY = ImGui::GetStyle().ItemSpacing.y * 0.5f, pp = platePad();
+    const float right = p.x + ImGui::GetContentRegionAvail().x;
+    const ImVec2 a(p.x, p.y - padY), b(right, p.y + h + padY);  // (the mouse: no gap between rows)
     const ImGuiIO& io = ImGui::GetIO();
     if ((io.MouseDelta.x != 0.f || io.MouseDelta.y != 0.f) && ImGui::IsWindowHovered() && ImGui::IsMouseHoveringRect(a, b))
         selRow = idx;
     const bool sel = idx == selRow;
+    s_plateA = ImVec2(p.x, p.y - pp);
+    s_plateB = ImVec2(right, p.y + h + pp);
+    const ImVec2 cellA(ImGui::GetWindowPos().x + s_valueX, s_plateA.y);
     if (sel) {
-        dl->AddRectFilledMultiColor(a, b, alpha(kHolo, 50), alpha(kHolo, 4), alpha(kHolo, 4), alpha(kHolo, 50));
-        dl->AddRectFilled(a, ImVec2(a.x + 4.f * s_ui, b.y), kAmber);
+        dl->AddRectFilledMultiColor(s_plateA, s_plateB, IM_COL32(28, 112, 66, 240), IM_COL32(14, 60, 36, 240), IM_COL32(12, 52, 31, 240),
+                                    IM_COL32(24, 98, 57, 240));
+    } else {
+        dl->AddRectFilled(s_plateA, s_plateB, kRow);
+    }
+    if (cell) {
+        dl->AddRectFilled(cellA, s_plateB, kCell);
+        dl->AddLine(cellA, ImVec2(cellA.x, s_plateB.y), alpha(kHolo, 90), 1.f);
+    }
+    dl->AddRect(s_plateA, s_plateB, sel ? alpha(kGold, 170) : alpha(kHolo, 75), 0.f, 0, 1.f);
+    if (sel) {
+        dl->AddRectFilled(ImVec2(s_plateA.x - 2.f * s_ui, s_plateA.y), ImVec2(s_plateA.x + 5.f * s_ui, s_plateB.y), kAmber);
         // (copied: some pages build their descriptions on the fly)
         static std::string helpText;
         helpText = help ? help : "";
         s_help = help ? helpText.c_str() : nullptr;
+        s_helpTitle = title ? title : text;
         if (s_scrollToSel) {
             s_scrollToSel = false;
             if (idx == 0) ImGui::SetScrollY(0.f);  // the page's first heading too
@@ -809,22 +850,50 @@ bool rowBegin(const char* text, const char* help) {
     const char* label = fitLabel(text, fitted);  // (measured from the row's start, before the move in)
     ImGui::SetCursorScreenPos(ImVec2(p.x + 20.f * s_ui, p.y));
     ImGui::AlignTextToFramePadding();
-    ImGui::PushStyleColor(ImGuiCol_Text, sel ? vec(kGold) : vec(kText));
+    ImGui::PushStyleColor(ImGuiCol_Text, sel ? IM_COL32(240, 255, 246, 255) : kText);
     ImGui::TextUnformatted(label);
     ImGui::PopStyleColor();
+    s_labelEnd = ImGui::GetItemRectMax().x;
     ImGui::SameLine(s_valueX);
     return sel;
 }
 
-// a framed box for a value
+// A value's part of its row (a, b: the row's line; the plate's height is filled): the selected one
+// in inverse video, one the mouse is on a little lighter.
 void valueFrame(ImDrawList* dl, ImVec2 a, ImVec2 b, bool sel, bool hot) {
-    dl->AddRectFilled(a, b, hot ? IM_COL32(20, 60, 38, 240) : kFrame, 2.f);
-    dl->AddRect(a, b, sel ? alpha(kAmber, 220) : alpha(kGold, hot ? 140 : 70), 2.f, 0, 1.f);
+    a.y -= platePad();
+    b.y += platePad();
+    if (sel) {
+        const ImU32 top = s_alertCell ? IM_COL32(222, 52, 54, 255) : IM_COL32(178, 255, 202, 255);
+        const ImU32 bottom = s_alertCell ? IM_COL32(150, 20, 26, 255) : IM_COL32(112, 226, 152, 255);
+        dl->AddRectFilledMultiColor(a, b, top, top, bottom, bottom);
+        const float o = 2.f * s_ui;
+        dl->AddRect(ImVec2(a.x - o, a.y - o), ImVec2(b.x + o, b.y + o), alpha(s_alertCell ? IM_COL32(255, 120, 120, 255) : kGold, 95 + int(45.f * std::sin(s_time * 4.f))),
+                    0.f, 0, 2.f * s_ui);
+    } else if (hot) {
+        dl->AddRectFilled(a, b, alpha(kHolo, 55));
+    }
+}
+ImU32 valueCol(bool sel, ImU32 normal = kText) { return !sel ? normal : s_alertCell ? IM_COL32(255, 244, 244, 255) : kInk; }
+
+// a value's text in the middle of its place, smaller where it is too long for it
+void valueText(ImDrawList* dl, ImVec2 a, ImVec2 b, const char* text, ImU32 col, float inset) {
+    ImFont* font = ImGui::GetFont();
+    float px = ImGui::GetFontSize();
+    const float room = b.x - a.x - 2.f * inset;
+    float w = font->CalcTextSizeA(px, FLT_MAX, 0.f, text).x;
+    if (w > room) {
+        px *= std::max(room / w, 0.55f);
+        w = font->CalcTextSizeA(px, FLT_MAX, 0.f, text).x;
+    }
+    dl->PushClipRect(ImVec2(a.x, a.y - platePad()), ImVec2(b.x, b.y + platePad()), true);
+    dl->AddText(font, px, ImVec2(std::max(a.x + inset * 0.5f, (a.x + b.x - w) * 0.5f), (a.y + b.y - px) * 0.5f), col, text);
+    dl->PopClipRect();
 }
 
-// ON / OFF switch
+// ON / OFF: both, side by side, the one it is in filled
 bool onOff(const char* id, bool& v, bool sel) {
-    const float w = 150.f * s_ui, h = ImGui::GetFrameHeight();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImGui::PushID(id);
     const bool clicked = ImGui::InvisibleButton("##onoff", ImVec2(w, h));
@@ -832,16 +901,20 @@ bool onOff(const char* id, bool& v, bool sel) {
     ImGui::PopID();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 b(p.x + w, p.y + h);
-    if (v) {
-        dl->AddRectFilledMultiColor(p, b, alpha(kAmber, 170), alpha(kAmber, 120), alpha(kAmber, 90), alpha(kAmber, 140));
-        dl->AddRect(p, b, sel ? kGold : alpha(kAmber, 220), 2.f, 0, 1.f);
+    const float mid = p.x + w * 0.5f, in = 2.f * s_ui;
+    if (sel) {
+        valueFrame(dl, ImVec2(v ? mid : p.x, p.y), ImVec2(v ? b.x : mid, b.y), true, false);
     } else {
-        valueFrame(dl, p, b, sel, hot);
+        valueFrame(dl, p, b, false, hot);
+        dl->AddRectFilled(ImVec2((v ? mid : p.x) + in, p.y - in * 0.5f), ImVec2((v ? b.x : mid) - in, b.y + in * 0.5f),
+                          v ? IM_COL32(24, 116, 68, 255) : IM_COL32(20, 50, 34, 255));
     }
-    const char* text = v ? "ON" : "OFF";
-    const ImVec2 ts = ImGui::CalcTextSize(text);
-    dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + (w - ts.x) * 0.5f, p.y + (h - ts.y) * 0.5f),
-                v ? IM_COL32(255, 245, 220, 255) : kDim, text);
+    const auto half = [&](float x0, float x1, const char* text, bool on) {
+        valueText(dl, ImVec2(x0, p.y), ImVec2(x1, b.y), text,
+                  on ? (sel ? kInk : v ? IM_COL32(236, 255, 243, 255) : kText) : alpha(kDim, sel ? 210 : 150), 4.f * s_ui);
+    };
+    half(p.x, mid, "OFF", !v);
+    half(mid, b.x, "ON", v);
     if (clicked) v = !v;
     return clicked;
 }
@@ -859,24 +932,22 @@ bool toggleRow(const char* text, bool& v, const char* help = nullptr) {
 // a value with arrows either side: the mouse clicks one half, the controller presses left/right.
 // Returns the step clicked (-1 / +1, 0 none).
 int selector(const char* id, const char* text, bool canPrev, bool canNext, bool sel) {
-    const float w = 380.f * s_ui, h = ImGui::GetFrameHeight();
-    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos(), b(p.x + w, p.y + h);
     ImGui::PushID(id);
     const bool clicked = ImGui::InvisibleButton("##selector", ImVec2(w, h));
     const bool hot = ImGui::IsItemHovered();
     ImGui::PopID();
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    valueFrame(dl, p, ImVec2(p.x + w, p.y + h), sel, hot);
-    const float ah = h * 0.2f, cy = p.y + h * 0.5f, inset = 18.f * s_ui;
+    valueFrame(dl, p, b, sel, hot);
+    const float ah = h * 0.18f, cy = p.y + h * 0.5f, inset = 22.f * s_ui;
     auto arrow = [&](float x, float dir, bool on) {
-        const ImU32 c = on ? (sel ? kGold : kText) : alpha(kDim, 70);
+        const ImU32 c = on ? valueCol(sel) : alpha(sel ? kInk : kDim, 70);
         dl->AddTriangleFilled(ImVec2(x + dir * ah, cy), ImVec2(x - dir * ah, cy - ah * 1.3f), ImVec2(x - dir * ah, cy + ah * 1.3f), c);
     };
     arrow(p.x + inset, -1.f, canPrev);
-    arrow(p.x + w - inset, +1.f, canNext);
-    const ImVec2 ts = ImGui::CalcTextSize(text);
-    dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + (w - ts.x) * 0.5f, p.y + (h - ts.y) * 0.5f),
-                sel ? kGold : kText, text);
+    arrow(b.x - inset, +1.f, canNext);
+    valueText(dl, p, b, text, valueCol(sel), 40.f * s_ui);
     if (!clicked) return 0;
     return ImGui::GetIO().MousePos.x < p.x + w * 0.5f ? -1 : +1;
 }
@@ -959,6 +1030,16 @@ const char* stickCurveLabel(settings::StickCurve c) {
 // port 1's control stick (the controller's left stick) or C-stick (its right one): where it is, the
 // deadzone, and what the game gets - the turn / pitch rate in flight for the control stick, the
 // fraction of its range for the C-stick
+void meterPlate(float height, const char* label) {  // (its place in the list; the meter is drawn over it)
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const ImVec2 a(p.x, p.y - platePad()), b(p.x + ImGui::GetContentRegionAvail().x, p.y + height + platePad());
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    dl->AddRectFilled(a, b, kCell);
+    dl->AddRect(a, b, alpha(kHolo, 45), 0.f, 0, 1.f);
+    dl->AddText(ImVec2(p.x + 20.f * s_ui, p.y + (height - ImGui::GetFontSize()) * 0.5f), kDim, label);
+    ImGui::Dummy(ImVec2(0.f, height));
+}
+
 void stickMeter(bool mainStick) {
     static float sx[2] = {}, sy[2] = {};
     static bool pads[2] = {};
@@ -985,15 +1066,12 @@ void stickMeter(bool mainStick) {
         }
     }
     const ImVec2 p = ImGui::GetCursorScreenPos();
-    const float r = 54.f * s_ui, size = 2.f * r + 16.f * s_ui;
+    const float r = 54.f * s_ui, size = pad ? 2.f * r + 16.f * s_ui : ImGui::GetFrameHeight();
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    const ImVec2 c(p.x + s_valueX + r + 8.f * s_ui, p.y + size * 0.5f);
-    if (!pad) {
-        dl->AddText(ImVec2(p.x + 18.f * s_ui, p.y), kDim,
-                    mainStick ? "Connect a controller to see its control stick here." : "Connect a controller to see its C-stick here.");
-        ImGui::Dummy(ImVec2(0.f, ImGui::GetFrameHeight()));
-        return;
-    }
+    const ImVec2 c(ImGui::GetWindowPos().x + s_valueX + r + 16.f * s_ui, p.y + size * 0.5f);
+    meterPlate(size, !pad ? (mainStick ? "Connect a controller to see its control stick here." : "Connect a controller to see its C-stick here.")
+                          : mainStick ? "The control stick now" : "The C-stick now");
+    if (!pad) return;
     const auto& st = settings::get();
     const float dz = float(mainStick ? st.stickDeadzone : st.cStickDeadzone) / 100.f;
     // the dot: the turn / pitch rate the stick gives the craft in flight (0..1 of its maximum), or
@@ -1017,15 +1095,19 @@ void stickMeter(bool mainStick) {
     dl->AddLine(c, at(ox, oy), alpha(kGold, 140), 2.f * s_ui);
     dl->AddCircleFilled(at(rx, ry), 4.f * s_ui, kText, 16);
     dl->AddCircleFilled(at(ox, oy), 6.f * s_ui, kGold, 16);
-    char buf[96];
-    if (mainStick)
-        snprintf(buf, sizeof buf, "STICK %3.0f%%   TURN %3.0f%%   PITCH %3.0f%%", std::min(1.f, std::sqrt(rx * rx + ry * ry)) * 100.f,
-                 std::fabs(ox) * 100.f, std::fabs(oy) * 100.f);
-    else
-        snprintf(buf, sizeof buf, "STICK %3.0f%%   TO THE GAME %3.0f%%", std::min(1.f, std::sqrt(rx * rx + ry * ry)) * 100.f,
-                 std::min(1.f, std::sqrt(ox * ox + oy * oy)) * 100.f);
-    dl->AddText(ImVec2(c.x + r + 24.f * s_ui, c.y - ImGui::GetFontSize() * 0.5f), kDim, buf);
-    ImGui::Dummy(ImVec2(0.f, size));
+    // what it says, a line each
+    char lines[3][32];
+    int n = 0;
+    snprintf(lines[n++], sizeof lines[0], "STICK  %.0f%%", std::min(1.f, std::sqrt(rx * rx + ry * ry)) * 100.f);
+    if (mainStick) {
+        snprintf(lines[n++], sizeof lines[0], "TURN  %.0f%%", std::fabs(ox) * 100.f);
+        snprintf(lines[n++], sizeof lines[0], "PITCH  %.0f%%", std::fabs(oy) * 100.f);
+    } else {
+        snprintf(lines[n++], sizeof lines[0], "TO THE GAME  %.0f%%", std::min(1.f, std::sqrt(ox * ox + oy * oy)) * 100.f);
+    }
+    const float lh = ImGui::GetFontSize() * 1.35f;
+    for (int i = 0; i < n; i++)
+        dl->AddText(ImVec2(c.x + r + 24.f * s_ui, c.y + (float(i) - float(n) * 0.5f) * lh + lh * 0.12f), i ? kText : kDim, lines[i]);
 }
 
 // Port 1's triggers, like Dolphin's controller page: how far each is pulled, where it clicks (the
@@ -1058,20 +1140,19 @@ void triggerMeter() {
     }
     const ImVec2 p0 = ImGui::GetCursorScreenPos();
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    if (!pad) {
-        dl->AddText(ImVec2(p0.x + 18.f * s_ui, p0.y), kDim, "Connect a controller to see its triggers here.");
-        ImGui::Dummy(ImVec2(0.f, ImGui::GetFrameHeight()));
-        return;
-    }
-    const float h = ImGui::GetFrameHeight(), w = 300.f * s_ui, gap = 6.f * s_ui;
+    const float h = ImGui::GetFrameHeight(), gap = 6.f * s_ui, right = p0.x + ImGui::GetContentRegionAvail().x;
+    meterPlate(pad ? 2.f * h + gap : h, pad ? "" : "Connect a controller to see its triggers here.");
+    if (!pad) return;
     static const char* const kNames[2] = {"L trigger (items)", "R trigger (weapons)"};
+    const float textW = ImGui::CalcTextSize("100%   GAME 100%").x, tagW = ImGui::CalcTextSize("CLICK").x + 12.f * s_ui;
+    const float x0 = p0.x + 20.f * s_ui + ImGui::CalcTextSize(kNames[1]).x + 30.f * s_ui;
+    const float x1 = std::max(x0 + 60.f * s_ui, right - textW - tagW - 56.f * s_ui);
     for (int i = 0; i < 2; i++) {
         const ImVec2 p(p0.x, p0.y + float(i) * (h + gap));
         const float cy = p.y + h * 0.5f;
-        dl->AddText(ImVec2(p.x + 18.f * s_ui, cy - ImGui::GetFontSize() * 0.5f), kText, kNames[i]);
-        const float x0 = p.x + s_valueX + 14.f * s_ui, x1 = p.x + s_valueX + w - 14.f * s_ui;
+        dl->AddText(ImVec2(p.x + 20.f * s_ui, cy - ImGui::GetFontSize() * 0.5f), kText, kNames[i]);
         const float th = 12.f * s_ui, t = std::clamp(v.travel[i], 0.f, 1.f), fx = x0 + (x1 - x0) * t;
-        dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), IM_COL32(24, 60, 40, 255), th * 0.3f);
+        dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), kTrack, th * 0.3f);
         if (t > 0.f) {
             const ImU32 a = v.click[i] ? IM_COL32(255, 120, 60, 255) : alpha(kAmber, 200);
             const ImU32 b = v.click[i] ? IM_COL32(255, 70, 40, 255) : kGold;
@@ -1085,55 +1166,55 @@ void triggerMeter() {
         const float game = std::clamp((float(v.analog[i]) - 30.f) / 140.f, 0.f, 1.f);
         char buf[64];
         snprintf(buf, sizeof buf, "%3.0f%%   GAME %3.0f%%", t * 100.f, game * 100.f);
-        const float tx = p.x + s_valueX + w + 10.f * s_ui;
+        const float tx = x1 + 18.f * s_ui;
         dl->AddText(ImVec2(tx, cy - ImGui::GetFontSize() * 0.5f), kDim, buf);
         // the click (from the trigger, or LB / RB with the option)
         const char* tag = "CLICK";
         const ImVec2 ts = ImGui::CalcTextSize(tag);
-        const float bx = tx + ImGui::CalcTextSize(buf).x + 14.f * s_ui, pad2 = 6.f * s_ui;
+        const float bx = tx + textW + 14.f * s_ui, pad2 = 6.f * s_ui;
         const ImVec2 b0(bx, cy - ts.y * 0.5f - 2.f * s_ui), b1(bx + ts.x + 2.f * pad2, cy + ts.y * 0.5f + 2.f * s_ui);
         if (v.click[i]) dl->AddRectFilled(b0, b1, IM_COL32(255, 90, 50, 230), 3.f * s_ui);
         dl->AddRect(b0, b1, v.click[i] ? IM_COL32(255, 160, 120, 255) : alpha(kDim, 90), 3.f * s_ui, 0, 1.f);
         dl->AddText(ImVec2(bx + pad2, cy - ts.y * 0.5f), v.click[i] ? IM_COL32(255, 255, 255, 255) : alpha(kDim, 140), tag);
     }
-    ImGui::Dummy(ImVec2(0.f, 2.f * h + gap));
 }
 
 // a bar from lo to hi percent (steps of `step` from the controller / keys, any value by mouse)
 bool percentRow(const char* text, int& v, const char* help, int lo = 0, int hi = 100, int step = 5,
                 const char* format = "%d%%", const char* atLowest = nullptr) {
     const bool sel = rowBegin(text, help);
-    const float w = 380.f * s_ui, h = ImGui::GetFrameHeight();
-    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos(), b(p.x + w, p.y + h);
     ImGui::PushID(text);
     ImGui::InvisibleButton("##bar", ImVec2(w, h));
     const bool active = ImGui::IsItemActive(), hot = ImGui::IsItemHovered();
     ImGui::PopID();
-    const float x0 = p.x + 14.f * s_ui, x1 = p.x + w - 14.f * s_ui, cy = p.y + h * 0.5f;
+    char buf[32];
+    snprintf(buf, sizeof buf, format, hi);
+    const float numW = ImGui::CalcTextSize(buf).x + 30.f * s_ui;  // (as wide as the most it can say)
+    const float x0 = p.x + 22.f * s_ui, x1 = b.x - numW - 6.f * s_ui, cy = p.y + h * 0.5f;
     int nv = v;
     if (active)
         nv = lo + int(std::lround(std::clamp((ImGui::GetIO().MousePos.x - x0) / (x1 - x0), 0.f, 1.f) * float(hi - lo)));
     if (sel && s_in.dx > 0) nv = std::min(hi, lo + ((v - lo) / step + 1) * step);
     if (sel && s_in.dx < 0) nv = std::max(lo, lo + ((v - lo + step - 1) / step - 1) * step);
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    valueFrame(dl, p, ImVec2(p.x + w, p.y + h), sel, hot || active);
-    const float th = 6.f * s_ui, fx = x0 + (x1 - x0) * float(nv - lo) / float(hi - lo);
-    dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), IM_COL32(24, 60, 40, 255), th * 0.5f);
+    valueFrame(dl, p, b, sel, hot || active);
+    const float th = 7.f * s_ui, fx = x0 + (x1 - x0) * float(nv - lo) / float(hi - lo);
+    dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), sel ? alpha(kInk, 80) : kTrack, th * 0.5f);
     for (int i = 1; i < 10; i++) {
         const float x = x0 + (x1 - x0) * float(i) / 10.f;
-        dl->AddLine(ImVec2(x, cy - th * 1.4f), ImVec2(x, cy + th * 1.4f), alpha(kDim, 60), 1.f);
+        dl->AddLine(ImVec2(x, cy - th * 1.3f), ImVec2(x, cy + th * 1.3f), alpha(sel ? kInk : kDim, 70), 1.f);
     }
-    if (nv > lo)
-        dl->AddRectFilledMultiColor(ImVec2(x0, cy - th * 0.5f), ImVec2(fx, cy + th * 0.5f), alpha(kAmber, 200), kGold, kGold,
-                                    alpha(kAmber, 200));
-    dl->AddCircleFilled(ImVec2(fx, cy), th * 1.5f, sel || active ? kGold : kText, 16);
-    dl->AddCircle(ImVec2(fx, cy), th * 2.4f, alpha(kAmber, sel ? 160 : 60), 20, 1.f);
-    ImGui::SameLine();
-    ImGui::AlignTextToFramePadding();
-    ImGui::PushStyleColor(ImGuiCol_Text, sel ? vec(kGold) : vec(kText));
-    if (atLowest && nv == lo) ImGui::TextUnformatted(atLowest);  // ("OFF")
-    else ImGui::Text(format, nv);
-    ImGui::PopStyleColor();
+    if (nv > lo) {
+        if (sel) dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(fx, cy + th * 0.5f), IM_COL32(8, 74, 42, 255), th * 0.5f);
+        else dl->AddRectFilledMultiColor(ImVec2(x0, cy - th * 0.5f), ImVec2(fx, cy + th * 0.5f), alpha(kAmber, 200), kGold, kGold, alpha(kAmber, 200));
+    }
+    dl->AddCircleFilled(ImVec2(fx, cy), th * 1.35f, sel ? kInk : kText, 20);
+    if (sel) dl->AddCircleFilled(ImVec2(fx, cy), th * 0.6f, kGold, 16);
+    if (atLowest && nv == lo) snprintf(buf, sizeof buf, "%s", atLowest);  // ("OFF")
+    else snprintf(buf, sizeof buf, format, nv);
+    valueText(dl, ImVec2(b.x - numW, p.y), b, buf, valueCol(sel), 4.f * s_ui);
     if (nv == v) return false;
     v = nv;
     return true;
@@ -1152,36 +1233,41 @@ bool gyroSpeedRow(const char* text, int& v, const char* help) {
     return true;
 }
 
-// a button with a caption; true when pressed (click or A)
-bool buttonRow(const char* text, const char* caption, const char* help, ImU32 captionCol = kText) {
+// a button with a caption; true when pressed (click or A). alert: it waits for its second press.
+bool buttonRow(const char* text, const char* caption, const char* help, ImU32 captionCol = kText, bool alert = false) {
     const bool sel = rowBegin(text, help);
-    const float w = 380.f * s_ui, h = ImGui::GetFrameHeight();
-    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos(), b(p.x + w, p.y + h);
     ImGui::PushID(text);
     const bool clicked = ImGui::InvisibleButton("##button", ImVec2(w, h));
     const bool hot = ImGui::IsItemHovered();
     ImGui::PopID();
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    valueFrame(dl, p, ImVec2(p.x + w, p.y + h), sel, hot);
-    const ImVec2 ts = ImGui::CalcTextSize(caption);
-    dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + (w - ts.x) * 0.5f, p.y + (h - ts.y) * 0.5f),
-                sel ? kGold : captionCol, caption);
+    s_alertCell = alert;
+    valueFrame(dl, p, b, sel, hot);
+    const ImU32 col = valueCol(sel, captionCol);
+    s_alertCell = false;
+    valueText(dl, p, b, caption, col, 34.f * s_ui);
+    const float ah = h * 0.15f, x = b.x - 20.f * s_ui, cy = p.y + h * 0.5f;  // (it does something, it holds no value)
+    dl->AddTriangleFilled(ImVec2(x + ah, cy), ImVec2(x - ah * 0.7f, cy - ah * 1.2f), ImVec2(x - ah * 0.7f, cy + ah * 1.2f),
+                          sel ? col : alpha(kDim, 130));
     return clicked || (sel && s_in.accept);
 }
 
 // a heading: a red marker, the text in green, a rule after it
 void heading(const char* text) {
-    ImGui::Dummy(ImVec2(0, 4.f * s_ui));
+    if (ImGui::GetCursorPosY() > 20.f * s_ui) ImGui::Dummy(ImVec2(0, 8.f * s_ui));  // (not over the page's first)
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 p0 = ImGui::GetCursorScreenPos();
-    const float px = 21.f * s_ui;
-    dl->AddRectFilled(ImVec2(p0.x, p0.y + px * 0.18f), ImVec2(p0.x + 8.f * s_ui, p0.y + px * 0.92f), kAlert);
-    const ImVec2 p(p0.x + 16.f * s_ui, p0.y);
+    const float px = 23.f * s_ui;
+    dl->AddRectFilled(ImVec2(p0.x, p0.y + px * 0.12f), ImVec2(p0.x + 9.f * s_ui, p0.y + px * 0.94f), kAlert);
+    const ImVec2 p(p0.x + 20.f * s_ui, p0.y);
     drawText(dl, s_font, px, p, kGold, text, 3.f * s_ui);
-    const float w = textWidth(s_font, px, text, 3.f * s_ui) + 16.f * s_ui;
+    const float w = textWidth(s_font, px, text, 3.f * s_ui) + 20.f * s_ui, x1 = p0.x + ImGui::GetContentRegionAvail().x;
     const float y = p.y + px * 0.55f;
-    dl->AddLine(ImVec2(p0.x + w + 12.f * s_ui, y), ImVec2(p0.x + ImGui::GetContentRegionAvail().x, y), alpha(kGold, 70), 1.f);
-    ImGui::Dummy(ImVec2(0, px + 4.f * s_ui));
+    dl->AddLine(ImVec2(p0.x + w + 16.f * s_ui, y), ImVec2(x1, y), alpha(kGold, 70), 1.f);
+    dl->AddLine(ImVec2(x1 - 46.f * s_ui, y), ImVec2(x1, y), alpha(kGold, 160), 3.f * s_ui);
+    ImGui::Dummy(ImVec2(0, px + 3.f * s_ui));
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1197,7 +1283,7 @@ bool s_confirmLauncher = false;  // and going back to the launcher
 // a button that asks for a second press (the selection moving away cancels it)
 bool confirmRow(const char* text, const char* caption, const char* again, bool& armed, const char* help) {
     const int row = s_row;
-    const bool pressed = buttonRow(text, armed ? again : caption, help, armed ? kAmber : kText);
+    const bool pressed = buttonRow(text, armed ? again : caption, help, armed ? kAmber : kText, armed);
     if (s_rowSel[s_section] != row) armed = false;
     if (!pressed) return false;
     if (!armed) {
@@ -1233,7 +1319,7 @@ constexpr const char* kSupportUrl = "https://buymeacoffee.com/rengar";
 bool s_confirmUpdateRestart = false;
 
 void restartIntoUpdate() {
-    logf("menu", "restarting into Twin Snakes Recomp %s", update::status().latest.c_str());
+    logf("menu", "restarting into Twin Snakes Decomp %s", update::status().latest.c_str());
     setRestartProgram(update::restartProgram());
     if (s_launcher) restartGame(true);  // (returns only if it could not start the new version)
     else resetGame(true);
@@ -1242,17 +1328,16 @@ void restartIntoUpdate() {
 // a bar that only shows progress (not a value to change)
 void progressRow(const char* text, float fraction, const std::string& caption, const char* help) {
     rowBegin(text, help);
-    const float w = 380.f * s_ui, h = ImGui::GetFrameHeight();
-    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos(), b(p.x + w, p.y + h);
     ImGui::Dummy(ImVec2(w, h));
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    const float x0 = p.x + 14.f * s_ui, x1 = p.x + w - 14.f * s_ui, cy = p.y + h * 0.5f, th = 10.f * s_ui;
-    dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), IM_COL32(24, 60, 40, 255), th * 0.3f);
+    const float capW = std::min(ImGui::CalcTextSize(caption.c_str()).x + 28.f * s_ui, w * 0.6f);
+    const float x0 = p.x + 18.f * s_ui, x1 = b.x - capW, cy = p.y + h * 0.5f, th = 10.f * s_ui;
+    dl->AddRectFilled(ImVec2(x0, cy - th * 0.5f), ImVec2(x1, cy + th * 0.5f), kTrack, th * 0.3f);
     const float fx = x0 + (x1 - x0) * std::clamp(fraction, 0.f, 1.f);
     if (fx > x0) dl->AddRectFilledMultiColor(ImVec2(x0, cy - th * 0.5f), ImVec2(fx, cy + th * 0.5f), alpha(kAmber, 200), kGold, kGold, alpha(kAmber, 200));
-    ImGui::SameLine();
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(caption.c_str());
+    valueText(dl, ImVec2(x1, p.y), b, caption.c_str(), kText, 8.f * s_ui);
 }
 
 void updateSection() {
@@ -1265,17 +1350,17 @@ void updateSection() {
     char buf[192];
     switch (u.phase) {
     case P::Available:
-        snprintf(buf, sizeof buf, "Twin Snakes Recomp %s is out (you have %s)", u.latest.c_str(), update::version());
-        infoRow("New version", buf, "A newer Twin Snakes Recomp is on GitHub. Its release notes say what changed.", kAmber);
+        snprintf(buf, sizeof buf, "Twin Snakes Decomp %s is out (you have %s)", u.latest.c_str(), update::version());
+        infoRow("New version", buf, "A newer Twin Snakes Decomp is on GitHub. Its release notes say what changed.", kAmber);
         if (u.canInstall) {
             if (buttonRow("Update", "DOWNLOAD AND INSTALL",
-                          "Downloads the new version, checks it and puts it in place of this one; then Twin Snakes Recomp restarts "
+                          "Downloads the new version, checks it and puts it in place of this one; then Twin Snakes Decomp restarts "
                           "into it. Your settings, controls, memory card, save states and texture packs stay as they are "
                           "(save states only load into the version that made them).",
                           kAmber))
                 update::install();
         } else if (buttonRow("Update", "OPEN THE DOWNLOAD PAGE",
-                             "This copy of Twin Snakes Recomp cannot replace itself (built from source, or not the release download): "
+                             "This copy of Twin Snakes Decomp cannot replace itself (built from source, or not the release download): "
                              "get the new version from its release page.",
                              kAmber)) {
             openUrl(u.pageUrl);
@@ -1292,9 +1377,9 @@ void updateSection() {
         break;
     case P::Ready:
         snprintf(buf, sizeof buf, "RESTART INTO %s", u.latest.c_str());
-        if (s_launcher ? buttonRow("Update installed", buf, "Twin Snakes Recomp restarts into the new version.", kAmber)
+        if (s_launcher ? buttonRow("Update installed", buf, "Twin Snakes Decomp restarts into the new version.", kAmber)
                        : confirmRow("Update installed", buf, "PRESS AGAIN: RESTART", s_confirmUpdateRestart,
-                                    "Twin Snakes Recomp restarts into the new version, in the launcher. What the game saved to its "
+                                    "Twin Snakes Decomp restarts into the new version, in the launcher. What the game saved to its "
                                     "memory card and your save states are kept; progress since the last save is not. Or keep "
                                     "playing: the next start is the new version."))
             restartIntoUpdate();
@@ -1309,7 +1394,7 @@ void updateSection() {
         break;
     }
     case P::Updated:
-        snprintf(buf, sizeof buf, "Twin Snakes Recomp %s (updated from %s)", u.latest.c_str(), u.from.c_str());
+        snprintf(buf, sizeof buf, "Twin Snakes Decomp %s (updated from %s)", u.latest.c_str(), u.from.c_str());
         infoRow("Updated", buf, "This is the new version. Its release notes say what changed.", kGold);
         break;
     default:
@@ -1364,7 +1449,7 @@ void saveSyncSection() {
             recomp_saves::keepLocal();
         if (st.booted ? confirmRow("Use the server's save", "AT THE NEXT START", "PRESS AGAIN: NEXT START", s_confirmUseServer,
                                    "The game has already read this device's memory card: the server's save replaces it "
-                                   "at the next start (quit and start Twin Snakes Recomp again). A copy of this device's "
+                                   "at the next start (quit and start Twin Snakes Decomp again). A copy of this device's "
                                    "card goes to save-sync/backups first.")
                       : confirmRow("Use the server's save", "DOWNLOAD IT", "PRESS AGAIN: DOWNLOAD", s_confirmUseServer,
                                    "The server's save replaces this device's memory card before the game starts. A copy "
@@ -1491,18 +1576,18 @@ void pageGame(settings::Settings& s) {
         }
     }
     if (toggleRow("Show launcher at start", s.launcher,
-                  s_launcher ? "Off: from the next start Twin Snakes Recomp goes straight into the game. The launcher comes back "
+                  s_launcher ? "Off: from the next start Twin Snakes Decomp goes straight into the game. The launcher comes back "
                                "with this switch in the in-game menu (F1 or the controller's Back)."
-                             : "On: Twin Snakes Recomp opens the launcher before the game starts. Off: straight into the game."))
+                             : "On: Twin Snakes Decomp opens the launcher before the game starts. Off: straight into the game."))
         s_changed = true;
     if (update::launcherManaged()) {  // (started from RecompLauncher: it installs new versions)
-        const std::string help = std::string("RecompLauncher keeps Twin Snakes Recomp up to date: it installs new versions itself. "
-                                             "This is Twin Snakes Recomp ") +
+        const std::string help = std::string("RecompLauncher keeps Twin Snakes Decomp up to date: it installs new versions itself. "
+                                             "This is Twin Snakes Decomp ") +
                                  update::version() + ".";
         infoRow("Updates", "RECOMPLAUNCHER", help.c_str(), kText);
     } else {
-        const std::string help = std::string("At start, Twin Snakes Recomp asks GitHub whether a newer version is out, and offers it at "
-                                             "the top of this page. Off: it never asks. This is Twin Snakes Recomp ") +
+        const std::string help = std::string("At start, Twin Snakes Decomp asks GitHub whether a newer version is out, and offers it at "
+                                             "the top of this page. Off: it never asks. This is Twin Snakes Decomp ") +
                                  update::version() + ".";
         if (toggleRow("Check for updates", s.checkUpdates, help.c_str())) {
             s_changed = true;
@@ -1512,14 +1597,14 @@ void pageGame(settings::Settings& s) {
 #ifndef __ANDROID__
     {
         // Discord Rich Presence (discord.cpp): on and off at once
-        const std::string help = "Your Discord profile shows that you're playing Twin Snakes Recomp, the area Snake is in and "
+        const std::string help = "Your Discord profile shows that you're playing Twin Snakes Decomp, the area Snake is in and "
                                  "for how long. It needs the Discord app open on this PC; nothing else is sent anywhere. " +
                                  discord::statusText();
         if (toggleRow("Discord Rich Presence", s.discordPresence, help.c_str())) s_changed = true;
     }
 #endif
     if (s_launcher && buttonRow("Buy Me a Coffee", "SUPPORT",
-                                "Twin Snakes Recomp is free. To support its development, this opens its Buy Me a Coffee "
+                                "Twin Snakes Decomp is free. To support its development, this opens its Buy Me a Coffee "
                                 "page in your browser.")) {
         logf("menu", "launcher: opening Buy Me a Coffee");
         openUrl(kSupportUrl);
@@ -1563,7 +1648,7 @@ void pageGame(settings::Settings& s) {
     }
 #endif
     if (confirmRow("Quit to desktop", "QUIT", "PRESS AGAIN: QUIT", s_confirmQuit,
-                   "Close Twin Snakes Recomp. What the game saved to its memory card and your save states are kept; progress since the "
+                   "Close Twin Snakes Decomp. What the game saved to its memory card and your save states are kept; progress since the "
                    "last save is not.")) {
         logf("menu", "quit to desktop");
 #ifdef __ANDROID__
@@ -2197,12 +2282,46 @@ const char* speakersLabel(settings::Speakers sp) {
     }
 }
 
+// Under Master volume while the game runs: its sound as it is heard now, after the volume - a bar for
+// the left and one for the right channel to its loudness (up at once, down slowly), a mark at its
+// loudest of the last 1.5 s, from -48 dB at the left to 0 at the right, red from -6 dB.
+void volumeMeter() {
+    static float level[2], hold[2], held[2];
+    float peak[2], rms[2];
+    audio::levels(peak, rms);
+    const float dt = std::clamp(ImGui::GetIO().DeltaTime, 0.f, 0.1f);
+    const auto scale = [](float v) { return v > 1e-5f ? std::clamp(1.f + 20.f * std::log10(v) / 48.f, 0.f, 1.f) : 0.f; };
+    const float height = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float x0 = ImGui::GetWindowPos().x + s_valueX + 22.f * s_ui, x1 = p.x + ImGui::GetContentRegionAvail().x - 22.f * s_ui;
+    const bool still = settings::get().pauseInMenu && !coop::session();
+    meterPlate(height, still ? "The game is paused: nothing plays now" : "What you hear now");
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float th = 8.f * s_ui, gap = 6.f * s_ui, w = x1 - x0, loud = 1.f - 6.f / 48.f;
+    for (int c = 0; c < 2; c++) {
+        const float r = scale(rms[c]), pk = scale(peak[c]);
+        level[c] = r >= level[c] ? r : std::max(r, level[c] - dt * 1.5f);
+        if (pk >= hold[c]) hold[c] = pk, held[c] = 1.5f;
+        else if ((held[c] -= dt) <= 0.f) hold[c] = std::max(pk, hold[c] - dt * 0.8f);
+        const float y = p.y + height * 0.5f + (c ? gap * 0.5f : -gap * 0.5f - th);
+        dl->AddRectFilled(ImVec2(x0, y), ImVec2(x1, y + th), kTrack);
+        dl->AddRectFilled(ImVec2(x0, y), ImVec2(x0 + w * std::min(level[c], loud), y + th), kHolo);
+        if (level[c] > loud) dl->AddRectFilled(ImVec2(x0 + w * loud, y), ImVec2(x0 + w * level[c], y + th), IM_COL32(236, 66, 60, 255));
+        if (hold[c] > 0.f) {
+            const float x = x0 + w * hold[c];
+            dl->AddRectFilled(ImVec2(x - 1.5f * s_ui, y), ImVec2(x + 1.5f * s_ui, y + th), hold[c] > loud ? IM_COL32(255, 130, 120, 255) : kText);
+        }
+    }
+}
+
 void pageAudio(settings::Settings& s) {
     heading("VOLUME");
     if (percentRow("Master volume", s.volume,
-                   "Everything the game plays. Music, effects and speech have their own levels in the game's pause "
-                   "menu (Sound Settings)."))
+                   s_launcher ? "Everything the game plays: music, effects and speech."
+                              : "Everything the game plays: music, effects and speech. The bars show how loud the left and the right "
+                                "side are as you hear them, up to 0 dB at the right (red from -6 dB)."))
         s_changed = true;
+    if (!s_launcher) volumeMeter();
     heading("OUTPUT");
     if (enumRow("Speakers", s.speakers, speakersLabel,
                 "Stereo plays the game's Pro Logic II surround matrix-encoded, for a receiver's decoder. 5.1 and "
@@ -2296,7 +2415,7 @@ void pageCheats(settings::Settings& s) {
                                 : "Turns every weapon below on or off. A weapon the story has not given Snake yet can "
                                   "start a fight early and leave the game stuck: with the PSG1, Sniper Wolf's fight "
                                   "starts at once.",
-                          armed ? kAmber : kText)) {
+                          armed ? kAmber : kText, armed)) {
                 if (full || armed || !(all & ~s.cheatWeapons & risky)) {
                     if (!full && armed) logf("menu", "cheats: every weapon on (the softlock warning accepted)");
                     s.cheatWeapons = full ? T(0) : all;
@@ -2399,7 +2518,7 @@ char s_textBuf[256] = {};
 bool textRow(const char* text, std::string& value, bool password, const char* help) {
     const bool sel = rowBegin(text, help);
     const int idx = s_row - 1;
-    const float w = 380.f * s_ui, h = ImGui::GetFrameHeight();
+    const float w = s_valueW, h = ImGui::GetFrameHeight();
     const bool editing = s_textEditing && s_textRow == idx && s_textSection == s_section;
     ImGui::PushID(text);
     bool changed = false;
@@ -2426,7 +2545,7 @@ bool textRow(const char* text, std::string& value, bool password, const char* he
         std::string shown = value.empty() ? std::string(sel ? "PRESS A / ENTER TO TYPE" : "-")
                                           : password ? std::string(std::min<size_t>(value.size(), 24), '*') : value;
         // a long value (a path) shows its end: "...\The Twin Snakes (USA).rvz"
-        const float room = w - 28.f * s_ui;
+        const float room = w - 32.f * s_ui;
         if (ImGui::CalcTextSize(shown.c_str()).x > room) {
             size_t cut = 0;
             while (cut < shown.size() && ImGui::CalcTextSize(("..." + shown.substr(cut)).c_str()).x > room)
@@ -2435,8 +2554,8 @@ bool textRow(const char* text, std::string& value, bool password, const char* he
             shown = "..." + shown.substr(cut);
         }
         const ImVec2 ts = ImGui::CalcTextSize(shown.c_str());
-        dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + 14.f * s_ui, p.y + (h - ts.y) * 0.5f),
-                    value.empty() ? kDim : (sel ? kGold : kText), shown.c_str());
+        dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + 16.f * s_ui, p.y + (h - ts.y) * 0.5f),
+                    value.empty() ? (sel ? alpha(kInk, 190) : kDim) : valueCol(sel), shown.c_str());
         if (clicked || (sel && s_in.accept)) {
             s_textEditing = true;
             s_textRow = idx;
@@ -2449,12 +2568,23 @@ bool textRow(const char* text, std::string& value, bool password, const char* he
     return changed;
 }
 
-// a row that only shows something
+// a row that only shows something: in the value column where it fits, else out to the left of it
+std::string fitText(const std::string& text, float w);  // (below)
 void infoRow(const char* text, const std::string& value, const char* help, ImU32 col = kText) {
-    const bool sel = rowBegin(text, help);
-    ImGui::PushStyleColor(ImGuiCol_Text, sel ? vec(kGold) : vec(col));
-    ImGui::TextUnformatted(value.c_str());
-    ImGui::PopStyleColor();
+    const bool fits = ImGui::CalcTextSize(value.c_str()).x <= s_valueW - 24.f * s_ui;
+    const bool sel = rowBegin(text, help, fits);
+    const float h = ImGui::GetFrameHeight();
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImU32 c = sel && col == kText ? kGold : col == kAlert ? IM_COL32(244, 84, 80, 255) : col;  // (alert red as type: brighter)
+    if (fits) {
+        valueText(dl, p, ImVec2(p.x + s_valueW, p.y + h), value.c_str(), c, 8.f * s_ui);
+    } else {
+        const std::string shown = fitText(value, s_plateB.x - s_labelEnd - 48.f * s_ui);
+        dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(),
+                    ImVec2(s_plateB.x - 18.f * s_ui - ImGui::CalcTextSize(shown.c_str()).x, p.y + (h - ImGui::GetFontSize()) * 0.5f), c, shown.c_str());
+    }
+    ImGui::Dummy(ImVec2(1.f, h));
 }
 
 std::string s_raUser, s_raPassword;  // typed into the login rows (the password is never stored)
@@ -2483,11 +2613,11 @@ void pageAchievements(settings::Settings& s) {
             // manager or the browser's own can fill it in (and offers it again: the page keeps its address)
             const bool web = ra::webLoginRunning();
             if (buttonRow("Log in in your browser", web ? "OPEN THE PAGE AGAIN" : "OPEN BROWSER",
-                          web ? "Waiting for you to sign in on the page Twin Snakes Recomp opened in your browser (it "
+                          web ? "Waiting for you to sign in on the page Twin Snakes Decomp opened in your browser (it "
                                 "stays open for 10 minutes). This button opens it again."
                               : "Opens a sign-in page in your web browser: your password manager or browser can fill in "
                                 "your retroachievements.org name and password there, and save them for next time. The "
-                                "page comes from Twin Snakes Recomp on this computer; it keeps only the login token. (On "
+                                "page comes from Twin Snakes Decomp on this computer; it keeps only the login token. (On "
                                 "a Steam Deck in Game Mode, type them below instead.)",
                           kAmber)) {
                 std::string url, err;
@@ -2507,7 +2637,7 @@ void pageAchievements(settings::Settings& s) {
 #endif
         textRow("Username", s_raUser, false, "Your retroachievements.org user name.");
         textRow("Password", s_raPassword, true,
-                "Only sent to log in: Twin Snakes Recomp keeps the login token the server answers with, never the password.");
+                "Only sent to log in: Twin Snakes Decomp keeps the login token the server answers with, never the password.");
         if (buttonRow("Log in", st.busy ? "LOGGING IN..." : "LOG IN",
                       "Log in to retroachievements.org with the name and password above.") &&
             !st.busy) {
@@ -2560,7 +2690,7 @@ void pageAchievements(settings::Settings& s) {
     char sum[160];
     snprintf(sum, sizeof sum, "%u of %u unlocked, %u of %u points", st.unlocked, st.total, st.points, st.pointsTotal);
     infoRow("Progress", sum, st.game.c_str());
-    // The list's badge and points sit at the panel's right edge: the names (some long) get most of
+    // The list's badge and points sit at the row's end: the names (some long) get most of
     // the width, and fitLabel cuts only what still does not fit.
     const float savedValueX = s_valueX;
     {
@@ -2573,10 +2703,7 @@ void pageAchievements(settings::Settings& s) {
         ~Restore() { s_valueX = v; }
     } restore{savedValueX};
     for (const ra::Achievement& a : ra::achievements()) {
-        static std::string help;
-        // (a name cut short in the list is whole in the help line)
-        help = labelTooLong(a.title.c_str()) ? a.title + ": " + a.description : a.description;
-        const bool sel = rowBegin(a.title.c_str(), help.c_str());
+        const bool sel = rowBegin(a.title.c_str(), a.description.c_str(), false);
         const float h = ImGui::GetFrameHeight();
         const ImVec2 p = ImGui::GetCursorScreenPos();
         ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -2603,7 +2730,7 @@ bool s_dolphinStale = true;        // scan again when the page shows next (menu 
 std::future<mods::DolphinScan> s_dolphinJob;
 bool s_confirmSave = false;        // the save import asks for a second press
 
-// Scanning Dolphin reads its folders, its texture packs file by file (and Twin Snakes Recomp's copy of
+// Scanning Dolphin reads its folders, its texture packs file by file (and Twin Snakes Decomp's copy of
 // them): 1.4 s for the user's 6 GB pack, and on the game thread the game showed no frame
 // meanwhile whenever the menu opened on the MODS page. A thread of its own scans now; the page
 // shows the last scan's findings, or "looking", until it is done.
@@ -2639,7 +2766,7 @@ std::string gigabytes(uint64_t b) {
 
 // a folder in the system's file manager. Linux paths start with '/', so file:// + the path (it was
 // "file:///" + "/home/...": four slashes); every byte but unreserved ones and separators is
-// percent-encoded ("Twin Snakes Recomp", non-ASCII names, '#', '%').
+// percent-encoded ("Twin Snakes Decomp", non-ASCII names, '#', '%').
 void openFolder(const std::string& dir) {
 #ifdef _WIN32
     std::string url = "file:///";
@@ -2676,7 +2803,7 @@ std::string fitText(const std::string& text, float w) {
 
 // --- choosing a texture pack folder ----------------------------------------------------------
 // The MODS page's folder browser: a pack can stay where it was unpacked (~/Downloads, an SD card)
-// instead of going into Twin Snakes Recomp's own folder. It is part of the menu, driven like every page: a
+// instead of going into Twin Snakes Decomp's own folder. It is part of the menu, driven like every page: a
 // system file dialog or file manager does not show in the Steam Deck's Game Mode.
 // A opens a folder (or picks "Use this folder"), X / Backspace goes up, B / Esc goes back.
 struct BrowseEntry {
@@ -2752,7 +2879,7 @@ std::vector<BrowseEntry> browsePlaces() {
         }
     }
 #endif
-    add("Twin Snakes Recomp's folder", mods::userDir().c_str());
+    add("Twin Snakes Decomp's folder", mods::userDir().c_str());
     return out;
 }
 
@@ -2856,7 +2983,7 @@ void browseClose() {
 bool folderRow(const char* text, const char* tag, const char* help, ImU32 tagCol = kText) {
     const ImVec2 p = ImGui::GetCursorScreenPos();
     const float rowW = ImGui::GetContentRegionAvail().x, h = ImGui::GetFrameHeight();
-    const bool sel = rowBegin("", help);
+    const bool sel = rowBegin("", help, false, text);
     ImGui::SetCursorScreenPos(p);
     ImGui::PushID(text);
     const bool clicked = ImGui::InvisibleButton("##folder", ImVec2(rowW, h));
@@ -2875,7 +3002,7 @@ void browseChoose(settings::Settings& s) {
     s.customTextures = true;  // (a folder chosen: textures wanted)
     s_changed = true;
     browseClose();
-    mods::setTexturesEnabled(true);  // (loads Twin Snakes Recomp's folder and the chosen one again)
+    mods::setTexturesEnabled(true);  // (loads Twin Snakes Decomp's folder and the chosen one again)
     size_t n = 0;
     for (const auto& p : mods::loadedPacks()) n += p.chosen ? p.textures : 0;
     s_modsStatus = n ? std::to_string(n) + " replacement textures loaded from " + s.texturesFolder
@@ -3168,7 +3295,7 @@ void pageDisc() {
     discCard(1);
     const std::string message = !s_discError.empty() ? s_discError
                                 : !s_discInfo.empty() ? s_discInfo
-                                : s_discChanged      ? std::string("Twin Snakes Recomp starts with this disc 1 from the next "
+                                : s_discChanged      ? std::string("Twin Snakes Decomp starts with this disc 1 from the next "
                                                                    "start (Back to launcher restarts now).")
                                                      : s_discNote;
     if (!message.empty()) {
@@ -3194,7 +3321,7 @@ void pageDisc() {
         if (textRow("Path", edit, false, pathHelp.c_str())) discPick(edit, slot);
 #ifdef __ANDROID__
         const std::string dialogHelp = "Pick disc " + n + " in Android's file picker: any folder, a memory card, a USB stick "
-                                       "or a cloud drive. Twin Snakes Recomp remembers it.";
+                                       "or a cloud drive. Twin Snakes Decomp remembers it.";
 #else
         const std::string dialogHelp = "Pick disc " + n + " in your system's file dialog. On a Steam Deck in Game Mode "
                                        "use Find it below.";
@@ -3217,11 +3344,11 @@ void pageDisc() {
     ImGui::Dummy(ImVec2(0, 8.f * s_ui));
     ImGui::PushStyleColor(ImGuiCol_Text, vec(kDim));
     const std::string about =
-        "Twin Snakes Recomp plays from your own disc images of Metal Gear Solid: The Twin Snakes for the GameCube (" +
+        "Twin Snakes Decomp plays from your own disc images of Metal Gear Solid: The Twin Snakes for the GameCube (" +
         regionList() +
         "; revision 0): .iso, .gcm, .rvz, .wia or .gcz files, as Dolphin uses them. The game uses both at once: no disc "
         "is ever changed. (With disc 1 alone it stops near the middle of the story, until disc 2 is chosen here.) The two can "
-        "be in different folders, but must be of the same release. Choose them once; Twin Snakes Recomp remembers where they are.";
+        "be in different folders, but must be of the same release. Choose them once; Twin Snakes Decomp remembers where they are.";
     ImGui::TextWrapped("%s", about.c_str());
     ImGui::PopStyleColor();
 }
@@ -3322,7 +3449,7 @@ void pageCharacters(settings::Settings& s) {
     if (s_rowSel[Characters] != s_castRow) s_castToPlayed = false;  // (the player moved on)
     ImGui::Dummy(ImVec2(0, 8.f * s_ui));
     ImGui::PushStyleColor(ImGuiCol_Text, vec(kDim));
-    ImGui::TextWrapped("Nothing of the other games comes with Twin Snakes Recomp: their characters are read from your own copies.");
+    ImGui::TextWrapped("Nothing of the other games comes with Twin Snakes Decomp: their characters are read from your own copies.");
     ImGui::PopStyleColor();
 }
 
@@ -3574,7 +3701,7 @@ void pageMods(settings::Settings& s) {
         const auto& packs = mods::loadedPacks();
         std::string help;
         if (!s.customTextures)
-            help = "Replacement textures in Dolphin's format: from Twin Snakes Recomp's textures folder and the texture pack folder below.";
+            help = "Replacement textures in Dolphin's format: from Twin Snakes Decomp's textures folder and the texture pack folder below.";
         else if (packs.empty()) help = "No texture pack loaded: choose your pack's folder below (Texture pack folder).";
         else help = std::to_string(mods::loadedTextureCount()) + " replacement textures loaded (Dolphin's format).";
         if (s.customTextures && !packs.empty())
@@ -3604,7 +3731,7 @@ void pageMods(settings::Settings& s) {
         } else {
             caption = fitText(tidyPath(s.texturesFolder).filename().empty() ? s.texturesFolder
                                                                              : u8str(tidyPath(s.texturesFolder).filename()),
-                              360.f * s_ui);
+                              s_valueW - 70.f * s_ui);
             size_t n = 0;
             for (const auto& p : mods::loadedPacks()) n += p.chosen ? p.textures : 0;
             std::error_code ec;
@@ -3624,8 +3751,8 @@ void pageMods(settings::Settings& s) {
             mods::reloadTextures();
         }
     }
-    if (buttonRow("Twin Snakes Recomp's textures folder", "OPEN",
-                  "Opens Twin Snakes Recomp's own textures folder in the file manager (packs go in a folder named "
+    if (buttonRow("Twin Snakes Decomp's textures folder", "OPEN",
+                  "Opens Twin Snakes Decomp's own textures folder in the file manager (packs go in a folder named "
                   "after the game's ID inside, GGSEA4 for example, as in Dolphin). Not shown in the Steam Deck's Game Mode: use Texture pack folder there.")) {
         const std::string dir = mods::texturesDir();  // (one string: begin and end of the same one)
         std::error_code ec;
@@ -3704,11 +3831,11 @@ void pageMods(settings::Settings& s) {
         std::string help = "No Twin Snakes save in Dolphin's memory cards.";
         if (have) {
             const mods::DolphinSave& sv = s_dolphin.saves.front();
-            help = "Saved " + sv.when + " in " + sv.where + ". Replaces Twin Snakes Recomp's save (old card kept in saves\\backup), restarts.";
+            help = "Saved " + sv.when + " in " + sv.where + ". Replaces Twin Snakes Decomp's save (old card kept in saves\\backup), restarts.";
         }
         const int row = s_row;
         const bool pressed = buttonRow("Save data", !have ? "NONE FOUND" : s_confirmSave ? "PRESS AGAIN: REPLACE" : "IMPORT",
-                                       help.c_str(), have ? (s_confirmSave ? kAmber : kText) : kDim);
+                                       help.c_str(), have ? (s_confirmSave ? kAmber : kText) : kDim, have && s_confirmSave);
         if (s_rowSel[s_section] != row) s_confirmSave = false;
         if (pressed && have) {
             if (!s_confirmSave) {
@@ -3718,7 +3845,7 @@ void pageMods(settings::Settings& s) {
                 std::string msg;
                 if (mods::importSave(s_dolphin.saves.front(), msg)) {
                     restartGame(s_launcher);  // (returns only if it could not start the new instance)
-                    msg += " Restart Twin Snakes Recomp to play with it.";
+                    msg += " Restart Twin Snakes Decomp to play with it.";
                 }
                 s_modsStatus = msg;
             }
@@ -4024,7 +4151,7 @@ void pageControls() {
                            "GameCube Z button), on top of the stick. Walking, crawling, menus and cutscenes are left alone. ";
         help += pad.empty() ? "No controller with a gyro found (a Steam Deck, DualSense, DualShock 4 or Switch Pro "
                               "Controller has one; Xbox controllers do not). Steam Input hides it: turn Steam Input off "
-                              "for Twin Snakes Recomp (Properties > Controller)."
+                              "for Twin Snakes Decomp (Properties > Controller)."
                             : "Gyro: " + pad + ".";
         if (enumRow("Gyro aiming", st.gyroMode, settings::gyroModeName, help.c_str())) s_changed = true;
 #ifdef __ANDROID__
@@ -4071,7 +4198,7 @@ void pageControls() {
     {
         settings::Settings& st = settings::get();
         const bool sel = rowBegin("State slot", "The slot the save state hotkeys use (the next / previous slot hotkeys "
-                                                "change it too). States are kept in your Twin Snakes Recomp folder, states.");
+                                                "change it too). States are kept in the folder states, beside the settings.");
         const std::string info = state::slotInfo(st.stateSlot);
         char buf[64];
         snprintf(buf, sizeof buf, "SLOT %d   %s", st.stateSlot, info.empty() ? "EMPTY" : info.c_str());
@@ -4091,10 +4218,7 @@ void pageControls() {
                           padLoad = hotkeys::label(settings::HkLoadState, true),
                           keySave = hotkeys::label(settings::HkSaveState, false),
                           keyLoad = hotkeys::label(settings::HkLoadState, false);
-        ImGui::PushStyleColor(ImGuiCol_Text, vec(kHolo));
-        ImGui::Text("   Controller: %s saves, %s loads        Keyboard: %s saves, %s loads", padSave.c_str(), padLoad.c_str(),
-                    keySave.c_str(), keyLoad.c_str());
-        ImGui::PopStyleColor();
+        wrappedText("Controller: " + padSave + " saves, " + padLoad + " loads.   Keyboard: " + keySave + " saves, " + keyLoad + " loads.", kHolo);
     }
     heading("INPUT DEVICE");
     {
@@ -4285,56 +4409,323 @@ u64 s_toastTb = 0;
 double s_toastSecs = 2.5;
 
 // a small key cap: the button that does something here
+constexpr float kCapPx = 17.f;
+float keyCapWidth(const char* text) { return std::max(textWidth(s_font, kCapPx * s_ui, text, 1.f * s_ui) + 20.f * s_ui, 40.f * s_ui); }
 void keyCap(ImDrawList* dl, ImVec2 c, const char* text, bool lit) {
-    const float px = 17.f * s_ui;
+    const float px = kCapPx * s_ui;
     const float tw = textWidth(s_font, px, text, 1.f * s_ui);
-    const ImVec2 half(std::max(tw * 0.5f + 10.f * s_ui, 20.f * s_ui), 15.f * s_ui);
+    const ImVec2 half(keyCapWidth(text) * 0.5f, 15.f * s_ui);
     const ImVec2 a(c.x - half.x, c.y - half.y), b(c.x + half.x, c.y + half.y);
     dl->AddRectFilled(a, b, lit ? alpha(kAmber, 200) : IM_COL32(8, 24, 14, 220), 6.f * s_ui);
     dl->AddRect(a, b, lit ? kGold : alpha(kGold, 140), 6.f * s_ui, 0, 1.5f * s_ui);
     drawText(dl, s_font, px, ImVec2(c.x - tw * 0.5f, c.y - px * 0.55f), lit ? IM_COL32(0, 20, 12, 255) : kGold, text, 1.f * s_ui);
 }
 
-// the tabs: across the top, LB / RB (Q / E) caps at the ends
-void tabBar() {
-    ImDrawList* dl = ImGui::GetWindowDrawList();
-    const float avail = ImGui::GetContentRegionAvail().x;
-    const float h = 54.f * s_ui, capW = 64.f * s_ui, gap = 10.f * s_ui;
-    const ImVec2 p = ImGui::GetCursorScreenPos();
-    const float tabsX = p.x + capW + gap, tabsW = avail - 2.f * (capW + gap);
-    const float tw = (tabsW - gap * float(SectionCount - 1)) / float(SectionCount);
-    for (int i = 0; i < SectionCount; i++) {
-        const ImVec2 a(tabsX + float(i) * (tw + gap), p.y), b(a.x + tw, p.y + h);
-        ImGui::SetCursorScreenPos(a);
-        ImGui::PushID(i);
-        if (ImGui::InvisibleButton("##tab", ImVec2(tw, h)) && s_captureRow < 0) switchSection(i);
-        const bool hot = ImGui::IsItemHovered();
-        ImGui::PopID();
-        const bool on = s_section == i;
-        panel(dl, a, b, 12.f * s_ui, on ? IM_COL32(150, 22, 28, 240) : IM_COL32(8, 24, 14, hot ? 230 : 170),
-              on ? IM_COL32(92, 12, 16, 240) : IM_COL32(3, 10, 6, 200),
-              on ? IM_COL32(255, 110, 110, 255) : (hot ? alpha(kHolo, 200) : alpha(kGold, 60)), 1.f * s_ui);
-        if (on) dl->AddRectFilled(ImVec2(a.x + 14.f * s_ui, b.y - 4.f * s_ui), ImVec2(b.x - 14.f * s_ui, b.y), kGold);
-        // (smaller where a name does not fit: seven tabs on a narrow screen)
-        float px = 22.f * s_ui, tr = 4.f * s_ui;
-        const float fit = tw - 16.f * s_ui, full = textWidth(s_font, px, kSectionNames[i], tr);
-        if (full > fit) px *= fit / full, tr *= fit / full;
-        const float w = textWidth(s_font, px, kSectionNames[i], tr);
-        drawText(dl, s_font, px, ImVec2(a.x + (tw - w) * 0.5f, a.y + h * 0.5f - px * 0.55f),
-                 on ? IM_COL32(250, 240, 240, 255) : (hot ? kText : kDim), kSectionNames[i], tr, 0);
+// The screen's parts. Very wide ones (32:9, three screens) keep the page in the middle 21:9: the bars
+// run on to the edges.
+struct Layout {
+    float x0, x1;             // the page's left and right
+    float barH, footY;        // the tab bar's height; where the bottom bar starts
+    float top, bottom;        // the page's
+    bool wide;                // room for the panel beside the list
+    float listW;              // the list's width
+    ImVec2 sideA, sideB;      // the panel's place (wide: beside the list; else the box under it)
+};
+Layout layout(ImVec2 disp) {
+    Layout l{};
+    const float w = std::min(disp.x, disp.y * 2.42f);
+    l.wide = w / s_ui >= 1500.f;
+    const float margin = (l.wide ? 56.f : 30.f) * s_ui;
+    l.x0 = (disp.x - w) * 0.5f + margin;
+    l.x1 = (disp.x + w) * 0.5f - margin;
+    l.barH = 72.f * s_ui;
+    l.footY = disp.y - 54.f * s_ui;
+    l.top = l.barH + 22.f * s_ui;
+    l.bottom = l.footY - 16.f * s_ui;
+    if (l.wide) {
+        const float side = std::clamp((l.x1 - l.x0) * 0.33f, 460.f * s_ui, 860.f * s_ui);
+        l.listW = l.x1 - l.x0 - side - 30.f * s_ui;
+        l.sideA = ImVec2(l.x1 - side, l.top + 6.f * s_ui);
+        l.sideB = ImVec2(l.x1, l.bottom);
+    } else {
+        l.listW = l.x1 - l.x0;
+        l.sideA = ImVec2(l.x0, l.bottom - 132.f * s_ui);
+        l.sideB = ImVec2(l.x1, l.bottom);
+        l.bottom = l.sideA.y - 14.f * s_ui;
     }
-    const float cy = p.y + h * 0.5f;
-    keyCap(dl, ImVec2(p.x + capW * 0.5f, cy), s_usingPad ? padName("LB", "L1") : "Q",
-           s_navKey[NavPrevTab].held || ImGui::IsKeyDown(ImGuiKey_Q));
-    keyCap(dl, ImVec2(p.x + avail - capW * 0.5f, cy), s_usingPad ? padName("RB", "R1") : "E",
-           s_navKey[NavNextTab].held || ImGui::IsKeyDown(ImGuiKey_E));
-    const float ruleY = p.y + h + 12.f * s_ui;
-    dl->AddLine(ImVec2(p.x, ruleY), ImVec2(p.x + avail, ruleY), alpha(kGold, 60), 1.f);
-    ImGui::SetCursorScreenPos(ImVec2(p.x, ruleY + 14.f * s_ui));
+    return l;
+}
+
+// The tabs: the bar across the screen's top, LB / RB (Q / E) caps at its ends. Each tab is as wide as
+// its name asks for, all of them together as wide as the page; the red of the active one slides over.
+void tabBar(ImVec2 disp, const Layout& l) {
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float h = l.barH;
+    dl->AddRectFilledMultiColor(ImVec2(0, 0), ImVec2(disp.x, h), IM_COL32(12, 42, 26, 250), IM_COL32(12, 42, 26, 250), IM_COL32(4, 15, 9, 250), IM_COL32(4, 15, 9, 250));
+    dl->AddRectFilledMultiColor(ImVec2(0, h), ImVec2(disp.x, h + 14.f * s_ui), IM_COL32(0, 0, 0, 130), IM_COL32(0, 0, 0, 130), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0));
+    dl->AddRectFilled(ImVec2(0, h - 2.f * s_ui), ImVec2(disp.x, h), alpha(kGold, 210));
+    const char* const prev = s_usingPad ? padName("LB", "L1") : "Q";
+    const char* const next = s_usingPad ? padName("RB", "R1") : "E";
+    const float capW = std::max(keyCapWidth(prev), keyCapWidth(next)), gap = 14.f * s_ui;
+    const float x0 = l.x0 + capW + gap, x1 = l.x1 - capW - gap;
+    float px = 23.f * s_ui, tr = 3.f * s_ui, padX = 16.f * s_ui, name[SectionCount], total = 0.f;
+    for (int i = 0; i < SectionCount; i++) total += name[i] = textWidth(s_font, px, kSectionNames[i], tr);
+    const float room = x1 - x0 - 2.f * padX * float(SectionCount);
+    if (total > room) {  // (a narrow window: all of them smaller together)
+        const float k = std::max(room, 1.f) / total;
+        px *= k, tr *= k, total *= k;
+        for (float& n : name) n *= k;
+    }
+    const float spare = std::max(0.f, room - total) / float(SectionCount);
+    float tabX[SectionCount + 1] = {x0};
+    for (int i = 0; i < SectionCount; i++) tabX[i + 1] = tabX[i] + name[i] + 2.f * padX + spare;
+
+    static float at0 = 0.f, at1 = 0.f, forX0 = -1.f, forX1 = -1.f;
+    const float to0 = tabX[s_section], to1 = tabX[s_section + 1];
+    if (s_focus || forX0 != x0 || forX1 != x1) at0 = to0, at1 = to1, forX0 = x0, forX1 = x1;  // (just opened, resized: there at once)
+    const float k = 1.f - std::exp(-std::min(ImGui::GetIO().DeltaTime, 0.1f) * 20.f);
+    at0 += (to0 - at0) * k;
+    at1 += (to1 - at1) * k;
+
+    int hot = -1;
+    for (int i = 0; i < SectionCount; i++) {
+        ImGui::SetCursorScreenPos(ImVec2(tabX[i], 0.f));
+        ImGui::PushID(i);
+        if (ImGui::InvisibleButton("##tab", ImVec2(tabX[i + 1] - tabX[i], h)) && s_captureRow < 0) switchSection(i);
+        if (ImGui::IsItemHovered()) hot = i;
+        ImGui::PopID();
+    }
+    for (int i = 1; i < SectionCount; i++) dl->AddLine(ImVec2(tabX[i], h * 0.32f), ImVec2(tabX[i], h * 0.68f), alpha(kGold, 70), std::max(1.f, 1.5f * s_ui));
+    if (hot >= 0 && hot != s_section)
+        dl->AddRectFilled(ImVec2(tabX[hot] + 3.f * s_ui, 9.f * s_ui), ImVec2(tabX[hot + 1] - 3.f * s_ui, h - 11.f * s_ui), alpha(kHolo, 45));
+    panel(dl, ImVec2(at0 + 2.f * s_ui, 9.f * s_ui), ImVec2(at1 - 2.f * s_ui, h - 11.f * s_ui), 11.f * s_ui, IM_COL32(178, 28, 34, 255), IM_COL32(104, 12, 17, 255),
+          IM_COL32(255, 112, 108, 255), 1.f * s_ui);
+    for (int i = 0; i < SectionCount; i++) {
+        const float mid = (tabX[i] + tabX[i + 1]) * 0.5f;
+        const bool on = i == s_section;
+        drawText(dl, s_font, px, ImVec2(mid - name[i] * 0.5f, h * 0.5f - px * 0.56f), on ? IM_COL32(255, 246, 246, 255) : hot == i ? kGold : IM_COL32(158, 204, 174, 255),
+                 kSectionNames[i], tr);
+    }
+    const auto end = [&](float cx, const char* text, bool lit, int step) {
+        ImGui::SetCursorScreenPos(ImVec2(cx - capW * 0.5f, 0.f));
+        ImGui::PushID(step);
+        if (ImGui::InvisibleButton("##step", ImVec2(capW, h)) && s_captureRow < 0) switchSection((s_section + SectionCount + step) % SectionCount);
+        lit |= ImGui::IsItemHovered();
+        ImGui::PopID();
+        keyCap(dl, ImVec2(cx, h * 0.5f - 1.f * s_ui), text, lit);
+    };
+    end(l.x0 + capW * 0.5f, prev, s_navKey[NavPrevTab].held || ImGui::IsKeyDown(ImGuiKey_Q), -1);
+    end(l.x1 - capW * 0.5f, next, s_navKey[NavNextTab].held || ImGui::IsKeyDown(ImGuiKey_E), 1);
+}
+
+// The bar at the bottom: the buttons and what they do here (the mouse can press the last two), and at
+// the right the version, or the newer one there is. close / launch: that one was pressed.
+void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const float y = l.footY, cy = (y + disp.y) * 0.5f + 1.f * s_ui;
+    dl->AddRectFilledMultiColor(ImVec2(0, y), disp, IM_COL32(8, 28, 17, 245), IM_COL32(8, 28, 17, 245), IM_COL32(3, 11, 7, 250), IM_COL32(3, 11, 7, 250));
+    dl->AddRectFilled(ImVec2(0, y), ImVec2(disp.x, y + std::max(1.f, 1.5f * s_ui)), alpha(kGold, 110));
+    const float px = 17.f * s_ui, tr = 2.f * s_ui;
+    // the right end first: the hints get what it leaves
+    const update::Status us = update::status();
+    const bool news = us.phase == update::Phase::Available || us.phase == update::Phase::Ready;
+    const std::string ver = news ? "UPDATE " + us.latest + " AVAILABLE" : std::string("TWIN SNAKES DECOMP  ") + update::version();
+    const float verX = l.x1 - textWidth(s_font, px, ver.c_str(), tr);
+    drawText(dl, s_font, px, ImVec2(verX, cy - px * 0.56f), news ? kAmber : alpha(kDim, 210), ver.c_str(), tr);
+
+    enum Press { None, Close, Launch };
+    struct Hint {
+        const char* cap;
+        const char* what;
+        Press press = None;
+    };
+    std::vector<Hint> hints;
+    // (a PlayStation controller's buttons by their names: cross, circle, square, L1 / R1, ...)
+    const char* const accept = padName("A", "CROSS");
+    const char* const back = padName("B", "CIRCLE");
+    const char* const clear = padName("X", "SQUARE");
+    if (s_browsing && s_section == s_browseSection) {
+        if (s_usingPad) hints = {{"D-PAD", "MOVE"}, {accept, "OPEN, SELECT"}, {clear, "PARENT FOLDER"}, {back, "BACK"}};
+        else hints = {{"ARROWS", "MOVE"}, {"ENTER", "OPEN, SELECT"}, {"BACKSPACE", "PARENT FOLDER"}, {"ESC", "BACK"}};
+    } else {
+        if (s_usingPad) hints = {{"D-PAD", "MOVE, CHANGE"}, {accept, "SELECT"}};
+        else hints = {{"ARROWS", "MOVE, CHANGE"}, {"ENTER", "SELECT"}};
+        if (s_section == Controls) hints.push_back({s_usingPad ? clear : "DEL", "CLEAR"});
+        if (!s_launcher) hints.push_back({s_usingPad ? back : "ESC", "CLOSE", Close});
+        else if (s_usingPad) hints.push_back({padStartName(), "LAUNCH", Launch});
+    }
+    float x = l.x0;
+    for (const Hint& hint : hints) {
+        const float cw = keyCapWidth(hint.cap), tw = textWidth(s_font, px, hint.what, tr);
+        if (x + cw + 10.f * s_ui + tw > verX - 20.f * s_ui) break;
+        bool lit = false;
+        if (hint.press != None) {
+            ImGui::SetCursorScreenPos(ImVec2(x, y));
+            ImGui::PushID(hint.what);
+            if (ImGui::InvisibleButton("##hint", ImVec2(cw + 10.f * s_ui + tw, disp.y - y))) (hint.press == Close ? close : launch) = true;
+            lit = ImGui::IsItemHovered();
+            ImGui::PopID();
+        }
+        keyCap(dl, ImVec2(x + cw * 0.5f, cy), hint.cap, lit);
+        drawText(dl, s_font, px, ImVec2(x + cw + 10.f * s_ui, cy - px * 0.56f), lit ? kGold : alpha(kText, 200), hint.what, tr);
+        x += cw + 10.f * s_ui + tw + 34.f * s_ui;
+    }
+}
+
+// The selected row's name and what it does, wrapped into a box, smaller where there is much to say;
+// returns where it ended
+float description(ImDrawList* dl, ImVec2 a, ImVec2 b, float titlePx, float px) {
+    if (!s_font) return a.y;
+    const float w = b.x - a.x, room = b.y - a.y;
+    const char* const help = s_help ? s_help : "";
+    const float least = 0.62f;
+    float k = 1.f;
+    ImVec2 title{}, text{};
+    for (;; k -= 0.04f) {
+        title = titlePx > 0.f ? s_font->CalcTextSizeA(titlePx * k, FLT_MAX, w, s_helpTitle.c_str()) : ImVec2(0, 0);
+        text = s_font->CalcTextSizeA(px * k, FLT_MAX, w, help);
+        if (title.y + (titlePx > 0.f ? 10.f * s_ui : 0.f) + text.y <= room || k <= least) break;
+    }
+    dl->PushClipRect(a, ImVec2(b.x + 2.f, b.y + 2.f), true);
+    float y = a.y;
+    if (titlePx > 0.f) {
+        dl->AddText(s_font, titlePx * k, ImVec2(a.x, y), kGold, s_helpTitle.c_str(), nullptr, w);
+        y += title.y + 10.f * s_ui;
+    }
+    dl->AddText(s_font, px * k, ImVec2(a.x, y), IM_COL32(190, 218, 200, 255), help, nullptr, w);
+    dl->PopClipRect();
+    return y + text.y;
+}
+
+// A radar scope in the panel's free space, for the look only: rings, a slow sweep, and guards with
+// their fields of view that light up as it passes them
+void radarScope(ImDrawList* dl, ImVec2 c, float r, float t) {
+    constexpr float kTurn = 6.2831853f;
+    const float line = std::max(1.f, 1.2f * s_ui);
+    dl->AddCircleFilled(c, r, IM_COL32(3, 22, 13, 150), 72);
+    for (int i = 1; i <= 3; i++) dl->AddCircle(c, r * float(i) / 3.f, alpha(kHolo, i == 3 ? 150 : 60), 72, i == 3 ? 1.6f * line : line);
+    dl->AddLine(ImVec2(c.x - r, c.y), ImVec2(c.x + r, c.y), alpha(kHolo, 50), line);
+    dl->AddLine(ImVec2(c.x, c.y - r), ImVec2(c.x, c.y + r), alpha(kHolo, 50), line);
+    for (int i = 0; i < 36; i++) {
+        const float a = float(i) / 36.f * kTurn, in = i % 9 ? 0.96f : 0.91f;
+        dl->AddLine(ImVec2(c.x + std::cos(a) * r * in, c.y + std::sin(a) * r * in), ImVec2(c.x + std::cos(a) * r, c.y + std::sin(a) * r), alpha(kGold, 110), line);
+    }
+    const float sweep = std::fmod(t * 0.9f, kTurn);
+    sweepWedge(dl, c, r, sweep, 0.03f, 40, 70);
+    dl->AddLine(c, ImVec2(c.x + std::cos(sweep) * r, c.y + std::sin(sweep) * r), alpha(kGold, 200), 1.5f * line);
+    // (angle and distance from the middle, the way it looks, how far it turns its head)
+    static constexpr float kGuards[][4] = {{0.7f, 0.62f, 2.4f, 0.5f}, {2.5f, 0.78f, 5.6f, 0.35f}, {4.1f, 0.5f, 1.0f, 0.6f}, {5.5f, 0.82f, 3.4f, 0.4f}};
+    for (const auto& g : kGuards) {
+        float since = std::fmod(sweep - g[0] + 2.f * kTurn, kTurn);  // (how far the sweep is past it)
+        const float lit = std::exp(-since * 0.55f);
+        const ImVec2 p(c.x + std::cos(g[0]) * r * g[1], c.y + std::sin(g[0]) * r * g[1]);
+        const float look = g[2] + std::sin(t * 0.7f + g[0]) * g[3], far_ = r * 0.27f;
+        dl->PathLineTo(p);
+        dl->PathArcTo(p, far_, look - 0.42f, look + 0.42f, 10);
+        dl->PathFillConvex(alpha(kAmber, int(14.f + 62.f * lit)));
+        dl->AddCircleFilled(p, 4.5f * s_ui, alpha(kAlert, int(70.f + 185.f * lit)), 16);
+    }
+    dl->AddCircleFilled(c, 5.f * s_ui, kText, 16);
+    dl->AddCircle(c, 9.f * s_ui, alpha(kText, 90), 20, line);
+}
+
+// The panel beside the list: the port's name, what the selected row does, how things stand
+void sidePanel(ImDrawList* dl, ImVec2 a, ImVec2 b, float t) {
+    panel(dl, a, b, 28.f * s_ui, IM_COL32(8, 26, 16, 232), IM_COL32(2, 9, 5, 240), alpha(kGold, 150), 1.2f * s_ui);
+    brackets(dl, a, b, 42.f * s_ui, kAmber, 2.f * s_ui);
+    const float pad = 34.f * s_ui, x0 = a.x + pad, x1 = b.x - pad;
+    float y = a.y + 26.f * s_ui;
+    {
+        float px = 66.f * s_ui, tr = 9.f * s_ui;
+        const float full = textWidth(s_fontBig, px, "TWIN SNAKES", tr);
+        if (full > x1 - x0) px *= (x1 - x0) / full, tr *= (x1 - x0) / full;
+        drawText(dl, s_fontBig, px, ImVec2(x0, y), kGold, "TWIN SNAKES", tr, alpha(kAmber, 50));
+        y += px * 1.06f;
+        // a red tag (like the game's alert bars), and the rest of the name
+        const float spx = 18.f * s_ui, str = 3.f * s_ui;
+        const char* const tag = s_launcher ? "MISSION BRIEFING" : "EQUIPMENT";
+        const float tw = textWidth(s_font, spx, tag, str);
+        dl->AddRectFilled(ImVec2(x0, y), ImVec2(x0 + tw + 20.f * s_ui, y + spx + 8.f * s_ui), kAlert);
+        drawText(dl, s_font, spx, ImVec2(x0 + 10.f * s_ui, y + 3.f * s_ui), IM_COL32(245, 236, 236, 255), tag, str);
+        const float dtr = 9.f * s_ui;
+        drawText(dl, s_font, spx * 1.15f, ImVec2(std::max(x0 + tw + 36.f * s_ui, x1 - textWidth(s_font, spx * 1.15f, "DECOMP", dtr)), y + 2.f * s_ui), kHolo, "DECOMP", dtr);
+        y += spx + 26.f * s_ui;
+    }
+    dl->AddLine(ImVec2(x0, y), ImVec2(x1, y), alpha(kGold, 80), 1.f);
+    y += 22.f * s_ui;
+
+    // at the bottom: the lamp, and in play the game's own time
+    float low = b.y - 26.f * s_ui;
+    {
+        const float px = 17.f * s_ui, tr = 2.f * s_ui, cy = low - px * 0.5f;
+        const float blink = 0.5f + 0.5f * std::sin(t * 3.f);
+        const ImVec2 lamp(x0 + 11.f * s_ui, cy);
+        dl->AddCircleFilled(lamp, 6.f * s_ui, alpha(kAlert, int(120 + 135 * blink)), 20);
+        dl->AddCircle(lamp, 11.f * s_ui, alpha(kAlert, 130), 24, 1.f);
+        const char* const status = s_launcher ? "STANDING BY" : "INFILTRATION IN PROGRESS";
+        drawText(dl, s_font, px, ImVec2(x0 + 32.f * s_ui, cy - px * 0.56f), kDim, status, tr);
+        if (const int secs = s_launcher ? -1 : gamePlaySeconds(); secs >= 0) {
+            char buf[32];
+            snprintf(buf, sizeof buf, "%d:%02d:%02d", secs / 3600, secs / 60 % 60, secs % 60);
+            const float tw = textWidth(s_font, px, buf, tr);
+            if (x0 + 32.f * s_ui + textWidth(s_font, px, status, tr) + 20.f * s_ui + tw < x1) drawText(dl, s_font, px, ImVec2(x1 - tw, cy - px * 0.56f), kHolo, buf, tr);
+        }
+        low = cy - 26.f * s_ui;
+    }
+    dl->AddLine(ImVec2(x0, low), ImVec2(x1, low), alpha(kGold, 50), 1.f);
+    if (s_help || !s_helpTitle.empty()) y = description(dl, ImVec2(x0, y), ImVec2(x1, low - 16.f * s_ui), 31.f * s_ui, 25.f * s_ui);
+    // the rest of it: the radar (where there is room for one worth looking at)
+    const float r = std::min((x1 - x0) * 0.36f, (low - y) * 0.5f - 26.f * s_ui);
+    if (r >= 90.f * s_ui) radarScope(dl, ImVec2((x0 + x1) * 0.5f, low - 26.f * s_ui - r), r, t);
+}
+
+// The same words in a box of their own (a narrow window; under CHARACTERS' picture)
+void helpBox(ImDrawList* dl, ImVec2 a, ImVec2 b, bool title) {
+    panel(dl, a, b, 16.f * s_ui, IM_COL32(8, 26, 16, 232), IM_COL32(2, 9, 5, 240), alpha(kGold, 110), 1.f * s_ui);
+    const float pad = 18.f * s_ui;
+    description(dl, ImVec2(a.x + pad, a.y + pad * 0.7f), ImVec2(b.x - pad, b.y - pad * 0.6f), title ? 24.f * s_ui : 0.f, 21.f * s_ui);
+}
+
+// R2_MENU_PAD=1 (pictures): the menu as with a controller in use, =ps with a PlayStation one (automated
+// runs read no controllers in the menu)
+void testPadHints() {
+    const char* v = getenv("R2_MENU_PAD");
+    if (!v || !*v || *v == '0') return;
+    s_usingPad = s_padDevice = true;
+    if (!strcmp(v, "ps")) s_padType = SDL_GAMEPAD_TYPE_PS5, s_padPsPressed = true;
+}
+
+// R2_MENU_CLICKS="<s>:<x>,<y>[;...]" (tests): a mouse click that many seconds after the menu's first frame,
+// at that place of the screen (0 to 1); the real mouse is not touched
+void testClicks() {
+    static const char* const script = getenv("R2_MENU_CLICKS");
+    if (!script) return;
+    struct Click {
+        double at;
+        float x, y;
+        int step = 0;
+    };
+    static std::vector<Click> clicks;
+    static u64 t0 = 0;
+    if (!t0) {
+        t0 = tbNow();
+        for (const char* p = script; p && *p; p = strchr(p, ';') ? strchr(p, ';') + 1 : nullptr)
+            if (Click c{}; sscanf(p, "%lf:%f,%f", &c.at, &c.x, &c.y) == 3) clicks.push_back(c);
+    }
+    ImGuiIO& io = ImGui::GetIO();
+    const double t = double(tbNow() - t0) / double(kTbClock);
+    for (Click& c : clicks) {
+        if (c.step < 3 && t >= c.at + 0.1 * c.step) {  // (there, down, up)
+            if (c.step == 0) io.AddMousePosEvent(c.x * io.DisplaySize.x, c.y * io.DisplaySize.y);
+            else io.AddMouseButtonEvent(0, c.step == 1);
+            c.step++;
+        }
+    }
 }
 
 // returns false when the menu closed
 bool drawMenu(settings::Settings& s, float t) {
+    testClicks();
     // input first: B closes, LB / RB switch tabs, up / down move the selection
     const bool rebinding = rebindingNow();
     pollNav(!rebinding && !s_textEditing);  // (typing: the text field takes the keys)
@@ -4364,99 +4755,62 @@ bool drawMenu(settings::Settings& s, float t) {
     s_in.accept = s_nav[NavAccept];
     s_in.clear = s_nav[NavClear];
 
-    const ImGuiIO& io = ImGui::GetIO();
-    const ImVec2 disp = io.DisplaySize;
-    const float boost = touchUiBoost(disp);
-    s_ui = std::clamp(disp.y / 1080.f, 0.6f, 3.f) * boost;
+    const ImVec2 disp = ImGui::GetIO().DisplaySize;
+    s_ui = uiScale(disp);
+    s_time = t;
+    const Layout l = layout(disp);
     ImDrawList* bg = ImGui::GetBackgroundDrawList();
 
-    // the game behind: dimmed, the radar over it (the launcher: nothing behind yet)
-    bg->AddRectFilled(ImVec2(0, 0), disp, IM_COL32(0, 6, 3, s_launcher ? 255 : 205));
-    radarBackdrop(bg, disp, t);
+    // the game behind: dimmed, less so toward the right (the launcher: nothing behind yet), the radar over it
+    const ImU32 left = s_launcher ? IM_COL32(3, 14, 9, 255) : IM_COL32(1, 9, 5, 190), right = s_launcher ? IM_COL32(1, 6, 4, 255) : IM_COL32(1, 9, 5, 110);
+    bg->AddRectFilledMultiColor(ImVec2(0, 0), disp, left, right, right, left);
+    radarBackdrop(bg, disp, t, !l.wide || s_section == Characters);
+    for (float y = 2.f; y < disp.y; y += 4.f * s_ui) bg->AddLine(ImVec2(0, y), ImVec2(disp.x, y), IM_COL32(120, 255, 170, 9), 1.f);
+    const float scanY = std::fmod(t * 0.1f, 1.f) * disp.y;  // a slow scan line
+    bg->AddRectFilledMultiColor(ImVec2(0, scanY - 20.f * s_ui), ImVec2(disp.x, scanY), IM_COL32(120, 255, 170, 0), IM_COL32(120, 255, 170, 0),
+                                IM_COL32(120, 255, 170, 20), IM_COL32(120, 255, 170, 20));
 
-    // (a phone: the whole screen)
-    const float w = boost > 1.f ? disp.x * 0.98f : std::min(disp.x * 0.86f, disp.y * 1.45f), h = disp.y * (boost > 1.f ? 0.98f : 0.86f);
-    const ImVec2 a((disp.x - w) * 0.5f, (disp.y - h) * 0.5f), b(a.x + w, a.y + h);
-    panel(bg, a, b, 34.f * s_ui, kPanelTop, kPanelBottom, alpha(kGold, 200), 1.5f * s_ui);
-    brackets(bg, a, b, 46.f * s_ui, kAmber, 2.f * s_ui);
-    for (float y = a.y + 2.f; y < b.y; y += 4.f * s_ui)
-        bg->AddLine(ImVec2(a.x + 2.f, y), ImVec2(b.x - 2.f, y), IM_COL32(120, 255, 170, 10), 1.f);
-    // a slow scan line
-    const float scanY = a.y + std::fmod(t * 0.12f, 1.f) * h;
-    bg->AddRectFilledMultiColor(ImVec2(a.x, scanY - 18.f * s_ui), ImVec2(b.x, scanY), IM_COL32(120, 255, 170, 0),
-                                IM_COL32(120, 255, 170, 0), IM_COL32(120, 255, 170, 22), IM_COL32(120, 255, 170, 22));
-
-    // header
-    const float pad = 44.f * s_ui;
-    const float titlePx = 50.f * s_ui;
-    const float titleY = a.y + pad * 0.55f;
-    drawText(bg, s_fontBig, titlePx, ImVec2(a.x + pad, titleY), kGold, "TWIN SNAKES", 10.f * s_ui, alpha(kAmber, 50));
-    {  // a red tag (like the game's alert bars), then the page's subtitle
-        const float spx = 18.f * s_ui, sy = titleY + titlePx * 1.02f;
-        const char* tag = s_launcher ? "MISSION BRIEFING" : "EQUIPMENT";
-        const float tw = textWidth(s_font, spx, tag, 3.f * s_ui);
-        bg->AddRectFilled(ImVec2(a.x + pad, sy - 3.f * s_ui), ImVec2(a.x + pad + tw + 20.f * s_ui, sy + spx + 3.f * s_ui), kAlert);
-        drawText(bg, s_font, spx, ImVec2(a.x + pad + 10.f * s_ui, sy), IM_COL32(245, 236, 236, 255), tag, 3.f * s_ui);
-        drawText(bg, s_font, spx, ImVec2(a.x + pad + tw + 36.f * s_ui, sy), kHolo, "PORT SETTINGS", 3.f * s_ui);
-    }
-    const float blink = 0.5f + 0.5f * std::sin(t * 3.f);
-    const ImVec2 lamp(b.x - pad - 8.f * s_ui, titleY + titlePx * 0.45f);
-    bg->AddCircleFilled(lamp, 6.f * s_ui, alpha(kAlert, int(120 + 135 * blink)));
-    bg->AddCircle(lamp, 11.f * s_ui, alpha(kAlert, 110), 24, 1.f);
-    const char* status = s_launcher ? "STANDING BY" : "INFILTRATION IN PROGRESS";
-    const float statusPx = 17.f * s_ui;
-    drawText(bg, s_font, statusPx, ImVec2(lamp.x - 22.f * s_ui - textWidth(s_font, statusPx, status, 2.f * s_ui), lamp.y - 9.f * s_ui),
-             kDim, status, 2.f * s_ui);
-    {
-        const update::Status us = update::status();
-        const bool news = us.phase == update::Phase::Available || us.phase == update::Phase::Ready;
-        const std::string ver = news ? "UPDATE " + us.latest + " AVAILABLE" : std::string("VERSION ") + update::version();
-        const float vpx = 14.f * s_ui;
-        drawText(bg, s_font, vpx, ImVec2(lamp.x - 22.f * s_ui - textWidth(s_font, vpx, ver.c_str(), 2.f * s_ui), lamp.y + 12.f * s_ui),
-                 news ? kAmber : alpha(kDim, 150), ver.c_str(), 2.f * s_ui);
-    }
-    const float headerBottom = titleY + titlePx * 1.02f + 30.f * s_ui;
-
-    // footer: the selected row's description, then the buttons
-    const float footY = b.y - pad * 0.8f;
-    const float helpY = footY - 40.f * s_ui;
-    bg->AddLine(ImVec2(a.x + pad, helpY - 12.f * s_ui), ImVec2(b.x - pad, helpY - 12.f * s_ui), alpha(kGold, 50), 1.f);
-    // (a PlayStation controller's buttons by their names: cross, circle, square, L1 / R1, ...)
-    const std::string accept = padName("A", "CROSS"), back = padName("B", "CIRCLE"), clear = padName("X", "SQUARE");
-    std::string hint = s_usingPad ? std::string(padName("LB / RB", "L1 / R1")) + "  TABS      D-PAD / STICK  MOVE, CHANGE      " + accept + "  SELECT"
-                                  : "Q / E  TABS      ARROWS  MOVE, CHANGE      ENTER  SELECT";
-    if (s_section == Controls) hint += s_usingPad ? "      " + clear + "  CLEAR" : "      DEL  CLEAR";
-    if (s_launcher) hint += s_usingPad ? std::string("      ") + padStartName() + "  LAUNCH" : "";
-    else hint += s_usingPad ? "      " + back + " / " + padBackName() + "  CLOSE" : "      ESC / F1  CLOSE";
-    if (s_browsing && s_section == s_browseSection)
-        hint = s_usingPad ? "D-PAD / STICK  MOVE      " + accept + "  OPEN, SELECT      " + clear + "  PARENT FOLDER      " + back + "  BACK"
-                          : "ARROWS  MOVE      ENTER  OPEN, SELECT      BACKSPACE  PARENT FOLDER      ESC  BACK";
-    drawText(bg, s_font, 16.f * s_ui, ImVec2(a.x + pad, footY), kDim, hint.c_str(), 2.f * s_ui);
-
-    // the interactive part: an invisible window over the panel body
-    const float top = headerBottom;
-    ImGui::SetNextWindowPos(ImVec2(a.x + pad, top), ImGuiCond_Always);
-    ImGui::SetNextWindowSize(ImVec2(w - 2.f * pad, helpY - 24.f * s_ui - top), ImGuiCond_Always);
+    // the interactive part: an invisible window over the whole screen
+    ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(disp, ImGuiCond_Always);
     if (s_focus) ImGui::SetNextWindowFocus();
     constexpr ImGuiWindowFlags flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings |
                                        ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoMove |
                                        ImGuiWindowFlags_NoScrollWithMouse;
     s_help = nullptr;
+    s_helpTitle.clear();
+    bool close = false, launch = false;
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
     if (ImGui::Begin("##mgssnakes_menu", nullptr, flags)) {
         // (a child's font scale multiplies its parent's: this window keeps 1, the page sets it)
         if (s_font) ImGui::PushFont(s_font);
-        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(14.f * s_ui, 7.f * s_ui));
-        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.f * s_ui, 10.f * s_ui));
+        tabBar(disp, l);  // (first: a tab pressed shows its page in the same frame)
+        footer(disp, l, close, launch);
 
-        tabBar();
+        // a page comes in from the right as its tab is chosen
+        static int shown = -1;
+        static u64 shownTb = 0;
+        if (shown != s_section || s_focus) shown = s_section, shownTb = tbNow();
+        const float in = std::clamp(float(double(tbNow() - shownTb) / double(kTbClock)) / 0.18f, 0.f, 1.f);
+        const float slide = (1.f - in) * (1.f - in) * 70.f * s_ui;
 
         // (CHARACTERS: the list, and beside it the picture, which stays as the list scrolls)
         const bool pictured = s_section == Characters && !s_browsing;
-        const ImVec2 pageAt = ImGui::GetCursorScreenPos(), pageSize = ImGui::GetContentRegionAvail();
-        const float pictureW = pictured ? std::min(pageSize.x * 0.42f, pageSize.y * 0.78f) : 0.f;
-        ImGui::BeginChild("##page", ImVec2(pictured ? pageSize.x - pictureW - 26.f * s_ui : 0.f, 0.f), ImGuiChildFlags_None);
+        const float edge = 12.f * s_ui;  // (the list's own margin: the selected row's glow)
+        const float pictureW = l.wide ? l.sideB.x - l.sideA.x : std::min(l.listW * 0.42f, (l.bottom - l.top) * 0.78f);
+        const float listW = pictured && !l.wide ? l.listW - pictureW - 20.f * s_ui : l.listW;
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(14.f * s_ui, 7.f * s_ui));
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(12.f * s_ui, 11.f * s_ui));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(edge, 6.f * s_ui));
+        ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, 8.f * s_ui);
+        ImGui::SetCursorScreenPos(ImVec2(l.x0 - edge + slide, l.top));
+        ImGui::BeginChild("##page", ImVec2(listW + 2.f * edge, l.bottom - l.top), ImGuiChildFlags_AlwaysUseWindowPadding);
         bodyFont(23.f * s_ui);
-        s_valueX = std::min(380.f * s_ui, ImGui::GetContentRegionAvail().x * 0.42f);
+        {
+            const float rowW = ImGui::GetContentRegionAvail().x;
+            s_valueW = std::floor(std::clamp(rowW * 0.38f, std::min(330.f * s_ui, rowW * 0.5f), 640.f * s_ui));
+            s_valueX = ImGui::GetCursorPosX() + rowW - s_valueW;
+        }
         s_changed = s_display = false;
         s_row = 0;
         switch (s_section) {
@@ -4481,43 +4835,59 @@ bool drawMenu(settings::Settings& s, float t) {
             s_touchScroll = 0.f;
         }
         ImGui::EndChild();
-        if (pictured && !s_browsing)
-            characterPicture(s, ImVec2(pageAt.x + pageSize.x - pictureW, pageAt.y + 6.f * s_ui),
-                             ImVec2(pageAt.x + pageSize.x, pageAt.y + pageSize.y - 6.f * s_ui));
+        ImGui::PopStyleVar(4);
 
-        ImGui::PopStyleVar(2);
+        // beside the list (or under it)
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        if (pictured && !s_browsing) {
+            const float helpH = 150.f * s_ui;
+            if (l.wide) {
+                characterPicture(s, l.sideA, ImVec2(l.sideB.x, l.sideB.y - helpH - 16.f * s_ui));
+                helpBox(dl, ImVec2(l.sideA.x, l.sideB.y - helpH), l.sideB, false);
+            } else {
+                characterPicture(s, ImVec2(l.x1 - pictureW, l.top + 6.f * s_ui), ImVec2(l.x1, l.bottom));
+                helpBox(dl, l.sideA, l.sideB, true);
+            }
+        } else if (l.wide) {
+            sidePanel(dl, l.sideA, l.sideB, t);
+        } else {
+            helpBox(dl, l.sideA, l.sideB, true);
+        }
         if (s_font) ImGui::PopFont();
         if (s_changed) settings::save();
         if (s_display) applyDisplaySettings();
     }
     ImGui::End();
-    if (s_help) {
-        // one line, smaller where it is long; two lines (split at the space nearest the middle)
-        // where it would get too small
-        const float avail = w - 2.f * pad, tr = 0.5f * s_ui;
-        float px = 19.f * s_ui;
-        const float full = textWidth(s_font, px, s_help, tr);
-        if (full <= avail || px * avail / full >= 15.f * s_ui) {
-            if (full > avail) px *= avail / full;
-            drawText(bg, s_font, px, ImVec2(a.x + pad, helpY), alpha(kHolo, 220), s_help, tr);
-        } else {
-            const std::string text = s_help;
-            size_t split = std::string::npos;
-            for (size_t i = 0; i < text.size(); i++)
-                if (text[i] == ' ' && (split == std::string::npos || std::abs(int(i) - int(text.size() / 2)) <
-                                                                         std::abs(int(split) - int(text.size() / 2))))
-                    split = i;
-            const std::string l1 = text.substr(0, split), l2 = split == std::string::npos ? "" : text.substr(split + 1);
-            px = 17.f * s_ui;
-            const float wide = std::max(textWidth(s_font, px, l1.c_str(), tr), textWidth(s_font, px, l2.c_str(), tr));
-            if (wide > avail) px *= avail / wide;
-            drawText(bg, s_font, px, ImVec2(a.x + pad, helpY - px * 0.55f), alpha(kHolo, 220), l1.c_str(), tr);
-            drawText(bg, s_font, px, ImVec2(a.x + pad, helpY + px * 0.6f), alpha(kHolo, 220), l2.c_str(), tr);
-        }
-    }
+    ImGui::PopStyleVar();
     s_focus = false;
     if (s_captureRow < 0 && s_navBackTb && tbNow() >= s_navBackTb) s_navBackTb = 0;
-    return true;
+    if (launch) {
+        logf("menu", "launcher: LAUNCH pressed");
+        if (discReady()) s_launch = true;
+        else discPageOpen();
+    }
+    return !close;
+}
+
+// a short message at the top (save states ...): 2.5 s, or as long as asked, fading out over the last half second
+void drawToast(ImDrawList* fg, ImVec2 size) {
+    if (s_toast.empty()) return;
+    const float ui = std::clamp(size.y / 1080.f, 0.6f, 3.f);
+    const double age = double(tbNow() - s_toastTb) / double(kTbClock);
+    if (age >= s_toastSecs) {
+        s_toast.clear();
+        return;
+    }
+    const float a = age < s_toastSecs - 0.5 ? 1.f : float((s_toastSecs - age) / 0.5);
+    const float px = 24.f * ui;
+    const float tw = textWidth(s_font, px, s_toast.c_str(), 3.f * ui);
+    // (under the touch controls' top row while they show, under this menu's tabs while it is open)
+    const float y = touchShown() ? 0.24f * std::min(size.x, size.y) : s_open ? layout(size).barH + 44.f * ui : 64.f * ui;
+    const ImVec2 c(size.x * 0.5f, y);
+    const ImVec2 pa(c.x - tw * 0.5f - 22.f * ui, c.y - px * 0.5f - 12.f * ui), pb(c.x + tw * 0.5f + 22.f * ui, c.y + px * 0.5f + 12.f * ui);
+    panel(fg, pa, pb, 10.f * ui, alpha(IM_COL32(6, 20, 12, 255), int(225 * a)), alpha(IM_COL32(2, 7, 4, 255), int(235 * a)),
+          alpha(kGold, int(200 * a)), 1.5f * ui);
+    drawText(fg, s_font, px, ImVec2(c.x - tw * 0.5f, c.y - px * 0.55f), alpha(kGold, int(255 * a)), s_toast.c_str(), 3.f * ui);
 }
 
 // R2_MENU_BIND_TEST=1 (with R2_MENU=1 R2_MENU_SECTION=3, automated runs only: their bindings
@@ -4628,7 +4998,7 @@ void padBindSelfTest() {
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
-        desc.name = "Twin Snakes Recomp bind test pad";
+        desc.name = "Twin Snakes Decomp bind test pad";
         const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
         joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("menu", "padbind test: virtual gamepad %s", joy ? "attached" : SDL_GetError());
@@ -4676,7 +5046,7 @@ void padSelfTest() {
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
-        desc.name = "Twin Snakes Recomp test pad";
+        desc.name = "Twin Snakes Decomp test pad";
         const SDL_JoystickID id = SDL_AttachVirtualJoystick(&desc);
         joy = id ? SDL_OpenJoystick(id) : nullptr;
         logf("menu", "pad test: virtual gamepad %u %s", unsigned(id), joy ? "attached" : SDL_GetError());
@@ -4803,6 +5173,7 @@ void launcherOpen() {
     s_padDevice = s_usingPad && aurora::pad::port_controller(0) != 0;  // (the Controls page's device)
     setOpen(true);
     if (!discReady() || !discSecondFound()) discPageOpen();  // (a disc missing: that first; Start game on top)
+    testPadHints();
     if (const char* sec = getenv("R2_MENU_SECTION")) switchSection(std::clamp(atoi(sec), 0, int(SectionCount) - 1));
     if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row)), s_castToPlayed = false;
 }
@@ -4820,6 +5191,7 @@ bool launcherFrame() {
     input::menuFrame();
     const float t = float(double(SDL_GetTicks()) / 1000.0);
     drawMenu(settings::get(), t);
+    drawToast(ImGui::GetForegroundDrawList(), ImGui::GetIO().DisplaySize);
     if (s_open) bindSelfTest();
     padSelfTest();
     // R2_LAUNCHER_AUTO=<seconds> (tests): start the game that long after the launcher opened
@@ -5493,6 +5865,13 @@ void menuDraw() {
     }
     ImGuiContext* ctx = ImGui::GetCurrentContext();
     if (!ctx || !ctx->WithinFrameScope) return;
+    // (tests) the menu opened: on R2_MENU_SECTION's page and R2_MENU_ROW's row
+    const auto openForTest = [] {
+        setOpen(true);
+        if (const char* sec = getenv("R2_MENU_SECTION")) switchSection(std::clamp(atoi(sec), 0, int(SectionCount) - 1));
+        if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row)), s_castToPlayed = false;
+        testPadHints();
+    };
     // R2_MENU_AT=<seconds> / R2_MENU_CLOSE_AT=<seconds> (tests): the menu opened, then closed, at those times
     {
         static const double openAt = getenv("R2_MENU_AT") ? atof(getenv("R2_MENU_AT")) : -1.0;
@@ -5503,7 +5882,7 @@ void menuDraw() {
         if (openAt >= 0.0 && !opened && t >= openAt) {
             opened = true;
             logf("menu", "test: menu opened");
-            setOpen(true);
+            openForTest();
         }
         if (closeAt >= 0.0 && opened && !closed && t >= closeAt) {
             closed = true;
@@ -5514,17 +5893,7 @@ void menuDraw() {
     static bool testOpen = envFlag("R2_MENU");  // screenshots of the menu in automated runs
     if (testOpen) {
         testOpen = false;
-        setOpen(true);
-        if (const char* sec = getenv("R2_MENU_SECTION")) s_section = std::clamp(atoi(sec), 0, int(SectionCount) - 1);
-        if (const char* row = getenv("R2_MENU_ROW")) s_rowSel[s_section] = std::max(0, atoi(row)), s_castToPlayed = false;
-        s_usingPad = envFlag("R2_MENU_PAD");
-        s_padDevice = envFlag("R2_MENU_PAD");  // (the Controls page shows the controller)
-        // R2_MENU_PAD=ps: a PlayStation controller's button names in the hints (automated runs
-        // read no controllers in the menu)
-        if (const char* v = getenv("R2_MENU_PAD"); v && !strcmp(v, "ps")) {
-            s_padType = SDL_GAMEPAD_TYPE_PS5;
-            s_padPsPressed = true;
-        }
+        openForTest();
     }
 
     // presented frames per second (half-second window)
@@ -5560,26 +5929,7 @@ void menuDraw() {
         fg->AddCircleFilled(c, r + std::max(1.f, ui), IM_COL32(0, 0, 0, 140), 12);
         fg->AddCircleFilled(c, r, alpha(kGold, 220), 12);
     }
-    // save state messages: 2.5 s at the top (or as long as asked), fading out over the last half second
-    if (!s_toast.empty()) {
-        const double age = double(now - s_toastTb) / double(kTbClock);
-        if (age < s_toastSecs) {
-            const float a = age < s_toastSecs - 0.5 ? 1.f : float((s_toastSecs - age) / 0.5);
-            const float px = 24.f * ui;
-            const float tw = textWidth(s_font, px, s_toast.c_str(), 3.f * ui);
-            // (under the touch controls' top row while they show)
-            const float y = touchShown() ? 0.24f * std::min(io.DisplaySize.x, io.DisplaySize.y) : 64.f * ui;
-            const ImVec2 c(io.DisplaySize.x * 0.5f, y);
-            const ImVec2 pa(c.x - tw * 0.5f - 22.f * ui, c.y - px * 0.5f - 12.f * ui),
-                pb(c.x + tw * 0.5f + 22.f * ui, c.y + px * 0.5f + 12.f * ui);
-            panel(fg, pa, pb, 10.f * ui, alpha(IM_COL32(6, 20, 12, 255), int(225 * a)), alpha(IM_COL32(2, 7, 4, 255), int(235 * a)),
-                  alpha(kGold, int(200 * a)), 1.5f * ui);
-            drawText(fg, s_font, px, ImVec2(c.x - tw * 0.5f, c.y - px * 0.55f), alpha(kGold, int(255 * a)), s_toast.c_str(),
-                     3.f * ui);
-        } else {
-            s_toast.clear();
-        }
-    }
+    drawToast(fg, io.DisplaySize);
     // RetroAchievements pop-ups: top right, stacked, 5 s each (only the first few at a time)
     {
         auto& list = ra::popups();

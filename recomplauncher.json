@@ -1,7 +1,7 @@
 {
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
-  "name": "Twin Snakes Recomp",
+  "name": "Twin Snakes Decomp",
   "handles_discord_presence": true,
   "repo": "gminustwo/mgs-snakes",
   "inputs": [
@@ -23,12 +23,12 @@
     }
   ],
   "prepare": {
-    "program": ["mgs_snakes.exe", "Twin Snakes Recomp.app", "TwinSnakesRecomp.AppImage"],
+    "program": ["mgs_snakes.exe", "Twin Snakes Decomp.app", "TwinSnakesDecomp.AppImage"],
     "args": ["--prepare", "--disc1={input:disc1}", "--disc2={input:disc2}"],
     "label": "Checking your Twin Snakes discs"
   },
   "start": {
-    "program": ["mgs_snakes.exe", "Twin Snakes Recomp.app", "TwinSnakesRecomp.AppImage"],
+    "program": ["mgs_snakes.exe", "Twin Snakes Decomp.app", "TwinSnakesDecomp.AppImage"],
     "args": ["--play", "--disc1={input:disc1}", "--disc2={input:disc2}"],
     "opens": "game"
   },
@@ -391,7 +391,7 @@
         { "label": "48:9 (three screens)", "set": { "aspect": "6" } },
         { "label": "Match window", "set": { "aspect": "5" } }
       ],
-      "defaults": { "aspect": "0" }
+      "defaults": { "aspect": "5" }
     },
     {
       "id": "hud_edges", "label": "HUD at screen edges", "group": "Display",
@@ -913,7 +913,7 @@
     },
     {
       "id": "check_updates", "label": "Check for updates", "group": "Updates",
-      "help": "Only when Twin Snakes Recomp is started without RecompLauncher, which installs new versions itself.",
+      "help": "Only when Twin Snakes Decomp is started without RecompLauncher, which installs new versions itself.",
       "choices": [
         { "label": "Off", "set": { "check_updates": "0" } },
         { "label": "On", "set": { "check_updates": "1" } }
@@ -943,9 +943,9 @@
     { "id": "cache", "label": "Shader cache", "help": "The shaders this PC has compiled. Clearing it only helps if graphics look wrong after an update; they compile again as the game uses them.", "clear": "data/cache" }
   ],
   "exit_codes": {
-    "1": "Twin Snakes Recomp stopped with an error. The newest session log (Log folder) says why.",
-    "3": "Twin Snakes Recomp crashed (or this processor lacks AVX2, which it says in a message). The newest session log (Log folder) says where.",
-    "4": "Twin Snakes Recomp crashed. The newest session log (Log folder) says where."
+    "1": "Twin Snakes Decomp stopped with an error. The newest session log (Log folder) says why.",
+    "3": "Twin Snakes Decomp crashed (or this processor lacks AVX2, which it says in a message). The newest session log (Log folder) says where.",
+    "4": "Twin Snakes Decomp crashed. The newest session log (Log folder) says where."
   },
   "system": {
     "windows": {

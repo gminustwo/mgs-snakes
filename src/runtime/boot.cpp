@@ -328,14 +328,14 @@ std::string discProblem(const std::string& path, std::string* what, int* number)
                 "), " + img->kind() + " image, " + size;
     }
     if (findRegion(id)) {  // (a release built into this program: region.cpp)
-        if (hdr[7] != 0) return "This is revision " + std::to_string(hdr[7]) + " of the disc; Twin Snakes Recomp was made from revision 0.";
+        if (hdr[7] != 0) return "This is revision " + std::to_string(hdr[7]) + " of the disc; Twin Snakes Decomp was made from revision 0.";
         // (header byte 6: the disc number; the game starts from disc 1 and asks for disc 2 later)
         if (number && hdr[6] <= 1) *number = hdr[6];
         if (hdr[6] != 0) return "This is disc " + std::to_string(hdr[6] + 1) + ". Choose disc 1: the game starts from it.";
         return std::string();
     }
     if (id.compare(0, 3, "GGS") == 0)
-        return "This is Twin Snakes for a region this build of Twin Snakes Recomp was not made with (" + id + "); it runs " +
+        return "This is Twin Snakes for a region this build of Twin Snakes Decomp was not made with (" + id + "); it runs " +
                regionList() + ".";
     return "This is " + (name.empty() ? std::string("another game") : name) + " (" + id + "), not Metal Gear Solid: The Twin Snakes.";
 }

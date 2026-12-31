@@ -475,7 +475,7 @@ bool importSave(const DolphinSave& save, std::string& message) {
         card::format(out, ticks);
     }
     if (!card::putFile(out, save.gci, err)) {
-        message = "Could not put the save on Twin Snakes Recomp's memory card: " + err;
+        message = "Could not put the save on Twin Snakes Decomp's memory card: " + err;
         return false;
     }
     std::error_code ec;

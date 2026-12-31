@@ -181,7 +181,7 @@ std::string serviceWhy(const std::string& why) {
     if (why == "no-room") return "There is no open game with that code: check it with your partner.";
     if (why == "full") return "Two players are already in that game.";
     if (why == "closed") return "Your partner's game is no longer open.";
-    if (why == "update") return "This version of Twin Snakes Recomp is too old for the room service: update it.";
+    if (why == "update") return "This version of Twin Snakes Decomp is too old for the room service: update it.";
     if (why == "busy" || why == "limit" || why == "capacity") return "The room service is busy: try again in a minute.";
     return "The room service cannot open a game now: try again later.";
 }

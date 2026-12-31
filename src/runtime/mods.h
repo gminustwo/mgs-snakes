@@ -46,7 +46,7 @@ FolderKind textureFolderKind(const std::string& dir, std::string* packDir = null
 struct PackInfo {
     std::string path;
     size_t textures = 0;  // replacement registrations
-    bool chosen = false;  // from the folder chosen in the menu (not Twin Snakes Recomp's textures folder)
+    bool chosen = false;  // from the folder chosen in the menu (not Twin Snakes Decomp's textures folder)
 };
 void texturesInit();               // after Aurora is up: load the packs if enabled
 void setTexturesEnabled(bool on);  // load / unload now (the menu)
@@ -98,7 +98,7 @@ struct DolphinPack {
     std::string name;     // its folder name (kept when copied)
     size_t files = 0;
     uint64_t bytes = 0;
-    bool imported = false;  // Twin Snakes Recomp's textures folder has the same files (by size)
+    bool imported = false;  // Twin Snakes Decomp's textures folder has the same files (by size)
 };
 struct DolphinScan {
     bool found = false;
@@ -112,7 +112,7 @@ DolphinScan scanDolphin();  // R2_DOLPHIN_DIR=<User folder> overrides the search
 // folders holding Dolphin's .ini files (Dolphin.ini, RetroAchievements.ini, ...), most likely first
 std::vector<std::string> dolphinConfigDirs();
 
-// Saves: writes the save into Twin Snakes Recomp's memory card image (the old image is kept in
+// Saves: writes the save into Twin Snakes Decomp's memory card image (the old image is kept in
 // saves/backup). Returns false with a message on failure.
 bool importSave(const DolphinSave& save, std::string& message);
 // Codes: merged into codes.ini (Dolphin's enabled state is taken over).

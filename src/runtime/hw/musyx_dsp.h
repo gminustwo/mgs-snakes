@@ -26,6 +26,7 @@ void push(const u8* data, u32 frames, u32 rate);
 // Output gain (0..1, applied by the SDL stream): the menu's volume, muted while the window is
 // in the background if the player wants that.
 void setGain(float gain);
+void levels(float peak[2], float rms[2]);  // left and right since the last call, as heard (0 to 1)
 // The speakers setting (settings::Speakers): the output reopens with 2, 6 or 8 channels when that
 // changes what it should be.
 void setSpeakers(int speakers);

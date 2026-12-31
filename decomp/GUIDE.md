@@ -70,7 +70,7 @@ counted arrays) may need a builder in `<Unit>.py`, as the ones in `tools/shapes.
 
 ## For the port
 
-Twin Snakes Recomp has clang compile these sources for the console's processor and runs the result (`tools/decomp.py` there).
+Twin Snakes Decomp has clang compile these sources for the console's processor and runs the result (`tools/decomp.py` there).
 
 - It never sees what stands under `#ifdef __MWERKS__`. What only the game's compiler gets right by itself (a value a caller leaves in a
   register, a variable nobody sets, an array the game writes past, a parameter it passes without naming it) needs a sound version for clang

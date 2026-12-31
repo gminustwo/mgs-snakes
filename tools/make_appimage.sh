@@ -2,7 +2,7 @@
 # Packs a Linux build (tools/build_linux.sh) into an AppImage for the Steam Deck and other
 # desktops:
 #   tools/make_appimage.sh --runtime <runtime-x86_64> [--build-dir build/linux] [--icon <png>] [--out <file>]
-# --icon: a 256x256 PNG (Twin Snakes Recomp's own: res/mgs_snakes.png scaled down).
+# --icon: a 256x256 PNG (Twin Snakes Decomp's own: res/mgs_snakes.png scaled down).
 # --runtime: the AppImage type 2 runtime (github.com/AppImage/type2-runtime, release
 # "continuous", runtime-x86_64); the squashfs image goes after it. Needs mksquashfs and patchelf.
 # The AppImage holds the recompiled game: it is for the person whose disc it was built from.
@@ -22,7 +22,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 [ -n "$runtime" ] || { echo "--runtime <runtime-x86_64> is required" >&2; exit 2; }
-[ -n "$out" ] || out="$build/TwinSnakesRecomp-x86_64.AppImage"
+[ -n "$out" ] || out="$build/TwinSnakesDecomp-x86_64.AppImage"
 exe="$build/mgs_snakes"
 [ -x "$exe" ] || { echo "no $exe: build first (tools/build_linux.sh)" >&2; exit 1; }
 
@@ -88,7 +88,7 @@ done
 
 cat > "$app/AppRun" <<'EOF'
 #!/bin/sh
-# Twin Snakes Recomp: your own Twin Snakes disc image (GGSEA4 .iso / .rvz) next to this AppImage, in
+# Twin Snakes Decomp: your own Twin Snakes disc image (GGSEA4 .iso / .rvz) next to this AppImage, in
 # ~/Emulation/roms/gc, in ~/.local/share/Twin Snakes Recomp/, or given with --disc <path>.
 HERE="$(dirname "$(readlink -f "$0")")"
 exec "$HERE/usr/bin/mgs_snakes" "$@"
@@ -98,7 +98,7 @@ chmod +x "$app/AppRun"
 cat > "$app/usr/share/applications/mgs-snakes.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Twin Snakes Recomp
+Name=Twin Snakes Decomp
 GenericName=Metal Gear Solid: The Twin Snakes
 Comment=Metal Gear Solid: The Twin Snakes, recompiled for PC (your own disc image)
 Exec=mgs_snakes

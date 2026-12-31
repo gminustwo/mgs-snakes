@@ -24,7 +24,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "recomplauncher.json"
-PROGRAMS = ["mgs_snakes.exe", "Twin Snakes Recomp.app", "TwinSnakesRecomp.AppImage"]
+PROGRAMS = ["mgs_snakes.exe", "Twin Snakes Decomp.app", "TwinSnakesDecomp.AppImage"]
 SCHEMA = EXE = DISC1 = None
 
 

@@ -19,6 +19,7 @@
 #include "runtime.h"
 #include "savestate.h"
 #include "settings.h"
+#include "update.h"
 #include "../common/disc_image.h"
 
 #include <aurora/imgui.h>
@@ -340,7 +341,7 @@ void RC_CCONV onLogin(int result, const char* error, rc_client_t* client, void*)
     snprintf(b, sizeof b, "Logged in as %s (%u points).", u->display_name, u->score_softcore);
     popup("RETROACHIEVEMENTS", b);
     webLoginResult(true, std::string("Signed in as ") + u->display_name +
-                             ". You can close this tab and go back to Twin Snakes Recomp.");
+                             ". You can close this tab and go back to Twin Snakes Decomp.");
     startGame();
 }
 
@@ -353,13 +354,22 @@ void ensureClient() {
     rc_client_set_unofficial_enabled(s_client, 0);
     char clause[64] = {};
     rc_client_get_user_agent_clause(s_client, clause, sizeof clause);
+    // (who asks, as RetroAchievements wants it from a port: its name, version, system and page)
 #if defined(_WIN32)
-    s_userAgent = std::string("TwinSnakesRecomp/1.0 (Windows) ") + clause;
+    const char* const os = "Windows";
 #elif defined(__ANDROID__)
-    s_userAgent = std::string("TwinSnakesRecomp/1.0 (Android) ") + clause;
+    const char* const os = "Android";
+#elif defined(__APPLE__)
+    const char* const os = "macOS";
 #else
-    s_userAgent = std::string("TwinSnakesRecomp/1.0 (Linux) ") + clause;
+    const char* const os = "Linux";
 #endif
+#if defined(__aarch64__) || defined(_M_ARM64)
+    const char* const arch = "arm64";
+#else
+    const char* const arch = "x86_64";
+#endif
+    s_userAgent = std::string("TwinSnakesDecomp/") + update::version() + " (" + os + "; " + arch + "; +https://github.com/gminustwo/mgs-snakes) " + clause;
 }
 
 void startHash() {

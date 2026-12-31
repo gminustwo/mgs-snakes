@@ -1,5 +1,5 @@
 #pragma once
-// In-app updates (update.cpp): at start Twin Snakes Recomp asks GitHub for the latest release (setting
+// In-app updates (update.cpp): at start Twin Snakes Decomp asks GitHub for the latest release (setting
 // check_updates); the menu shows a newer one, and on request downloads it, checks it against the
 // release's SHA256SUMS.txt, puts it in place and restarts into it. Windows: the release zip over
 // the program's folder (release builds only: -DR2_RELEASE=ON; the user folder is left alone);
@@ -19,7 +19,7 @@ bool releaseBuild();     // a release download (-DR2_RELEASE=ON), not a build fr
 void init();
 void check();  // ask GitHub again (the menu)
 // Started from RecompLauncher (RECOMPLAUNCHER set): it installs new releases itself (and runs the
-// setup step again), so Twin Snakes Recomp neither asks GitHub nor replaces its files under it.
+// setup step again), so Twin Snakes Decomp neither asks GitHub nor replaces its files under it.
 bool launcherManaged();
 
 enum class Phase { Idle, Checking, Current, Available, Downloading, Installing, Ready, Failed, Updated };

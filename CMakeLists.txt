@@ -467,15 +467,15 @@ if(NOT R2_ARCH AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
     list(APPEND _r2_update_defs R2_COMPAT_BUILD=1)
 endif()
 set_source_files_properties(src/runtime/update.cpp PROPERTIES COMPILE_DEFINITIONS "${_r2_update_defs}")
-# Discord (discord.cpp): Twin Snakes Recomp's application on Discord's developer portal, for Rich
-# Presence; the project's page (a "Get Twin Snakes Recomp" button) and a server's invite (a "Join
+# Discord (discord.cpp): Twin Snakes Decomp's application on Discord's developer portal, for Rich
+# Presence; the project's page (a "Get Twin Snakes Decomp" button) and a server's invite (a "Join
 # the Discord" button)
 set(R2_DISCORD_APP_ID "1576039299974045806" CACHE STRING "Discord application ID for Rich Presence (empty: no Rich Presence)")
-set(R2_DISCORD_PROJECT_URL "https://github.com/gminustwo/mgs-snakes" CACHE STRING "Twin Snakes Recomp's page for the presence's button (empty: no button)")
+set(R2_DISCORD_PROJECT_URL "https://github.com/gminustwo/mgs-snakes" CACHE STRING "Twin Snakes Decomp's page for the presence's button (empty: no button)")
 set(R2_DISCORD_INVITE "https://discord.gg/8ZPcu2gJpM" CACHE STRING "a Discord server's invite for the presence's button (empty: no button)")
 set_source_files_properties(src/runtime/discord.cpp PROPERTIES COMPILE_DEFINITIONS
                             "R2_DISCORD_APP_ID=\"${R2_DISCORD_APP_ID}\";R2_DISCORD_PROJECT_URL=\"${R2_DISCORD_PROJECT_URL}\";R2_DISCORD_INVITE=\"${R2_DISCORD_INVITE}\"")
-# Program icon: your own res/icon.ico (not in the repository) when it exists, else Twin Snakes Recomp's
+# Program icon: your own res/icon.ico (not in the repository) when it exists, else Twin Snakes Decomp's
 # own res/mgs_snakes.ico (no game artwork; what public builds use: -DR2_ICON=res/mgs_snakes.ico).
 if(EXISTS "${CMAKE_SOURCE_DIR}/res/icon.ico")
     set(_r2_icon_default "${CMAKE_SOURCE_DIR}/res/icon.ico")
@@ -542,13 +542,13 @@ elseif(ANDROID)
 elseif(APPLE)
     # macOS: position-independent (the arm64 loader requires it; save states then load only
     # within a session), no stack protector (as the generated code), a 16 MiB
-    # main-thread stack as on Windows. Built as Twin Snakes Recomp.app (tools/build_macos.sh).
+    # main-thread stack as on Windows. Built as Twin Snakes Decomp.app (tools/build_macos.sh).
     target_compile_options(mgs_snakes PRIVATE -fno-strict-aliasing -fno-stack-protector)
     target_link_options(mgs_snakes PRIVATE -Wl,-stack_size,0x1000000)
     set_target_properties(mgs_snakes PROPERTIES
         MACOSX_BUNDLE TRUE
-        OUTPUT_NAME "Twin Snakes Recomp"
-        MACOSX_BUNDLE_BUNDLE_NAME "Twin Snakes Recomp"
+        OUTPUT_NAME "Twin Snakes Decomp"
+        MACOSX_BUNDLE_BUNDLE_NAME "Twin Snakes Decomp"
         MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.gminustwo.mgssnakes"
         MACOSX_BUNDLE_BUNDLE_VERSION "${R2_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${R2_VERSION}"

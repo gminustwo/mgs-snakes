@@ -1,4 +1,4 @@
-# Twin Snakes Recomp's own icon (no game artwork): two snakes twisted into a double helix over a
+# Twin Snakes Decomp's own icon (no game artwork): two snakes twisted into a double helix over a
 # radar scope, green phosphor on a dark rounded square (the launcher's look). Needs numpy and Pillow.
 # usage: python tools/make_icon.py res [preview.png]
 #   -> res/mgs_snakes.png (512: the AppImage's, scaled to 256), res/mgs_snakes.ico (16-256: the exe's;

@@ -1,4 +1,4 @@
-// Twin Snakes Recomp on Android: SDL's activity, with the program (and SDL, linked in statically) in
+// Twin Snakes Decomp on Android: SDL's activity, with the program (and SDL, linked in statically) in
 // libmain.so, Aurora's surface, and what the native side asks of Java (src/runtime/main.cpp
 // namespace android, achievements.cpp): the disc image from the document picker, restarting
 // the game, HTTP for RetroAchievements.
@@ -230,7 +230,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType("application/zip");
             String day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-            i.putExtra(Intent.EXTRA_TITLE, "TwinSnakesRecomp-saves-" + day + ".zip");
+            i.putExtra(Intent.EXTRA_TITLE, "TwinSnakesDecomp-saves-" + day + ".zip");
             try {
                 mSingleton.startActivityForResult(i, REQUEST_EXPORT_SAVES);
             } catch (Exception e) {
@@ -277,7 +277,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
                 int n = zipDir(z, new File(sSavesDir, "saves"), "saves/", ".raw");
                 n += zipDir(z, new File(sSavesDir, "states"), "states/", ".r2s");
                 z.putNextEntry(new ZipEntry("twin-snakes-recomp-saves.txt"));
-                z.write(("Twin Snakes Recomp saves: the memory card (saves/) and save states (states/).\n"
+                z.write(("Twin Snakes Decomp saves: the memory card (saves/) and save states (states/).\n"
                         + "Restore them in the menu: GAME > Restore saves.\n").getBytes("UTF-8"));
                 z.closeEntry();
                 toast(n == 0 ? "No saves yet: the .zip is empty" : "Saves backed up: " + n + " file(s)");
@@ -479,7 +479,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
             send.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
         }
         send.setType("text/plain");
-        send.putExtra(Intent.EXTRA_SUBJECT, "Twin Snakes Recomp logs");
+        send.putExtra(Intent.EXTRA_SUBJECT, "Twin Snakes Decomp logs");
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         Intent chooser = Intent.createChooser(send, "Share the logs");
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -503,7 +503,7 @@ public class TwinSnakesRecompActivity extends SDLActivity {
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType("application/zip");
             String when = new SimpleDateFormat("yyyy-MM-dd_HH-mm", Locale.US).format(new Date());
-            i.putExtra(Intent.EXTRA_TITLE, "TwinSnakesRecomp-logs-" + when + ".zip");
+            i.putExtra(Intent.EXTRA_TITLE, "TwinSnakesDecomp-logs-" + when + ".zip");
             try {
                 mSingleton.startActivityForResult(i, REQUEST_SAVE_LOGS);
             } catch (Exception e) {

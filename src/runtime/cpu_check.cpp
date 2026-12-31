@@ -51,9 +51,9 @@ int checkCpu() {
     if (!missing[0]) wcscpy_s(missing, L"nothing (R2_CPU_CHECK_TEST)");
     wchar_t msg[512];
     swprintf_s(msg,
-               L"This download of Twin Snakes Recomp needs a processor with AVX2 (Intel Haswell / 4th generation "
+               L"This download of Twin Snakes Decomp needs a processor with AVX2 (Intel Haswell / 4th generation "
                L"Core, AMD Ryzen or newer).\n\nThis processor lacks: %ls.\n\nThe Releases page also has a \"compat\" "
-               L"download (TwinSnakesRecomp-...-windows-x64-compat.zip) that runs on older processors, a little slower.",
+               L"download (TwinSnakesDecomp-...-windows-x64-compat.zip) that runs on older processors, a little slower.",
                missing);
     if (test) {
         char line[600];
@@ -62,7 +62,7 @@ int checkCpu() {
         if (n > 0) WriteFile(GetStdHandle(STD_ERROR_HANDLE), line, DWORD(n - 1), &written, nullptr);
         ExitProcess(3);
     }
-    MessageBoxW(nullptr, msg, L"Twin Snakes Recomp", MB_OK | MB_ICONERROR);
+    MessageBoxW(nullptr, msg, L"Twin Snakes Decomp", MB_OK | MB_ICONERROR);
     ExitProcess(1);
 }
 

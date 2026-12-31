@@ -3,7 +3,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea! Twin Snakes Recomp runs the game's own code, so requests about the PC side (settings, controls, displays, mods) are the easiest to add; changes to the game itself are case by case.
+        Thanks for the idea! Twin Snakes Decomp runs the game's own code, so requests about the PC side (settings, controls, displays, mods) are the easiest to add; changes to the game itself are case by case.
 
         If someone asked for it already, upvote theirs (the arrow at its top left) and add what you'd like there: the most upvoted ideas come first. Something that doesn't work is a bug: report it on [Issues](https://github.com/gminustwo/mgs-snakes/issues/new/choose).
 
@@ -24,6 +24,6 @@ body:
   - type: input
     id: version
     attributes:
-      label: Twin Snakes Recomp version
-      description: Shown under the menu's title (F1, or the controller's Back / Select button), e.g. "VERSION 1.1.2".
+      label: Twin Snakes Decomp version
+      description: Shown at the bottom right of the menu (F1, or the controller's Back / Select button), e.g. "TWIN SNAKES DECOMP 2.0.0" (up to 2.0.0 under its title).
       placeholder: "1.1.2"
