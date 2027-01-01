@@ -300,7 +300,7 @@ void frameStart();                       // hle_game.cpp: the game frame begins 
 void saveState(u32& hiddenObj, u32& hiddenBits, u32& armsActor);  // (save states: the body it hid, the arms it showed;
 void loadState(u32 hiddenObj, u32 hiddenBits, u32 armsActor);       // hle_game.cpp)
 }  // namespace fps
-bool pictureNotShown(u32 dest);               // hle_game.cpp: the game does not put this picture on the screen
+int pictureShown(u32 dest);                   // hle_game.cpp: 1 the game shows this picture, 0 it does not, -1 not known
 bool cameraCutLately();                       // fps_mode.cpp: the world's camera cut to another place in the last frames
 bool gamePaused();                            // hle_game.cpp: the pause screen is up (HudWindowFlags 0x40000)
 bool snakeAgainstWall();                      // hle_game.cpp: in play, Snake is up against a wall (his actor's +0x220)
