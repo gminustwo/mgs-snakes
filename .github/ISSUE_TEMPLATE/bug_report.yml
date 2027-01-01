@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Twin Snakes Decomp version
-      description: Shown at the bottom right of the menu (F1, or the controller's Back / Select button), e.g. "TWIN SNAKES DECOMP 2.0.0" (up to 2.0.0 under its title), and on the log's first line.
+      description: Shown at the bottom right of the menu (F1, or the controller's Back / Select button), e.g. "TWIN SNAKES DECOMP 2.0.1" (up to 2.0.0 under its title), and on the log's first line.
       placeholder: "1.0.0"
     validations:
       required: true
