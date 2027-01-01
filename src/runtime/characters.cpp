@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstdlib>
 #include <cstring>
@@ -20,6 +21,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <thread>
 #include <vector>
 
@@ -169,7 +171,70 @@ std::shared_ptr<cast::Files> filesOf(cast::Game g, bool wait) {
     return s_games[slot(g)].files;
 }
 
+// ---- of mods ----
+struct Slot {
+    const char *key, *label;
+    ModCharacter m;
+    bool here = false;
+};
+std::mutex s_modMutex;
+std::vector<Slot> s_slots;  // (number: kCount + its place)
+
+const char* kept(const std::string& s) {  // (for good: other threads may be showing it)
+    static std::set<std::string> all;
+    return all.insert(s).first->c_str();
+}
+std::string loud(std::string s) {
+    for (char& c : s) c = char(c >= 'a' && c <= 'z' ? c - 32 : c);
+    return s;
+}
+size_t slotOf(const std::string& id) {  // (s_modMutex held)
+    for (size_t i = 0; i < s_slots.size(); i++)
+        if (s_slots[i].m.id == id) return i;
+    s_slots.push_back({kept("mod:" + id), kept(loud(id)), {}, false});
+    s_slots.back().m.id = id;
+    return s_slots.size() - 1;
+}
+
+bool readMod(int who, cast::Body& out, std::string& where, std::string& err) {
+    ModCharacter m;
+    {
+        std::lock_guard lk(s_modMutex);
+        const Slot& s = s_slots[size_t(who - kCount)];
+        if (!s.here) return (err = "its mod is not here, or switched off"), false;
+        m = s.m;
+    }
+    // (the last ones read are kept: the menu's picture and the game want the same)
+    struct Kept {
+        std::string of, note;
+        cast::Body body;
+    };
+    static std::mutex reading;
+    static std::vector<std::unique_ptr<Kept>> last;
+    const std::string of = m.file + "|" + std::to_string(m.stamp) + "|" + m.look;
+    std::lock_guard lk(reading);
+    where = m.file;
+    for (const auto& k : last)
+        if (k->of == of) return out = k->body, true;
+    cast::Bytes file;
+    std::error_code ec;
+    const auto size = fs::file_size(u8(m.file), ec);
+    if (ec || size > 300u << 20) return (err = ec ? "its model file cannot be read" : "its model file is too big"), false;
+    std::ifstream f(u8(m.file), std::ios::binary);
+    file.resize(size_t(size));
+    if (!f.read(reinterpret_cast<char*>(file.data()), std::streamsize(size))) return (err = "its model file cannot be read"), false;
+    auto k = std::make_unique<Kept>();
+    const auto t = std::chrono::steady_clock::now();
+    if (!cast::readGltf(file, m.how, k->body, k->note, err)) return false;
+    logf("mods", "the character of mod %s read in %d ms: %s", m.id.c_str(), int(std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count()), k->note.c_str());
+    k->of = of, out = k->body;
+    if (last.size() >= 2) last.erase(last.begin());
+    last.push_back(std::move(k));
+    return true;
+}
+
 bool readGuest(int who, cast::Body& out, std::string& where, std::string& err) {
+    if (who >= kCount) return readMod(who, out, where, err);
     const Character& ch = kList[who];
     const auto files = filesOf(ch.from, true);
     if (!files) return (err = std::string("no copy of ") + title(slot(ch.from)) + " found: choose it in the menu's CHARACTERS page"), false;
@@ -181,6 +246,58 @@ bool readGuest(int who, cast::Body& out, std::string& where, std::string& err) {
     return ch.from == kMgs3 ? cast::readMgs3(*files, parts, out, err) : cast::readMgs2(*files, parts, out, err);
 }
 }  // namespace
+
+int count() {
+    std::lock_guard lk(s_modMutex);
+    return kCount + int(s_slots.size());
+}
+Character get(int who) {
+    if (who >= 0 && who < kCount) return kList[who];
+    std::lock_guard lk(s_modMutex);
+    if (who < 0 || size_t(who - kCount) >= s_slots.size()) return kList[0];
+    const Slot& s = s_slots[size_t(who - kCount)];
+    Character ch{};
+    ch.key = s.key, ch.label = s.label, ch.from = cast::Game::kMod;
+    return ch;
+}
+int find(const std::string& key) {
+    for (int i = 0; i < kCount; i++)
+        if (key == kList[i].key) return i;
+    if (key.rfind("mod:", 0) != 0 || key.size() < 5 || key.size() > 44) return -1;
+    std::lock_guard lk(s_modMutex);
+    return kCount + int(slotOf(key.substr(4)));
+}
+
+void setMods(std::vector<ModCharacter> mods) {
+    bool changed = false;
+    {
+        std::lock_guard lk(s_modMutex);
+        std::vector<bool> here(s_slots.size());
+        for (ModCharacter& m : mods) {
+            const size_t i = slotOf(m.id);
+            here.resize(s_slots.size());
+            Slot& s = s_slots[i];
+            here[i] = true;
+            if (s.here && s.m.file == m.file && s.m.stamp == m.stamp && s.m.look == m.look && s.m.name == m.name) continue;
+            s.label = kept(loud(m.name)), s.m = std::move(m), s.here = changed = true;
+        }
+        for (size_t i = 0; i < s_slots.size(); i++)
+            if (s_slots[i].here && !here[i]) s_slots[i].here = false, changed = true;
+    }
+    if (changed) s_generation++;
+}
+std::string modOf(int who, std::string* by) {
+    std::lock_guard lk(s_modMutex);
+    if (who < kCount || size_t(who - kCount) >= s_slots.size()) return {};
+    if (by) *by = s_slots[size_t(who - kCount)].m.by;
+    return s_slots[size_t(who - kCount)].m.name;
+}
+std::string madeOf(int who) {
+    std::lock_guard lk(s_modMutex);
+    if (who < kCount || size_t(who - kCount) >= s_slots.size()) return {};
+    const Slot& s = s_slots[size_t(who - kCount)];
+    return "mod " + s.m.id + " " + std::to_string(s.m.stamp) + " " + s.m.look;
+}
 
 GameState gameState(cast::Game g) {
     std::lock_guard lk(s_mutex);
@@ -235,7 +352,11 @@ void forgetGame(cast::Game g) {
 uint32_t generation() { return s_generation; }
 
 bool available(int who) {
-    if (who < 0 || who >= kCount) return false;
+    if (who >= kCount) {
+        std::lock_guard lk(s_modMutex);
+        return size_t(who - kCount) < s_slots.size() && s_slots[size_t(who - kCount)].here;
+    }
+    if (who < 0) return false;
     const Character& ch = kList[who];
     if (ch.from == cast::Game::kNone) return true;
     // (asked for every row, every frame: kept until another copy is chosen)
@@ -263,7 +384,7 @@ uint32_t modelId(int who) {
         for (const Character& ch : kList) v.push_back(ch.from == cast::Game::kNone ? ch.model : cast::modelIdOf(ch.key));
         return v;
     }();
-    return who >= 0 && who < kCount ? ids[who] : 0;
+    return who >= kCount ? cast::modelIdOf(get(who).key) : who >= 0 ? ids[who] : 0;
 }
 
 bool guestFiles(int who, cast::GameFiles& out, std::string& where, std::string& err) {
@@ -271,7 +392,7 @@ bool guestFiles(int who, cast::GameFiles& out, std::string& where, std::string& 
     bool ok = false;
     std::thread([&] {
         cast::Body body;
-        ok = readGuest(who, body, where, err) && cast::writeGameFiles(body, kList[who].key, out, err);
+        ok = readGuest(who, body, where, err) && cast::writeGameFiles(body, get(who).key, out, err);
     }).join();
     return ok;
 }
@@ -309,8 +430,9 @@ std::shared_ptr<const cast::Body> bodyOf(int who, std::string& err) {
         std::lock_guard lk(s_drawMutex);
         discs[0] = s_discs[0], discs[1] = s_discs[1];
     }
-    const bool own = kList[who].from == cast::Game::kNone;
-    const std::string key = kList[who].key + (own ? discs[0] + "|" + discs[1] : std::string());
+    const Character ch = get(who);
+    const bool own = ch.from == cast::Game::kNone;
+    const std::string key = ch.key + madeOf(who) + (own ? discs[0] + "|" + discs[1] : std::string());
     if (auto it = s_kept.find(key); it != s_kept.end() && (own || it->second.generation == s_generation)) {
         it->second.used = ++s_clock, err = it->second.problem;
         return it->second.body;
@@ -335,7 +457,7 @@ std::shared_ptr<const cast::Body> bodyOf(int who, std::string& err) {
         if (!ok) err = "It cannot be read (" + e + ").";
     }
     if (ok) err.clear();
-    else logf("menu", "no picture of %s: %s", kList[who].label, err.c_str()), body.reset();
+    else logf("menu", "no picture of %s: %s", ch.label, err.c_str()), body.reset();
     s_kept[key] = {own ? generation : uint32_t(s_generation), ++s_clock, body, err};
     return body;
 }

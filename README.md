@@ -156,7 +156,15 @@ the save state slot, save and load.
   Dolphin's folder. A pack made for one release also works on the others. Images saved without
   mipmaps get them built as they load, so the pack's textures stay smooth in the distance and
   anisotropic filtering applies to them.
-- **Mods.** Gecko and Action Replay codes as Dolphin runs them (`codes.ini` next to the saves, or
+- **Mods.** The MODS page lists the mods of the [mods site](https://gminustwo.github.io/mods/mgs-snakes/):
+  characters, looks for the whole picture, other ways to play, controls and texture packs. They
+  download, install, update, go on and off and come off again there. To put up one of your own, see
+  [gminustwo/mods](https://github.com/gminustwo/mods).
+- **Your own characters.** Any model with a skeleton (`.glb`, which Blender exports, or `.vrm`) can take
+  Snake's place: put it in a folder of its own in `mods` with a few lines of text, and it is on the
+  CHARACTERS page. [Making a character](https://github.com/gminustwo/mods/blob/main/mgs-snakes/MAKING-A-CHARACTER.md)
+  says how.
+- **Codes and file mods.** Gecko and Action Replay codes as Dolphin runs them (`codes.ini` next to the saves, or
   imported from Dolphin; MODS switches them), including codes that change the game's code: the
   functions they change run in an interpreter, the rest stays recompiled. File mods replace the
   disc's files without patching your disc image: each mod is a folder in `mods` next to the saves,

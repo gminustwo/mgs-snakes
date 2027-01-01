@@ -139,3 +139,7 @@ hle     NoiseMake
 hle     SoundPlayAt
 hle     GuardSays
 hle     NewBullet
+
+# Mods (src/runtime/mod_features.cpp): big heads, a hit that is the last one
+hle     ObjectSkin
+hle     SnakeUpdateLife

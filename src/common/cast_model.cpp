@@ -77,6 +77,7 @@ struct Out {
 // To powers of two, between the pixels around (which begin again at the edges)
 Picture grown(const Picture& p) {
     Picture o;
+    o.store = p.store;
     for (o.w = 4; o.w < p.w;) o.w *= 2;
     for (o.h = 4; o.h < p.h;) o.h *= 2;
     if (o.w == p.w && o.h == p.h) return p;
@@ -93,6 +94,102 @@ Picture grown(const Picture& p) {
             }
         }
     return o;
+}
+
+uint32_t rgb565(uint16_t v) {
+    const uint32_t r = (v >> 11) * 255 / 31, g = ((v >> 5) & 63) * 255 / 63, b = (v & 31) * 255 / 31;
+    return r | (g << 8) | (b << 16) | 0xFF000000u;
+}
+
+// Half as large each way
+Picture halved(const Picture& p) {
+    Picture o;
+    o.w = std::max(p.w / 2, 1), o.h = std::max(p.h / 2, 1), o.store = p.store;
+    o.rgba.resize(size_t(o.w) * o.h * 4);
+    for (int y = 0; y < o.h; y++)
+        for (int x = 0; x < o.w; x++) {
+            uint32_t c[4] = {}, there = 0;
+            for (int k = 0; k < 4; k++) {
+                const uint8_t* s = &p.rgba[(size_t(std::min(2 * y + k / 2, p.h - 1)) * p.w + std::min(2 * x + k % 2, p.w - 1)) * 4];
+                for (int i = 0; i < 3; i++) c[i] += s[i] * uint32_t(s[3] + 1);  // (what is clear has no say in the color)
+                c[3] += s[3], there += uint32_t(s[3] + 1);
+            }
+            uint8_t* d = &o.rgba[(size_t(y) * o.w + x) * 4];
+            for (int i = 0; i < 3; i++) d[i] = uint8_t(c[i] / there);
+            d[3] = uint8_t(c[3] / 4);
+        }
+    return o;
+}
+
+// A picture in the console's 4 bits a pixel (CMPR): tiles of 8 x 8, each of four blocks of 4 x 4 with two colors and two
+// between them, or one between them and clear
+void packed(const Picture& p, Bytes& out) {
+    auto to565 = [](const float* c) {
+        auto q = [](float v, int most) { return uint16_t(std::clamp(v, 0.f, 255.f) * most / 255 + 0.5f); };
+        return uint16_t(q(c[0], 31) << 11 | q(c[1], 63) << 5 | q(c[2], 31));
+    };
+    auto block = [&](int x0, int y0) {
+        float px[16][3], mid[3] = {}, n = 0;
+        bool clear[16], any = false;
+        for (int k = 0; k < 16; k++) {
+            const uint8_t* s = &p.rgba[(size_t(std::min(y0 + k / 4, p.h - 1)) * p.w + std::min(x0 + k % 4, p.w - 1)) * 4];
+            clear[k] = s[3] < 128, any |= clear[k];
+            for (int i = 0; i < 3; i++) px[k][i] = s[i], mid[i] += clear[k] ? 0 : s[i];
+            n += !clear[k];
+        }
+        uint16_t a = 0, b = 0;
+        if (n) {
+            for (float& v : mid) v /= n;
+            // along the line on which the colors differ most
+            float cov[6] = {}, axis[3] = {1, 1, 1};
+            for (int k = 0; k < 16; k++)
+                if (!clear[k]) {
+                    const float r = px[k][0] - mid[0], g = px[k][1] - mid[1], u = px[k][2] - mid[2];
+                    cov[0] += r * r, cov[1] += r * g, cov[2] += r * u, cov[3] += g * g, cov[4] += g * u, cov[5] += u * u;
+                }
+            for (int i = 0; i < 6; i++) {
+                const float v[3] = {cov[0] * axis[0] + cov[1] * axis[1] + cov[2] * axis[2], cov[1] * axis[0] + cov[3] * axis[1] + cov[4] * axis[2],
+                                    cov[2] * axis[0] + cov[4] * axis[1] + cov[5] * axis[2]};
+                const float l = std::max({std::fabs(v[0]), std::fabs(v[1]), std::fabs(v[2])});
+                if (l < 1e-3f) break;
+                for (int c = 0; c < 3; c++) axis[c] = v[c] / l;
+            }
+            const float len = axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2];
+            float lo = 1e9f, hi = -1e9f;
+            for (int k = 0; k < 16; k++)
+                if (!clear[k]) {
+                    const float t = ((px[k][0] - mid[0]) * axis[0] + (px[k][1] - mid[1]) * axis[1] + (px[k][2] - mid[2]) * axis[2]) / len;
+                    lo = std::min(lo, t), hi = std::max(hi, t);
+                }
+            const float in = (hi - lo) / 32;  // (the ends a little inwards: closer to most of them)
+            float c0[3], c1[3];
+            for (int i = 0; i < 3; i++) c0[i] = mid[i] + axis[i] * (hi - in), c1[i] = mid[i] + axis[i] * (lo + in);
+            a = to565(c0), b = to565(c1);
+        }
+        // (the larger first: four colors; the smaller or the same: three and clear)
+        if (any ? a > b : a < b) std::swap(a, b);
+        float pal[4][3];
+        for (int i = 0; i < 2; i++) {
+            const uint32_t c = rgb565(i ? b : a);
+            for (int k = 0; k < 3; k++) pal[i][k] = float(c >> (8 * k) & 255);
+        }
+        const bool three = a <= b;
+        for (int k = 0; k < 3; k++) pal[2][k] = three ? (pal[0][k] + pal[1][k]) / 2 : (pal[0][k] * 5 + pal[1][k] * 3) / 8, pal[3][k] = (pal[0][k] * 3 + pal[1][k] * 5) / 8;
+        uint32_t bits = 0;
+        for (int k = 0; k < 16; k++) {
+            int best = 3;
+            float least = 1e9f;
+            for (int i = 0; i < (three ? 3 : 4) && !clear[k]; i++) {
+                const float r = px[k][0] - pal[i][0], g = px[k][1] - pal[i][1], u = px[k][2] - pal[i][2], d = r * r * 0.5f + g * g + u * u * 0.3f;
+                if (d < least) least = d, best = i;
+            }
+            bits = bits << 2 | uint32_t(best);
+        }
+        for (uint32_t v : {uint32_t(a >> 8), uint32_t(a & 255), uint32_t(b >> 8), uint32_t(b & 255), bits >> 24, bits >> 16 & 255, bits >> 8 & 255, bits & 255}) out.push_back(uint8_t(v));
+    };
+    for (int y = 0; y < p.h; y += 8)
+        for (int x = 0; x < p.w; x += 8)
+            for (int k = 0; k < 4; k++) block(x + 4 * (k & 1), y + 4 * (k >> 1));
 }
 
 // The strip with every triangle turned over: backwards, or with its first point twice where that alone would not do it.
@@ -130,13 +227,13 @@ std::vector<std::vector<uint16_t>> makeStrips(const std::vector<std::array<uint1
     };
     std::vector<std::vector<uint16_t>> out;
     size_t left = triangles.size();
+    std::set<std::pair<int, uint32_t>> waiting;  // (how many neighbors are left, which)
+    std::vector<int> has(triangles.size());
+    tries++;
+    for (uint32_t i = 0; i < triangles.size(); i++) waiting.emplace(has[i] = neighbors(i), i);
     while (left) {
         // where to begin: a triangle with the fewest neighbors left
-        tries++;
-        int from = -1, fewest = 4;
-        for (uint32_t i = 0; i < triangles.size() && fewest > 0; i++)
-            if (usedBy[i] != ~0u)
-                if (const int n = neighbors(i); n < fewest) fewest = n, from = int(i);
+        const int from = int(waiting.begin()->second);
         std::vector<uint16_t> best;
         std::vector<uint32_t> bestDrawn;
         for (int k = 0; k < 3; k++) {
@@ -165,18 +262,21 @@ std::vector<std::vector<uint16_t>> makeStrips(const std::vector<std::array<uint1
             }
             if (drawn.size() > bestDrawn.size() || (drawn.size() == bestDrawn.size() && s.size() < best.size())) best = std::move(s), bestDrawn = std::move(drawn);
         }
-        for (uint32_t i : bestDrawn) usedBy[i] = ~0u;
+        for (uint32_t i : bestDrawn) usedBy[i] = ~0u, waiting.erase({has[i], i});
         left -= bestDrawn.size();
+        tries++;
+        for (uint32_t d : bestDrawn)
+            for (int k = 0; k < 3; k++)
+                if (const auto it = edges.find({triangles[d][(k + 1) % 3], triangles[d][k]}); it != edges.end())
+                    for (uint32_t i : it->second)
+                        if (usedBy[i] != ~0u)
+                            if (const int n = neighbors(i); n != has[i]) waiting.erase({has[i], i}), waiting.emplace(has[i] = n, i);
         out.push_back(std::move(best));
     }
     return out;
 }
 
 // ---- GameCube pictures ----
-uint32_t rgb565(uint16_t v) {
-    const uint32_t r = (v >> 11) * 255 / 31, g = ((v >> 5) & 63) * 255 / 63, b = (v & 31) * 255 / 31;
-    return r | (g << 8) | (b << 16) | 0xFF000000u;
-}
 uint32_t rgb5a3(uint16_t v) {
     if (v & 0x8000) return ((v >> 10) & 31) * 255 / 31 | ((((v >> 5) & 31) * 255 / 31) << 8) | (((v & 31) * 255 / 31) << 16) | 0xFF000000u;
     return ((v >> 8) & 15) * 17 | ((((v >> 4) & 15) * 17) << 8) | (((v & 15) * 17) << 16) | ((((v >> 12) & 7) * 255 / 7) << 24);
@@ -381,7 +481,9 @@ bool addGameFiles(const Bytes& model, const Bytes& tri, const std::vector<int>& 
 
 uint32_t modelIdOf(const std::string& name) { return 0x0A000000 | nameHash(("cast_" + name).c_str()); }
 
-bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, std::string& err) {
+namespace {
+bool write(const Body& body, const std::string& name, bool countOnly, GameFiles& out, std::string& err) {
+    out.drawBytes = 0;
     if (body.bones.size() != kBones) return (err = "the body does not have 21 bones"), false;
     out.modelId = modelIdOf(name);
     out.triId = 0x13000000 | nameHash(("cast_set_" + name).c_str());
@@ -530,7 +632,8 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
         lists += 0xA0;
     }
     out.drawBytes = lists;
-    if (lists > 0x32000) return (err = "the body is too big for the game (" + std::to_string(lists >> 10) + " KB to draw it, 200 is the most)"), false;
+    if (countOnly) return true;
+    if (lists > kMostDrawBytes) return (err = "the body is too big for the game (" + std::to_string(lists >> 10) + " KB to draw it, 200 is the most)"), false;
 
     // ---- the model file ----
     const float half = std::max(1261.f, reach * 1.25f);
@@ -636,6 +739,7 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
         uint32_t fmt;
         Bytes data;
         bool repeats;
+        int smaller = 0;  // how many smaller copies come after it
     };
     std::vector<Image> images;
     images.push_back({kPlain, 2, 2, 6, {}, true});
@@ -653,6 +757,27 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
         // (one that repeats: a power of two each way, as the console can only repeat those)
         const Picture p = again[i] ? grown(body.pictures[i]) : body.pictures[i];
         Image im{textureName(int(i)), p.w, p.h, 6, {}, again[i]};
+        if (p.store == Picture::kPacked) {
+            im.fmt = 14;
+            packed(p, im.data);
+            auto two = [](int n) { return n >= 8 && !(n & (n - 1)); };
+            for (Picture q = p; two(p.w) && two(p.h) && q.w > 8 && q.h > 8; im.smaller++) q = halved(q), packed(q, im.data);
+            images.push_back(std::move(im));
+            continue;
+        }
+        if (p.store == Picture::kHalf) {
+            im.fmt = 5;
+            for (int y = 0; y < p.h; y += 4)
+                for (int x = 0; x < p.w; x += 4)
+                    for (int k = 0; k < 16; k++) {
+                        const uint8_t* c = &p.rgba[(size_t(std::min(y + k / 4, p.h - 1)) * p.w + std::min(x + k % 4, p.w - 1)) * 4];
+                        const uint32_t a = (c[3] * 7 + 127) / 255;
+                        const uint32_t v = a == 7 ? 0x8000 | c[0] >> 3 << 10 | c[1] >> 3 << 5 | c[2] >> 3 : a << 12 | c[0] >> 4 << 8 | c[1] >> 4 << 4 | c[2] >> 4;
+                        im.data.push_back(uint8_t(v >> 8)), im.data.push_back(uint8_t(v));
+                    }
+            images.push_back(std::move(im));
+            continue;
+        }
         im.data.reserve(size_t((p.w + 3) / 4) * ((p.h + 3) / 4) * 64);
         for (int y = 0; y < p.h; y += 4)
             for (int x = 0; x < p.w; x += 4) {
@@ -687,7 +812,7 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
         dataAt.push_back(t.at());
         t.u32(0);
         const uint32_t wrap = im.repeats ? 1 : 0;
-        t.u32(wrap), t.u32(wrap), t.u32(1), t.u32(1), t.f(0), t.u32(0);
+        t.u32(wrap), t.u32(wrap), t.u32(im.smaller ? 5 : 1), t.u32(1), t.f(0), t.u32(uint32_t(im.smaller) << 8);
     }
     for (size_t i = 0; i < images.size(); i++) {
         t.align(32);
@@ -697,6 +822,16 @@ bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, s
     t.align(32);
     out.tri = std::move(t.b);
     return true;
+}
+
+}  // namespace
+
+bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, std::string& err) { return write(body, name, false, out, err); }
+size_t gameDrawBytes(const Body& body) {
+    GameFiles g;
+    std::string err;
+    write(body, "", true, g, err);
+    return g.drawBytes;
 }
 
 }  // namespace cast

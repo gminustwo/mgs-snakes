@@ -21,6 +21,7 @@
 #include <set>
 
 #include "../common/disc_image.h"
+#include "mod_store.h"
 #include "mods.h"
 #include "runtime.h"
 #include "settings.h"
@@ -37,6 +38,7 @@ struct ModFolder {
     std::string name;
     fs::path root;  // where the disc's layout starts (the folder, or its files/)
     bool on = true;
+    bool described = false;  // it has a mod.ini: the menu lists it with the mods
     // lower-case disc path -> the file
     std::map<std::string, fs::path> files;
     unsigned long long bytes = 0;
@@ -88,34 +90,22 @@ fs::path pathOf(const std::string& s) { return fs::path(std::u8string(s.begin(),
 u32 be32(const u8* p) { return u32(p[0]) << 24 | u32(p[1]) << 16 | u32(p[2]) << 8 | p[3]; }
 void put32(u8* p, u32 v) { p[0] = u8(v >> 24), p[1] = u8(v >> 16), p[2] = u8(v >> 8), p[3] = u8(v); }
 
-std::vector<std::string> offList() {
-    std::vector<std::string> out;
-    const std::string& s = settings::get().modsOff;
-    size_t a = 0;
-    while (a <= s.size()) {
-        const size_t b = s.find('|', a);
-        const std::string n = s.substr(a, b == std::string::npos ? std::string::npos : b - a);
-        if (!n.empty()) out.push_back(n);
-        if (b == std::string::npos) break;
-        a = b + 1;
-    }
-    return out;
-}
-
 void scan() {
     s_mods.clear();
     const fs::path dir = pathOf(modsDir());
     std::error_code ec;
     if (!fs::is_directory(dir, ec)) return;
-    const auto off = offList();
     for (const auto& e : fs::directory_iterator(dir, ec)) {
         if (!e.is_directory(ec)) continue;
         ModFolder m;
         m.name = u8str(e.path().filename());
         if (m.name.empty() || m.name[0] == '.') continue;
-        m.on = std::find(off.begin(), off.end(), m.name) == off.end();
         m.root = e.path();
+        const std::string id = modstore::idOf(m.root);  // (a mod with a mod.ini: under its id, and only its files/)
+        if (!id.empty()) m.name = id, m.described = true;
+        m.on = !mods::modOff(m.name);
         if (fs::is_directory(m.root / "files", ec)) m.root /= "files";  // (an extracted disc's layout)
+        else if (!id.empty()) continue;
         for (auto it = fs::recursive_directory_iterator(m.root, fs::directory_options::skip_permission_denied, ec);
              it != fs::recursive_directory_iterator(); it.increment(ec)) {
             if (ec) break;
@@ -292,6 +282,7 @@ std::vector<Mod> list() {
         Mod m;
         m.name = s_mods[k].name;
         m.on = s_mods[k].on;
+        m.described = s_mods[k].described;
         m.files = s_mods[k].files.size();
         m.replacing = k < s_replacing.size() ? s_replacing[k] : 0;
         m.bytes = s_mods[k].bytes;
@@ -305,10 +296,7 @@ void setOn(const std::string& name, bool on) {
         std::lock_guard lk(s_mutex);
         for (auto& m : s_mods)
             if (m.name == name) m.on = on;
-        std::string off;
-        for (const auto& m : s_mods)
-            if (!m.on) off += (off.empty() ? "" : "|") + m.name;
-        settings::get().modsOff = off;
+        mods::setModOff(name, !on);
     }
     settings::save();
     logf("mods", "file mod %s switched %s%s", name.c_str(), on ? "on" : "off", s_started ? " (from the next start)" : "");
@@ -316,6 +304,7 @@ void setOn(const std::string& name, bool on) {
     else s_overlay[0].built = s_overlay[1].built = false;  // (the launcher: the game reads the disc after this)
 }
 
+bool started() { return s_started; }
 bool changedSinceStart() { return s_changed; }
 
 void refresh() {

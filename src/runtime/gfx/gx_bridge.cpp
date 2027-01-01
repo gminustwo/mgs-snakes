@@ -487,7 +487,7 @@ void pauseLoop() {
         ra::idle();
         if (aurora_begin_frame()) {
             menuDraw();
-            if (!menuOpen()) pausedCard();  // (no touch controls over it: they rest meanwhile)
+            if (!menuOpen() && s_pauseRequested) pausedCard();  // (no touch controls over it: they rest meanwhile)
             aurora_end_frame();
             cacheCheckFrame();
         }

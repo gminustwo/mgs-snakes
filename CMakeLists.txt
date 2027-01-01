@@ -343,6 +343,7 @@ set(R2_RUNTIME_SOURCES
     src/common/cast_files.cpp
     src/common/cast_mgs2.cpp src/common/cast_mgs3.cpp
     src/common/cast_draw.cpp
+    src/common/cast_gltf.cpp extern/meshoptimizer/simplifier.cpp
     src/runtime/hw/musyx_dsp.cpp
     src/runtime/hw/ax_dsp.cpp
     src/runtime/log_writer.cpp
@@ -372,6 +373,8 @@ set(R2_RUNTIME_SOURCES
     src/runtime/codes.cpp
     src/runtime/code_patch.cpp
     src/runtime/file_mods.cpp
+    src/runtime/mod_store.cpp
+    src/runtime/mod_features.cpp
     src/runtime/card_image.cpp
     src/runtime/dolphin_import.cpp
     src/runtime/gfx/menu.cpp

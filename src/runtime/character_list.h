@@ -137,6 +137,6 @@ inline constexpr Character kList[] = {
     {.key = "mgs3_maintenance", .label = "MAINTENANCE CREW", .from = kMgs3, .wear = {{"s121a_1:713929", 'm'}}},
     {.key = "mgs3_pilot", .label = "PILOT", .from = kMgs3, .wear = {{"v008a_0:81408A", 'm'}}},
 };
-inline constexpr int kCount = int(sizeof kList / sizeof kList[0]);
+inline constexpr int kCount = int(sizeof kList / sizeof kList[0]);  // (after them come those of mods: characters.h)
 
 }  // namespace rt::chars

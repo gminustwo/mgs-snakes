@@ -30,6 +30,10 @@ bool portable();           // userDir() is the folder next to the program (Windo
 std::string userDirNote(); // which user folder and why, for the session log
 std::string texturesDir();  // where texture packs go (userDir()/textures/)
 
+// --- mods on and off (mods.cpp): the setting mods_off, names of folders in the mods folder ---
+bool modOff(const std::string& name);
+void setModOff(const std::string& name, bool off);  // (the caller saves the settings)
+
 // --- texture packs (mods.cpp) ------------------------------------------------------------
 // Dolphin's rules for which folders under a textures root belong to the game: <root>/GGSEA4
 // (else the region-free <root>/GGS), and any top-level folder that contains a GGSEA4.txt,
@@ -47,6 +51,7 @@ struct PackInfo {
     std::string path;
     size_t textures = 0;  // replacement registrations
     bool chosen = false;  // from the folder chosen in the menu (not Twin Snakes Decomp's textures folder)
+    bool mod = false;     // a mod's (mod_store.cpp): loaded with custom textures off too
 };
 void texturesInit();               // after Aurora is up: load the packs if enabled
 void setTexturesEnabled(bool on);  // load / unload now (the menu)
@@ -56,7 +61,8 @@ void reloadTextures();             // after an import: pick up new files
 const std::vector<PackInfo>& loadedPacks();
 // a replacement file of that name in the loaded packs (case-insensitive), "" if none
 std::string findPackFile(const std::string& name);
-size_t loadedTextureCount();
+size_t loadedTextureCount();       // of the packs (not of mods)
+bool packsLoaded();                // any pack that is not a mod's
 std::string textureStats();  // replacement hits / pending loads (R2_GX_LOG)
 void textureFrame(bool ended);  // around aurora_end_frame: accumulates Aurora's counters
 
@@ -76,6 +82,7 @@ std::string codesPath();               // codes.ini ("" in automated runs withou
 void codesInit();                      // load codes.ini
 std::vector<Code> codesSnapshot();     // the list, for the menu
 void setCodeEnabled(size_t index, bool on);  // toggles one and saves codes.ini
+void setModCodes(std::vector<Code> codes);      // those of the mods that are on (mod_store.cpp): not in codes.ini
 void mergeCodes(const std::vector<Code>& add);  // imported codes (replacing same kind + name); saves
 void codesFrame();                     // once per retrace: apply the enabled codes
 void codesBoot();                      // once before the game starts (no C0: nothing to run them on yet)
