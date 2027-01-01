@@ -61,6 +61,7 @@ extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void*, int);
 #endif
 #include "../achievements.h"
+#include "../code_patch.h"
 #include "../discord.h"
 #include "../hw/gx_fifo.h"
 #include "../hw/musyx_dsp.h"
@@ -418,6 +419,9 @@ void frameLog(u64 endStart, u64 endDone, bool repeat) {
     static u64 last = 0, windowStart = 0, frames = 0, over = 0, maxInterval = 0, endSum = 0, endMax = 0, drawsSum = 0,
                drawsMax = 0;
     static u64 retracesAtStart = 0, pictureEnds = 0, repeatEnds = 0;
+    static const u32 systemFramesAddr = gameSym("GameSystemFrames");
+    static u32 systemFramesAtStart = 0;
+    static bool systemFramesLiveAtStart = false;
     // Aurora's per-frame buffers, largest frame (its stats describe the last frame it finished)
     static u32 vertMax = 0, idxMax = 0, uniMax = 0, storMax = 0;
     const u64 period = u64(double(kTbClock) / viRate());
@@ -430,6 +434,8 @@ void frameLog(u64 endStart, u64 endDone, bool repeat) {
     if (!windowStart) {
         windowStart = endDone;
         retracesAtStart = viRetracesObserved();
+        systemFramesLiveAtStart = systemFramesAddr && codepatch::moduleLive();
+        if (systemFramesLiveAtStart) systemFramesAtStart = peekGuest32(systemFramesAddr);
     } else if (repeat) {
         repeatEnds++;
     } else {
@@ -463,6 +469,16 @@ void frameLog(u64 endStart, u64 endDone, bool repeat) {
              double(retraces) / seconds, (unsigned long long)retraces, seconds,
              (unsigned long long)pictureEnds, double(pictureEnds) / seconds,
              (unsigned long long)repeatEnds, double(repeatEnds) / seconds);
+        const bool systemFramesLive = systemFramesAddr && codepatch::moduleLive();
+        if (systemFramesLive) {
+            const u32 systemFrames = peekGuest32(systemFramesAddr);
+            if (systemFramesLiveAtStart && systemFrames >= systemFramesAtStart) {
+                const u32 updates = systemFrames - systemFramesAtStart;
+                logf("frame", "game system actor: %u updates (%.2f/s)", updates, double(updates) / seconds);
+            }
+            systemFramesAtStart = systemFrames;
+        }
+        systemFramesLiveAtStart = systemFramesLive;
         windowStart = endDone;
         retracesAtStart += retraces;
         pictureEnds = repeatEnds = 0;

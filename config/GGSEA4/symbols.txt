@@ -63,6 +63,7 @@
 7F493638 StageSlotTable          # two pointers (module data, ADDR32 relocations): StageSlotA, StageSlotB
 805A18F8 StageSlotA              # a stage record: its area name at +0x30 ("area01a" at the dock)
 805A345C StageSlotB              # the other one (current / next not known yet)
+805A9FB0 GameSystemFrames        # decomp Engine/System.c: gFrames, incremented by SystemUpdate
 # The game's status record (the one StageSlotTable's first pointer names: the LIFE bar and O2 gauge
 # read it): life +0x11E, its most +0x120, O2 +0x122, its most +0x124; s16 arrays per weapon and item
 80556C90 WeaponAmmoPtr           # (bss) -> s16 per weapon: its ammo, -1 not had (the record + 0x2D4)
