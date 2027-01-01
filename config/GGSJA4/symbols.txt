@@ -66,6 +66,7 @@
 7F4939D8 StageSlotTable          # USA 7F493638: data exact (3773 of 3773 votes)
 805A18F8 StageSlotA              # USA 805A18F8: data near 805A16F8+200 (10 of 10 votes)
 805A3460 StageSlotB              # USA 805A345C: StageSlotA + 0x1B68 (the record is 4 bytes longer here; its name seen at +0x30 at the title) # manual
+805A9FB8 GameSystemFrames        # USA 805A9FB0: data exact (590 of 590 votes)
 # The game's status record (the one StageSlotTable's first pointer names: the LIFE bar and O2 gauge
 # read it): life +0x11E, its most +0x120, O2 +0x122, its most +0x124; s16 arrays per weapon and item
 80556C90 WeaponAmmoPtr           # USA 80556C90: data exact (26 of 26 votes)

@@ -246,6 +246,10 @@ command line), or put their `main.dol` and module in `orig\GGSPA4` / `orig\GGSJA
 release's discs. Their function and data names (`config/GGSPA4`, `config/GGSJA4`) come from the
 USA ones: `python tools\region_match.py symbols <ID> build\windows\mgsrecomp.exe`.
 
+For frame-rate development, set `R2_FRAME_LOG=2` before launching. The frame log reports
+emulated retraces, new pictures and repeat frames separately in two-second windows. Aurora
+frame ends describe work submitted by the runtime. Displayed refreshes require a display capture.
+
 ## Building (Linux)
 
 Requirements: clang, lld, CMake 3.25+, Ninja, git, and SDL3's build dependencies (X11, Wayland,
@@ -333,7 +337,7 @@ requests go to [Discussions > Feature Requests](../../discussions/categories/fea
 where others can upvote them. What to have at hand for a bug report:
 
 - **The version**: at the bottom right of the menu (F1, or the controller's Back / Select), e.g.
-  "TWIN SNAKES DECOMP 2.0.0" (up to 2.0.0 under its title). Newer versions may already fix it: the
+  "TWIN SNAKES DECOMP 2.0.1" (up to 2.0.0 under its title). Newer versions may already fix it: the
   menu offers updates at the top of its first page.
 - **What happened and where**: the area (or menu, cutscene, codec call) and the moment, whether
   it happens every time, and how to get there.
