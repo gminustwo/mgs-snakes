@@ -69,6 +69,7 @@
 #include "../hw/gx_fifo.h"  // (padState: the input display)
 #include "../hw/musyx_dsp.h"
 #include "../file_mods.h"
+#include "../mod_store.h"
 #include "../mods.h"
 #include "../achievements.h"
 #include "../characters.h"
@@ -1307,6 +1308,10 @@ void pageBrowse(settings::Settings& s);
 // --- updates (update.cpp): a newer release, its download and install, the restart into it ---
 void infoRow(const char* text, const std::string& value, const char* help, ImU32 col);  // (below)
 void openUrl(const std::string& url) {
+    if (automatedRun()) {  // (a test opens no windows)
+        logf("menu", "would open %s", url.c_str());
+        return;
+    }
     bool opened = false;
     onThreadStack([&] { opened = SDL_OpenURL(url.c_str()); });  // (Android: through Java)
     if (!opened) logf("menu", "cannot open %s: %s", url.c_str(), SDL_GetError());
@@ -2790,10 +2795,7 @@ void openFolder(const std::string& dir) {
             url += kHex[c & 15];
         }
     }
-    bool opened = false;
-    onThreadStack([&] { opened = SDL_OpenURL(url.c_str()); });  // (Android: through Java)
-    if (!opened) logf("menu", "cannot open %s: %s", url.c_str(), SDL_GetError());
-    else logf("menu", "opened %s", url.c_str());
+    openUrl(url);
 }
 
 // text shortened with "..." to fit `w` pixels in the current font
@@ -3188,6 +3190,10 @@ void discDialogOpen(int slot) {
         const char* dl = SDL_GetUserFolder(SDL_FOLDER_DOWNLOADS);
         start = dl ? dl : "";
     }
+    if (automatedRun()) {  // (a test opens no windows)
+        logf("menu", "would open the file dialog");
+        return;
+    }
     s_dialogOpen = true;
     s_dialogDisc = slot;
     logf("menu", slot < 2 ? "disc %d: file dialog" : "characters: file dialog (%d)", slot + 1);
@@ -3364,6 +3370,7 @@ bool discPageShown() { return s_discPage; }
 bool discBrowserShown() { return s_browsing && s_browseMode == BrowseMode::Disc; }
 
 // --- the characters (character_list.h; characters.cpp, character_swap.cpp) ------------------
+void switchSection(int i);
 std::string s_castError;    // why the last file chosen is not one
 int s_castShown = -1;       // the character in the picture
 bool s_castToPlayed = true; // the page just opened: on the character played as
@@ -3385,6 +3392,7 @@ bool castChoose(cast::Game g, const std::string& path) {
 // The list, a game after the other (the picture beside it: characterPicture)
 void pageCharacters(settings::Settings& s) {
     chars::lookForGames();
+    modstore::refresh();  // (a mod's model saved again: its picture at once)
     if (s_browsing && s_browseMode == BrowseMode::Cast) {
         pageBrowse(s);
         return;
@@ -3395,12 +3403,13 @@ void pageCharacters(settings::Settings& s) {
         const char* title;
         const char* name;
     };
+    bool more = false;  // (to the MODS page, once the rows are done)
     static const From kFrom[] = {{cast::Game::kNone, "THE TWIN SNAKES", ""},
+                                 {cast::Game::kMod, "MODS", ""},
                                  {cast::Game::kMgs2, "METAL GEAR SOLID 2", "Metal Gear Solid 2"},
                                  {cast::Game::kMgs3, "METAL GEAR SOLID 3", "Metal Gear Solid 3"}};
     for (const From& from : kFrom) {
-        const bool own = from.game == cast::Game::kNone;
-        if (!own && std::none_of(std::begin(chars::kList), std::end(chars::kList), [&](auto& ch) { return ch.from == from.game; })) continue;
+        const bool mod = from.game == cast::Game::kMod, own = from.game == cast::Game::kNone || mod;
         ImGui::PushID(from.title);
         heading(from.title);
         const chars::GameState state = own ? chars::GameState{} : chars::gameState(from.game);
@@ -3427,27 +3436,38 @@ void pageCharacters(settings::Settings& s) {
                 ImGui::PopStyleColor();
             }
         }
-        for (int i = 0; i < chars::kCount; i++) {
-            const chars::Character& ch = chars::kList[i];
+        for (int i = mod ? chars::kCount : 0, n = mod ? chars::count() : chars::kCount; i < n; i++) {
+            const chars::Character ch = chars::get(i);
             if (ch.from != from.game) continue;
-            const bool played = std::clamp(s.playAs, 0, chars::kCount - 1) == i;
-            if (!own && !state.found && !played) continue;
+            const bool played = std::clamp(s.playAs, 0, chars::count() - 1) == i;
             const bool there = chars::available(i);
+            if (!played && (mod ? !there : !own && !state.found)) continue;
             if (played && s_castToPlayed && s_rowSel[Characters] == s_castRow) s_rowSel[Characters] = s_castRow = s_row, s_scrollToSel = i > 0;
             if (s_row == s_rowSel[Characters]) s_castShown = i;
-            const std::string help = !there ? (own || state.found ? "Not in this copy of the game" + std::string(from.game == cast::Game::kMgs2 && !state.collection ? " (the Master Collection has more of them)." : ".")
+            std::string by;
+            if (mod) chars::modOf(i, &by);
+            const std::string help = !there && mod ? "Its mod is not here any more, or switched off on the MODS page: Snake is played as himself."
+                                     : !there ? (own || state.found ? "Not in this copy of the game" + std::string(from.game == cast::Game::kMgs2 && !state.collection ? " (the Master Collection has more of them)." : ".")
                                                                   : "Your copy of that game is not found: Snake is played as himself.")
-                                     : i ? "Play as this character, with Snake's own moves and weapons. Cutscenes keep Snake." + later
+                                     : i ? (by.empty() ? "" : "By " + by + ". ") + "Play as this character, with Snake's own moves and weapons. Cutscenes keep Snake." + later
                                          : "Snake as he is." + later;
             ImGui::PushID(i);
-            if (folderRow(ch.label, played ? "PLAYED AS" : there ? "" : "NOT IN THIS COPY", help.c_str(), played ? kAmber : kDim) && !played && there) {
+            if (folderRow(ch.label, played ? "PLAYED AS" : there ? "" : mod ? "NOT HERE" : "NOT IN THIS COPY", help.c_str(), played ? kAmber : kDim) && !played && there) {
                 s.playAs = i;
                 s_changed = true;
                 logf("menu", "play as: %s", ch.label);
             }
             ImGui::PopID();
         }
+        if (mod && folderRow("Get more", "MODS",
+                             "Characters that other players made are on the MODS page. Your own works too: any model with a skeleton (a .glb or .vrm file) in a folder of the "
+                             "mods folder; the mods website says how."))
+            more = true;
         ImGui::PopID();
+    }
+    if (more) {
+        switchSection(Mods);
+        return;
     }
     // (the other games' rows come once their copies are found, a moment after the page opens)
     // (and a frame more: the list scrolls as far as it was long in the frame before)
@@ -3462,8 +3482,8 @@ void pageCharacters(settings::Settings& s) {
 
 // The character of the selected row, turning (the mouse turns it too)
 void characterPicture(const settings::Settings& s, ImVec2 a, ImVec2 b) {
-    const int who = s_castShown >= 0 ? s_castShown : std::clamp(s.playAs, 0, chars::kCount - 1);
-    const chars::Character& ch = chars::kList[who];
+    const int who = s_castShown >= 0 ? s_castShown : std::clamp(s.playAs, 0, chars::count() - 1);
+    const chars::Character ch = chars::get(who);
     ImDrawList* dl = ImGui::GetWindowDrawList();
     panel(dl, a, b, 18.f * s_ui, IM_COL32(6, 20, 13, 235), IM_COL32(2, 8, 5, 235), alpha(kGold, 90), 1.f * s_ui);
     brackets(dl, a, b, 24.f * s_ui, alpha(kAmber, 160), 1.5f * s_ui);
@@ -3487,7 +3507,7 @@ void characterPicture(const settings::Settings& s, ImVec2 a, ImVec2 b) {
     if (p.texture) dl->AddImage(ImTextureID(uintptr_t(p.texture)), pa, pb);
     const char* note = !p.problem.empty() ? p.problem.c_str() : p.loading ? "READING..." : "";
     if (*note) {
-        const float px = 17.f * s_ui, wrap = pw - 30.f * s_ui;
+        const float px = (p.problem.empty() ? 17.f : 23.f) * s_ui, wrap = pw - 40.f * s_ui;
         const ImVec2 ts = s_font->CalcTextSizeA(px, FLT_MAX, wrap, note);
         dl->AddText(s_font, px, ImVec2(cx - ts.x * 0.5f, (pa.y + pb.y - ts.y) * 0.5f), p.problem.empty() ? kDim : kAmber, note, nullptr, wrap);
     }
@@ -3496,7 +3516,7 @@ void characterPicture(const settings::Settings& s, ImVec2 a, ImVec2 b) {
     const float full = textWidth(s_font, px, ch.label, tr), fit = b.x - a.x - 30.f * s_ui;
     if (full > fit) px *= fit / full, tr *= fit / full;
     drawText(dl, s_font, px, ImVec2(cx - textWidth(s_font, px, ch.label, tr) * 0.5f, b.y - textH + 8.f * s_ui), kGold, ch.label, tr);
-    const char* game = ch.from == cast::Game::kMgs2 ? "METAL GEAR SOLID 2" : ch.from == cast::Game::kMgs3 ? "METAL GEAR SOLID 3" : "THE TWIN SNAKES";
+    const char* game = ch.from == cast::Game::kMgs2 ? "METAL GEAR SOLID 2" : ch.from == cast::Game::kMgs3 ? "METAL GEAR SOLID 3" : ch.from == cast::Game::kMod ? "FROM A MOD" : "THE TWIN SNAKES";
     drawText(dl, s_font, 15.f * s_ui, ImVec2(cx - textWidth(s_font, 15.f * s_ui, game, 3.f * s_ui) * 0.5f, b.y - 30.f * s_ui), kHolo, game, 3.f * s_ui);
 }
 
@@ -3613,6 +3633,7 @@ void pageBrowse(settings::Settings& s) {
 
 // a texture pack copy finished (the menu may be closed by then): load what it brought
 void modsPoll() {
+    modstore::poll();  // (a mod that was downloaded goes into its place)
     mods::CopyProgress& copy = mods::packCopy();
     if (!copy.done.exchange(false)) return;
     s_modsStatus = copy.message;
@@ -3686,6 +3707,141 @@ void pageCoop(settings::Settings& s) {
     }
 }
 
+// Mods: those in the mods folder (mod_store.cpp, file_mods.cpp), and those of the mods site that are not here yet
+std::string s_modPicture;    // the selected row's mod: its picture goes into the panel beside the list
+bool s_modRemovable = false;  // X removes it
+std::string s_modRemoving;   // X was pressed once on this one
+std::string s_modAt;         // the mod that was selected, and its row: it stays selected where the list changes
+int s_modAtRow = -1;
+
+// what a mod is, for the description
+std::string modHelp(const modstore::Mod& m) {
+    std::string h = m.about;
+    if (!h.empty() && !strchr(".!?", h.back())) h += '.';
+    for (const std::string& p : m.text) h += (h.empty() ? "" : "\n\n") + p;
+    std::string by = m.author.empty() ? std::string() : "By " + m.author + ". ";
+    by += "Version " + m.version;
+    if (!m.here && m.size) by += ", " + (m.size < 1000000 ? std::to_string(std::max<uint64_t>(m.size / 1024, 1)) + " KB" : gigabytes(m.size));
+    if (!m.holds.empty()) by += ", " + m.holds;
+    return h + (h.empty() ? "" : "\n\n") + by + ".";
+}
+
+void yourMods() {
+    modstore::refresh();
+    modstore::look();
+    filemods::refresh();  // (before the game starts: folders added since)
+    const std::vector<modstore::Mod> all = modstore::list();
+    std::vector<modstore::Mod> here, there;
+    for (const modstore::Mod& m : all) {
+        if (m.here) here.push_back(m);
+        if (!m.here || !m.newVersion.empty()) there.push_back(m);
+    }
+    std::vector<filemods::Mod> plain;  // (folders without a mod.ini)
+    for (const filemods::Mod& m : filemods::list())
+        if (!m.described) plain.push_back(m);
+    // the selected mod went from one list to the other: the selection goes with it
+    int& selRow = s_rowSel[s_section];
+    const int first = s_row, folder = first + int(here.size() + plain.size()), firstThere = folder + 1;
+    if (!s_modAt.empty() && selRow == s_modAtRow) {
+        int now = -1;
+        for (size_t i = 0; i < there.size(); i++)
+            if (there[i].id == s_modAt) now = firstThere + int(i);
+        for (size_t i = 0; i < here.size(); i++)
+            if (here[i].id == s_modAt && !(now >= 0 && now == s_modAtRow)) now = first + int(i);
+        if (now >= 0 && now != selRow) selRow = now, s_scrollToSel = true;
+    }
+    s_modPicture.clear();
+    s_modRemovable = false;
+    std::string at;
+    const auto selected = [&](int row, const modstore::Mod& m) {
+        if (selRow != row) return false;
+        s_modPicture = m.id;
+        at = m.id;
+        s_modAtRow = row;
+        return true;
+    };
+
+    heading("YOUR MODS");
+    if (here.empty() && plain.empty()) ImGui::TextDisabled("None yet.");
+    for (const modstore::Mod& m : here) {
+        ImGui::PushID(m.id.c_str());
+        const int row = s_row;
+        std::string help = modHelp(m);
+        if (m.discFiles) help += " Switching it takes effect the next time the game starts.";
+        const bool removing = s_modRemoving == m.id;
+        if (m.percent >= 0 && m.newVersion.empty()) {
+            infoRow(m.name.c_str(), "ONE MOMENT", help.c_str(), kDim);
+        } else if (removing) {
+            if (buttonRow(m.name.c_str(), "PRESS AGAIN: REMOVE", help.c_str(), kAmber, true)) modstore::remove(m.id), s_modRemoving.clear();
+        } else if (m.character) {
+            const int who = chars::find("mod:" + m.id);
+            settings::Settings& s = settings::get();
+            const bool played = m.on && s.playAs == who;
+            help += s_launcher ? "" : "\n\nSnake changes at the next area (a door, an elevator, a cutscene) or loaded save.";
+            if (folderRow(m.name.c_str(), played ? "PLAYED AS" : "PLAY AS", help.c_str(), played ? kAmber : kText)) {
+                if (!m.on) modstore::setOn(m.id, true);
+                s.playAs = played ? 0 : who;
+                s_changed = true;
+                logf("menu", "play as: %s", chars::get(s.playAs).label);
+            }
+        } else {
+            bool v = m.on;
+            if (toggleRow(m.name.c_str(), v, help.c_str())) modstore::setOn(m.id, v);
+        }
+        if (selected(row, m)) {
+            s_modRemovable = m.removable;
+            if (s_in.clear && m.removable) {
+                if (removing) modstore::remove(m.id), s_modRemoving.clear();
+                else s_modRemoving = m.id;
+            }
+        } else if (removing) {
+            s_modRemoving.clear();
+        }
+        ImGui::PopID();
+    }
+    for (size_t i = 0; i < plain.size(); i++) {
+        const filemods::Mod& m = plain[i];
+        ImGui::PushID(int(20000 + i));
+        std::string help = std::to_string(m.files) + (m.files == 1 ? " file" : " files") + " (" + gigabytes(m.bytes) + ")";
+        if (m.replacing) help += ", " + std::to_string(m.replacing) + " of them in place of the disc's";
+        help += ". In the mods folder: " + m.name + ".";
+        if (filemods::changedSinceStart() || !s_launcher) help += " Switching it takes effect the next time the game starts.";
+        bool v = m.on;
+        if (toggleRow(m.name.c_str(), v, help.c_str())) filemods::setOn(m.name, v);
+        ImGui::PopID();
+    }
+    if (filemods::changedSinceStart())
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kAmber), "Restart the game to play with the mods as switched.");
+    if (buttonRow("Mods folder", "OPEN",
+                  "Opens the mods folder, for mods from elsewhere or of your own: each is a folder in it. One with files laid out "
+                  "like the disc's (audio, shared, ...; or under files, as Dolphin extracts a disc) has the game load them in "
+                  "place of the disc's; those earlier in the alphabet win when two have the same file.")) {
+        const std::string dir = filemods::modsDir();
+        std::error_code ec;
+        std::filesystem::create_directories(u8path(dir), ec);
+        if (ec) logf("menu", "cannot create %s: %s", dir.c_str(), ec.message().c_str());
+        openFolder(dir);
+    }
+
+    heading("GET MODS");
+    for (const modstore::Mod& m : there) {
+        ImGui::PushID(m.id.c_str());
+        ImGui::PushID("site");
+        const int row = s_row;
+        const std::string getting = m.percent >= 0 ? (m.percent < 100 ? "GETTING IT: " + std::to_string(m.percent) + "%" : "GETTING IT") : "";
+        const std::string caption = !getting.empty() ? getting : m.here ? "UPDATE TO " + m.newVersion : "GET";
+        if (buttonRow(m.name.c_str(), caption.c_str(), modHelp(m).c_str(), getting.empty() ? kText : kAmber) && getting.empty()) modstore::get(m.id);
+        selected(row, m);
+        ImGui::PopID();
+        ImGui::PopID();
+    }
+    s_modAt = at;
+    if (const std::string why = modstore::problem(); !why.empty()) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kAmber), "%s", why.c_str());
+    else if (modstore::looking()) ImGui::TextDisabled("Looking for mods...");
+    else if (there.empty() && modstore::looked()) ImGui::TextDisabled("You have them all.");
+    if (buttonRow("Mods website", "OPEN", "The same mods in your web browser, and how to put up one of your own.")) openUrl(modstore::page());
+}
+
 void pageMods(settings::Settings& s) {
     dolphinScanPoll();
     modsPoll();
@@ -3703,15 +3859,17 @@ void pageMods(settings::Settings& s) {
         ImGui::PopStyleColor();
     };
 
+    yourMods();
+
     heading("TEXTURE PACKS");
     {
-        const auto& packs = mods::loadedPacks();
+        const bool packs = mods::packsLoaded();
         std::string help;
         if (!s.customTextures)
             help = "Replacement textures in Dolphin's format: from Twin Snakes Decomp's textures folder and the texture pack folder below.";
-        else if (packs.empty()) help = "No texture pack loaded: choose your pack's folder below (Texture pack folder).";
+        else if (!packs) help = "No texture pack loaded: choose your pack's folder below (Texture pack folder).";
         else help = std::to_string(mods::loadedTextureCount()) + " replacement textures loaded (Dolphin's format).";
-        if (s.customTextures && !packs.empty())
+        if (s.customTextures && packs)
             help += mods::texturesHidden() ? " HIDDEN by the texture pack hotkey: press it again to show them."
                                            : " The texture pack hotkey (" + hotkeys::label(settings::HkToggleTextures, true) + " / " +
                                                  hotkeys::label(settings::HkToggleTextures, false) +
@@ -3766,37 +3924,6 @@ void pageMods(settings::Settings& s) {
         std::filesystem::create_directories(u8path(dir), ec);
         if (ec) logf("menu", "cannot create %s: %s", dir.c_str(), ec.message().c_str());
         openFolder(dir);
-    }
-
-    heading("FILE MODS");
-    {
-        filemods::refresh();  // (before the game starts: folders added since)
-        const auto fm = filemods::list();
-        if (fm.empty())
-            ImGui::TextDisabled("None yet: put a mod's folder in the mods folder (Open, below).");
-        for (size_t i = 0; i < fm.size(); i++) {
-            const filemods::Mod& m = fm[i];
-            ImGui::PushID(int(20000 + i));
-            std::string help = std::to_string(m.files) + (m.files == 1 ? " file" : " files") + " (" + gigabytes(m.bytes) + ")";
-            if (m.replacing) help += ", " + std::to_string(m.replacing) + " of them in place of the disc's";
-            help += ". In the mods folder: " + m.name + ".";
-            if (filemods::changedSinceStart() || !s_launcher) help += " Switching it takes effect the next time the game starts.";
-            bool v = m.on;
-            if (toggleRow(m.name.c_str(), v, help.c_str())) filemods::setOn(m.name, v);
-            ImGui::PopID();
-        }
-        if (filemods::changedSinceStart())
-            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kAmber), "Restart the game to play with the mods as switched.");
-        if (buttonRow("Mods folder", "OPEN",
-                      "Opens the mods folder. Each mod is a folder in it holding files laid out like the disc's (audio, shared, "
-                      "...; or under files, as Dolphin extracts a disc), which the game loads in place of the disc's. "
-                      "Mods earlier in the alphabet win when two have the same file.")) {
-            const std::string dir = filemods::modsDir();
-            std::error_code ec;
-            std::filesystem::create_directories(u8path(dir), ec);
-            if (ec) logf("menu", "cannot create %s: %s", dir.c_str(), ec.message().c_str());
-            openFolder(dir);
-        }
     }
 
     heading("CODES");
@@ -4525,7 +4652,7 @@ void tabBar(ImVec2 disp, const Layout& l) {
     end(l.x1 - capW * 0.5f, next, s_navKey[NavNextTab].held || ImGui::IsKeyDown(ImGuiKey_E), 1);
 }
 
-// The bar at the bottom: the buttons and what they do here (the mouse can press the last two), and at
+// The bar at the bottom: the buttons and what they do here (the mouse can press the last ones), and at
 // the right the version, or the newer one there is. close / launch: that one was pressed.
 void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
     ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -4540,7 +4667,7 @@ void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
     const float verX = l.x1 - textWidth(s_font, px, ver.c_str(), tr);
     drawText(dl, s_font, px, ImVec2(verX, cy - px * 0.56f), news ? kAmber : alpha(kDim, 210), ver.c_str(), tr);
 
-    enum Press { None, Close, Launch };
+    enum Press { None, Close, Launch, Clear };
     struct Hint {
         const char* cap;
         const char* what;
@@ -4558,6 +4685,7 @@ void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
         if (s_usingPad) hints = {{"D-PAD", "MOVE, CHANGE"}, {accept, "SELECT"}};
         else hints = {{"ARROWS", "MOVE, CHANGE"}, {"ENTER", "SELECT"}};
         if (s_section == Controls) hints.push_back({s_usingPad ? clear : "DEL", "CLEAR"});
+        if (s_section == Mods && s_modRemovable) hints.push_back({s_usingPad ? clear : "DEL", "REMOVE", Clear});
         if (!s_launcher) hints.push_back({s_usingPad ? back : "ESC", "CLOSE", Close});
         else if (s_usingPad) hints.push_back({padStartName(), "LAUNCH", Launch});
     }
@@ -4569,7 +4697,8 @@ void footer(ImVec2 disp, const Layout& l, bool& close, bool& launch) {
         if (hint.press != None) {
             ImGui::SetCursorScreenPos(ImVec2(x, y));
             ImGui::PushID(hint.what);
-            if (ImGui::InvisibleButton("##hint", ImVec2(cw + 10.f * s_ui + tw, disp.y - y))) (hint.press == Close ? close : launch) = true;
+            if (ImGui::InvisibleButton("##hint", ImVec2(cw + 10.f * s_ui + tw, disp.y - y)))
+                (hint.press == Close ? close : hint.press == Launch ? launch : s_in.clear) = true;
             lit = ImGui::IsItemHovered();
             ImGui::PopID();
         }
@@ -4636,6 +4765,14 @@ void radarScope(ImDrawList* dl, ImVec2 c, float r, float t) {
     dl->AddCircle(c, 9.f * s_ui, alpha(kText, 90), 20, line);
 }
 
+// The selected mod's picture (16:9), if it has one
+uint64_t modPicture() { return s_section == Mods && !s_browsing && !s_modPicture.empty() ? modstore::picture(s_modPicture) : 0; }
+void drawModPicture(ImDrawList* dl, uint64_t texture, ImVec2 a, ImVec2 b) {
+    dl->AddImage(ImTextureID(texture), a, b);
+    dl->AddRect(a, b, alpha(kGold, 120), 0.f, 0, std::max(1.f, 1.2f * s_ui));
+    brackets(dl, a, b, 20.f * s_ui, kAmber, 2.f * s_ui);
+}
+
 // The panel beside the list: the port's name, what the selected row does, how things stand
 void sidePanel(ImDrawList* dl, ImVec2 a, ImVec2 b, float t) {
     panel(dl, a, b, 28.f * s_ui, IM_COL32(8, 26, 16, 232), IM_COL32(2, 9, 5, 240), alpha(kGold, 150), 1.2f * s_ui);
@@ -4680,6 +4817,11 @@ void sidePanel(ImDrawList* dl, ImVec2 a, ImVec2 b, float t) {
         low = cy - 26.f * s_ui;
     }
     dl->AddLine(ImVec2(x0, low), ImVec2(x1, low), alpha(kGold, 50), 1.f);
+    if (const uint64_t picture = modPicture()) {
+        const float h = std::min((x1 - x0) * 9.f / 16.f, (low - y) * 0.5f), w = h * 16.f / 9.f, mid = (x0 + x1) * 0.5f;
+        drawModPicture(dl, picture, ImVec2(mid - w * 0.5f, y), ImVec2(mid + w * 0.5f, y + h));
+        y += h + 20.f * s_ui;
+    }
     if (s_help || !s_helpTitle.empty()) y = description(dl, ImVec2(x0, y), ImVec2(x1, low - 16.f * s_ui), 31.f * s_ui, 25.f * s_ui);
     // the rest of it: the radar (where there is room for one worth looking at)
     const float r = std::min((x1 - x0) * 0.36f, (low - y) * 0.5f - 26.f * s_ui);
@@ -4690,6 +4832,11 @@ void sidePanel(ImDrawList* dl, ImVec2 a, ImVec2 b, float t) {
 void helpBox(ImDrawList* dl, ImVec2 a, ImVec2 b, bool title) {
     panel(dl, a, b, 16.f * s_ui, IM_COL32(8, 26, 16, 232), IM_COL32(2, 9, 5, 240), alpha(kGold, 110), 1.f * s_ui);
     const float pad = 18.f * s_ui;
+    if (const uint64_t picture = title ? modPicture() : 0) {
+        const float h = b.y - a.y - 20.f * s_ui, w = h * 16.f / 9.f;
+        drawModPicture(dl, picture, ImVec2(a.x + 10.f * s_ui, a.y + 10.f * s_ui), ImVec2(a.x + 10.f * s_ui + w, b.y - 10.f * s_ui));
+        a.x += w + 10.f * s_ui;
+    }
     description(dl, ImVec2(a.x + pad, a.y + pad * 0.7f), ImVec2(b.x - pad, b.y - pad * 0.6f), title ? 24.f * s_ui : 0.f, 21.f * s_ui);
 }
 
@@ -4703,7 +4850,7 @@ void testPadHints() {
 }
 
 // R2_MENU_CLICKS="<s>:<x>,<y>[;...]" (tests): a mouse click that many seconds after the menu's first frame,
-// at that place of the screen (0 to 1); the real mouse is not touched
+// at that place of the screen (0 to 1); the real mouse is not touched. <s>:up, down, left, right, enter or delete: that key
 void testClicks() {
     static const char* const script = getenv("R2_MENU_CLICKS");
     if (!script) return;
@@ -4711,19 +4858,29 @@ void testClicks() {
         double at;
         float x, y;
         int step = 0;
+        ImGuiKey key = ImGuiKey_None;
     };
     static std::vector<Click> clicks;
     static u64 t0 = 0;
     if (!t0) {
         t0 = tbNow();
         for (const char* p = script; p && *p; p = strchr(p, ';') ? strchr(p, ';') + 1 : nullptr)
-            if (Click c{}; sscanf(p, "%lf:%f,%f", &c.at, &c.x, &c.y) == 3) clicks.push_back(c);
+            if (Click c{}; sscanf(p, "%lf:%f,%f", &c.at, &c.x, &c.y) == 3) {
+                clicks.push_back(c);
+            } else if (char name[16] = ""; sscanf(p, "%lf:%15[a-z]", &c.at, name) == 2) {
+                static constexpr struct { const char* name; ImGuiKey key; } kKeys[] = {
+                    {"up", ImGuiKey_UpArrow},       {"down", ImGuiKey_DownArrow}, {"left", ImGuiKey_LeftArrow},
+                    {"right", ImGuiKey_RightArrow}, {"enter", ImGuiKey_Enter},    {"delete", ImGuiKey_Delete}};
+                for (const auto& k : kKeys)
+                    if (!strcmp(name, k.name)) c.key = k.key, clicks.push_back(c);
+            }
     }
     ImGuiIO& io = ImGui::GetIO();
     const double t = double(tbNow() - t0) / double(kTbClock);
     for (Click& c : clicks) {
         if (c.step < 3 && t >= c.at + 0.1 * c.step) {  // (there, down, up)
-            if (c.step == 0) io.AddMousePosEvent(c.x * io.DisplaySize.x, c.y * io.DisplaySize.y);
+            if (c.key != ImGuiKey_None) io.AddKeyEvent(c.key, c.step == 0);
+            else if (c.step == 0) io.AddMousePosEvent(c.x * io.DisplaySize.x, c.y * io.DisplaySize.y);
             else io.AddMouseButtonEvent(0, c.step == 1);
             c.step++;
         }
@@ -5787,6 +5944,7 @@ void applyDisplaySettings() {
     AuroraSetUberShaders(uberShaderMode());
     AuroraSetForcedAnisotropy(u16(s.anisotropy));  // (Aurora patch 0030)
     AuroraSetColorCorrection(float(s.crtGamma) / 100.f);  // (Aurora patches 0054, 0057)
+    modstore::applyLook();  // (a mod's: Aurora patch 0076)
     applyLetterboxFill();
     if (SDL_Window* w = aurora_get_window()) {
         const bool full = (SDL_GetWindowFlags(w) & SDL_WINDOW_FULLSCREEN) != 0;

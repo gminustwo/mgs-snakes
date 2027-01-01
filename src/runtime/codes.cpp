@@ -29,6 +29,7 @@ namespace {
 
 std::mutex s_mutex;
 std::vector<Code> s_codes;
+std::vector<Code> s_modCodes;  // of the mods that are on (setModCodes)
 
 // ---------------------------------------------------------------------------------------
 // guest memory: MEM1 and VM pages in memory (writes as stores: the game's pager keeps them);
@@ -859,6 +860,11 @@ void setCodeEnabled(size_t index, bool on) {
     saveLocked();
 }
 
+void setModCodes(std::vector<Code> codes) {
+    std::lock_guard lk(s_mutex);
+    s_modCodes = std::move(codes);
+}
+
 void mergeCodes(const std::vector<Code>& add) {
     std::lock_guard lk(s_mutex);
     for (const auto& c : add) {
@@ -882,18 +888,20 @@ void codesFrame() {
     if (!lk.owns_lock()) return;
     inside = true;
     bool any = false;
-    for (const auto& c : s_codes) any |= c.enabled && c.supported;
+    for (const auto* list : {&s_codes, &s_modCodes})
+        for (const auto& c : *list) any |= c.enabled && c.supported;
     // codes may change the game's code, or run code that does: compared with the disc's while
     // any is on (code_patch.cpp)
     codepatch::setWatching(any);
-    for (const auto& c : s_codes) {
-        if (!c.enabled || !c.supported) continue;
-        switch (c.kind) {
-        case CodeKind::Patch: runPatch(c); break;
-        case CodeKind::ActionReplay: runActionReplay(c); break;
-        case CodeKind::Gecko: runGecko(c); break;
+    for (const auto* list : {&s_codes, &s_modCodes})
+        for (const auto& c : *list) {
+            if (!c.enabled || !c.supported) continue;
+            switch (c.kind) {
+            case CodeKind::Patch: runPatch(c); break;
+            case CodeKind::ActionReplay: runActionReplay(c); break;
+            case CodeKind::Gecko: runGecko(c); break;
+            }
         }
-    }
     inside = false;
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Writes THIRD_PARTY_NOTICES.txt for a package: Twin Snakes Decomp's own license, then the license of
-# everything a build links - Aurora and rcheevos (extern/), and what CMake fetched into
+# everything a build links - Aurora, rcheevos, meshoptimizer and stb_image (extern/), and what CMake fetched into
 # <build>/_deps (SDL, Dawn, ImGui, FreeType, libpng, zlib, zstd, xxHash, fmt, abseil, ...).
 # Prebuilt packages that ship no license file get the text from tools/licenses/.
 #   python3 tools/third_party_notices.py <build dir> <output file>
@@ -32,7 +32,8 @@ parts = [
     "Twin Snakes Decomp\n" + (root / "LICENSE").read_text(encoding="utf-8").strip(),
     "Twin Snakes Decomp includes the following software. Their licenses follow.",
 ]
-entries = [("Aurora", root / "extern" / "aurora"), ("rcheevos", root / "extern" / "rcheevos")]
+entries = [("Aurora", root / "extern" / "aurora"), ("rcheevos", root / "extern" / "rcheevos"),
+           ("meshoptimizer", root / "extern" / "meshoptimizer"), ("stb_image", root / "extern" / "stb")]
 deps = build / "_deps"
 if deps.is_dir():
     for d in sorted(deps.glob("*-src")):

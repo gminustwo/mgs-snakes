@@ -246,3 +246,5 @@
 7F3BB550 SnakeToNextLocker       # USA 7F28A754: code 7F28A754+0 -> 7F3BB550+0 (unique, same)
 805B05F8 LockersPtr              # USA 80580638: data exact (84 of 84 votes)
 8020B918 RenderSystem            # USA 8020BD48: data exact (229 of 229 votes)
+7F11F024 ObjectSkin              # USA 7F3AC188: code 7F3AC188+0 -> 7F11F024+0 (unique, same)
+7F3E854C SnakeUpdateLife         # USA 7F2B76A4: code 7F2B76A4+0 -> 7F3E854C+0 (order-diff, aligned 0.96)

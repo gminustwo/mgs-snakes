@@ -55,6 +55,7 @@
 #include "../common/disc_image.h"
 #include "boot.h"
 #include "characters.h"
+#include "mod_store.h"
 #include "runtime.h"
 #include "settings.h"
 
@@ -89,13 +90,14 @@ public:
 };
 
 struct Source {
-    std::string group;
+    std::string group;  // (a mod's character: what it is made of, chars::madeOf)
     u32 model = 0;
     const chars::Part* parts = nullptr;  // (three, or none)
     const u32* gear = nullptr;           // (two models, or none)
     int who = -1;                        // chars::kList's, -1: none of them (a test)
 };
 Source sourceOf(int who) {
+    if (who >= chars::kCount) return chars::available(who) ? Source{chars::madeOf(who), chars::modelId(who), nullptr, nullptr, who} : Source{};
     const chars::Character& ch = chars::kList[who];
     return Source{ch.group ? ch.group : "", chars::modelId(who), ch.parts, ch.gearModels, who};
 }
@@ -248,18 +250,17 @@ Source wanted(std::string& name) {
             s_test = true;
             if (const size_t colon = t.find(':'); colon != std::string::npos)
                 s.group = t.substr(0, colon), s.model = u32(strtoul(t.c_str() + colon + 1, nullptr, 16));
-            for (int i = 0; i < chars::kCount; i++)
-                if (t.substr(0, t.find('@')) == chars::kList[i].key) s = sourceOf(i);
+            if (const int i = chars::find(t.substr(0, t.find('@'))); i >= 0) s = sourceOf(i);
             if (const size_t at = t.find('@'); at != std::string::npos) s_from = t[at + 1] == 'p' ? -1 : atof(t.c_str() + at + 1);
         }
         return s;
     }();
     if (s_test && (s_from < 0 ? s_sawMode3 : double(tbNow() - startTb()) / double(kTbClock) >= s_from)) {
-        name = test.who >= 0 ? chars::kList[test.who].label : test.model ? "test model" : chars::kList[0].label;
+        name = test.who >= 0 ? chars::get(test.who).label : test.model ? "test model" : chars::kList[0].label;
         return test;
     }
-    const int i = std::clamp(settings::get().playAs, 0, chars::kCount - 1);
-    name = chars::kList[i].label;
+    const int i = std::clamp(settings::get().playAs, 0, chars::count() - 1);
+    name = chars::get(i).label;
     return sourceOf(i);
 }
 
@@ -267,7 +268,7 @@ Source wanted(std::string& name) {
 const Files* filesFor(const Source& src, const std::string& name) {
     static std::map<std::pair<std::string, u32>, std::unique_ptr<Files>> s_cache;
     static std::map<std::pair<std::string, u32>, std::string> s_failed;
-    const bool guest = src.who >= 0 && chars::kList[src.who].from != cast::Game::kNone;
+    const bool guest = src.who >= 0 && chars::get(src.who).from != cast::Game::kNone;
     static u32 s_generation = 0;
     if (s_generation != chars::generation()) s_generation = chars::generation(), s_failed.clear();  // (another copy chosen)
     const auto key = std::make_pair(src.group, src.model);
@@ -299,6 +300,7 @@ const Files* filesFor(const Source& src, const std::string& name) {
         logf("game", "play as %s: model %08X (%zu KB), %zu files of hair, gear and the like, and textures %08X (%zu KB) from stage.dat's group %s, %s",
          name.c_str(), src.model, f->model.size() >> 10, f->parts.size(), f->triId, f->tri.size() >> 10, src.group.c_str(),
          f->where.c_str());
+    if (src.who >= chars::kCount) std::erase_if(s_cache, [&](const auto& e) { return e.first.second == src.model; });  // (as it was before)
     return s_cache.emplace(key, std::move(f)).first->second.get();
 }
 
@@ -319,6 +321,8 @@ void loadAlso(Ctx& c, GuestFn orig, u32 data, u32 id, u32 mode) {
 u32 st(u32 field) { return rd32(kSlotState + field); }
 void setSt(u32 field, u32 v) { wr32(kSlotState + field, v); }
 
+std::string s_filledWith;  // (Source::group of what fill() put into the slots last)
+
 // The character wanted now into the slots (fresh copies: their offsets not pointers yet); false: Snake as he is
 bool fill() {
     std::string name;
@@ -328,6 +332,7 @@ bool fill() {
     static std::string s_told = chars::kList[0].label;
     if (!f) name = chars::kList[0].label;
     if (s_told != name) logf("game", "play as %s from here on", (s_told = name).c_str());
+    s_filledWith = f ? src.group : std::string();
     if (!f) return false;
     put(kSlotTri, f->tri);
     const u32 tri2 = (kSlotTri + u32(f->tri.size()) + 63) & ~63u;
@@ -348,9 +353,10 @@ bool fill() {
     setSt(kStParts, n);
     return true;
 }
-u32 wantedModel() {
+bool wantsAnother() {
     std::string name;
-    return wanted(name).model;
+    const Source src = wanted(name);
+    return src.model != st(kStModel) || (src.who >= chars::kCount && !s_filledWith.empty() && src.group != s_filledWith);  // (a mod's file changed)
 }
 // the character's textures (and the gear's) through the game's loader
 void loadTextures(Ctx& c, GuestFn orig, u32 mode) {
@@ -394,6 +400,7 @@ void hle_LoadFile(Ctx& c) {
         return;
     }
     if (mode == 3) s_sawMode3 = true;
+    if (settings::get().playAs >= chars::kCount) modstore::refresh();  // (its model may have been saved again since)
     // (guest memory without the slots' state: a save state from before; Snake as he is, his body ready)
     if (st(0) != kStateMagic) setSt(0, kStateMagic), setSt(kStModel, 0), setSt(kStModelReady, 0), setSt(kStSnakeReady, ~0u);
     if (id == kSnakeTri) {
@@ -435,7 +442,7 @@ void hle_LoadFile(Ctx& c) {
     }
     // mode 3, at a stage change: a change of the setting since the slots were filled takes effect here (the
     // character's textures relocated and registered at once: this pass gives Snake's after his body)
-    if (wantedModel() != st(kStModel) && fill()) {
+    if (wantsAnother() && fill()) {
         loadTextures(c, orig, 2);
         s_triDone = true;
     }
@@ -536,9 +543,9 @@ u32 chars::loadPartner(Ctx& c, int who) {
     s_partnerCtx = &c;
     // the same stage again, from the checkpoint: the game kept its files, the partner's among them (another character: from the next area on)
     if (inCache(kPartnerModel)) return kPartnerModel;
-    Source src = sourceOf(std::clamp(who, 0, kCount - 1));
+    Source src = sourceOf(std::clamp(who, 0, count() - 1));
     if (!src.model) src.group = "r_sna", src.model = kSnakeBody;
-    const Files* f = filesFor(src, std::string(kList[std::clamp(who, 0, kCount - 1)].label) + " (the partner)");
+    const Files* f = filesFor(src, std::string(get(std::clamp(who, 0, count() - 1)).label) + " (the partner)");
     if (!f) return 0;
     u32 at = kPartnerAt;
     auto place = [&](const std::vector<u8>& bytes) -> u32 {
@@ -574,7 +581,7 @@ u32 chars::loadPartner(Ctx& c, int who) {
 void chars::hangPartnerParts(Ctx& c, int who, u32 actor, u32 body) {
     s_partnerCtx = &c;
     int made = 0, wanted = 0;
-    const Character& ch = kList[std::clamp(who, 0, kCount - 1)];
+    const Character ch = get(std::clamp(who, 0, count() - 1));
     hangParts(c, &ch, actor, body, inCache, made, wanted);
 }
 
@@ -592,6 +599,9 @@ void hle_SnakeGear(Ctx& c) {
     const chars::Character* who = nullptr;
     for (int i = 0; i < chars::kCount; i++)
         if (st(kStModel) && chars::modelId(i) == st(kStModel)) who = &chars::kList[i];
+    chars::Character mods{};
+    for (int i = chars::kCount; i < chars::count(); i++)
+        if (chars::modelId(i) == st(kStModel)) mods = chars::get(i), who = &mods;
     int made = 0, wanted = 0;
     const bool gear = hangParts(c, who, actor, body, haveModel, made, wanted);
     static u32 s_told = 0;

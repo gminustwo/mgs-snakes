@@ -31,6 +31,7 @@
 #include "gyro.h"
 #include "hw/gx_fifo.h"
 #include "hotkeys.h"
+#include "mod_store.h"
 #include "runtime.h"
 #include "settings.h"
 
@@ -1884,9 +1885,12 @@ void poll() {
     // pushed up; flipped there only (the crawl view, menus and walking keep up = up). Gyro aiming
     // has its own Invert setting.
     const bool flipY = settings::get().invertY && firstPersonAim();
-    auto shape = [&st, flipY] {
+    // A mod's (mod_store.h): in play the right stick walks and the left one is the C-stick
+    const bool southpaw = modstore::feature(modstore::Feature::Southpaw) && gameInPlay() && !codecOpen() && !gamePaused() && !gfx::menuOpen();
+    auto shape = [&st, flipY, southpaw] {
         for (int i = 0; i < PAD_CHANMAX; i++)
             if (auto& e = st[i]; e.err == PAD_ERR_NONE) {
+                if (southpaw && i == 0) std::swap(e.stickX, e.substickX), std::swap(e.stickY, e.substickY);
                 mainStickToGame(float(e.stickX) / 127.f, float(e.stickY) / 127.f, e.stickX, e.stickY);
                 if (flipY && i == 0) e.stickY = s8(std::clamp(-int(e.stickY), -127, 127));
                 cStickToGame(float(e.substickX) / 127.f, float(e.substickY) / 127.f, e.substickX, e.substickY);
@@ -1975,6 +1979,12 @@ void poll() {
             if (p.button == kTrigR) trigR = std::max(trigR, p.value);
         }
     if (scripted) {
+        if (southpaw) {  // (its sticks stand for thumbs as well)
+            constexpr u32 kMain = kStickUp | kStickDown | kStickLeft | kStickRight, kSub = kCUp | kCDown | kCLeft | kCRight;
+            constexpr u32 kApart = kCUp / kStickUp;
+            static_assert(kCRight / kStickRight == kApart && kCLeft / kStickLeft == kApart && kCDown / kStickDown == kApart);
+            scripted = (scripted & ~(kMain | kSub)) | (scripted & kMain) * kApart | (scripted & kSub) / kApart;
+        }
         st[0].err = PAD_ERR_NONE;
         st[0].button |= u16(scripted);
         if (scripted & kTrigL) st[0].triggerLeft = trigL;

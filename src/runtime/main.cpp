@@ -77,6 +77,7 @@ static long gettid() {  // (macOS has no gettid: the thread's system-wide id)
 #include "table.h"
 #include "code_patch.h"
 #include "file_mods.h"
+#include "mod_store.h"
 #include "boot.h"
 
 #if !defined(_WIN32)
@@ -1135,6 +1136,7 @@ int main(int argc, char** argv) {
     }
     mods::codesInit();  // cheat codes (codes.ini), applied every retrace
     filemods::init();   // file mods (user/mods): the disc's files they replace
+    modstore::init();   // and the mods there with a mod.ini
     rt::update::init();  // a newer release on GitHub? (setting check_updates; a worker thread)
     rt::discord::init();  // Discord Rich Presence (setting discord_presence; a worker thread)
     rt::cpuspeed::init();  // SteamOS: full CPU speed while the game runs (setting full_cpu_speed)
@@ -1244,6 +1246,7 @@ int main(int argc, char** argv) {
     c.msr = 0x2032;  // FP, IR, DR, RI; interrupts off until the OS enables them
     // the codes once before the game starts, as a Gecko loader applies them on the console (some
     // change code that runs before the first retrace), and the code they changed checked at once
+    modstore::codesReady();
     mods::codesBoot();
     codepatch::checkNow();
     logf("boot", "%u recompiled functions; jumping to %s", g_funcCount, describeAddr(entry).c_str());

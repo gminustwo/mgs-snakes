@@ -17,6 +17,9 @@ constexpr int kHead = 12;
 struct Picture {
     int w = 0, h = 0;
     std::vector<uint8_t> rgba;  // 4 bytes a pixel, rows from the top
+    // how the game gets it: every bit; in 4 bits a pixel, each either there or clear (and in smaller and smaller copies for
+    // the distance, if it is a power of two each way); in 16, with 8 steps from there to clear
+    enum Store { kFull, kPacked, kHalf } store = kFull;
 };
 
 struct Vertex {
@@ -66,6 +69,9 @@ struct GameFiles {
 };
 uint32_t modelIdOf(const std::string& name);  // the modelId a body of that name gets
 bool writeGameFiles(const Body& body, const std::string& name, GameFiles& out, std::string& err);
+// GameFiles::drawBytes alone, 0 if it has too many points for the file; the game has room for kMostDrawBytes
+constexpr size_t kMostDrawBytes = 0x32000;
+size_t gameDrawBytes(const Body& body);
 
 // The body drawn into w x h pixels of RGBA (nothing where it is not), turned by yaw (radians)
 struct View {

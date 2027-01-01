@@ -13,7 +13,7 @@
 
 namespace cast {
 
-enum class Game { kNone, kMgs2, kMgs3 };
+enum class Game { kNone, kMgs2, kMgs3, kMod };  // (kMod: no game's, a model file of a mod: cast_gltf.h)
 
 class Files {
 public:

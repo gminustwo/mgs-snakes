@@ -1,6 +1,6 @@
 #include "settings.h"
 
-#include "character_list.h"
+#include "characters.h"
 #include "cheat_list.h"
 
 #include <SDL3/SDL_filesystem.h>
@@ -133,8 +133,7 @@ void set(const std::string& key, const std::string& value) {
             if (value == kLanguageNames[i]) s.language = i;
     }
     else if (key == "play_as") {
-        for (int i = 0; i < chars::kCount; i++)
-            if (value == chars::kList[i].key) s.playAs = i;
+        if (const int i = chars::find(value); i >= 0) s.playAs = i;
     }
     else if (key == "mgs2_path") s.mgs2Path = value;
     else if (key == "mgs3_path") s.mgs3Path = value;
@@ -354,7 +353,7 @@ std::string summary() {
              s.discPath.empty() ? "-" : s.discPath.c_str(), s.disc2Path.empty() ? "-" : s.disc2Path.c_str(), s.launcher, s.checkUpdates, s.discordPresence, s.fullscreen, resolutionName(s.resolution), s.msaa, kDlssKeys[std::clamp(s.dlss, 0, kDlssModes - 1)], s.anisotropy, aspectName(s.aspect), s.fps, s.ubershaders, s.precompileShaders, s.fullCpuSpeed, s.hudEdges,
              s.tileMenus, s.gameDither, s.crtGamma, s.hdr, s.hdrPeak, s.hdrPaper, s.showFps, kOverlayPlaceNames[std::clamp(s.gameTime, 0, kOverlayPlaceCount - 1)],
              kOverlayPlaceNames[std::clamp(s.inputDisplay, 0, kOverlayPlaceCount - 1)], s.skipCredits, s.skipMissionLog, s.fpsMode, s.fpsShooter ? "shooter" : "game", s.shoulderDistance, s.fpsBody, kReticleNames[std::clamp(s.fpsReticle, 0, 2)], s.firstPersonToggle, s.vsync < 0 ? "auto" : s.vsync ? "on" : "off", s.pauseInMenu, s.confineMouse, s.volume, s.backgroundAudio, speakersName(s.speakers), s.noLetterbox, s.crawlShade,
-             kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)], chars::kList[std::clamp(s.playAs, 0, chars::kCount - 1)].key, s.controllerPort,
+             kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)], chars::get(s.playAs).key, s.controllerPort,
              kMantisCardNames[std::clamp(s.mantisCard, -1, kMantisCardCount - 2) + 1], kMantisSavesNames[std::clamp(s.mantisSaves, -1, 1) + 1], s.skipLogos,
              s.fastDisc, s.invincible, s.passTorture, s.infiniteAmmo, s.infiniteO2, s.infiniteGrip, s.noReload, s.stealthSuit, s.bandana,
              s.customTextures,
@@ -489,8 +488,8 @@ bool save() {
     fprintf(f, "language=%s\n", kLanguageNames[std::clamp(s.language, 0, kLanguageCount - 1)]);
     fprintf(f, "# play as another character, with Snake's moves (from the next area): snake");
     for (int i = 1; i < chars::kCount; i++) fprintf(f, ", %s", chars::kList[i].key);
-    fprintf(f, "\n");
-    fprintf(f, "play_as=%s\n", chars::kList[std::clamp(s.playAs, 0, chars::kCount - 1)].key);
+    fprintf(f, ", or a mod's: mod:<the mod's id>\n");
+    fprintf(f, "play_as=%s\n", chars::get(s.playAs).key);
     fprintf(f, "# your copies of Metal Gear Solid 2 and 3, for their characters: a PlayStation 2 disc image (.iso), or the Master\n");
     fprintf(f, "# Collection's folder; empty: looked for in Steam's libraries and in this folder's \"characters\"\n");
     fprintf(f, "mgs2_path=%s\n", s.mgs2Path.c_str());

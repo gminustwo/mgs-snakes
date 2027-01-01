@@ -25,6 +25,7 @@
 #include <cstdlib>
 #include <filesystem>
 
+#include "mod_store.h"
 #include "runtime.h"
 #include "settings.h"
 
@@ -81,8 +82,8 @@ bool s_packsHidden = false;  // hidden by the hotkey (toggleTexturesShown)
 void showPacks(bool show) {
     if (s_packsHidden == !show) return;
     s_packsHidden = !show;
-    // (packs register at priority 0, the button prompts at 1000)
-    aurora::texture::set_replacement_priority_floor(show ? INT32_MIN : 1);
+    // (packs register at priority 0, mods at 10, the button prompts at 1000)
+    aurora::texture::set_replacement_priority_floor(show ? INT32_MIN : 100);
 }
 
 // the textures root this run uses ("" = none)
@@ -103,9 +104,10 @@ void load() {
     unload();
     // Twin Snakes Decomp's own textures folder (Dolphin's rules), then the folder chosen in the menu
     std::vector<std::pair<std::string, bool>> dirs;  // pack folder, chosen
-    if (const std::string root = texturesRoot(); !root.empty())
+    const bool packs = settings::get().customTextures;
+    if (const std::string root = packs ? texturesRoot() : std::string(); !root.empty())
         for (const std::string& dir : packFolders(root)) dirs.emplace_back(dir, false);
-    if (const std::string& chosen = settings::get().texturesFolder; !chosen.empty()) {
+    if (const std::string& chosen = settings::get().texturesFolder; packs && !chosen.empty()) {
         std::string pack;
         if (textureFolderKind(chosen, &pack) == FolderKind::Missing) logf("mods", "texture folder %s: not found", chosen.c_str());
         else dirs.emplace_back(pack, true);
@@ -118,6 +120,13 @@ void load() {
         auto group = aurora::texture::load_replacement_directory(u8(dir));
         PackInfo info{dir, group.registrations.size(), chosen};
         logf("mods", "texture pack %s: %zu textures%s", dir.c_str(), info.textures, chosen ? " (chosen folder)" : "");
+        s_groups.push_back(std::move(group));
+        s_packs.push_back(std::move(info));
+    }
+    for (const std::string& dir : modstore::textureFolders()) {  // those of mods, in front of the packs'
+        auto group = aurora::texture::load_replacement_directory(u8(dir), {.priority = 10});
+        PackInfo info{dir, group.registrations.size(), false, true};
+        logf("mods", "textures of a mod, %s: %zu", dir.c_str(), info.textures);
         s_groups.push_back(std::move(group));
         s_packs.push_back(std::move(info));
     }
@@ -461,14 +470,14 @@ FolderKind textureFolderKind(const std::string& dir, std::string* packDir) {
 
 void texturesInit() {
     s_aurora = true;
-    if (settings::get().customTextures) load();
+    load();
 }
 
 void setTexturesEnabled(bool on) {
     if (!s_aurora) return;
     showPacks(true);
-    if (on) load();
-    else unload();
+    (void)on;  // (the setting says it: with it off only the mods' are loaded)
+    load();
 }
 
 // The hotkey (hotkey_toggle_textures, Dolphin's "Toggle Custom Textures"): the packs hidden or
@@ -494,7 +503,7 @@ std::string toggleTexturesShown() {
 bool texturesHidden() { return s_packsHidden; }
 
 void reloadTextures() {
-    if (s_aurora && settings::get().customTextures) load();
+    if (s_aurora) load();
 }
 
 const std::vector<PackInfo>& loadedPacks() { return s_packs; }
@@ -512,8 +521,32 @@ std::string findPackFile(const std::string& name) {
 
 size_t loadedTextureCount() {
     size_t n = 0;
-    for (const auto& p : s_packs) n += p.textures;
+    for (const auto& p : s_packs) n += p.mod ? 0 : p.textures;
     return n;
+}
+
+bool packsLoaded() {
+    for (const auto& p : s_packs)
+        if (!p.mod) return true;
+    return false;
+}
+
+bool modOff(const std::string& name) { return ("|" + settings::get().modsOff + "|").find("|" + name + "|") != std::string::npos; }
+
+void setModOff(const std::string& name, bool off) {
+    if (modOff(name) == off || name.empty() || name.find('|') != std::string::npos) return;
+    std::string& s = settings::get().modsOff;
+    if (off) {
+        s += (s.empty() ? "" : "|") + name;
+        return;
+    }
+    std::string left;
+    for (size_t a = 0; a <= s.size();) {
+        const size_t b = std::min(s.find('|', a), s.size());
+        if (const std::string n = s.substr(a, b - a); !n.empty() && n != name) left += (left.empty() ? "" : "|") + n;
+        a = b + 1;
+    }
+    s = left;
 }
 
 namespace {

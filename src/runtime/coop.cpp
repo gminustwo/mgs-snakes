@@ -360,9 +360,11 @@ bool linked() { return coopnet::linked(); }
 double partnerTime() { return now() - s_partner.offset - kDelay; }
 
 void sayHello() {
+    const int as = chars::available(settings::get().playAs) ? settings::get().playAs : 0;
     Out o;
-    o << 'H' << u8(kProtocol) << u8(coopnet::hosting()) << s32(settings::get().playAs);
+    o << 'H' << u8(kProtocol) << u8(coopnet::hosting()) << s32(as < chars::kCount ? as : 0);
     o.text(settings::get().coopName);
+    o.text(chars::get(as).key);  // (since 2.0.1: a mod's character has no number of the other's)
     coopnet::say(o.s);
 }
 
@@ -490,7 +492,7 @@ void makeActor(Ctx& c) {
     const u32 control = rd32(SYM("SnakeControlPtr"));
     const u32 mapWas = rd32(SYM("CurrentMap"));
     s_actorCharacter = s_partner.character;
-    int who = std::clamp(s_partner.character, 0, chars::kCount - 1);
+    int who = std::clamp(s_partner.character, 0, chars::count() - 1);
     u32 name = chars::loadPartner(c, who);
     if (!name && who) name = chars::loadPartner(c, who = 0);
     if (!name) return;
@@ -524,7 +526,7 @@ void makeActor(Ctx& c) {
     s_actorMap = 0;
     s_hungModels.assign(kMostHung, 0);
     wr32(SYM("CurrentMap"), mapWas);
-    logf("coop", "%s is here (%s)", s_partner.name.c_str(), chars::kList[who].label);
+    logf("coop", "%s is here (%s)", s_partner.name.c_str(), chars::get(who).label);
 }
 void hang(Ctx& c, u32 self, u32 object) {
     for (u32 i = 0; i < kMostHung; i++) {
@@ -1092,11 +1094,16 @@ void hearMessage(Ctx& c, const std::string& m) {
         const std::string name = in.text();
         if (in.bad) return;
         s_partner.character = std::clamp(who, 0, chars::kCount - 1);
+        if (const std::string key = in.at < m.size() ? in.text() : std::string(); key.rfind("mod:", 0) == 0) {
+            const int mods = chars::find(key);
+            if (mods >= 0 && chars::available(mods)) s_partner.character = mods;
+            else logf("coop", "the partner plays as a character of a mod that is not here: Snake instead");
+        }
         s_partner.name.clear();
         for (const char ch : name)
             if (u8(ch) >= 0x20 && u8(ch) < 0x7F && s_partner.name.size() < 16) s_partner.name += ch;
         if (s_partner.name.empty()) s_partner.name = "Partner";
-        logf("coop", "the partner plays as %s", chars::kList[s_partner.character].label);
+        logf("coop", "the partner plays as %s", chars::get(s_partner.character).label);
         break;
     }
     case 'W':  // the partner wants to come along
