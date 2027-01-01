@@ -323,7 +323,7 @@ bool scan() {
         told[name] = why;
         if (!e) continue;
         now += name + "/" + e->m.id + "/" + e->version + "/" + std::to_string(e->textures) + "/" + std::to_string(e->codes) + "/" + std::to_string(e->character ? e->character->stamp : 0) + "/" +
-               std::to_string(fs::last_write_time(it->path() / "mod.ini", e2).time_since_epoch().count()) + ";";
+               std::to_string(static_cast<long long>(fs::last_write_time(it->path() / "mod.ini", e2).time_since_epoch().count())) + ";";
         found.emplace(e->m.id, std::move(*e));
     }
     if (now == before) return false;
