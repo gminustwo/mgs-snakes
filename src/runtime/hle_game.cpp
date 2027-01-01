@@ -1107,18 +1107,19 @@ void hle_DataFilePlace(Ctx& c) {
     logf("disc", "cutscene at sector %u of disc %d's demo.dat", sector, of2 ? 2 : 1);
 }
 
-// Whether the picture the GP is copying out to `dest` is one the game doesn't put on the screen: it ends every frame saying so
+// Whether the game puts the picture the GP is copying out to `dest` on the screen (1), or not (0); -1: not known. It ends every frame saying so
 // (its 8004B8A8: 1 shown, 0 not), before the GP is let on to it. As a stage goes, it draws on without showing it: the actors are
 // gone by then, the fade with them. The first of those pictures was presented here and stayed for the whole load: the intro
 // faded to black and its last scene came back at full brightness, without the diver, until the title (discussion 68: "it will
 // de-filter / de-populate the scene before switching the scene").
-bool pictureNotShown(u32 dest) {
+int pictureShown(u32 dest) {
     static const u32 sys = gameSym("RenderSystem");
-    if (!sys) return false;
+    if (!sys) return -1;
     const u32 done = rd32(sys + 0x16F8);
-    if (done >= 4) return false;
+    if (done >= 4) return -1;
     const u32 frame = sys + 0x58 + done * 0x18;
-    return rd32(frame) && rd32(frame + 4) == 0 && ((rd32(frame + 0x14) ^ dest) & 0x01FFFFFF) == 0;
+    if (!rd32(frame) || ((rd32(frame + 0x14) ^ dest) & 0x01FFFFFF) != 0) return -1;
+    return rd32(frame + 4) != 0;
 }
 
 // --- the crawl view's dark ring -----------------------------------------------------------------

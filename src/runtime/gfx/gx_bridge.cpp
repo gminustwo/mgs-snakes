@@ -2099,9 +2099,13 @@ void onCommand(const u8* p, u32 len) {
             bool hiddenPicture = false;
             if (completes) {
                 const u32 flips = viFlipCount();
-                hiddenPicture = pictureNotShown(dest) ||  // (the game's own word)
-                                (dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
-                                 s_hiddenRun < 120 && s_frameDraws < 40000);
+                // The game's own word decides where it gives one. In a slow-motion scene it shows one picture of four (its
+                // Stutter), all drawn into the same XFB until that one: taken for "copied over the last one, no flip since",
+                // the one to show was left out as well, and the scene stood still for seconds (issues 107 and 109).
+                const int word = pictureShown(dest);
+                hiddenPicture = word >= 0 ? word == 0
+                                          : dest == s_lastPictureDest && flips == s_lastPictureFlips && dest != viFrontBuffer() &&
+                                                s_hiddenRun < 120 && s_frameDraws < 40000;
                 s_lastPictureDest = dest;
                 s_lastPictureFlips = flips;
                 if (hiddenPicture) {
