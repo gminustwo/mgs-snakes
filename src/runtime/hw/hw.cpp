@@ -97,6 +97,7 @@ u16 vi[0x40] = {};
 u64 s_viFrameStartTb = 0;
 u64 s_viDueTb = 0;  // when the timer was asked to raise the current retrace
 u32 s_viFrames = 0;
+u64 s_viRetracesObserved = 0;  // host diagnostics keep counting across save-state loads
 // Retrace period: 59.94 Hz (NTSC), or 50 Hz for the European release (settings appliedFps): the
 // game paces its frames on the retrace and steps its logic once a frame.
 u64 kViPeriod = kTbClock * 1001 / 60000;
@@ -122,6 +123,7 @@ void viSetRate(int fps) {
 }
 double viRate() { return s_viHz; }
 u32 viRetraceCount() { return s_viFrames; }
+u64 viRetracesObserved() { return s_viRetracesObserved; }
 
 // R2_AI_LOG=1: audio events (B boundary + block latched, A AI interrupt acknowledged,
 // M MusyX mixed a block into an AI buffer, D DSP interrupt acknowledged); a block that plays
@@ -186,6 +188,7 @@ void onVi() {
     }
     s_viFrameStartTb = now;
     s_viFrames++;
+    s_viRetracesObserved++;
     for (int n = 0; n < 2; n++) {
         u16& hi = vi[(0x30 + 4 * n) / 2];
         if (hi & 0x1000) hi |= 0x8000;

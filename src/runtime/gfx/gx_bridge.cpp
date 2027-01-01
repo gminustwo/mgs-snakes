@@ -411,12 +411,13 @@ void testQuad() {
 
 // R2_FRAME_LOG: every 10 s, presented frame intervals against the retrace period (how many
 // overran it) and the time Aurora's end of frame (submit, present) took.
-void frameLog(u64 endStart, u64 endDone) {
+void frameLog(u64 endStart, u64 endDone, bool repeat) {
     // R2_FRAME_LOG=1: every 10 s; =<n> (2 or more): every n seconds
     static const int secs = getenv("R2_FRAME_LOG") ? std::max(1, atoi(getenv("R2_FRAME_LOG"))) : 0;
     if (!secs) return;
     static u64 last = 0, windowStart = 0, frames = 0, over = 0, maxInterval = 0, endSum = 0, endMax = 0, drawsSum = 0,
                drawsMax = 0;
+    static u64 retracesAtStart = 0, pictureEnds = 0, repeatEnds = 0;
     // Aurora's per-frame buffers, largest frame (its stats describe the last frame it finished)
     static u32 vertMax = 0, idxMax = 0, uniMax = 0, storMax = 0;
     const u64 period = u64(double(kTbClock) / viRate());
@@ -426,7 +427,14 @@ void frameLog(u64 endStart, u64 endDone) {
         maxInterval = std::max(maxInterval, interval);
     }
     last = endDone;
-    if (!windowStart) windowStart = endDone;
+    if (!windowStart) {
+        windowStart = endDone;
+        retracesAtStart = viRetracesObserved();
+    } else if (repeat) {
+        repeatEnds++;
+    } else {
+        pictureEnds++;
+    }
     frames++;
     endSum += endDone - endStart;
     endMax = std::max(endMax, endDone - endStart);
@@ -448,7 +456,16 @@ void frameLog(u64 endStart, u64 endDone) {
              (unsigned long long)(drawsSum / frames), (unsigned long long)drawsMax, vertMax >> 10, idxMax >> 10,
              uniMax >> 10, storMax >> 10, double(s_syncs) / double(frames), ms(s_syncTb) / double(frames),
              ms(s_beginTb) / double(frames));
+        const u64 retraces = viRetracesObserved() - retracesAtStart;
+        const double seconds = double(endDone - windowStart) / double(kTbClock);
+        logf("frame", "retrace %.2f Hz (%llu in %.2f s); Aurora frame ends: %llu new pictures (%.2f/s), "
+             "%llu repeats (%.2f/s)",
+             double(retraces) / seconds, (unsigned long long)retraces, seconds,
+             (unsigned long long)pictureEnds, double(pictureEnds) / seconds,
+             (unsigned long long)repeatEnds, double(repeatEnds) / seconds);
         windowStart = endDone;
+        retracesAtStart += retraces;
+        pictureEnds = repeatEnds = 0;
         s_syncs = s_syncTb = s_beginTb = 0;
         frames = over = maxInterval = endSum = endMax = drawsSum = drawsMax = 0;
         vertMax = idxMax = uniMax = storMax = 0;
@@ -519,7 +536,7 @@ void endFrame(bool repeat = false) {
     cacheCheckFrame();
     mods::textureFrame(true);
     const u64 endDone = tbNow();
-    frameLog(endStart, endDone);
+    frameLog(endStart, endDone, repeat);
     if (!repeat) diagFramePresented(s_frameDraws, endDone - endStart);  // session log: perf lines, stall reports (profiler.cpp)
     tileFrameEnd();
     hudFrameEnd(s_frameWorldDraws >= 20);  // (a few perspective draws could be a 2D screen's detail)

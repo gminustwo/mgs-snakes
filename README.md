@@ -341,6 +341,10 @@ where others can upvote them. What to have at hand for a bug report:
   It lists your settings, the frame rate and memory use every 30 seconds, why single pictures came late, and
   what the game was doing in a freeze or a crash. It also shows folder paths, which can include your user name: edit those
   out if you like.
+
+  For frame-rate development, set `R2_FRAME_LOG=2` before launching. The frame log reports
+  emulated retraces, new pictures and repeat frames separately in two-second windows. Aurora
+  frame ends describe work submitted by the runtime. Displayed refreshes require a display capture.
 - **Your setup**: the controller (and whether Steam starts the game), your display and aspect
   ratio, a texture pack if you use one, your CPU and graphics card.
 - **A screenshot or a short video** for anything you can see.

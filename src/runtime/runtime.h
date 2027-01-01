@@ -261,6 +261,7 @@ u32 viFrontBuffer();  // hw.cpp: the frame buffer the VI scans out now (top fiel
 void viSetRate(int fps);   // hw.cpp: retrace rate (60 = 59.94 Hz NTSC, or 90/120/144)
 double viRate();           // current retrace rate in Hz
 u32 viRetraceCount();      // retraces so far
+u64 viRetracesObserved();  // host diagnostic count, independent of save-state loads
 u32 viXfbLines();          // lines the VI scans out (304 for letterboxed cinematics, 450 in game)
 void setAudioSpeed(double speed, bool mute);  // hw.cpp: AI (audio) clock speed-up, output muted
 void setDvdBoost(double boost);               // hw.cpp: disc reads that much faster
